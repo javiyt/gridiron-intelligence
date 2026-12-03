@@ -1,0 +1,21 @@
+{
+  "decision": "same_story",
+  "pairs": [
+    {
+      "a": 0,
+      "b": 0,
+      "reason": "compatible asserted event, participants and time"
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "reason": "compatible asserted event, participants and time"
+    }
+  ],
+  "overlap": 1,
+  "jaccard": 1,
+  "text_similarity": 0.4565245454455118,
+  "reasons": [
+    "all primary events match"
+  ]
+}

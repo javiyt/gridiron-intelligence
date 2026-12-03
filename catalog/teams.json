@@ -1,0 +1,555 @@
+[
+  {
+    "id": "nfl.arizona_cardinals",
+    "competition": "NFL",
+    "name": "Arizona Cardinals",
+    "aliases": [
+      "Cardinals",
+      "Arizona"
+    ]
+  },
+  {
+    "id": "nfl.atlanta_falcons",
+    "competition": "NFL",
+    "name": "Atlanta Falcons",
+    "aliases": [
+      "Falcons",
+      "Atlanta"
+    ]
+  },
+  {
+    "id": "nfl.baltimore_ravens",
+    "competition": "NFL",
+    "name": "Baltimore Ravens",
+    "aliases": [
+      "Ravens",
+      "Baltimore"
+    ]
+  },
+  {
+    "id": "nfl.buffalo_bills",
+    "competition": "NFL",
+    "name": "Buffalo Bills",
+    "aliases": [
+      "Bills",
+      "Buffalo"
+    ]
+  },
+  {
+    "id": "nfl.carolina_panthers",
+    "competition": "NFL",
+    "name": "Carolina Panthers",
+    "aliases": [
+      "Panthers",
+      "Carolina"
+    ]
+  },
+  {
+    "id": "nfl.chicago_bears",
+    "competition": "NFL",
+    "name": "Chicago Bears",
+    "aliases": [
+      "Bears",
+      "Chicago"
+    ]
+  },
+  {
+    "id": "nfl.cincinnati_bengals",
+    "competition": "NFL",
+    "name": "Cincinnati Bengals",
+    "aliases": [
+      "Bengals",
+      "Cincinnati"
+    ]
+  },
+  {
+    "id": "nfl.cleveland_browns",
+    "competition": "NFL",
+    "name": "Cleveland Browns",
+    "aliases": [
+      "Browns",
+      "Cleveland"
+    ]
+  },
+  {
+    "id": "nfl.dallas_cowboys",
+    "competition": "NFL",
+    "name": "Dallas Cowboys",
+    "aliases": [
+      "Cowboys",
+      "Dallas"
+    ]
+  },
+  {
+    "id": "nfl.denver_broncos",
+    "competition": "NFL",
+    "name": "Denver Broncos",
+    "aliases": [
+      "Broncos",
+      "Denver"
+    ]
+  },
+  {
+    "id": "nfl.detroit_lions",
+    "competition": "NFL",
+    "name": "Detroit Lions",
+    "aliases": [
+      "Lions",
+      "Detroit"
+    ]
+  },
+  {
+    "id": "nfl.green_bay_packers",
+    "competition": "NFL",
+    "name": "Green Bay Packers",
+    "aliases": [
+      "Packers",
+      "Green Bay"
+    ]
+  },
+  {
+    "id": "nfl.houston_texans",
+    "competition": "NFL",
+    "name": "Houston Texans",
+    "aliases": [
+      "Texans",
+      "Houston"
+    ]
+  },
+  {
+    "id": "nfl.indianapolis_colts",
+    "competition": "NFL",
+    "name": "Indianapolis Colts",
+    "aliases": [
+      "Colts",
+      "Indianapolis"
+    ]
+  },
+  {
+    "id": "nfl.jacksonville_jaguars",
+    "competition": "NFL",
+    "name": "Jacksonville Jaguars",
+    "aliases": [
+      "Jaguars",
+      "Jacksonville"
+    ]
+  },
+  {
+    "id": "nfl.kansas_city_chiefs",
+    "competition": "NFL",
+    "name": "Kansas City Chiefs",
+    "aliases": [
+      "Chiefs",
+      "Kansas City"
+    ]
+  },
+  {
+    "id": "nfl.las_vegas_raiders",
+    "competition": "NFL",
+    "name": "Las Vegas Raiders",
+    "aliases": [
+      "Raiders",
+      "Las Vegas"
+    ]
+  },
+  {
+    "id": "nfl.los_angeles_chargers",
+    "competition": "NFL",
+    "name": "Los Angeles Chargers",
+    "aliases": [
+      "Chargers",
+      "Los Angeles"
+    ]
+  },
+  {
+    "id": "nfl.los_angeles_rams",
+    "competition": "NFL",
+    "name": "Los Angeles Rams",
+    "aliases": [
+      "Rams",
+      "Los Angeles"
+    ]
+  },
+  {
+    "id": "nfl.miami_dolphins",
+    "competition": "NFL",
+    "name": "Miami Dolphins",
+    "aliases": [
+      "Dolphins",
+      "Miami"
+    ]
+  },
+  {
+    "id": "nfl.minnesota_vikings",
+    "competition": "NFL",
+    "name": "Minnesota Vikings",
+    "aliases": [
+      "Vikings",
+      "Minnesota"
+    ]
+  },
+  {
+    "id": "nfl.new_england_patriots",
+    "competition": "NFL",
+    "name": "New England Patriots",
+    "aliases": [
+      "Patriots",
+      "New England"
+    ]
+  },
+  {
+    "id": "nfl.new_orleans_saints",
+    "competition": "NFL",
+    "name": "New Orleans Saints",
+    "aliases": [
+      "Saints",
+      "New Orleans"
+    ]
+  },
+  {
+    "id": "nfl.new_york_giants",
+    "competition": "NFL",
+    "name": "New York Giants",
+    "aliases": [
+      "Giants",
+      "New York"
+    ]
+  },
+  {
+    "id": "nfl.new_york_jets",
+    "competition": "NFL",
+    "name": "New York Jets",
+    "aliases": [
+      "Jets",
+      "New York"
+    ]
+  },
+  {
+    "id": "nfl.philadelphia_eagles",
+    "competition": "NFL",
+    "name": "Philadelphia Eagles",
+    "aliases": [
+      "Eagles",
+      "Philadelphia"
+    ]
+  },
+  {
+    "id": "nfl.pittsburgh_steelers",
+    "competition": "NFL",
+    "name": "Pittsburgh Steelers",
+    "aliases": [
+      "Steelers",
+      "Pittsburgh"
+    ]
+  },
+  {
+    "id": "nfl.san_francisco_49ers",
+    "competition": "NFL",
+    "name": "San Francisco 49ers",
+    "aliases": [
+      "49ers",
+      "San Francisco"
+    ]
+  },
+  {
+    "id": "nfl.seattle_seahawks",
+    "competition": "NFL",
+    "name": "Seattle Seahawks",
+    "aliases": [
+      "Seahawks",
+      "Seattle"
+    ]
+  },
+  {
+    "id": "nfl.tampa_bay_buccaneers",
+    "competition": "NFL",
+    "name": "Tampa Bay Buccaneers",
+    "aliases": [
+      "Buccaneers",
+      "Tampa Bay"
+    ]
+  },
+  {
+    "id": "nfl.tennessee_titans",
+    "competition": "NFL",
+    "name": "Tennessee Titans",
+    "aliases": [
+      "Titans",
+      "Tennessee"
+    ]
+  },
+  {
+    "id": "nfl.washington_commanders",
+    "competition": "NFL",
+    "name": "Washington Commanders",
+    "aliases": [
+      "Commanders",
+      "Washington"
+    ]
+  },
+  {
+    "id": "cfl.bc_lions",
+    "competition": "CFL",
+    "name": "BC Lions",
+    "aliases": [
+      "Lions",
+      "BC",
+      "British Columbia Lions"
+    ]
+  },
+  {
+    "id": "cfl.calgary_stampeders",
+    "competition": "CFL",
+    "name": "Calgary Stampeders",
+    "aliases": [
+      "Stampeders",
+      "Calgary"
+    ]
+  },
+  {
+    "id": "cfl.edmonton_elks",
+    "competition": "CFL",
+    "name": "Edmonton Elks",
+    "aliases": [
+      "Elks",
+      "Edmonton"
+    ]
+  },
+  {
+    "id": "cfl.saskatchewan_roughriders",
+    "competition": "CFL",
+    "name": "Saskatchewan Roughriders",
+    "aliases": [
+      "Roughriders",
+      "Saskatchewan"
+    ]
+  },
+  {
+    "id": "cfl.winnipeg_blue_bombers",
+    "competition": "CFL",
+    "name": "Winnipeg Blue Bombers",
+    "aliases": [
+      "Blue Bombers",
+      "Winnipeg"
+    ]
+  },
+  {
+    "id": "cfl.hamilton_tiger_cats",
+    "competition": "CFL",
+    "name": "Hamilton Tiger-Cats",
+    "aliases": [
+      "Tiger-Cats",
+      "Hamilton"
+    ]
+  },
+  {
+    "id": "cfl.toronto_argonauts",
+    "competition": "CFL",
+    "name": "Toronto Argonauts",
+    "aliases": [
+      "Argonauts",
+      "Toronto"
+    ]
+  },
+  {
+    "id": "cfl.ottawa_redblacks",
+    "competition": "CFL",
+    "name": "Ottawa Redblacks",
+    "aliases": [
+      "Redblacks",
+      "Ottawa"
+    ]
+  },
+  {
+    "id": "cfl.montreal_alouettes",
+    "competition": "CFL",
+    "name": "Montreal Alouettes",
+    "aliases": [
+      "Alouettes",
+      "Montreal",
+      "Montréal Alouettes",
+      "Montréal"
+    ]
+  },
+  {
+    "id": "ncaa.michigan_wolverines",
+    "competition": "NCAA",
+    "name": "Michigan Wolverines",
+    "aliases": [
+      "Wolverines",
+      "Michigan"
+    ]
+  },
+  {
+    "id": "ncaa.ohio_state_buckeyes",
+    "competition": "NCAA",
+    "name": "Ohio State Buckeyes",
+    "aliases": [
+      "Buckeyes",
+      "Ohio State"
+    ]
+  },
+  {
+    "id": "ncaa.alabama_crimson_tide",
+    "competition": "NCAA",
+    "name": "Alabama Crimson Tide",
+    "aliases": [
+      "Alabama",
+      "Crimson Tide"
+    ]
+  },
+  {
+    "id": "ncaa.georgia_bulldogs",
+    "competition": "NCAA",
+    "name": "Georgia Bulldogs",
+    "aliases": [
+      "Bulldogs",
+      "Georgia"
+    ]
+  },
+  {
+    "id": "ncaa.texas_longhorns",
+    "competition": "NCAA",
+    "name": "Texas Longhorns",
+    "aliases": [
+      "Longhorns",
+      "Texas"
+    ]
+  },
+  {
+    "id": "ncaa.penn_state_nittany_lions",
+    "competition": "NCAA",
+    "name": "Penn State Nittany Lions",
+    "aliases": [
+      "Penn State",
+      "Nittany Lions",
+      "Lions"
+    ]
+  },
+  {
+    "id": "ncaa.lsu_tigers",
+    "competition": "NCAA",
+    "name": "LSU Tigers",
+    "aliases": [
+      "Tigers",
+      "LSU"
+    ]
+  },
+  {
+    "id": "ncaa.auburn_tigers",
+    "competition": "NCAA",
+    "name": "Auburn Tigers",
+    "aliases": [
+      "Tigers",
+      "Auburn"
+    ]
+  },
+  {
+    "id": "ncaa.clemson_tigers",
+    "competition": "NCAA",
+    "name": "Clemson Tigers",
+    "aliases": [
+      "Tigers",
+      "Clemson"
+    ]
+  },
+  {
+    "id": "ncaa.missouri_tigers",
+    "competition": "NCAA",
+    "name": "Missouri Tigers",
+    "aliases": [
+      "Tigers",
+      "Missouri"
+    ]
+  },
+  {
+    "id": "ncaa.washington_huskies",
+    "competition": "NCAA",
+    "name": "Washington Huskies",
+    "aliases": [
+      "Huskies",
+      "Washington"
+    ]
+  },
+  {
+    "id": "ncaa.boston_college_eagles",
+    "competition": "NCAA",
+    "name": "Boston College Eagles",
+    "aliases": [
+      "Eagles",
+      "Boston College"
+    ]
+  },
+  {
+    "id": "ncaa.louisville_cardinals",
+    "competition": "NCAA",
+    "name": "Louisville Cardinals",
+    "aliases": [
+      "Cardinals",
+      "Louisville"
+    ]
+  },
+  {
+    "id": "ncaa.baylor_bears",
+    "competition": "NCAA",
+    "name": "Baylor Bears",
+    "aliases": [
+      "Bears",
+      "Baylor"
+    ]
+  },
+  {
+    "id": "ncaa.miami_hurricanes",
+    "competition": "NCAA",
+    "name": "Miami Hurricanes",
+    "aliases": [
+      "Hurricanes",
+      "Miami"
+    ]
+  },
+  {
+    "id": "ncaa.notre_dame_fighting_irish",
+    "competition": "NCAA",
+    "name": "Notre Dame Fighting Irish",
+    "aliases": [
+      "Notre Dame",
+      "Fighting Irish"
+    ]
+  },
+  {
+    "id": "ncaa.oregon_ducks",
+    "competition": "NCAA",
+    "name": "Oregon Ducks",
+    "aliases": [
+      "Ducks",
+      "Oregon"
+    ]
+  },
+  {
+    "id": "ncaa.florida_gators",
+    "competition": "NCAA",
+    "name": "Florida Gators",
+    "aliases": [
+      "Gators",
+      "Florida"
+    ]
+  },
+  {
+    "id": "ncaa.florida_state_seminoles",
+    "competition": "NCAA",
+    "name": "Florida State Seminoles",
+    "aliases": [
+      "Seminoles",
+      "Florida State"
+    ]
+  },
+  {
+    "id": "ufl.birmingham_stallions",
+    "competition": "UFL",
+    "name": "Birmingham Stallions",
+    "aliases": [
+      "Stallions",
+      "Birmingham"
+    ]
+  }
+]
