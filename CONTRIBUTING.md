@@ -37,17 +37,30 @@ Open an issue with:
 1. Fork the repository
 2. Create a branch from `main`
 3. Make your changes
-4. Run tests locally:
+4. Run the local quality checks (mirrors CI):
    ```sh
-   go test ./...
-   go test -race ./...
+   test -z "$(gofmt -l .)"
    go vet ./...
+   go test -race ./...
+   go test -coverprofile=coverage.out .   # core package: must stay >= 85%
    ```
 5. Submit a pull request with a clear description
 
 ### Code Style
 
-- Follow Go formatting standards (`go fmt`)
+- Follow Go formatting standards (`gofmt`)
+
+## Quality Gates
+
+CI runs on every pull request and push to `main`:
+
+- **Quality job**: `gofmt` verification, `go vet`, full test suite with `-race`, and a statement-coverage gate of at least **85% for the core package** (repository root).
+  - Intentional exclusion: `cmd/gridiron-intelligence` is a thin CLI wrapper (flag parsing and stdin/stdout JSON plumbing) and is not subject to the coverage gate; all behavior is tested through the core library.
+- **Lint job**: pinned `golangci-lint` with `errcheck` on top of the standard linters (see `.golangci.yaml`).
+- **Security job**: pinned `gosec` static analysis and `go mod verify`. The project has no external Go dependencies today; `go mod verify` guards against dependency tampering if modules are added later.
+- **Build matrix**: Linux (`ubuntu-latest`, amd64) and macOS (`macos-latest`, ARM64) native builds with tests, plus cross-compilation checks for `linux/arm64`, `linux/amd64`, `darwin/arm64`, and `darwin/amd64`.
+
+All third-party actions are pinned to commit SHAs (the version tag is kept in a trailing comment), workflows run with least-privilege permissions (`contents: read`), and Dependabot is configured for the `gomod` and `github-actions` ecosystems.
 - Write clear, concise comments
 - Add tests for new functionality
 - Keep functions focused and small

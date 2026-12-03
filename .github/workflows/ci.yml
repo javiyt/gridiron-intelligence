@@ -1,18 +1,130 @@
 name: CI
+
 on:
   push:
+    branches: [main]
   pull_request:
+
+# Least privilege: no workflow here needs to write to the repository.
 permissions:
   contents: read
+
 jobs:
-  test:
+  quality:
+    name: Quality (gofmt, vet, race, coverage gate)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: go.mod
-          cache: false
-      - run: go vet ./...
-      - run: go test -race ./...
-      - run: go test -cover ./...
+          cache: true
+
+      - name: gofmt verification
+        run: test -z "$(gofmt -l .)"
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: Race tests (all packages)
+        run: go test -race ./...
+
+      - name: Coverage gate (core package >= 85% statements)
+        run: |
+          go test -race -coverprofile=coverage.out .
+          coverage="$(go tool cover -func=coverage.out | awk '/^total:/ {print $3}' | tr -d '%')"
+          echo "Core package statement coverage: ${coverage}%"
+          if awk -v cov="${coverage}" 'BEGIN { exit (cov + 0 >= 85.0 ? 0 : 1) }'; then
+            echo "PASS: coverage meets the 85% gate"
+          else
+            echo "FAIL: coverage below the 85% gate"
+            exit 1
+          fi
+
+  lint:
+    name: Lint (golangci-lint v2.15.0)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@9fae48acfc02a90574d7c304a1758ef9895495fa # v7
+        with:
+          version: v2.15.0
+
+  security:
+    name: Security (gosec, module verification)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Verify module checksums
+        run: go mod verify
+
+      # The project currently has no external Go dependencies, so gosec is the
+      # primary security scan; go mod verify guards against dependency tampering
+      # if modules are added later. The release binary is verified against the
+      # publisher's checksum manifest before use.
+      - name: gosec security scan (v2.30.0)
+        run: |
+          curl -sfLO https://github.com/securego/gosec/releases/download/v2.30.0/gosec_2.30.0_checksums.txt
+          curl -sfLO https://github.com/securego/gosec/releases/download/v2.30.0/gosec_2.30.0_linux_amd64.tar.gz
+          grep " gosec_2.30.0_linux_amd64.tar.gz$" gosec_2.30.0_checksums.txt | sha256sum -c -
+          tar -xzf gosec_2.30.0_linux_amd64.tar.gz
+          ./gosec -exclude-generated ./...
+
+  build:
+    name: Build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest # Linux amd64
+          - os: macos-latest # macOS ARM64 (Apple Silicon runner)
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Native build and tests
+        run: |
+          go build ./...
+          go test ./...
+
+      - name: Cross-compilation compatibility (ARM64 and other arches)
+        run: |
+          GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build ./...
+          GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build ./...
+          GOOS=darwin GOARCH=arm64 CGO_ENABLED=0 go build ./...
+          GOOS=darwin GOARCH=amd64 CGO_ENABLED=0 go build ./...
