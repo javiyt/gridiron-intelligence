@@ -179,6 +179,8 @@ Configuration contract, enforced by `ValidateConfig` (used by `New`):
 
 The library is a pure function of its inputs: no I/O, no clocks, no randomness, no external services and no learned models. Go's RE2 guarantees linear-time pattern compilation and matching. `Extract` emits events sorted by a stable key, `Cluster` sorts its input before the greedy complete-link pass, and `Fingerprint` is SHA-256 over the sorted event key, so identical inputs always produce identical outputs across runs and platforms. Requires Go 1.23 or later.
 
+A regression baseline (fixtures, golden outputs, coverage and benchmark figures) is recorded in [BASELINE.md](BASELINE.md); fixture provenance is in [`testdata/PROVENANCE.md`](testdata/PROVENANCE.md).
+
 `EventDate` is optional and means independently established event date in YYYY-MM-DD format; do not copy publication date into it. Currently article-wide; omit when the article covers multiple dates. Strict SHA-256 fingerprints require a known date and sufficient structured attributes.
 
 Rules use Go RE2 expressions. `{{team}}`, `{{origin}}`, `{{opponent}}` and `{{person}}` expand to named capture groups. Names are recognized through action patterns, capitalized tokens and role prefixes; no lookup of people is used.
