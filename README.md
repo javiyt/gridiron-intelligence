@@ -201,6 +201,10 @@ The default time window is 48 hours for person events lacking verified dates. Re
 
 `catalog/rules.json` contains 23 initial action rules. `DefaultConfig()` loads the embedded catalogue and role dictionary. A caller may extend or replace `Config.Teams`, `Config.Rules` and `Config.Roles` before calling `New`. The CLI accepts `-config path.json` (a JSON configuration overriding defaults by top-level field).
 
+## Architecture and non-goals
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the recorded architecture decisions (mandatory league context, static team catalogues, discovered person mentions, deterministic rule-based processing), the module boundaries (catalogues, extraction, normalization, matching, clustering, optional indexing) and the explicit non-goals that keep network, database, RSS and Hugo integration outside the core library.
+
 ## Known limitations
 
 This is a proof of concept, not a production-ready event coreference engine.
