@@ -5,7 +5,10 @@
 // extraction, matching and rules packages.
 package domain
 
-import "time"
+import (
+	"strings"
+	"time"
+)
 
 // Competition is the mandatory league context of an article or team.
 type Competition string
@@ -20,6 +23,11 @@ const (
 // Valid reports whether the competition is one of the supported leagues.
 // The library never infers a competition; it is supplied by the consumer.
 func (c Competition) Valid() bool { return c == NFL || c == NCAA || c == CFL || c == UFL }
+
+// Prefix is the lowercase competition qualifier that every team id must be
+// prefixed with ("nfl.", "ncaa.", "cfl.", "ufl."), so ids are unique across
+// leagues even when nicknames collide (decision A2).
+func (c Competition) Prefix() string { return strings.ToLower(string(c)) }
 
 // Article is one news article supplied by the consumer. Text must be clean
 // English (not HTML) and the competition must be declared.

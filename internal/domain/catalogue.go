@@ -1,13 +1,57 @@
 package domain
 
-// Team is one entry of the static team catalogue. The catalogue is seed
-// data, not a verified current roster; there is deliberately no player or
-// coach catalogue (see ARCHITECTURE.md, decisions A2/A3).
+// HistoricalName is an applicable former name of a team with validity
+// metadata: the season range during which the name was used. Historical
+// names are catalogue metadata — validated and provenance-tracked, but not
+// indexed as live aliases. Articles about the documented season refer to
+// the current name, and the extractor already downgrades clauses with
+// historical markers to non-primary, so indexing expired names would only
+// add ambiguity (ARCHITECTURE.md, A2/A4).
+type HistoricalName struct {
+	Name string `json:"name"`
+	From string `json:"from"` // first season the name was used (4-digit year)
+	To   string `json:"to"`   // last season the name was used (4-digit year); empty means open-ended
+	Note string `json:"note,omitempty"`
+}
+
+// Team is one entry of the static team catalogue. Each entry carries the
+// canonical competition-qualified id, the city and nickname that compose
+// the full name, common abbreviations, aliases and applicable historical
+// names with validity metadata. The entry's Season records the documented
+// season it was verified against (internal/catalog/PROVENANCE.md). There
+// is deliberately no player or coach catalogue (decisions A2/A3).
+//
+// Abbreviations are catalogued for disambiguation and consumer use; they
+// are not indexed as live team-resolution aliases, because short codes
+// (e.g. NFL's "NO") collide with ordinary English words in free text.
 type Team struct {
-	ID          string      `json:"id"`
-	Competition Competition `json:"competition"`
-	Name        string      `json:"name"`
-	Aliases     []string    `json:"aliases"`
+	ID              string           `json:"id"`
+	Competition     Competition      `json:"competition"`
+	City            string           `json:"city"`
+	Nickname        string           `json:"nickname"`
+	Name            string           `json:"name"` // City + " " + Nickname
+	Abbreviations   []string         `json:"abbreviations,omitempty"`
+	Aliases         []string         `json:"aliases,omitempty"`
+	HistoricalNames []HistoricalName `json:"historical_names,omitempty"`
+	Season          string           `json:"season"` // documented season the entry was verified for
+}
+
+// ProvenanceSource is one authoritative source the catalogue was verified
+// against.
+type ProvenanceSource struct {
+	Name    string `json:"name"`
+	URL     string `json:"url"`
+	UsedFor string `json:"used_for"`
+}
+
+// Provenance records the authoritative sources and documented seasons a
+// team catalogue was verified against. It is configuration metadata, not
+// state; it ships embedded with the build (internal/catalog/provenance.json).
+type Provenance struct {
+	VerifiedOn string                 `json:"verified_on"` // RFC 3339 date of verification
+	Seasons    map[Competition]string `json:"seasons"`     // documented season per competition
+	Sources    []ProvenanceSource     `json:"sources"`
+	Notes      []string               `json:"notes,omitempty"`
 }
 
 // Rule is one deterministic extraction rule. Patterns are Go RE2

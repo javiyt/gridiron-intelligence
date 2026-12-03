@@ -8,10 +8,12 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"sort"
 	"strings"
 	"time"
 
 	"github.com/javiyt/gridiron-intelligence/internal/domain"
+	"github.com/javiyt/gridiron-intelligence/internal/normalization"
 )
 
 // Sentinel error classes returned, directly or wrapped, by the validation
@@ -44,6 +46,19 @@ func (e *ValidationError) Unwrap() error { return e.Cause }
 
 func validationError(field, message string, cause error) error {
 	return &ValidationError{Field: field, Message: message, Cause: cause}
+}
+
+// isSeasonYear reports whether s is a 4-digit season year (e.g. "2026").
+func isSeasonYear(s string) bool {
+	if len(s) != 4 {
+		return false
+	}
+	for _, r := range s {
+		if r < '0' || r > '9' {
+			return false
+		}
+	}
+	return true
 }
 
 // ValidateArticle checks the public article contract: a valid competition,
@@ -124,6 +139,57 @@ func ValidateConfig(c domain.Config) error {
 		if !t.Competition.Valid() {
 			return validationError(f+".competition", "must be one of NFL, NCAA, CFL or UFL", ErrInvalidCompetition)
 		}
+		if !strings.HasPrefix(t.ID, t.Competition.Prefix()+".") {
+			return validationError(f+".id", "must be qualified with the competition prefix "+t.Competition.Prefix()+". (canonical id: "+t.Competition.Prefix()+".<nickname_slug>)", ErrInvalidConfig)
+		}
+		if strings.TrimSpace(t.City) == "" {
+			return validationError(f+".city", "is required and must not be empty", ErrInvalidConfig)
+		}
+		if strings.TrimSpace(t.Nickname) == "" {
+			return validationError(f+".nickname", "is required and must not be empty", ErrInvalidConfig)
+		}
+		if normalization.Norm(t.Name) != normalization.Norm(t.City+" "+t.Nickname) {
+			return validationError(f+".name", "must be the city and nickname joined by a space (got "+t.Name+", want "+t.City+" "+t.Nickname+")", ErrInvalidConfig)
+		}
+		if !isSeasonYear(t.Season) {
+			return validationError(f+".season", "is required and must be a documented 4-digit season year", ErrInvalidConfig)
+		}
+		seenAlias := map[string]bool{normalization.Norm(t.Name): true}
+		for j, a := range t.Aliases {
+			k := normalization.Norm(a)
+			if k == "" {
+				return validationError(fmt.Sprintf("%s.aliases[%d]", f, j), "must not be empty", ErrInvalidConfig)
+			}
+			if seenAlias[k] {
+				return validationError(fmt.Sprintf("%s.aliases[%d]", f, j), "duplicate alias "+a+" (same team)", ErrInvalidConfig)
+			}
+			seenAlias[k] = true
+		}
+		for j, a := range t.Abbreviations {
+			k := normalization.Norm(a)
+			if k == "" {
+				return validationError(fmt.Sprintf("%s.abbreviations[%d]", f, j), "must not be empty", ErrInvalidConfig)
+			}
+			if seenAlias[k] {
+				return validationError(fmt.Sprintf("%s.abbreviations[%d]", f, j), "duplicate of the team name or an alias", ErrInvalidConfig)
+			}
+			seenAlias[k] = true
+		}
+		for j, h := range t.HistoricalNames {
+			hf := fmt.Sprintf("%s.historical_names[%d]", f, j)
+			if strings.TrimSpace(h.Name) == "" {
+				return validationError(hf+".name", "is required and must not be empty", ErrInvalidConfig)
+			}
+			if !isSeasonYear(h.From) {
+				return validationError(hf+".from", "is required and must be a 4-digit season year", ErrInvalidConfig)
+			}
+			if h.To != "" && !isSeasonYear(h.To) {
+				return validationError(hf+".to", "must be empty or a 4-digit season year", ErrInvalidConfig)
+			}
+			if h.To != "" && h.From > h.To {
+				return validationError(hf+".to", "must not be before from ("+h.From+")", ErrInvalidConfig)
+			}
+		}
 	}
 	ruleIDs := map[string]bool{}
 	for i, r := range c.Rules {
@@ -161,4 +227,54 @@ func ValidateConfig(c domain.Config) error {
 		}
 	}
 	return nil
+}
+
+// AliasConflict names one alias that resolves to more than one team inside
+// the same competition: a mention of that alias in an article of that
+// competition is ambiguous, so the extractor resolves it to nothing rather
+// than guessing. Cross-competition collisions (e.g. "Lions" in NFL, CFL and
+// NCAA) are not conflicts: the article's declared competition disambiguates.
+type AliasConflict struct {
+	Alias       string             `json:"alias"`
+	Competition domain.Competition `json:"competition"`
+	Teams       []string           `json:"teams"` // team ids, in catalogue order
+}
+
+// AmbiguousAliases reports the same-competition alias collisions in a team
+// list, deterministically sorted by competition and alias. It is an audit
+// function: callers may log or surface the report, while the extractor
+// enforces the conservative resolution behavior at run time.
+func AmbiguousAliases(teams []domain.Team) []AliasConflict {
+	m := map[domain.Competition]map[string][]string{}
+	for _, t := range teams {
+		set := map[string]bool{}
+		for _, a := range append([]string{t.Name}, t.Aliases...) {
+			k := normalization.Norm(a)
+			if k == "" {
+				continue
+			}
+			if set[k] {
+				continue
+			}
+			set[k] = true
+			if m[t.Competition] == nil {
+				m[t.Competition] = map[string][]string{}
+			}
+			m[t.Competition][k] = append(m[t.Competition][k], t.ID)
+		}
+	}
+	var out []AliasConflict
+	for _, comp := range []domain.Competition{domain.NFL, domain.NCAA, domain.CFL, domain.UFL} {
+		keys := make([]string, 0, len(m[comp]))
+		for k := range m[comp] {
+			keys = append(keys, k)
+		}
+		sort.Strings(keys)
+		for _, k := range keys {
+			if ids := m[comp][k]; len(ids) > 1 {
+				out = append(out, AliasConflict{Alias: k, Competition: comp, Teams: ids})
+			}
+		}
+	}
+	return out
 }

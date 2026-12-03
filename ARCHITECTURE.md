@@ -24,11 +24,11 @@ Consequence: consumers must classify each article's league before calling the li
 
 ### A2. Static, embedded team catalogues; no person catalogues
 
-Teams are a **static, caller-supplied catalogue** (`Config.Teams`), embedded in the build via `internal/catalog/teams.json` and loaded by `DefaultConfig()`. Each team is `{id, competition, name, aliases}`; the engine compiles a normalized alias→team index at `New()` time.
+Teams are a **static, caller-supplied catalogue** (`Config.Teams`), embedded in the build via `internal/catalog/teams.json` and loaded by `DefaultConfig()`. Each team is `{id, competition, city, nickname, name, abbreviations, aliases, historical_names, season}`; the engine compiles a normalized alias→team index at `New()` time. The NFL, CFL and UFL catalogues are complete for the documented **2026 season** with source provenance (`internal/catalog/PROVENANCE.md`); NCAA entries remain illustrative seed data.
 
 Rules are likewise a static catalogue (`internal/catalog/rules.json`, `Config.Rules`), and the role dictionary (`Config.Roles`) is a static list used to recognize positional names in person spans.
 
-**There is no player or coach catalogue, by design.** Person names are discovered, not looked up (A3). The seed catalogues ship with the build but are illustrative — especially NCAA/UFL — and must be completed and validated before production use. Callers may extend or replace `Config.Teams`, `Config.Rules` and `Config.Roles` before calling `New`; the engine deep-copies its config so a live engine can never be mutated by a caller.
+**There is no player or coach catalogue, by design.** Person names are discovered, not looked up (A3). The NFL, CFL and UFL seed catalogues are complete and validated for the documented 2026 season with source provenance (`internal/catalog/PROVENANCE.md`); the NCAA entries remain illustrative and must be completed and validated before production use. Callers may extend or replace `Config.Teams`, `Config.Rules` and `Config.Roles` before calling `New`; the engine deep-copies its config so a live engine can never be mutated by a caller.
 
 Why:
 
