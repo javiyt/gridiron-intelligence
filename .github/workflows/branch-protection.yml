@@ -11,6 +11,13 @@ jobs:
   enforce-pr:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+
       - name: Require PR (prevent direct pushes)
         run: |
           # Check if this is a direct push (no pull request)
@@ -22,6 +29,7 @@ jobs:
               exit 1
             fi
           fi
+
       - name: Check commit message format
         run: |
           # Simple check for squash merge (single commit)
@@ -32,6 +40,7 @@ jobs:
               exit 1
             fi
           fi
+
       - name: Verify tests pass
         run: |
           go test ./...
