@@ -154,6 +154,31 @@ func main() {
 
 Competition, publication timestamp and text are required. The consumer supplies a clean English title, description and article body (not HTML). Classification, scraping and persistence are outside the library.
 
+### Input and configuration validation
+
+`New(Config)`, `Extract(Article)` and `ValidateArticles([]Article)` enforce the public contracts and never panic. Failures are returned as `*ValidationError` with a dotted `Field` path (e.g. `teams[3].id`, `articles[1].id`, `event_date`) and a `Message` stating what is accepted. Errors wrap sentinel classes checkable via `errors.Is`: `ErrInvalidCompetition`, `ErrMissingText`, `ErrMissingPublishedAt`, `ErrInvalidEventDate`, `ErrDuplicateID` and `ErrInvalidConfig`.
+
+Article contract, enforced by `ValidateArticle` / `Extract`:
+
+- `competition` must be one of `NFL`, `NCAA`, `CFL`, `UFL`; it is never inferred.
+- `published_at` is required and must not be the zero time.
+- At least one of `title`, `description`, `content` must contain non-whitespace text.
+- `event_date`, when present, must be a real `YYYY-MM-DD` date (independently established event date; do not copy the publication date into it).
+
+Batch contract, enforced by `ValidateArticles` (and by the CLI on its stdin input): duplicate non-empty article ids are rejected, because `Cluster` and the match/cluster modes require stable, unique ids. Articles without ids are accepted.
+
+Configuration contract, enforced by `ValidateConfig` (used by `New`):
+
+- `window_hours` must be greater than zero; `text_threshold` must be a number in `(0, 1]` (NaN rejected).
+- `teams`, `rules` and `roles` are required and non-empty.
+- Teams need a non-empty `id` (unique) and non-whitespace `name`, with a valid `competition`.
+- Rules need a non-empty `id` (unique), non-whitespace `category`, at least one non-empty `patterns` entry (Go RE2, compiled with `{{team}}`, `{{origin}}`, `{{opponent}}`, `{{person}}` expansion), `kind` in `person`, `team_pair`, `team`, `league` (empty defaults to `person`), and valid `competitions`.
+- Roles must be non-whitespace strings; an empty role would corrupt the role regular expression and is rejected.
+
+### Determinism and compatibility
+
+The library is a pure function of its inputs: no I/O, no clocks, no randomness, no external services and no learned models. Go's RE2 guarantees linear-time pattern compilation and matching. `Extract` emits events sorted by a stable key, `Cluster` sorts its input before the greedy complete-link pass, and `Fingerprint` is SHA-256 over the sorted event key, so identical inputs always produce identical outputs across runs and platforms. Requires Go 1.23 or later.
+
 `EventDate` is optional and means independently established event date in YYYY-MM-DD format; do not copy publication date into it. Currently article-wide; omit when the article covers multiple dates. Strict SHA-256 fingerprints require a known date and sufficient structured attributes.
 
 Rules use Go RE2 expressions. `{{team}}`, `{{origin}}`, `{{opponent}}` and `{{person}}` expand to named capture groups. Names are recognized through action patterns, capitalized tokens and role prefixes; no lookup of people is used.

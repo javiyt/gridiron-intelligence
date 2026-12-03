@@ -14,13 +14,13 @@ var catalog embed.FS
 
 func DefaultConfig() Config {
 	var c Config
-	b, _ := catalog.ReadFile("catalog/teams.json")
-	if err := json.Unmarshal(b, &c.Teams); err != nil {
-		panic(err)
+	// The embedded catalog ships with the build; if a file is ever missing or
+	// malformed, New rejects the incomplete configuration instead of panicking.
+	if b, err := catalog.ReadFile("catalog/teams.json"); err == nil {
+		_ = json.Unmarshal(b, &c.Teams)
 	}
-	b, _ = catalog.ReadFile("catalog/rules.json")
-	if err := json.Unmarshal(b, &c.Rules); err != nil {
-		panic(err)
+	if b, err := catalog.ReadFile("catalog/rules.json"); err == nil {
+		_ = json.Unmarshal(b, &c.Rules)
 	}
 	c.Roles = []string{"QB", "RB", "FB", "WR", "TE", "OL", "OT", "OG", "C", "G", "T", "DL", "DT", "DE", "EDGE", "LB", "ILB", "OLB", "CB", "DB", "S", "FS", "SS", "K", "P", "LS", "quarterback", "running back", "wide receiver", "safety", "cornerback", "linebacker", "defensive tackle", "defensive end", "offensive tackle", "offensive lineman", "head coach", "offensive coordinator", "defensive coordinator", "special teams coordinator", "general manager", "coach", "kicker", "punter", "center", "guard", "tight end"}
 	c.WindowHours = 48
@@ -61,22 +61,13 @@ func New(c Config) (*Engine, error) {
 	if err = json.Unmarshal(b, &c); err != nil {
 		return nil, err
 	}
-	if c.WindowHours <= 0 || c.TextThreshold <= 0 || c.TextThreshold > 1 {
-		return nil, fmt.Errorf("invalid thresholds")
-	}
-	if len(c.Teams) == 0 || len(c.Rules) == 0 || len(c.Roles) == 0 {
-		return nil, fmt.Errorf("teams, rules and roles are required")
+	if err := ValidateConfig(c); err != nil {
+		return nil, err
 	}
 	e := &Engine{config: c, aliases: map[string][]Team{}, names: map[string]Team{}}
 	all := []string{}
 	seen := map[string]bool{}
 	for _, t := range c.Teams {
-		if t.ID == "" || t.Name == "" || !t.Competition.Valid() {
-			return nil, fmt.Errorf("invalid team: %v", t)
-		}
-		if _, ok := e.names[t.ID]; ok {
-			return nil, fmt.Errorf("duplicate team %s", t.ID)
-		}
 		e.names[t.ID] = t
 		local := map[string]bool{}
 		for _, a := range append([]string{t.Name}, t.Aliases...) {
@@ -100,29 +91,17 @@ func New(c Config) (*Engine, error) {
 	name := word + `(?:[ \t]+(?:` + word + `|(?:de|van|von|da|del|la|st\.))){1,5}`
 	person := `(?:(?:` + roles + `)\s+)?` + name + `(?:\s*(?:,\s*|\s+)(?:` + roles + `))?`
 	list := person + `(?:\s*(?:,\s*(?:(?i:and)\s+)?|\s+(?i:and)\s+)` + person + `)*`
-	ids := map[string]bool{}
-	for _, r := range c.Rules {
-		if r.ID == "" || r.Category == "" || len(r.Patterns) == 0 || ids[r.ID] {
-			return nil, fmt.Errorf("invalid/duplicate rule %q", r.ID)
-		}
-		ids[r.ID] = true
+	for i := range c.Rules {
+		r := c.Rules[i]
 		if r.Kind == "" {
 			r.Kind = "person"
 		}
-		if r.Kind != "person" && r.Kind != "team_pair" && r.Kind != "team" && r.Kind != "league" {
-			return nil, fmt.Errorf("invalid kind %s", r.Kind)
-		}
-		for _, l := range r.Competitions {
-			if !l.Valid() {
-				return nil, fmt.Errorf("invalid competition %s", l)
-			}
-		}
 		cr := compiledRule{rule: r}
-		for _, p := range r.Patterns {
+		for j, p := range r.Patterns {
 			p = strings.NewReplacer("{{team}}", `(?P<team>`+team+`)`, "{{origin}}", `(?P<origin>`+team+`)`, "{{opponent}}", `(?P<opponent>`+team+`)`, "{{person}}", `(?P<person>`+list+`)`).Replace(p)
 			re, err := regexp.Compile(`\b(?:` + p + `)\b`)
 			if err != nil {
-				return nil, fmt.Errorf("rule %s: %w", r.ID, err)
+				return nil, validationError(fmt.Sprintf("rules[%d].patterns[%d]", i, j), "invalid RE2: "+err.Error(), ErrInvalidConfig)
 			}
 			cr.patterns = append(cr.patterns, re)
 		}
