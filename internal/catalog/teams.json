@@ -897,7 +897,7 @@
       "Michigan"
     ],
     "season": "2026",
-    "conference": null,
+    "conference": "Big 10",
     "division": "FBS"
   },
   {
@@ -911,7 +911,7 @@
       "Ohio State"
     ],
     "season": "2026",
-    "conference": null,
+    "conference": "Big 10",
     "division": "FBS"
   },
   {
@@ -925,7 +925,7 @@
       "Alabama"
     ],
     "season": "2026",
-    "conference": null,
+    "conference": "SEC",
     "division": "FBS"
   },
   {
@@ -939,7 +939,7 @@
       "Georgia"
     ],
     "season": "2026",
-    "conference": null,
+    "conference": "SEC",
     "division": "FBS"
   },
   {
@@ -953,7 +953,7 @@
       "Texas"
     ],
     "season": "2026",
-    "conference": null,
+    "conference": "Big 12",
     "division": "FBS"
   },
   {
@@ -968,7 +968,7 @@
       "Penn State"
     ],
     "season": "2026",
-    "conference": null,
+    "conference": "Big 10",
     "division": "FBS"
   },
   {
@@ -982,7 +982,7 @@
       "LSU"
     ],
     "season": "2026",
-    "conference": null,
+    "conference": "SEC",
     "division": "FBS"
   },
   {
@@ -996,7 +996,7 @@
       "Auburn"
     ],
     "season": "2026",
-    "conference": null,
+    "conference": "SEC",
     "division": "FBS"
   },
   {
@@ -1010,7 +1010,7 @@
       "Clemson"
     ],
     "season": "2026",
-    "conference": null,
+    "conference": "ACC",
     "division": "FBS"
   },
   {
@@ -1024,7 +1024,7 @@
       "Missouri"
     ],
     "season": "2026",
-    "conference": null,
+    "conference": "ACC",
     "division": "FBS"
   },
   {
@@ -1038,7 +1038,7 @@
       "Washington"
     ],
     "season": "2026",
-    "conference": null,
+    "conference": "Pac-12",
     "division": "FBS"
   },
   {
@@ -1052,7 +1052,7 @@
       "Boston College"
     ],
     "season": "2026",
-    "conference": null,
+    "conference": "ACC",
     "division": "FBS"
   },
   {
@@ -1066,7 +1066,7 @@
       "Louisville"
     ],
     "season": "2026",
-    "conference": null,
+    "conference": "ACC",
     "division": "FBS"
   },
   {
@@ -1080,7 +1080,7 @@
       "Baylor"
     ],
     "season": "2026",
-    "conference": null,
+    "conference": "Big 12",
     "division": "FBS"
   },
   {
@@ -1094,7 +1094,7 @@
       "Miami"
     ],
     "season": "2026",
-    "conference": null,
+    "conference": "ACC",
     "division": "FBS"
   },
   {
@@ -1108,7 +1108,7 @@
       "Notre Dame"
     ],
     "season": "2026",
-    "conference": null,
+    "conference": "Independent",
     "division": "FBS"
   },
   {
@@ -1122,7 +1122,7 @@
       "Oregon"
     ],
     "season": "2026",
-    "conference": null,
+    "conference": "Pac-12",
     "division": "FBS"
   },
   {
@@ -1136,7 +1136,7 @@
       "Florida"
     ],
     "season": "2026",
-    "conference": null,
+    "conference": "SEC",
     "division": "FBS"
   },
   {
@@ -1150,7 +1150,7 @@
       "Florida State"
     ],
     "season": "2026",
-    "conference": null,
+    "conference": "SEC",
     "division": "FBS"
   }
 ]

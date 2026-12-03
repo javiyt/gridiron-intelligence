@@ -27,6 +27,7 @@ type HistoricalName struct {
 // Conference is the primary conference affiliation for the documented
 // season; teams may have secondary conferences or non-conference play but
 // this field captures the primary league membership.
+// Division is the football subdivision (FBS or FCS) for NCAA teams.
 type Team struct {
 	ID              string           `json:"id"`
 	Competition     Competition      `json:"competition"`
@@ -36,6 +37,7 @@ type Team struct {
 	Abbreviations   []string         `json:"abbreviations,omitempty"`
 	Aliases         []string         `json:"aliases,omitempty"`
 	Conference      string           `json:"conference,omitempty"` // Primary conference for the documented season
+	Division        string           `json:"division,omitempty"`   // FBS or FCS for NCAA teams
 	HistoricalNames []HistoricalName `json:"historical_names,omitempty"`
 	Season          string           `json:"season"` // documented season the entry was verified for
 }
