@@ -33,7 +33,7 @@ Every article must declare its competition (NFL, NCAA, CFL, UFL). The library do
 
 ### No person or coach catalogue
 
-The library does not maintain or look up player, coach, or team rosters. Seed data in `internal/catalog/` are illustrative only and not comprehensive.
+The library does not maintain or look up player, coach, or team rosters. The NFL, CFL and UFL team catalogues are complete for the documented 2026 season with source provenance (`internal/catalog/PROVENANCE.md`); the NCAA entries remain illustrative seed data and are not comprehensive.
 
 ### No LLM usage
 
@@ -197,7 +197,7 @@ The default time window is 48 hours for person events lacking verified dates. Re
 
 ## Catalogues and configuration
 
-`internal/catalog/teams.json` contains 32 NFL, 9 CFL, 19 illustrative NCAA teams and one illustrative UFL team. These are seed data, not a verified current roster of competitions, especially NCAA/UFL. Complete and validate those catalogues before production. No player or coach files exist.
+`internal/catalog/teams.json` contains 32 NFL, 9 CFL and 8 UFL teams verified for the documented 2026 season (cities, nicknames, common abbreviations, aliases, applicable historical names with validity metadata — see `internal/catalog/PROVENANCE.md`), plus 19 illustrative NCAA teams. The NCAA entries are seed data, not a verified roster; complete and validate that catalogue before production. No player or coach files exist.
 
 `internal/catalog/rules.json` contains 23 initial action rules. `DefaultConfig()` loads the embedded catalogue and role dictionary. A caller may extend or replace `Config.Teams`, `Config.Rules` and `Config.Roles` before calling `New`. The CLI accepts `-config path.json` (a JSON configuration overriding defaults by top-level field).
 

@@ -1,0 +1,55 @@
+{
+  "verified_on": "2026-12-03",
+  "seasons": {
+    "NFL": "2026",
+    "CFL": "2026",
+    "UFL": "2026",
+    "NCAA": "2026"
+  },
+  "sources": [
+    {
+      "name": "ESPN site API — NFL teams endpoint (unofficial, community-documented)",
+      "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/teams",
+      "used_for": "NFL 2026 active team set (32 franchises), cities, nicknames, scoreboard abbreviations"
+    },
+    {
+      "name": "ESPN API documentation gist (unofficial)",
+      "url": "https://gist.github.com/akeaswaran/b48b02f1c94f873c6655e7129910fc3b",
+      "used_for": "ESPN endpoint shapes and pagination for the sports.site.v2 and sports.core.v2 APIs"
+    },
+    {
+      "name": "Wikipedia — 2026 UFL season",
+      "url": "https://en.wikipedia.org/wiki/2026_UFL_season",
+      "used_for": "UFL 2026 active team set (8 teams), cities, Arlington-to-Dallas and Roughnecks-to-Gamblers rebrands, teams not returning from 2025"
+    },
+    {
+      "name": "Wikipedia — United Football League (2024–present)",
+      "url": "https://en.wikipedia.org/wiki/United_Football_League_(2024%E2%80%93present)",
+      "used_for": "UFL league context and franchise continuity"
+    },
+    {
+      "name": "Wikipedia — Houston Gamblers (UFL)",
+      "url": "https://en.wikipedia.org/wiki/Houston_Gamblers_(UFL)",
+      "used_for": "Houston Gamblers/Roughnecks name history (Gamblers 2022-2023 and 2026, Roughnecks 2024-2025)"
+    },
+    {
+      "name": "Wikipedia — 2026 CFL season",
+      "url": "https://en.wikipedia.org/wiki/2026_CFL_season",
+      "used_for": "CFL 2026 active team set (9 teams)"
+    },
+    {
+      "name": "League historical records (standard, stable facts)",
+      "url": "",
+      "used_for": "NFL historical name windows (Raiders, Rams, Chargers, Commanders, Patriots, Colts, Titans) and the Edmonton Elks/Eskimos rebrand"
+    }
+  ],
+  "notes": [
+    "Documented season for all verified entries is 2026 (verified on 2026-12-03).",
+    "NFL: all 32 franchises active in 2026; names, cities and abbreviations taken from the ESPN 2026 team roster (ESPN is an authoritative league data distributor).",
+    "CFL: all 9 teams active in 2026.",
+    "UFL: the 2026 season field was 8 teams (Birmingham Stallions, Columbus Aviators, Dallas Renegades, DC Defenders, Houston Gamblers, Louisville Kings, Orlando Storm, St. Louis Battlehawks); the 2025 Memphis Showboats, Michigan Panthers and San Antonio Brahmas did not return and are therefore not in the catalogue.",
+    "NCAA entries remain illustrative seed data: ticket #7 scope is NFL, CFL and UFL verification. They carry the 2026 season marker so the catalogue validates uniformly, but were not re-verified against conference sources.",
+    "Short codes such as the NFL 'NO' or 'SF' collide with ordinary English words, so abbreviations are catalogued metadata (validated by ValidateConfig) but are deliberately not indexed as live team-resolution aliases.",
+    "Historical names are validity-window metadata (from/to seasons); they are validated but not indexed as live aliases for the same reason."
+  ]
+}

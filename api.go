@@ -12,20 +12,23 @@ import (
 // domain types, so external consumers see a single flat API surface while
 // the domain model stays inside the module boundary (internal/domain).
 type (
-	Competition     = domain.Competition
-	Article         = domain.Article
-	Team            = domain.Team
-	Rule            = domain.Rule
-	Config          = domain.Config
-	Status          = domain.Status
-	Evidence        = domain.Evidence
-	Person          = domain.Person
-	Event           = domain.Event
-	Features        = domain.Features
-	Decision        = domain.Decision
-	EventPair       = domain.EventPair
-	Match           = domain.Match
-	ValidationError = validation.ValidationError
+	Competition      = domain.Competition
+	Article          = domain.Article
+	Team             = domain.Team
+	Rule             = domain.Rule
+	Config           = domain.Config
+	Status           = domain.Status
+	Evidence         = domain.Evidence
+	Person           = domain.Person
+	Event            = domain.Event
+	Features         = domain.Features
+	Decision         = domain.Decision
+	EventPair        = domain.EventPair
+	Match            = domain.Match
+	ValidationError  = validation.ValidationError
+	AliasConflict    = validation.AliasConflict
+	Provenance       = domain.Provenance
+	ProvenanceSource = domain.ProvenanceSource
 )
 
 const (
@@ -75,6 +78,17 @@ func ValidateArticles(articles []Article) error { return validation.ValidateArti
 
 // ValidateConfig checks the full configuration contract used by New.
 func ValidateConfig(c Config) error { return validation.ValidateConfig(c) }
+
+// CatalogProvenance returns the source provenance record of the default
+// team catalogue: the documented season each entry was verified for, the
+// authoritative sources and audit notes (internal/catalog/PROVENANCE.md).
+func CatalogProvenance() (Provenance, error) { return catalog.Provenance() }
+
+// AmbiguousAliases reports the same-competition alias collisions in a team
+// list. A mention of a conflicting alias in an article of that competition
+// is ambiguous and resolves to nothing; cross-competition collisions are
+// // expected and resolved by the article's declared competition.
+func AmbiguousAliases(teams []Team) []AliasConflict { return validation.AmbiguousAliases(teams) }
 
 // EventKey is the stable deduplication and fingerprinting key of an event.
 func EventKey(v Event) string { return domain.EventKey(v) }
