@@ -1,0 +1,5 @@
+version: "2"
+linters:
+  enable:
+    # Unhandled error returns. gosec runs in the dedicated CI security job.
+    - errcheck

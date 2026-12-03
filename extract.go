@@ -108,7 +108,7 @@ func (e *Engine) resolve(s string, league Competition, cross bool) string {
 }
 func (e *Engine) mentions(s string, league Competition) []string { // Token spans; longest match first; no substring matching.
 	words := strings.FieldsFunc(s, func(r rune) bool {
-		return !(unicode.IsLetter(r) || unicode.IsDigit(r) || r == '-' || r == '\'' || r == '’')
+		return !unicode.IsLetter(r) && !unicode.IsDigit(r) && r != '-' && r != '\'' && r != '’'
 	})
 	out := map[string]bool{}
 	for i := 0; i < len(words); i++ {

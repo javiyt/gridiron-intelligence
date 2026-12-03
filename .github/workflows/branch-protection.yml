@@ -3,46 +3,42 @@ name: Branch Protection Enforcement
 on:
   pull_request:
     branches: [main]
-    types: [opened, synchronize, reopened]
   push:
     branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   enforce-pr:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-          cache: false
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Require PR (prevent direct pushes)
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          # Check if this is a direct push (no pull request)
-          if [[ -n "${{ github.event.head_commit.id }}" ]]; then
-            if [[ "${{ github.event_name }}" == "push" ]]; then
-              echo "Direct pushes to main are not allowed. Please create a pull request."
-              echo "Current commit: ${{ github.sha }}"
-              # Fail the build to enforce the policy
-              exit 1
-            fi
+          # A commit that reached main through a merged pull request is linked
+          # to that PR by the GitHub API; a direct push has no linked PR.
+          linked_prs="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/pulls" --jq 'length')"
+          if [ "${linked_prs}" -eq 0 ]; then
+            echo "Direct push to main detected (commit is not linked to a pull request)."
+            exit 1
           fi
 
-      - name: Check commit message format
-        run: |
-          # Simple check for squash merge (single commit)
-          if [[ "${{ github.event_name }}" == "push" ]]; then
-            commit_count=$(git rev-list --count HEAD^..HEAD 2>/dev/null || echo "1")
-            if [[ $commit_count -gt 1 ]]; then
-              echo "Multiple commits detected. Please squash merge your PR."
-              exit 1
-            fi
-          fi
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: go.mod
+          cache: true
 
-      - name: Verify tests pass
+      - name: Verify build, vet and tests
         run: |
-          go test ./...
-          go vet ./...
           go build ./...
+          go vet ./...
+          go test ./...

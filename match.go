@@ -28,7 +28,7 @@ func (e *Engine) compatible(a, b Event) bool {
 	if !a.Primary || !b.Primary || a.Status != Asserted || b.Status != Asserted || a.Action != b.Action || a.Competition != b.Competition || a.Team != b.Team || a.Opponent != b.Opponent || a.Kind != b.Kind {
 		return false
 	}
-	if a.ArticleCompetition != b.ArticleCompetition && !(a.CrossLeague && b.CrossLeague) {
+	if a.ArticleCompetition != b.ArticleCompetition && (!a.CrossLeague || !b.CrossLeague) {
 		return false
 	}
 	if a.Origin != "" && b.Origin != "" && a.Origin != b.Origin {
