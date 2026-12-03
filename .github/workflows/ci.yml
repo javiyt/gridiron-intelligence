@@ -34,11 +34,11 @@ jobs:
       - name: Race tests (all packages)
         run: go test -race ./...
 
-      - name: Coverage gate (core package >= 85% statements)
+      - name: Coverage gate (internal core >= 85% statements)
         run: |
-          go test -race -coverprofile=coverage.out .
+          go test -race -coverpkg=./internal/... -coverprofile=coverage.out ./...
           coverage="$(go tool cover -func=coverage.out | awk '/^total:/ {print $3}' | tr -d '%')"
-          echo "Core package statement coverage: ${coverage}%"
+          echo "Internal core statement coverage: ${coverage}%"
           if awk -v cov="${coverage}" 'BEGIN { exit (cov + 0 >= 85.0 ? 0 : 1) }'; then
             echo "PASS: coverage meets the 85% gate"
           else

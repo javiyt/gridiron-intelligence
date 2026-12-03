@@ -36,7 +36,7 @@ Reproduce:
 
 ```sh
 go test -race ./...
-go test -race -coverprofile=coverage.out .
+go test -race -coverpkg=./internal/... -coverprofile=coverage.out ./...
 go tool cover -func=coverage.out | tail -1
 go test -run XXX -bench . -benchtime 2s .
 ```

@@ -1,0 +1,84 @@
+package gridironintelligence
+
+import (
+	"github.com/javiyt/gridiron-intelligence/internal/catalog"
+	"github.com/javiyt/gridiron-intelligence/internal/domain"
+	"github.com/javiyt/gridiron-intelligence/internal/engine"
+	"github.com/javiyt/gridiron-intelligence/internal/matching"
+	"github.com/javiyt/gridiron-intelligence/internal/validation"
+)
+
+// Public value objects and entities. These are aliases of the internal
+// domain types, so external consumers see a single flat API surface while
+// the domain model stays inside the module boundary (internal/domain).
+type (
+	Competition     = domain.Competition
+	Article         = domain.Article
+	Team            = domain.Team
+	Rule            = domain.Rule
+	Config          = domain.Config
+	Status          = domain.Status
+	Evidence        = domain.Evidence
+	Person          = domain.Person
+	Event           = domain.Event
+	Features        = domain.Features
+	Decision        = domain.Decision
+	EventPair       = domain.EventPair
+	Match           = domain.Match
+	ValidationError = validation.ValidationError
+)
+
+const (
+	NFL  = domain.NFL
+	NCAA = domain.NCAA
+	CFL  = domain.CFL
+	UFL  = domain.UFL
+
+	Asserted = domain.Asserted
+	Planned  = domain.Planned
+	Rumored  = domain.Rumored
+	Negated  = domain.Negated
+
+	Duplicate = domain.Duplicate
+	SameStory = domain.SameStory
+	Related   = domain.Related
+	Candidate = domain.Candidate
+	Separate  = domain.Separate
+)
+
+// Sentinel error classes returned, directly or wrapped, by the validation
+// entry points. Use errors.Is to identify the failure class programmatically.
+var (
+	ErrInvalidCompetition = validation.ErrInvalidCompetition
+	ErrMissingText        = validation.ErrMissingText
+	ErrMissingPublishedAt = validation.ErrMissingPublishedAt
+	ErrInvalidEventDate   = validation.ErrInvalidEventDate
+	ErrDuplicateID        = validation.ErrDuplicateID
+	ErrInvalidConfig      = validation.ErrInvalidConfig
+)
+
+// Engine is the deterministic processing engine (internal/engine).
+type Engine = engine.Engine
+
+// DefaultConfig returns the default configuration with the embedded seed
+// team and rule catalogues and role dictionary.
+func DefaultConfig() Config { return catalog.DefaultConfig() }
+
+// New validates the configuration and constructs the engine.
+func New(c Config) (*Engine, error) { return engine.New(c) }
+
+// ValidateArticle checks the public article contract.
+func ValidateArticle(a Article) error { return validation.ValidateArticle(a) }
+
+// ValidateArticles validates a batch of articles and rejects duplicate ids.
+func ValidateArticles(articles []Article) error { return validation.ValidateArticles(articles) }
+
+// ValidateConfig checks the full configuration contract used by New.
+func ValidateConfig(c Config) error { return validation.ValidateConfig(c) }
+
+// EventKey is the stable deduplication and fingerprinting key of an event.
+func EventKey(v Event) string { return domain.EventKey(v) }
+
+// Fingerprint returns a strict event ID only when the actual event date is
+// known and the event is asserted, primary and sufficiently structured.
+func Fingerprint(v Event) (string, bool) { return matching.Fingerprint(v) }

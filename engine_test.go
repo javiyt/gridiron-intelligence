@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-func engine(t *testing.T) *Engine {
+func newEngine(t *testing.T) *Engine {
 	t.Helper()
 	e, err := New(DefaultConfig())
 	if err != nil {
@@ -28,7 +28,7 @@ func extract(t *testing.T, e *Engine, a Article) Features {
 	return f
 }
 func TestDolphinsRegression(t *testing.T) {
-	e := engine(t)
+	e := newEngine(t)
 	b, err := os.ReadFile("testdata/dolphins-ir.json")
 	if err != nil {
 		t.Fatal(err)
@@ -53,7 +53,7 @@ func TestDolphinsRegression(t *testing.T) {
 	}
 }
 func TestMatchDecisions(t *testing.T) {
-	e := engine(t)
+	e := newEngine(t)
 	cases := []struct {
 		name string
 		a, b Article
@@ -85,7 +85,7 @@ func TestMatchDecisions(t *testing.T) {
 	}
 }
 func TestDatesAndCluster(t *testing.T) {
-	e := engine(t)
+	e := newEngine(t)
 	a := article("a", NFL, "Dolphins sign John Smith", "")
 	b := article("b", NFL, "Miami Dolphins sign John Smith", "")
 	c := article("c", NFL, "Dolphins signed John Smith", "")
@@ -116,7 +116,7 @@ func TestDatesAndCluster(t *testing.T) {
 	}
 }
 func TestValidation(t *testing.T) {
-	e := engine(t)
+	e := newEngine(t)
 	if _, err := e.Extract(Article{}); err == nil {
 		t.Fatal("expected error")
 	}
@@ -127,7 +127,7 @@ func TestValidation(t *testing.T) {
 	}
 }
 func TestGame(t *testing.T) {
-	e := engine(t)
+	e := newEngine(t)
 	a := article("a", NFL, "Dolphins beat Jets", "")
 	b := article("b", NFL, "Miami Dolphins defeat New York Jets", "")
 	x, y := extract(t, e, a), extract(t, e, b)
@@ -142,7 +142,7 @@ func TestGame(t *testing.T) {
 	}
 }
 func TestDuplicatesAndCandidates(t *testing.T) {
-	e := engine(t)
+	e := newEngine(t)
 	a := article("a", NFL, "Dolphins make a surprising announcement", "")
 	a.URL = "https://example.com/a?utm_source=x"
 	b := a
@@ -163,7 +163,7 @@ func TestDuplicatesAndCandidates(t *testing.T) {
 }
 
 func TestMultiAction(t *testing.T) {
-	e := engine(t)
+	e := newEngine(t)
 	a := article("a", NFL, "Dolphins make roster moves", "Placed WR John Smith on IR. Signed QB Robert Jones.")
 	b := article("b", NFL, "Dolphins place John Smith on IR", "")
 	x, y := extract(t, e, a), extract(t, e, b)

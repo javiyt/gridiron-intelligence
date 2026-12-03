@@ -24,9 +24,9 @@ Consequence: consumers must classify each article's league before calling the li
 
 ### A2. Static, embedded team catalogues; no person catalogues
 
-Teams are a **static, caller-supplied catalogue** (`Config.Teams`), embedded in the build via `catalog/teams.json` and loaded by `DefaultConfig()`. Each team is `{id, competition, name, aliases}`; the engine compiles a normalized alias→team index at `New()` time.
+Teams are a **static, caller-supplied catalogue** (`Config.Teams`), embedded in the build via `internal/catalog/teams.json` and loaded by `DefaultConfig()`. Each team is `{id, competition, name, aliases}`; the engine compiles a normalized alias→team index at `New()` time.
 
-Rules are likewise a static catalogue (`catalog/rules.json`, `Config.Rules`), and the role dictionary (`Config.Roles`) is a static list used to recognize positional names in person spans.
+Rules are likewise a static catalogue (`internal/catalog/rules.json`, `Config.Rules`), and the role dictionary (`Config.Roles`) is a static list used to recognize positional names in person spans.
 
 **There is no player or coach catalogue, by design.** Person names are discovered, not looked up (A3). The seed catalogues ship with the build but are illustrative — especially NCAA/UFL — and must be completed and validated before production use. Callers may extend or replace `Config.Teams`, `Config.Rules` and `Config.Roles` before calling `New`; the engine deep-copies its config so a live engine can never be mutated by a caller.
 
@@ -47,7 +47,7 @@ Why: deterministic name *structure* is far more tractable than identity lookup, 
 
 ### A4. Deterministic, rule-based processing
 
-Event extraction is a finite, shipped set of **RE2 regex rules** (`catalog/rules.json`, 23 initial rules) matched over sentence clauses, with no learned components:
+Event extraction is a finite, shipped set of **RE2 regex rules** (`internal/catalog/rules.json`, 23 initial rules) matched over sentence clauses, with no learned components:
 
 - Rules declare `category`, optional `competitions`, RE2 `patterns` with `{{team}}`/`{{origin}}`/`{{opponent}}`/`{{person}}` expansions, `cross_league`, and `kind` (`person`, `team_pair`, `team`, `league`; empty defaults to `person`).
 - Matching operates on **clauses** (sentences split on terminal punctuation), with per-field clause scoping: title and description clauses are always primary; only the first three content clauses are primary, and clauses containing historical markers ("last year", "previously", years) are never primary.
@@ -57,29 +57,42 @@ Event extraction is a finite, shipped set of **RE2 regex rules** (`catalog/rules
 
 Team resolution inside a clause is conservative: an explicit `{{team}}` span that cannot resolve is dropped (an ambiguous alias is never assigned an ID); a person span without a team span falls back to the unique team mentioned in the clause (person spans removed first, so "Malik Washington" is not read as the team Washington), else to the single team named in the title for primary clauses.
 
-Consequence: the event taxonomy is fixed by the shipped rules; adding actions means editing `catalog/rules.json` (or supplying a config). The known-limitations list in README tracks the taxonomy and grammar gaps this design currently leaves open.
+Consequence: the event taxonomy is fixed by the shipped rules; adding actions means editing `internal/catalog/rules.json` (or supplying a config). The known-limitations list in README tracks the taxonomy and grammar gaps this design currently leaves open.
 
 ## Module boundaries
 
 The pipeline is: **ingest (consumer) → validation → extraction → normalization → matching → clustering → (optional) candidate indexing (consumer-supplied pool)**. The library owns everything from validation through clustering; ingestion and persistence are outside it.
 
+The core is organized as a hexagonal architecture. The root package `gridironintelligence` is the **public API port**: a thin facade of type aliases and constructor/validator wrappers (`api.go`), so external consumers see one flat surface while the whole model stays behind the module's `internal/` boundary. The internal packages form the application core with a strict inward dependency direction (outer layers import inner layers; `domain` imports nothing else):
+
+- `internal/domain` — value objects and entities (article, team, rule, config, event, features, match). No behavior beyond value checks.
+- `internal/normalization` — shared deterministic text normalization (norm, person keys, clauses, tokens).
+- `internal/validation` — boundary contracts: sentinels, `ValidationError`, article/batch/config validation.
+- `internal/catalog` — embedded seed catalogues and `DefaultConfig`.
+- `internal/rules` — rulebook compilation: RE2 patterns, alias/name indexes, role grammar.
+- `internal/extraction` — event extraction over clauses (person discovery, team resolution, status classification, dedup and ordering).
+- `internal/matching` — fingerprints, pairwise compatibility, `Match`, `Cluster`, `Candidates`, text similarity.
+- `internal/engine` — the application service that owns the rulebook and delegates the pipeline steps.
+
+The CLI (`cmd/gridiron-intelligence`) is the one adapter in the repository; consumers of the library use the root facade directly.
+
 ### B1. Validation (`validate.go`)
 
 The boundary between consumer and library. `ValidateConfig`, `ValidateArticle` and `ValidateArticles` enforce the public contracts and never panic: every failure is a `*ValidationError` with a dotted `Field` path and a sentinel `Cause` checkable via `errors.Is`. Nothing in the pipeline assumes inputs beyond these contracts.
 
-### B2. Catalogues (`config.go`, `catalog/*.json`)
+### B2. Catalogues (`internal/catalog`, `internal/rules`, `catalog/*.json`)
 
 Embedded, static, validated at construction (`New` fails closed on missing/malformed catalogues, unknown competitions, duplicate team/rule ids, empty patterns, or an empty role list). The catalogues are *configuration*, not *state*: an engine instance is immutable with respect to them. Boundary rule: catalogues contain teams, rules and roles — and nothing about individual people or live sports data.
 
-### B3. Extraction (`extract.go`)
+### B3. Extraction (`internal/extraction`)
 
 Input: one validated `Article`. Output: `Features{Article, Events, Teams, Warnings}`. Pure, side-effect-free, deterministic (sorted output, deduplicated events). Extraction never talks to the network, never reads files, and does not depend on any other article — cross-article reasoning belongs to matching/clustering.
 
-### B4. Normalization (`norm`, `personKey`, `clauses`, `tokens`)
+### B4. Normalization (`internal/normalization`)
 
 A deliberately thin layer shared by extraction and matching: case-folding, curly-quote replacement, whitespace collapse, person-key reduction, clause splitting (with initial/suffix dot protection), and stop-worded uni/bi/trigram tokenization for the text-similarity signal. No locale tables, no external NER, no stemming. If a normalization change would alter behavior, it must be covered by tests and reflected in the baseline.
 
-### B5. Matching (`Match`, `compatible`, `Fingerprint`)
+### B5. Matching (`internal/matching`: `Match`, `compatible`, `Fingerprint`)
 
 Pairwise decision between two `Features`: `duplicate` (same canonical URL, or identical normalized title+body), `same_story` (every primary event pair-compatible), `related` (some primary events shared, but not all), `candidate` (text similarity only, above `text_threshold`, within the time window, same competition — a review candidate, never an auto-merge), or `separate`.
 
@@ -89,11 +102,11 @@ Boundary rules:
 - `compatible` requires matching action, competition, team, opponent, kind, asserted status, primary flag, identical person key, and (for person events) publication within `window_hours`; team-pair/league/team events never auto-match, and game events require verified dates to distinguish repeated opponents.
 - `Fingerprint` (SHA-256 over the event key) is strict: it only issues an identity for `asserted`, `primary` person events with a known real event date and sufficient structure. Fingerprints are content-derived, not stored — there is no identity store.
 
-### B6. Clustering (`Cluster`)
+### B6. Clustering (`internal/matching.Cluster`)
 
 Greedy **complete-link** over sorted (time, id, url, title) input: an article joins a cluster only if it matches as `duplicate`/`same_story` with **every** member. No transitive merging — shared subsets stay separate stories. Input is bounded batches; `Cluster` is not an incremental engine.
 
-### B7. Optional candidate indexing (`Candidates`)
+### B7. Optional candidate indexing (`internal/matching.Candidates`)
 
 The *only* "index" concept, and it is **not an index in the library**: `Candidates(f, pool)` scans a consumer-supplied feature pool restricted to recent same-league articles plus explicit cross-league compatible events. Any persistent, incremental or corpus-scale indexing (e.g. a deterministic TF-IDF snapshot index) is a consumer responsibility built on top of `Match`/`Fingerprint`. Bounded batches only.
 
@@ -114,16 +127,20 @@ The following are excluded from the core library **by design**; consumers implem
 ## Repository layout
 
 ```
-gridironintelligence (root package)
-  types.go     public types: Article, Team, Rule, Config, Event, Features, Match, decisions
-  config.go    DefaultConfig (embedded catalog), New (compile rules + alias index), validation glue
-  validate.go  public input/config validation, sentinel error classes
-  extract.go   clause extraction, person discovery, team resolution, status classification
-  match.go     Fingerprint, pairwise compatibility, Match, Cluster, Candidates, text similarity
-  catalog/     teams.json, rules.json (seed data, embedded at build time)
-cmd/gridiron-intelligence
-  main.go      CLI: extract | match | cluster over stdin JSON, optional -config
-testdata/      fixtures + provenance (see testdata/PROVENANCE.md)
+gridiron-intelligence/
+  doc.go                     package documentation
+  api.go                     public API facade: type aliases, sentinels, constructors, validators
+  internal/
+    domain/                  value objects and entities (competition, article, team, rule, config, event, features, match)
+    normalization/           norm, person keys, clause splitting, tokenization
+    validation/              boundary contracts: ValidationError, sentinels, Validate* entry points
+    catalog/                 embedded seed catalogues (teams.json, rules.json) + DefaultConfig
+    rules/                   rulebook compilation: RE2 patterns, alias/name indexes, role grammar
+    extraction/              clause extraction, person discovery, team resolution, status classification
+    matching/                Fingerprint, compatibility, Match, Cluster, Candidates, text similarity
+    engine/                  application service: owns rulebook + config, delegates pipeline steps
+  cmd/gridiron-intelligence/ CLI adapter: extract | match | cluster over stdin JSON, optional -config
+  testdata/                  fixtures + provenance (see testdata/PROVENANCE.md)
 ```
 
 Cross-cutting guarantees: no goroutines, no I/O beyond the embedded catalog, no global mutable state, `go vet`/`golangci-lint` clean, and behavior pinned by the regression baseline in `BASELINE.md`.

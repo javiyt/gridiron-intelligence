@@ -33,7 +33,7 @@ Every article must declare its competition (NFL, NCAA, CFL, UFL). The library do
 
 ### No person or coach catalogue
 
-The library does not maintain or look up player, coach, or team rosters. Seed data in `catalog/` are illustrative only and not comprehensive.
+The library does not maintain or look up player, coach, or team rosters. Seed data in `internal/catalog/` are illustrative only and not comprehensive.
 
 ### No LLM usage
 
@@ -197,9 +197,9 @@ The default time window is 48 hours for person events lacking verified dates. Re
 
 ## Catalogues and configuration
 
-`catalog/teams.json` contains 32 NFL, 9 CFL, 19 illustrative NCAA teams and one illustrative UFL team. These are seed data, not a verified current roster of competitions, especially NCAA/UFL. Complete and validate those catalogues before production. No player or coach files exist.
+`internal/catalog/teams.json` contains 32 NFL, 9 CFL, 19 illustrative NCAA teams and one illustrative UFL team. These are seed data, not a verified current roster of competitions, especially NCAA/UFL. Complete and validate those catalogues before production. No player or coach files exist.
 
-`catalog/rules.json` contains 23 initial action rules. `DefaultConfig()` loads the embedded catalogue and role dictionary. A caller may extend or replace `Config.Teams`, `Config.Rules` and `Config.Roles` before calling `New`. The CLI accepts `-config path.json` (a JSON configuration overriding defaults by top-level field).
+`internal/catalog/rules.json` contains 23 initial action rules. `DefaultConfig()` loads the embedded catalogue and role dictionary. A caller may extend or replace `Config.Teams`, `Config.Rules` and `Config.Roles` before calling `New`. The CLI accepts `-config path.json` (a JSON configuration overriding defaults by top-level field).
 
 ## Architecture and non-goals
 

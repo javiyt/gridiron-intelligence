@@ -1,4 +1,8 @@
-package gridironintelligence
+// Package validation enforces the public input and configuration contracts
+// at the boundary between consumers and the core library (ARCHITECTURE.md,
+// B1). Entry points never panic: every failure is a *ValidationError with a
+// dotted Field path and a sentinel Cause checkable via errors.Is.
+package validation
 
 import (
 	"errors"
@@ -6,6 +10,8 @@ import (
 	"math"
 	"strings"
 	"time"
+
+	"github.com/javiyt/gridiron-intelligence/internal/domain"
 )
 
 // Sentinel error classes returned, directly or wrapped, by the validation
@@ -44,7 +50,7 @@ func validationError(field, message string, cause error) error {
 // a non-zero publication timestamp, at least one non-empty text field and,
 // when present, a real YYYY-MM-DD event date. Nothing is inferred; the
 // supplied values are used as-is.
-func ValidateArticle(a Article) error {
+func ValidateArticle(a domain.Article) error {
 	if !a.Competition.Valid() {
 		return validationError("competition", "must be one of NFL, NCAA, CFL or UFL", ErrInvalidCompetition)
 	}
@@ -65,7 +71,7 @@ func ValidateArticle(a Article) error {
 // ValidateArticles validates a batch of articles and rejects duplicate
 // non-empty ids. Unique ids are required by Cluster and by the match/cluster
 // CLI modes, so batch inputs are checked before processing.
-func ValidateArticles(articles []Article) error {
+func ValidateArticles(articles []domain.Article) error {
 	seen := map[string]bool{}
 	for i, a := range articles {
 		if err := ValidateArticle(a); err != nil {
@@ -81,11 +87,12 @@ func ValidateArticles(articles []Article) error {
 	return nil
 }
 
-// ValidateConfig checks the full configuration contract used by New:
-// required collections, usable team/rule identifiers, valid competition
-// values, non-empty rule patterns and roles, and bounded numeric settings.
-// New performs additional pattern compilation on top of these checks.
-func ValidateConfig(c Config) error {
+// ValidateConfig checks the full configuration contract used by the engine
+// constructor: required collections, usable team/rule identifiers, valid
+// competition values, non-empty rule patterns and roles, and bounded
+// numeric settings. The rules package performs additional pattern
+// compilation on top of these checks.
+func ValidateConfig(c domain.Config) error {
 	if c.WindowHours <= 0 {
 		return validationError("window_hours", "must be greater than zero", ErrInvalidConfig)
 	}

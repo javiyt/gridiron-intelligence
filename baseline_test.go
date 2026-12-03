@@ -59,7 +59,7 @@ func diffJSON(t *testing.T, got, want any) string {
 // committed golden match output: same_story, two matching event pairs,
 // overlap and jaccard of 1. See testdata/PROVENANCE.md.
 func TestGoldenDolphinsMatch(t *testing.T) {
-	e := engine(t)
+	e := newEngine(t)
 	var arts []Article
 	readJSONFile(t, "testdata/dolphins-ir.json", &arts)
 	m := e.Match(extract(t, e, arts[0]), extract(t, e, arts[1]))
@@ -73,7 +73,7 @@ func TestGoldenDolphinsMatch(t *testing.T) {
 // TestGoldenBatchExtract pins the full extraction output for the multi-article
 // batch fixture, including the partial-overlap and separate-story cases.
 func TestGoldenBatchExtract(t *testing.T) {
-	e := engine(t)
+	e := newEngine(t)
 	got := extractBatch(t, e, readBatch(t))
 	var golden []Features
 	readJSONFile(t, "testdata/golden/batch-extract.json", &golden)
@@ -86,7 +86,7 @@ func TestGoldenBatchExtract(t *testing.T) {
 // cluster; the partial-overlap, cross-competition and undated-game articles
 // each stay separate (complete-link clustering never merges related articles).
 func TestGoldenBatchCluster(t *testing.T) {
-	e := engine(t)
+	e := newEngine(t)
 	got := clusterIDs(e.Cluster(extractBatch(t, e, readBatch(t))))
 	var golden [][]string
 	readJSONFile(t, "testdata/golden/batch-cluster.json", &golden)
@@ -98,7 +98,7 @@ func TestGoldenBatchCluster(t *testing.T) {
 // TestGoldenBatchMatchRelated pins the matching output for the partial-overlap
 // pair (batch articles a and e): related, shared IR event, no story merge.
 func TestGoldenBatchMatchRelated(t *testing.T) {
-	e := engine(t)
+	e := newEngine(t)
 	fs := extractBatch(t, e, readBatch(t))
 	m := e.Match(fs[0], fs[4])
 	if m.Decision != Related {
@@ -115,7 +115,7 @@ func TestGoldenBatchMatchRelated(t *testing.T) {
 // identical results, and reordered batch inputs do not change clustering or
 // match decisions.
 func TestGoldenStability(t *testing.T) {
-	e := engine(t)
+	e := newEngine(t)
 	articles := readBatch(t)
 
 	// Repeated runs on the same input.
