@@ -1,0 +1,35 @@
+{
+  "name": "main-branch-protection",
+  "target": "branch",
+  "enforcement": "active",
+  "rules": [
+    {
+      "type": "BranchRestrictionsRule",
+      "params": {
+        "branchNamePattern": "main",
+        "allowedToPush": []
+      }
+    },
+    {
+      "type": "RequiredApprovalsRule",
+      "params": {
+        "approverCount": 0
+      }
+    },
+    {
+      "type": "CodeSecurityApprovalRule",
+      "params": {
+        "toolConfigRef": "ref:actions/dependabot"
+      }
+    }
+  ],
+  "conditions": {
+    "refNames": [
+      "refs/heads/main"
+    ],
+    "severities": [
+      "high",
+      "critical"
+    ]
+  }
+}
