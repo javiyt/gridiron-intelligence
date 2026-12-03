@@ -178,7 +178,7 @@ func TestNewRejectsInvalidConfig(t *testing.T) {
 	}
 }
 func TestExtractRejectsInvalidArticle(t *testing.T) {
-	e := engine(t)
+	e := newEngine(t)
 	a := article("a", NFL, "Dolphins sign John Smith", "")
 	a.EventDate = "2026-13-01"
 	if _, err := e.Extract(a); !errors.Is(err, ErrInvalidEventDate) {

@@ -1,0 +1,259 @@
+// Package extraction implements deterministic rule-based event extraction
+// over clause text (ARCHITECTURE.md, decisions A3/A4 and boundary B3):
+// person-mention discovery, team resolution against the rulebook indexes,
+// linguistic status classification and event deduplication/ordering.
+package extraction
+
+import (
+	"regexp"
+	"sort"
+	"strings"
+	"unicode"
+
+	"github.com/javiyt/gridiron-intelligence/internal/domain"
+	"github.com/javiyt/gridiron-intelligence/internal/normalization"
+	"github.com/javiyt/gridiron-intelligence/internal/rules"
+	"github.com/javiyt/gridiron-intelligence/internal/validation"
+)
+
+var (
+	separators = regexp.MustCompile(`\s*,\s*(?:(?i:and)\s+)?|\s+(?i:and)\s+`)
+	rumorRE    = regexp.MustCompile(`(?i)\b(rumou?rs?|rumou?red|reportedly|could|may|might|considering|interest(?:ed)?)\b`)
+	planRE     = regexp.MustCompile(`(?i)\b(will|plans? to|expected to|set to|intends? to)\b`)
+	negativeRE = regexp.MustCompile(`(?i)\b(not|never|denies|denied|false|won't|didn't|hasn't)\b`)
+	historyRE  = regexp.MustCompile(`(?i)\b(last (?:year|season|week)|previously|years? ago|in (?:19|20)\d{2})\b`)
+)
+
+func statusOf(s string) domain.Status {
+	if negativeRE.MatchString(s) {
+		return domain.Negated
+	}
+	if rumorRE.MatchString(s) {
+		return domain.Rumored
+	}
+	if planRE.MatchString(s) {
+		return domain.Planned
+	}
+	return domain.Asserted
+}
+
+// people discovers person mentions inside a rule's {{person}} span: name
+// lists split on commas/and, a leading team name stripped, a configured
+// role prefix captured, and team-alias spans discarded. No roster lookup.
+func people(book *rules.Rulebook, s string) []domain.Person {
+	var out []domain.Person
+	for _, p := range separators.Split(s, -1) {
+		p = strings.TrimSpace(p)
+		// Remove a leading explicit team name (e.g. Dolphins QB John Smith).
+		words := strings.Fields(p)
+		for j := len(words) - 2; j > 0; j-- {
+			if _, ok := book.Aliases[normalization.Norm(strings.Join(words[:j], " "))]; ok {
+				p = strings.Join(words[j:], " ")
+				break
+			}
+		}
+		role := ""
+		if loc := book.RoleRE.FindStringIndex(p); loc != nil {
+			role = strings.TrimSpace(p[:loc[1]])
+			p = p[loc[1]:]
+		}
+		p = strings.Trim(p, " .,:;")
+		if len(strings.Fields(p)) < 2 {
+			continue
+		}
+		if _, ok := book.Aliases[normalization.Norm(p)]; ok {
+			continue
+		}
+		out = append(out, domain.Person{Name: p, Key: normalization.PersonKey(p), Role: role})
+	}
+	return out
+}
+
+// resolve maps a team span to a team id. Fully qualified names override the
+// league context only for cross-league rules; otherwise only teams of the
+// supplied league are eligible, and an ambiguous alias resolves to nothing
+// (never an ID by guesswork).
+func resolve(book *rules.Rulebook, s string, league domain.Competition, cross bool) string {
+	v := book.Aliases[normalization.Norm(s)]
+	if cross {
+		var exact []domain.Team
+		for _, t := range v {
+			if normalization.Norm(t.Name) == normalization.Norm(s) {
+				exact = append(exact, t)
+			}
+		}
+		if len(exact) == 1 {
+			return exact[0].ID
+		}
+	}
+	var local []domain.Team
+	for _, t := range v {
+		if t.Competition == league {
+			local = append(local, t)
+		}
+	}
+	if len(local) == 1 {
+		return local[0].ID
+	}
+	return ""
+}
+
+// mentions finds team mentions in a clause: token spans, longest match
+// first, no substring matching.
+func mentions(book *rules.Rulebook, s string, league domain.Competition) []string {
+	words := strings.FieldsFunc(s, func(r rune) bool {
+		return !unicode.IsLetter(r) && !unicode.IsDigit(r) && r != '-' && r != '\'' && r != '’'
+	})
+	out := map[string]bool{}
+	for i := 0; i < len(words); i++ {
+		for j := min(i+6, len(words)); j > i; j-- {
+			p := strings.Join(words[i:j], " ")
+			if id := resolve(book, p, league, false); id != "" {
+				out[id] = true
+				i = j - 1
+				break
+			}
+		}
+	}
+	return keys(out)
+}
+
+func keys(m map[string]bool) []string {
+	out := make([]string, 0, len(m))
+	for k := range m {
+		out = append(out, k)
+	}
+	sort.Strings(out)
+	return out
+}
+
+// Extract runs every compiled rule over the clauses of title, description
+// and content of one validated article and returns its deterministic
+// feature set: deduplicated, stably sorted events, sorted event-linked team
+// ids and warnings. It never performs cross-article reasoning or I/O.
+func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.Features, error) {
+	if err := validation.ValidateArticle(a); err != nil {
+		return domain.Features{}, err
+	}
+	f := domain.Features{Article: a, Events: []domain.Event{}, Teams: []string{}}
+	fields := []struct{ name, text string }{{"title", a.Title}, {"description", a.Description}, {"content", a.Content}}
+	// Article-wide fallback is conservative: title must name exactly one team and no second title team.
+	titleTeams := mentions(book, a.Title, a.Competition)
+	defaultTeam := ""
+	if len(titleTeams) == 1 {
+		defaultTeam = titleTeams[0]
+	}
+	seen := map[string]int{}
+	teamSet := map[string]bool{}
+	for _, field := range fields {
+		for ci, cl := range normalization.Clauses(field.text) {
+			if cl == "" {
+				continue
+			}
+			primary := field.name != "content" || ci < 3
+			if historyRE.MatchString(cl) {
+				primary = false
+			}
+			for _, cr := range book.Rules {
+				r := cr.Rule
+				allowed := len(r.Competitions) == 0
+				for _, l := range r.Competitions {
+					if l == a.Competition {
+						allowed = true
+					}
+				}
+				if !allowed {
+					continue
+				}
+				for _, re := range cr.Patterns {
+					for _, m := range re.FindAllStringSubmatch(cl, -1) {
+						cap := map[string]string{}
+						for i, n := range re.SubexpNames() {
+							if i > 0 && n != "" {
+								cap[n] = m[i]
+							}
+						}
+						ps := people(book, cap["person"])
+						if r.Kind == "person" && len(ps) == 0 {
+							continue
+						}
+						team := resolve(book, cap["team"], a.Competition, r.CrossLeague)
+						origin := resolve(book, cap["origin"], a.Competition, r.CrossLeague)
+						opponent := resolve(book, cap["opponent"], a.Competition, false)
+						if cap["team"] != "" && team == "" {
+							continue
+						}
+						if cap["origin"] != "" && origin == "" {
+							continue
+						}
+						if team == "" && r.Kind != "league" && r.ID != "draft_declared" { // Remove person spans before resolving context (Washington is not a team in Malik Washington).
+							context := strings.ReplaceAll(cl, cap["person"], " ")
+							ts := mentions(book, context, a.Competition)
+							if len(ts) == 1 {
+								team = ts[0]
+							} else if len(ts) == 0 && primary {
+								team = defaultTeam
+							}
+							if team == "" {
+								continue
+							}
+						}
+						if r.Kind == "team_pair" && (opponent == "" || team == opponent) {
+							continue
+						}
+						league := a.Competition
+						if team != "" {
+							league = book.Names[team].Competition
+						}
+						if r.ID == "draft_declared" {
+							league = domain.NFL
+						}
+						st := statusOf(cl)
+						if r.ID == "practice_absence" && strings.Contains(strings.ToLower(m[0]), "did not participate in") {
+							st = statusOf(strings.ReplaceAll(strings.ToLower(cl), "did not participate in", "missed"))
+						}
+						v := domain.Event{Competition: league, ArticleCompetition: a.Competition, Category: r.Category, Action: r.ID, Team: team, Origin: origin, Opponent: opponent, Status: st, EventDate: a.EventDate, PublishedAt: a.PublishedAt, Evidence: []domain.Evidence{{Field: field.name, Text: m[0], Rule: r.ID}}, CrossLeague: r.CrossLeague, Kind: r.Kind, Primary: primary}
+						if historyRE.MatchString(cl) {
+							v.EventDate = ""
+						}
+						if len(ps) == 0 {
+							ps = []domain.Person{{}}
+						}
+						for _, p := range ps {
+							x := v
+							if p.Key != "" {
+								copyP := p
+								x.Person = &copyP
+							}
+							k := domain.EventKey(x)
+							if i, ok := seen[k]; ok {
+								f.Events[i].Evidence = append(f.Events[i].Evidence, x.Evidence...)
+								f.Events[i].Primary = f.Events[i].Primary || x.Primary
+								continue
+							}
+							seen[k] = len(f.Events)
+							f.Events = append(f.Events, x)
+							for _, t := range []string{team, origin, opponent} {
+								if t != "" {
+									teamSet[t] = true
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	// Only event-linked teams are authoritative. For unmatched articles use title mentions as hints.
+	if len(teamSet) == 0 {
+		for _, t := range titleTeams {
+			teamSet[t] = true
+		}
+	}
+	f.Teams = keys(teamSet)
+	if len(f.Events) == 0 {
+		f.Warnings = append(f.Warnings, "no structured event extracted")
+	}
+	sort.Slice(f.Events, func(i, j int) bool { return domain.EventKey(f.Events[i]) < domain.EventKey(f.Events[j]) })
+	return f, nil
+}

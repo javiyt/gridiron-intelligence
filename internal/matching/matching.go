@@ -1,4 +1,8 @@
-package gridironintelligence
+// Package matching implements pairwise story matching, complete-link
+// clustering and consumer-pool candidate retrieval (ARCHITECTURE.md,
+// boundaries B5-B7). Matching is structured-first: lexical similarity can
+// never override or create a match when structured events disagree.
+package matching
 
 import (
 	"crypto/sha256"
@@ -7,12 +11,17 @@ import (
 	"net/url"
 	"sort"
 	"strings"
-	"unicode"
+
+	"github.com/javiyt/gridiron-intelligence/internal/domain"
+	"github.com/javiyt/gridiron-intelligence/internal/normalization"
 )
 
-// Fingerprint returns a strict ID only when the actual event date is known.
-func Fingerprint(v Event) (string, bool) {
-	if v.EventDate == "" || v.Status != Asserted || !v.Primary {
+// Fingerprint returns a strict event ID only when the actual event date is
+// known: asserted, primary person events with sufficient structure. The
+// fingerprint is SHA-256 over the stable event key; it is content-derived
+// and never stored.
+func Fingerprint(v domain.Event) (string, bool) {
+	if v.EventDate == "" || v.Status != domain.Asserted || !v.Primary {
 		return "", false
 	}
 	if v.Kind == "person" && v.Person == nil {
@@ -21,11 +30,12 @@ func Fingerprint(v Event) (string, bool) {
 	if v.Team == "" && v.Kind != "league" && v.Action != "draft_declared" {
 		return "", false
 	}
-	h := sha256.Sum256([]byte(eventKey(v)))
+	h := sha256.Sum256([]byte(domain.EventKey(v)))
 	return hex.EncodeToString(h[:]), true
 }
-func (e *Engine) compatible(a, b Event) bool {
-	if !a.Primary || !b.Primary || a.Status != Asserted || b.Status != Asserted || a.Action != b.Action || a.Competition != b.Competition || a.Team != b.Team || a.Opponent != b.Opponent || a.Kind != b.Kind {
+
+func compatible(cfg domain.Config, a, b domain.Event) bool {
+	if !a.Primary || !b.Primary || a.Status != domain.Asserted || b.Status != domain.Asserted || a.Action != b.Action || a.Competition != b.Competition || a.Team != b.Team || a.Opponent != b.Opponent || a.Kind != b.Kind {
 		return false
 	}
 	if a.ArticleCompetition != b.ArticleCompetition && (!a.CrossLeague || !b.CrossLeague) {
@@ -46,8 +56,10 @@ func (e *Engine) compatible(a, b Event) bool {
 	if a.Kind == "team_pair" || a.Kind == "league" || a.Kind == "team" {
 		return false
 	}
-	return math.Abs(a.PublishedAt.Sub(b.PublishedAt).Hours()) <= float64(e.config.WindowHours)
+	return math.Abs(a.PublishedAt.Sub(b.PublishedAt).Hours()) <= float64(cfg.WindowHours)
 }
+
+// canonicalURL drops fragments and utm_* parameters for duplicate detection.
 func canonicalURL(s string) string {
 	u, err := url.Parse(s)
 	if err != nil || u.Host == "" {
@@ -64,14 +76,11 @@ func canonicalURL(s string) string {
 	u.Host = strings.ToLower(u.Host)
 	return u.String()
 }
-func tokens(s string) []string {
-	return strings.FieldsFunc(norm(s), func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) && r != '\'' })
-}
 
 var stop = map[string]bool{"the": true, "a": true, "an": true, "to": true, "in": true, "on": true, "of": true, "and": true, "for": true, "with": true, "is": true, "was": true, "has": true, "have": true}
 
-func grams(a Article) map[string]bool {
-	v := tokens(a.Title + " " + a.Description + " " + a.Content)
+func grams(a domain.Article) map[string]bool {
+	v := normalization.Tokens(a.Title + " " + a.Description + " " + a.Content)
 	m := map[string]bool{}
 	for i, t := range v {
 		if !stop[t] {
@@ -83,7 +92,10 @@ func grams(a Article) map[string]bool {
 	}
 	return m
 }
-func similarity(a, b Article) float64 {
+
+// similarity is cosine similarity of binary uni/bi/trigram sets: a
+// review-candidate signal only, never a merge signal.
+func similarity(a, b domain.Article) float64 {
 	x, y := grams(a), grams(b)
 	if len(x) == 0 || len(y) == 0 {
 		return 0
@@ -96,7 +108,8 @@ func similarity(a, b Article) float64 {
 	}
 	return float64(n) / math.Sqrt(float64(len(x))*float64(len(y)))
 }
-func primary(v []Event) []int {
+
+func primary(v []domain.Event) []int {
 	var p []int
 	for i, x := range v {
 		if x.Primary {
@@ -105,16 +118,19 @@ func primary(v []Event) []int {
 	}
 	return p
 }
-func (e *Engine) Match(a, b Features) Match {
-	m := Match{Decision: Separate, TextSimilarity: similarity(a.Article, b.Article)}
+
+// Match decides the relationship between two articles' features:
+// duplicate, same_story, related, candidate or separate.
+func Match(cfg domain.Config, a, b domain.Features) domain.Match {
+	m := domain.Match{Decision: domain.Separate, TextSimilarity: similarity(a.Article, b.Article)}
 	u, v := canonicalURL(a.Article.URL), canonicalURL(b.Article.URL)
 	if u != "" && u == v {
-		m.Decision = Duplicate
+		m.Decision = domain.Duplicate
 		m.Reasons = []string{"same canonical URL"}
 		return m
 	}
-	if a.Article.Competition == b.Article.Competition && a.Article.Content != "" && norm(a.Article.Content) == norm(b.Article.Content) && norm(a.Article.Title) == norm(b.Article.Title) {
-		m.Decision = Duplicate
+	if a.Article.Competition == b.Article.Competition && a.Article.Content != "" && normalization.Norm(a.Article.Content) == normalization.Norm(b.Article.Content) && normalization.Norm(a.Article.Title) == normalization.Norm(b.Article.Title) {
+		m.Decision = domain.Duplicate
 		m.Reasons = []string{"identical normalized title and body"}
 		return m
 	}
@@ -122,9 +138,9 @@ func (e *Engine) Match(a, b Features) Match {
 	used := map[int]bool{}
 	for _, i := range ai {
 		for _, j := range bi {
-			if !used[j] && e.compatible(a.Events[i], b.Events[j]) {
+			if !used[j] && compatible(cfg, a.Events[i], b.Events[j]) {
 				used[j] = true
-				m.Pairs = append(m.Pairs, EventPair{A: i, B: j, Reason: "compatible asserted event, participants and time"})
+				m.Pairs = append(m.Pairs, domain.EventPair{A: i, B: j, Reason: "compatible asserted event, participants and time"})
 				break
 			}
 		}
@@ -134,10 +150,10 @@ func (e *Engine) Match(a, b Features) Match {
 		m.Overlap = float64(n) / float64(min(len(ai), len(bi)))
 		m.Jaccard = float64(n) / float64(len(ai)+len(bi)-n)
 		if n == len(ai) && n == len(bi) {
-			m.Decision = SameStory
+			m.Decision = domain.SameStory
 			m.Reasons = []string{"all primary events match"}
 		} else {
-			m.Decision = Related
+			m.Decision = domain.Related
 			m.Reasons = []string{"shared event; distinct or additional primary events prevent story merge"}
 		}
 		return m
@@ -146,8 +162,8 @@ func (e *Engine) Match(a, b Features) Match {
 		m.Reasons = []string{"structured events do not match; text cannot override"}
 		return m
 	}
-	if a.Article.Competition == b.Article.Competition && math.Abs(a.Article.PublishedAt.Sub(b.Article.PublishedAt).Hours()) <= float64(e.config.WindowHours) && m.TextSimilarity >= e.config.TextThreshold {
-		m.Decision = Candidate
+	if a.Article.Competition == b.Article.Competition && math.Abs(a.Article.PublishedAt.Sub(b.Article.PublishedAt).Hours()) <= float64(cfg.WindowHours) && m.TextSimilarity >= cfg.TextThreshold {
+		m.Decision = domain.Candidate
 		m.Reasons = []string{"text similarity only; review candidate, never auto-merge"}
 		return m
 	}
@@ -155,10 +171,11 @@ func (e *Engine) Match(a, b Features) Match {
 	return m
 }
 
-// Cluster uses complete-link matching: every pair must be compatible. Related articles are not merged.
-// Sort by time and ID so results do not depend on input ordering. Intended for bounded batches.
-func (e *Engine) Cluster(features []Features) [][]Features {
-	v := append([]Features(nil), features...)
+// Cluster uses complete-link matching: every pair must be compatible.
+// Related articles are not merged. Sorted by time and ID so results do not
+// depend on input ordering. Intended for bounded batches.
+func Cluster(cfg domain.Config, features []domain.Features) [][]domain.Features {
+	v := append([]domain.Features(nil), features...)
 	sort.SliceStable(v, func(i, j int) bool {
 		a, b := v[i].Article, v[j].Article
 		if !a.PublishedAt.Equal(b.PublishedAt) {
@@ -172,46 +189,48 @@ func (e *Engine) Cluster(features []Features) [][]Features {
 		}
 		return a.Title < b.Title
 	})
-	var clusters [][]Features
+	var clusters [][]domain.Features
 	for _, f := range v {
 		added := false
 		for i, c := range clusters {
 			ok := true
 			for _, member := range c {
-				d := e.Match(member, f).Decision
-				if d != SameStory && d != Duplicate {
+				d := Match(cfg, member, f).Decision
+				if d != domain.SameStory && d != domain.Duplicate {
 					ok = false
 					break
 				}
 			}
 			if ok {
-				clusters[i] = append(c, f)
+				clusters[i] = append(clusters[i], f)
 				added = true
 				break
 			}
 		}
 		if !added {
-			clusters = append(clusters, []Features{f})
+			clusters = append(clusters, []domain.Features{f})
 		}
 	}
 	return clusters
 }
 
-// Candidates restricts matching to recent same-league articles and explicit cross-league events.
-func (e *Engine) Candidates(f Features, pool []Features) []Features {
-	var out []Features
+// Candidates restricts matching to recent same-league articles and explicit
+// cross-league events inside a consumer-supplied feature pool. No
+// persistent index is implemented; use bounded batches.
+func Candidates(cfg domain.Config, f domain.Features, pool []domain.Features) []domain.Features {
+	var out []domain.Features
 	for _, x := range pool {
 		if f.Article.ID != "" && f.Article.ID == x.Article.ID {
 			continue
 		}
-		if f.Article.Competition == x.Article.Competition && math.Abs(f.Article.PublishedAt.Sub(x.Article.PublishedAt).Hours()) <= float64(e.config.WindowHours) {
+		if f.Article.Competition == x.Article.Competition && math.Abs(f.Article.PublishedAt.Sub(x.Article.PublishedAt).Hours()) <= float64(cfg.WindowHours) {
 			out = append(out, x)
 			continue
 		}
 		found := false
 		for _, a := range f.Events {
 			for _, b := range x.Events {
-				if e.compatible(a, b) {
+				if compatible(cfg, a, b) {
 					found = true
 					break
 				}

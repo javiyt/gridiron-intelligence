@@ -1,0 +1,72 @@
+package domain
+
+import (
+	"strings"
+	"time"
+)
+
+// Status is the linguistic status of a reported action. Asserted is a
+// property of the reporting language, not independent verification of the
+// fact.
+type Status string
+
+const (
+	Asserted Status = "asserted" // Text reports the action as having occurred; not independent verification.
+	Planned  Status = "planned"
+	Rumored  Status = "rumored"
+	Negated  Status = "negated"
+)
+
+// Evidence records where an event was found: field, matched text, rule id.
+type Evidence struct {
+	Field string `json:"field"`
+	Text  string `json:"text"`
+	Rule  string `json:"rule"`
+}
+
+// Person is a discovered person mention: a name found in text, not a
+// roster lookup. Key is the normalized form used for event keying and
+// matching.
+type Person struct {
+	Name string `json:"name"`
+	Key  string `json:"key"`
+	Role string `json:"role,omitempty"`
+}
+
+// Event is one atomic structured news event extracted from an article.
+type Event struct {
+	Competition        Competition `json:"competition"` // Canonical action competition when known.
+	ArticleCompetition Competition `json:"article_competition"`
+	Category           string      `json:"category"`
+	Action             string      `json:"action"`
+	Team               string      `json:"team,omitempty"`
+	Opponent           string      `json:"opponent,omitempty"`
+	Origin             string      `json:"origin,omitempty"`
+	Person             *Person     `json:"person,omitempty"`
+	Status             Status      `json:"status"`
+	EventDate          string      `json:"event_date,omitempty"`
+	PublishedAt        time.Time   `json:"published_at"`
+	Evidence           []Evidence  `json:"evidence"`
+	CrossLeague        bool        `json:"cross_league,omitempty"`
+	Kind               string      `json:"kind"`
+	Primary            bool        `json:"primary"`
+}
+
+// EventKey is the stable deduplication and fingerprinting key of an event.
+// It depends only on the event's structured attributes, so identical events
+// extracted from different articles compare equal.
+func EventKey(v Event) string {
+	p := ""
+	if v.Person != nil {
+		p = v.Person.Key
+	}
+	return strings.Join([]string{string(v.Competition), v.Action, v.Team, v.Opponent, v.Origin, p, string(v.Status), v.EventDate}, "|")
+}
+
+// Features is the extraction output for one article.
+type Features struct {
+	Article  Article  `json:"article"`
+	Events   []Event  `json:"events"`
+	Teams    []string `json:"teams"`
+	Warnings []string `json:"warnings,omitempty"`
+}
