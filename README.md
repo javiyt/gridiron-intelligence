@@ -1,4 +1,4 @@
-# football-events
+# gridiron-intelligence
 
 Experimental deterministic Go library for American football news event extraction,
 matching and conservative story clustering. NFL, NCAA, CFL and UFL are supported
@@ -13,9 +13,9 @@ Requires Go 1.23 or later (tested with Go 1.23.2, Linux amd64).
 go test ./...
 go test -race ./...
 go vet ./...
-go run ./cmd/football-events -mode extract < testdata/dolphins-ir.json
-go run ./cmd/football-events -mode match < testdata/dolphins-ir.json
-go run ./cmd/football-events -mode cluster < testdata/dolphins-ir.json
+go run ./cmd/gridiron-intelligence -mode extract < testdata/dolphins-ir.json
+go run ./cmd/gridiron-intelligence -mode match < testdata/dolphins-ir.json
+go run ./cmd/gridiron-intelligence -mode cluster < testdata/dolphins-ir.json
 ```
 
 The fixture reproduces the facts of two Dolphins stories using reconstructed text;
@@ -30,11 +30,11 @@ package main
 import (
     "fmt"
     "time"
-    fe "football-events"
+    gridironintelligence "github.com/javiyt/gridiron-intelligence"
 )
 
 func main() {
-    e, err := fe.New(fe.DefaultConfig())
+    e, err := gridironintelligence.New(gridironintelligence.DefaultConfig())
     if err != nil { panic(err) }
     a := fe.Article{
         ID: "a", Competition: fe.NFL,
@@ -54,9 +54,9 @@ func main() {
 }
 ```
 
-`football-events` is a provisional local module path. Before publishing, change
+`gridiron-intelligence` is a provisional local module path. Before publishing, change
 `go.mod` and the CLI import to the actual GitHub module path. For a local consumer,
-use `go mod edit -require=football-events@v0.0.0 -replace=football-events=/absolute/path/to/football-events`.
+use `go mod edit -require=gridiron-intelligence@v0.0.0 -replace=gridiron-intelligence=/absolute/path/to/gridiron-intelligence`.
 No remote repository or release has been created.
 
 ## Processing contract
@@ -105,7 +105,7 @@ embedded catalogue and role dictionary. A caller may extend or replace `Config.T
 
 This is a proof of concept, not a production-ready event coreference engine.
 
-- Expand the football event taxonomy (contracts, injuries, practice squad,
+- Expand the gridiron event taxonomy (contracts, injuries, practice squad,
   coaching roles, recruiting, rules, game identity, awards and more); add
   qualifiers for contract, roster destination, injury type and draft selection.
 - Improve rule grammar, bullet lists, capitalization variants, surname-only and

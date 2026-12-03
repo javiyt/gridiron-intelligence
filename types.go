@@ -1,5 +1,5 @@
-// Package footballevents extracts and matches American football news events.
-package footballevents
+// Package gridironintelligence extracts and matches American football news events.
+package gridironintelligence
 
 import "time"
 
