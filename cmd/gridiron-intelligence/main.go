@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
-	fe "github.com/javiyt/gridiron-intelligence"
+	gridironintelligence "github.com/javiyt/gridiron-intelligence"
 	"os"
 )
 
@@ -12,17 +12,17 @@ func main() {
 	mode := flag.String("mode", "match", "extract, match or cluster")
 	config := flag.String("config", "", "optional full JSON configuration")
 	flag.Parse()
-	c := fe.DefaultConfig()
+	c := gridironintelligence.DefaultConfig()
 	if *config != "" {
 		b, err := os.ReadFile(*config)
 		check(err)
 		check(json.Unmarshal(b, &c))
 	}
-	e, err := fe.New(c)
+	e, err := gridironintelligence.New(c)
 	check(err)
-	var articles []fe.Article
+	var articles []gridironintelligence.Article
 	check(json.NewDecoder(os.Stdin).Decode(&articles))
-	features := make([]fe.Features, 0, len(articles))
+	features := make([]gridironintelligence.Features, 0, len(articles))
 	for _, a := range articles {
 		f, err := e.Extract(a)
 		check(err)

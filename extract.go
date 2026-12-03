@@ -1,4 +1,4 @@
-package footballevents
+package gridironintelligence
 
 import (
 	"fmt"
