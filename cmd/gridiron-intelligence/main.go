@@ -22,6 +22,7 @@ func main() {
 	check(err)
 	var articles []gridironintelligence.Article
 	check(json.NewDecoder(os.Stdin).Decode(&articles))
+	check(gridironintelligence.ValidateArticles(articles))
 	features := make([]gridironintelligence.Features, 0, len(articles))
 	for _, a := range articles {
 		f, err := e.Extract(a)

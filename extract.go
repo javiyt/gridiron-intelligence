@@ -1,11 +1,9 @@
 package gridironintelligence
 
 import (
-	"fmt"
 	"regexp"
 	"sort"
 	"strings"
-	"time"
 	"unicode"
 )
 
@@ -139,15 +137,10 @@ func eventKey(v Event) string {
 	return strings.Join([]string{string(v.Competition), v.Action, v.Team, v.Opponent, v.Origin, p, string(v.Status), v.EventDate}, "|")
 }
 func (e *Engine) Extract(a Article) (Features, error) {
+	if err := ValidateArticle(a); err != nil {
+		return Features{}, err
+	}
 	f := Features{Article: a, Events: []Event{}, Teams: []string{}}
-	if !a.Competition.Valid() || a.PublishedAt.IsZero() || strings.TrimSpace(a.Title+a.Description+a.Content) == "" {
-		return f, fmt.Errorf("competition, publication time and text are required")
-	}
-	if a.EventDate != "" {
-		if _, err := time.Parse("2006-01-02", a.EventDate); err != nil {
-			return f, fmt.Errorf("invalid event_date: %w", err)
-		}
-	}
 	fields := []struct{ name, text string }{{"title", a.Title}, {"description", a.Description}, {"content", a.Content}}
 	// Article-wide fallback is conservative: title must name exactly one team and no second title team.
 	titleTeams := e.mentions(a.Title, a.Competition)
