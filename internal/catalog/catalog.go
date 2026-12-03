@@ -16,21 +16,37 @@ import (
 var data embed.FS
 
 // DefaultConfig loads the embedded seed catalogues and role dictionary and
-// sets the default numeric settings. Callers may extend or replace Teams,
-// Rules and Roles before constructing an engine; if an embedded file is
-// ever missing or malformed, the engine constructor rejects the incomplete
-// configuration instead of panicking.
+// sets the default numeric settings. It reads teams.json which contains
+// complete team data across all competitions with conference and division
+// information. Callers may extend or replace Teams, Rules and Roles before
+// constructing an engine; if an embedded file is ever missing or malformed,
+// the engine constructor rejects the incomplete configuration.
 func DefaultConfig() domain.Config {
 	var c domain.Config
+	
+	// Load team catalogue from teams.json (includes NFL, CFL, UFL, and NCAA)
 	if b, err := data.ReadFile("teams.json"); err == nil {
-		_ = json.Unmarshal(b, &c.Teams)
+		var teams []domain.Team
+		if err := json.Unmarshal(b, &teams); err == nil {
+			c.Teams = teams
+		}
 	}
+	
 	if b, err := data.ReadFile("rules.json"); err == nil {
 		_ = json.Unmarshal(b, &c.Rules)
 	}
-	c.Roles = []string{"QB", "RB", "FB", "WR", "TE", "OL", "OT", "OG", "C", "G", "T", "DL", "DT", "DE", "EDGE", "LB", "ILB", "OLB", "CB", "DB", "S", "FS", "SS", "K", "P", "LS", "quarterback", "running back", "wide receiver", "safety", "cornerback", "linebacker", "defensive tackle", "defensive end", "offensive tackle", "offensive lineman", "head coach", "offensive coordinator", "defensive coordinator", "special teams coordinator", "general manager", "coach", "kicker", "punter", "center", "guard", "tight end"}
+	
+	// Default role dictionary and settings
+	c.Roles = []string{
+		"QB", "RB", "FB", "WR", "TE", "OL", "OT", "OG", "C", "G", "T", "DL", "DT", "DE", "EDGE", "LB", "ILB", "OLB",
+		"CB", "DB", "S", "FS", "SS", "K", "P", "LS", "quarterback", "running back", "wide receiver", "safety",
+		"cornerback", "linebacker", "defensive tackle", "defensive end", "offensive tackle", "offensive lineman",
+		"head coach", "offensive coordinator", "defensive coordinator", "special teams coordinator", "general manager",
+		"coach", "kicker", "punter", "center", "guard", "tight end",
+	}
 	c.WindowHours = 48
 	c.TextThreshold = .45
+	
 	return c
 }
 

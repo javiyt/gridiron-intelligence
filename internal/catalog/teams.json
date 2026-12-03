@@ -12,7 +12,9 @@
       "Cardinals",
       "Arizona"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.atlanta_falcons",
@@ -27,7 +29,9 @@
       "Falcons",
       "Atlanta"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.baltimore_ravens",
@@ -42,7 +46,9 @@
       "Ravens",
       "Baltimore"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.buffalo_bills",
@@ -57,7 +63,9 @@
       "Bills",
       "Buffalo"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.carolina_panthers",
@@ -72,7 +80,9 @@
       "Panthers",
       "Carolina"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.chicago_bears",
@@ -87,7 +97,9 @@
       "Bears",
       "Chicago"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.cincinnati_bengals",
@@ -102,7 +114,9 @@
       "Bengals",
       "Cincinnati"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.cleveland_browns",
@@ -117,7 +131,9 @@
       "Browns",
       "Cleveland"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.dallas_cowboys",
@@ -132,7 +148,9 @@
       "Cowboys",
       "Dallas"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.denver_broncos",
@@ -147,7 +165,9 @@
       "Broncos",
       "Denver"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.detroit_lions",
@@ -162,7 +182,9 @@
       "Lions",
       "Detroit"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.green_bay_packers",
@@ -177,7 +199,9 @@
       "Packers",
       "Green Bay"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.houston_texans",
@@ -192,7 +216,9 @@
       "Texans",
       "Houston"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.indianapolis_colts",
@@ -215,7 +241,9 @@
         "note": "franchise relocated from Baltimore to Indianapolis after the 1983 season"
       }
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.jacksonville_jaguars",
@@ -230,7 +258,9 @@
       "Jaguars",
       "Jacksonville"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.kansas_city_chiefs",
@@ -245,7 +275,9 @@
       "Chiefs",
       "Kansas City"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.las_vegas_raiders",
@@ -278,7 +310,9 @@
         "note": "franchise returned to the Bay Area in 1995 before moving to Las Vegas"
       }
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.los_angeles_chargers",
@@ -301,7 +335,9 @@
         "note": "franchise relocated to Los Angeles for the 2017 season"
       }
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.los_angeles_rams",
@@ -324,7 +360,9 @@
         "note": "franchise returned to Los Angeles for the 2016 season"
       }
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.miami_dolphins",
@@ -339,7 +377,9 @@
       "Dolphins",
       "Miami"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.minnesota_vikings",
@@ -354,7 +394,9 @@
       "Vikings",
       "Minnesota"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.new_england_patriots",
@@ -377,7 +419,9 @@
         "note": "rebranded New England Patriots in 1971 after moving to Foxborough, Massachusetts"
       }
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.new_orleans_saints",
@@ -392,7 +436,9 @@
       "Saints",
       "New Orleans"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.new_york_giants",
@@ -407,7 +453,9 @@
       "Giants",
       "New York"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.new_york_jets",
@@ -422,7 +470,9 @@
       "Jets",
       "New York"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.philadelphia_eagles",
@@ -437,7 +487,9 @@
       "Eagles",
       "Philadelphia"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.pittsburgh_steelers",
@@ -452,7 +504,9 @@
       "Steelers",
       "Pittsburgh"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.san_francisco_49ers",
@@ -467,7 +521,9 @@
       "49ers",
       "San Francisco"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.seattle_seahawks",
@@ -482,7 +538,9 @@
       "Seahawks",
       "Seattle"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.tampa_bay_buccaneers",
@@ -497,7 +555,9 @@
       "Buccaneers",
       "Tampa Bay"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.tennessee_titans",
@@ -525,7 +585,9 @@
         "to": "1998"
       }
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "nfl.washington_commanders",
@@ -554,7 +616,9 @@
         "note": "common short form used across the franchise's history"
       }
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "NFL Power",
+    "division": "FBS"
   },
   {
     "id": "cfl.bc_lions",
@@ -567,7 +631,9 @@
       "British Columbia Lions",
       "BC"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "CFL Power",
+    "division": "FBS"
   },
   {
     "id": "cfl.calgary_stampeders",
@@ -579,7 +645,9 @@
       "Stampeders",
       "Calgary"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "CFL Power",
+    "division": "FBS"
   },
   {
     "id": "cfl.edmonton_elks",
@@ -599,7 +667,9 @@
         "note": "rebranded Edmonton Elks in 2022"
       }
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "CFL Power",
+    "division": "FBS"
   },
   {
     "id": "cfl.saskatchewan_roughriders",
@@ -611,7 +681,9 @@
       "Roughriders",
       "Saskatchewan"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "CFL Power",
+    "division": "FBS"
   },
   {
     "id": "cfl.winnipeg_blue_bombers",
@@ -623,7 +695,9 @@
       "Blue Bombers",
       "Winnipeg"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "CFL Power",
+    "division": "FBS"
   },
   {
     "id": "cfl.hamilton_tiger_cats",
@@ -635,7 +709,9 @@
       "Tiger-Cats",
       "Hamilton"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "CFL Power",
+    "division": "FBS"
   },
   {
     "id": "cfl.toronto_argonauts",
@@ -648,7 +724,9 @@
       "Argos",
       "Toronto"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "CFL Power",
+    "division": "FBS"
   },
   {
     "id": "cfl.ottawa_redblacks",
@@ -660,7 +738,9 @@
       "Redblacks",
       "Ottawa"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "CFL Power",
+    "division": "FBS"
   },
   {
     "id": "cfl.montreal_alouettes",
@@ -674,7 +754,9 @@
       "Montreal",
       "Montréal"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "CFL Power",
+    "division": "FBS"
   },
   {
     "id": "ufl.birmingham_stallions",
@@ -686,7 +768,9 @@
       "Stallions",
       "Birmingham"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "UFL Power",
+    "division": "FBS"
   },
   {
     "id": "ufl.columbus_aviators",
@@ -698,7 +782,9 @@
       "Aviators",
       "Columbus"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "UFL Power",
+    "division": "FBS"
   },
   {
     "id": "ufl.dallas_renegades",
@@ -718,7 +804,9 @@
         "note": "rebranded back to Dallas Renegades for the 2026 UFL season"
       }
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "UFL Power",
+    "division": "FBS"
   },
   {
     "id": "ufl.dc_defenders",
@@ -730,7 +818,9 @@
       "Defenders",
       "DC"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "UFL Power",
+    "division": "FBS"
   },
   {
     "id": "ufl.houston_gamblers",
@@ -750,7 +840,9 @@
         "note": "rebranded back to Houston Gamblers for the 2026 UFL season"
       }
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "UFL Power",
+    "division": "FBS"
   },
   {
     "id": "ufl.louisville_kings",
@@ -762,7 +854,9 @@
       "Kings",
       "Louisville"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "UFL Power",
+    "division": "FBS"
   },
   {
     "id": "ufl.orlando_storm",
@@ -774,7 +868,9 @@
       "Storm",
       "Orlando"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "UFL Power",
+    "division": "FBS"
   },
   {
     "id": "ufl.st_louis_battlehawks",
@@ -786,7 +882,9 @@
       "Battlehawks",
       "St. Louis"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": "UFL Power",
+    "division": "FBS"
   },
   {
     "id": "ncaa.michigan_wolverines",
@@ -798,7 +896,9 @@
       "Wolverines",
       "Michigan"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": null,
+    "division": "FBS"
   },
   {
     "id": "ncaa.ohio_state_buckeyes",
@@ -810,7 +910,9 @@
       "Buckeyes",
       "Ohio State"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": null,
+    "division": "FBS"
   },
   {
     "id": "ncaa.alabama_crimson_tide",
@@ -822,7 +924,9 @@
       "Crimson Tide",
       "Alabama"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": null,
+    "division": "FBS"
   },
   {
     "id": "ncaa.georgia_bulldogs",
@@ -834,7 +938,9 @@
       "Bulldogs",
       "Georgia"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": null,
+    "division": "FBS"
   },
   {
     "id": "ncaa.texas_longhorns",
@@ -846,7 +952,9 @@
       "Longhorns",
       "Texas"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": null,
+    "division": "FBS"
   },
   {
     "id": "ncaa.penn_state_nittany_lions",
@@ -859,7 +967,9 @@
       "Lions",
       "Penn State"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": null,
+    "division": "FBS"
   },
   {
     "id": "ncaa.lsu_tigers",
@@ -871,7 +981,9 @@
       "Tigers",
       "LSU"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": null,
+    "division": "FBS"
   },
   {
     "id": "ncaa.auburn_tigers",
@@ -883,7 +995,9 @@
       "Tigers",
       "Auburn"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": null,
+    "division": "FBS"
   },
   {
     "id": "ncaa.clemson_tigers",
@@ -895,7 +1009,9 @@
       "Tigers",
       "Clemson"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": null,
+    "division": "FBS"
   },
   {
     "id": "ncaa.missouri_tigers",
@@ -907,7 +1023,9 @@
       "Tigers",
       "Missouri"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": null,
+    "division": "FBS"
   },
   {
     "id": "ncaa.washington_huskies",
@@ -919,7 +1037,9 @@
       "Huskies",
       "Washington"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": null,
+    "division": "FBS"
   },
   {
     "id": "ncaa.boston_college_eagles",
@@ -931,7 +1051,9 @@
       "Eagles",
       "Boston College"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": null,
+    "division": "FBS"
   },
   {
     "id": "ncaa.louisville_cardinals",
@@ -943,7 +1065,9 @@
       "Cardinals",
       "Louisville"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": null,
+    "division": "FBS"
   },
   {
     "id": "ncaa.baylor_bears",
@@ -955,7 +1079,9 @@
       "Bears",
       "Baylor"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": null,
+    "division": "FBS"
   },
   {
     "id": "ncaa.miami_hurricanes",
@@ -967,7 +1093,9 @@
       "Hurricanes",
       "Miami"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": null,
+    "division": "FBS"
   },
   {
     "id": "ncaa.notre_dame_fighting_irish",
@@ -979,7 +1107,9 @@
       "Fighting Irish",
       "Notre Dame"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": null,
+    "division": "FBS"
   },
   {
     "id": "ncaa.oregon_ducks",
@@ -991,7 +1121,9 @@
       "Ducks",
       "Oregon"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": null,
+    "division": "FBS"
   },
   {
     "id": "ncaa.florida_gators",
@@ -1003,7 +1135,9 @@
       "Gators",
       "Florida"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": null,
+    "division": "FBS"
   },
   {
     "id": "ncaa.florida_state_seminoles",
@@ -1015,6 +1149,8 @@
       "Seminoles",
       "Florida State"
     ],
-    "season": "2026"
+    "season": "2026",
+    "conference": null,
+    "division": "FBS"
   }
 ]

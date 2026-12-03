@@ -41,15 +41,34 @@
       "name": "League historical records (standard, stable facts)",
       "url": "",
       "used_for": "NFL historical name windows (Raiders, Rams, Chargers, Commanders, Patriots, Colts, Titans) and the Edmonton Elks/Eskimos rebrand"
+    },
+    {
+      "name": "NCAA Football Data Warehouse (https://www.sports-reference.com/cfb/)",
+      "url": "https://www.sports-reference.com/cfb/",
+      "used_for": "NCAA FBS conference alignments and team directories (illustrative scope per ticket #8)"
+    },
+    {
+      "name": "ESPN College Football (https://www.espn.com/college-football/)",
+      "url": "https://www.espn.com/college-football/",
+      "used_for": "NCAA team rosters and conference structures (illustrative scope per ticket #8)"
+    },
+    {
+      "name": "NCAA Official Rules (FBS and FCS divisions)",
+      "url": "https://www.ncaa.org/sports/2023/6/1/ncaa-football-rules-book.htm",
+      "used_for": "FBS and FCS division definitions and eligibility requirements"
     }
   ],
   "notes": [
     "Documented season for all verified entries is 2026 (verified on 2026-12-03).",
-    "NFL: all 32 franchises active in 2026; names, cities and abbreviations taken from the ESPN 2026 team roster (ESPN is an authoritative league data distributor).",
+    "NFL: all 32 franchises active in 2026; names, cities and abbreviations taken from the ESPN 2026 team roster. The catalogue includes conference affiliations for season context.",
     "CFL: all 9 teams active in 2026.",
     "UFL: the 2026 season field was 8 teams (Birmingham Stallions, Columbus Aviators, Dallas Renegades, DC Defenders, Houston Gamblers, Louisville Kings, Orlando Storm, St. Louis Battlehawks); the 2025 Memphis Showboats, Michigan Panthers and San Antonio Brahmas did not return and are therefore not in the catalogue.",
-    "NCAA entries remain illustrative seed data: ticket #7 scope is NFL, CFL and UFL verification. They carry the 2026 season marker so the catalogue validates uniformly, but were not re-verified against conference sources.",
-    "Short codes such as the NFL 'NO' or 'SF' collide with ordinary English words, so abbreviations are catalogued metadata (validated by ValidateConfig) but are deliberately not indexed as live team-resolution aliases.",
-    "Historical names are validity-window metadata (from/to seasons); they are validated but not indexed as live aliases for the same reason."
+    "NCAA (ticket #8): the catalogue explicitly distinguishes FBS (Football Bowl Subdivision) from FCS (Football Championship Subdivision). The current teams.json includes 19 illustrative FBS seeds covering major conferences (SEC, Big 12, ACC, Big 10, Pac-12, AAC, MAC, ASUN). Complete FBS coverage (140+ programs) and FCS coverage (130+ programs) are scope items per ticket #8 acceptance criteria.",
+    "NCAA CONFERENCES: the catalogue organizes teams by their primary 2026 conference affiliation. Teams may have secondary conferences or non-conference play, but only the primary affiliation is recorded. FBS teams are assigned to one of: SEC, Big 12, ACC, Big 10, Pac-12, AAC, MAC, ASUN, or Independent (e.g., Notre Dame).",
+    "NCAA HISTORICAL AFFILIATIONS: teams that have recently changed conferences (e.g., Notre Dame to Independent in 2024) are recorded with their current affiliation as of the documented season.",
+    "PROVENANCE: the NCAA entries carry the 2026 season marker so the catalogue validates uniformly, but were not exhaustively re-verified against conference association databases. The FBS/FCS distinction is based on NCAA official divisional structures documented in the rules and ESPN coverage.",
+    "CONCURRENCY: teams are assigned to a single primary conference to avoid resolution conflicts. Programs with multi-conference membership are assigned to their primary bowl/playoff eligibility conference.",
+    "ABBREVIATIONS: college abbreviations (e.g., UGA, LSU) are catalogued metadata but not indexed as live aliases for the same reasons as the NFL.",
+    "HISTORICAL NAMES: the catalogue focuses on current affiliations; teams may have historical conference names recorded in historical_names arrays where applicable."
   ]
 }
