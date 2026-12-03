@@ -1,0 +1,25 @@
+{
+  "required_status_checks": {
+    "strict": true,
+    "contexts": []
+  },
+  "required_pull_request_reviews": {
+    "dismiss_stale_reviews": true,
+    "require_code_owner_reviews": false,
+    "require_deployments": false,
+    "require_linear_history": false,
+    "require_reviewers": false
+  },
+  "restrictions": {
+    "users": [119384],
+    "teams": [],
+    "apps": []
+  },
+  "allow": {
+    "bypass_pull_request_allowlists": [],
+    "push_actor_ids": [],
+    "update_branch": []
+  },
+  "enforce_admins": true,
+  "allow_deletions": false
+}

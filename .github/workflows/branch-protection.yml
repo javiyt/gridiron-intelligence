@@ -1,0 +1,39 @@
+name: Branch Protection Enforcement
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+jobs:
+  enforce-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require PR (prevent direct pushes)
+        run: |
+          # Check if this is a direct push (no pull request)
+          if [[ -n "${{ github.event.head_commit.id }}" ]]; then
+            if [[ "${{ github.event_name }}" == "push" ]]; then
+              echo "Direct pushes to main are not allowed. Please create a pull request."
+              echo "Current commit: ${{ github.sha }}"
+              # Fail the build to enforce the policy
+              exit 1
+            fi
+          fi
+      - name: Check commit message format
+        run: |
+          # Simple check for squash merge (single commit)
+          if [[ "${{ github.event_name }}" == "push" ]]; then
+            commit_count=$(git rev-list --count HEAD^..HEAD 2>/dev/null || echo "1")
+            if [[ $commit_count -gt 1 ]]; then
+              echo "Multiple commits detected. Please squash merge your PR."
+              exit 1
+            fi
+          fi
+      - name: Verify tests pass
+        run: |
+          go test ./...
+          go vet ./...
+          go build ./...
