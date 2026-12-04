@@ -41,7 +41,7 @@ Person names are discovered from text, not from a roster:
 
 - Rule patterns reference `{{person}}`, which expands to a **grammatical name list**: one or more capitalized-name tokens (initials, apostrophes, hyphens and Roman-numeral suffixes permitted), optionally prefixed/suffixed with a configured role, joined by commas and "and".
 - Discovered spans are then *cleaned*: a leading team name is stripped (e.g. "Dolphins QB John Smith"), a configured role prefix is captured separately, and spans that normalize to a known team alias are discarded (a person is not a team).
-- Each person is reduced to a stable `Person{Name, Key, Role}` where `Key` is a normalized, case-folded, punctuation-stripped form used for event keying and matching. Contextual surname-only linking (resolving "Harrison" to "Ronnie Harrison Jr." later in the same article) is a known limitation, not part of the current design.
+- Each person is reduced to a stable `Person{Name, Key, Role, Start, End}` where `Name` is the original display text as found, `Key` is a normalized, case-folded, apostrophe-canonicalized, punctuation-reduced form used for event keying and matching, and `Start`/`End` are byte offsets (start-inclusive, end-exclusive) of `Name` in the clause text the rule matched, so `clause[Start:End]` reproduces `Name` exactly. Contextual surname-only linking (resolving "Harrison" to "Ronnie Harrison Jr." later in the same article) is a known limitation, not part of the current design.
 
 Why: deterministic name *structure* is far more tractable than identity lookup, and it keeps the library free of roster data (A2). The cost — accepted and documented — is that surname-only and pronoun references are not resolved.
 
@@ -118,7 +118,11 @@ Input: one validated `Article`. Output: `Features{Article, Events, Teams, Warnin
 
 ### B4. Normalization (`internal/normalization`)
 
-A deliberately thin layer shared by extraction and matching: case-folding, curly-quote replacement, whitespace collapse, person-key reduction, clause splitting (with initial/suffix dot protection), and stop-worded uni/bi/trigram tokenization for the text-similarity signal. No locale tables, no external NER, no stemming. If a normalization change would alter behavior, it must be covered by tests and reflected in the baseline.
+A deliberately thin layer shared by extraction and matching: case-folding, apostrophe canonicalization (U+2018/U+2019 curly quotes, U+02BC/U+02BB modifier letters and U+2032 prime all map to the ASCII apostrophe), whitespace collapse, person-key reduction, clause splitting (with initial/suffix dot protection), person-name tokenization and stop-worded uni/bi/trigram tokenization for the text-similarity signal. No locale tables, no external NER, no stemming.
+
+Person-name normalization (ticket #13): `PersonKey` case-folds, canonicalizes apostrophes, collapses whitespace and reduces to letters, digits, spaces, apostrophes and hyphens; initials and generation-suffix dots are dropped, so `J.J. McCarthy` and `JJ McCarthy` key identically while `Ronnie Harrison Jr.` and `Ronnie Harrison Sr.` (or `II`/`III`) do not. Diacritics are preserved on purpose: José and Jose are distinct keys, never conflated. `PersonNameSpan` tokenizes a span into `PersonToken{Display, Key, Start, End}` values, preserving the original display text and byte offsets (byte offsets are start-inclusive/end-exclusive in the source string) alongside the normalized key; every normalization here is idempotent and deterministic. `domain.Person` carries the same contract: `Start`/`End` are byte offsets of `Name` in the clause text the rule matched. Known limitation: a person span that ends the rule pattern loses a trailing suffix dot (`Jr.` → `Jr`) to the rule's `\b` wrap; mid-pattern spans keep it.
+
+If a normalization change would alter behavior, it must be covered by tests and reflected in the baseline.
 
 ### B5. Matching (`internal/matching`: `Match`, `compatible`, `Fingerprint`)
 

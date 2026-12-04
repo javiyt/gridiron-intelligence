@@ -96,8 +96,10 @@ func NewBook(c domain.Config) (*Rulebook, error) {
 	// Chained prefixes capture compound roles ("practice squad wide receiver").
 	b.RoleRE = regexp.MustCompile(`^(?:` + rolePrefix + `)+`)
 	b.RoleTailRE = regexp.MustCompile(`[ \t]*(?:,\s*|\s+)` + roleTail + `[ \t]*$`)
-	// A name requires two capitalized tokens; permits initials, apostrophes, hyphens, suffixes.
-	word := `(?:\p{Lu}[\p{L}\p{M}'’.-]*|[A-Z]{2,})`
+	// A name requires two capitalized tokens; permits initials, hyphens,
+	// suffixes and every canonicalized apostrophe variant (ticket #13):
+	// U+2019/U+2018 curly quotes, U+02BC/U+02BB modifier letters, U+2032 prime.
+	word := `(?:\p{Lu}[\p{L}\p{M}'’‘ʼʻ′.-]*|[A-Z]{2,})`
 	name := word + `(?:[ \t]+(?:` + word + `|(?:de|van|von|da|del|la|st\.))){1,5}`
 	person := `(?:(?:` + rolePrefix + `)+)?` + name + `(?:[ \t]*(?:,\s*|\s+)` + roleTail + `)?`
 	list := person + `(?:\s*(?:,\s*(?:(?i:and)\s+)?|\s+(?i:and)\s+)` + person + `)*`
