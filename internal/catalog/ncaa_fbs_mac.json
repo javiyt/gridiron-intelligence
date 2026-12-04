@@ -1,0 +1,235 @@
+[
+  {
+    "id": "ncaa.toledo_rockets",
+    "competition": "NCAA",
+    "school": "Toledo",
+    "city": "Toledo",
+    "nickname": "Rockets",
+    "name": "Toledo Rockets",
+    "abbreviations": [
+      "TOL"
+    ],
+    "aliases": [
+      "Toledo",
+      "Rockets"
+    ],
+    "conference": "MAC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.buffalo_bulls",
+    "competition": "NCAA",
+    "school": "Buffalo",
+    "city": "Buffalo",
+    "nickname": "Bulls",
+    "name": "Buffalo Bulls",
+    "abbreviations": [
+      "BUF"
+    ],
+    "aliases": [
+      "Buffalo",
+      "Bulls"
+    ],
+    "conference": "MAC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.ohio_bobcats",
+    "competition": "NCAA",
+    "school": "Ohio",
+    "city": "Athens",
+    "nickname": "Bobcats",
+    "name": "Ohio Bobcats",
+    "aliases": [
+      "Ohio",
+      "Bobcats"
+    ],
+    "conference": "MAC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.western_michigan_broncos",
+    "competition": "NCAA",
+    "school": "Western Michigan",
+    "city": "Kalamazoo",
+    "nickname": "Broncos",
+    "name": "Western Michigan Broncos",
+    "abbreviations": [
+      "WMU"
+    ],
+    "aliases": [
+      "Western Michigan",
+      "Broncos"
+    ],
+    "conference": "MAC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.miami_oh_redhawks",
+    "competition": "NCAA",
+    "school": "Miami (OH)",
+    "city": "Oxford",
+    "nickname": "RedHawks",
+    "name": "Miami (OH) RedHawks",
+    "abbreviations": [
+      "M-OH"
+    ],
+    "aliases": [
+      "Miami (OH)",
+      "RedHawks"
+    ],
+    "conference": "MAC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.central_michigan_chippewas",
+    "competition": "NCAA",
+    "school": "Central Michigan",
+    "city": "Mount Pleasant",
+    "nickname": "Chippewas",
+    "name": "Central Michigan Chippewas",
+    "abbreviations": [
+      "CMU"
+    ],
+    "aliases": [
+      "Central Michigan",
+      "Chippewas"
+    ],
+    "conference": "MAC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.eastern_michigan_eagles",
+    "competition": "NCAA",
+    "school": "Eastern Michigan",
+    "city": "Ypsilanti",
+    "nickname": "Eagles",
+    "name": "Eastern Michigan Eagles",
+    "abbreviations": [
+      "EMU"
+    ],
+    "aliases": [
+      "Eastern Michigan",
+      "Eagles"
+    ],
+    "conference": "MAC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.massachusetts_minutemen",
+    "competition": "NCAA",
+    "school": "Massachusetts",
+    "city": "Amherst",
+    "nickname": "Minutemen",
+    "name": "Massachusetts Minutemen",
+    "abbreviations": [
+      "MASS"
+    ],
+    "aliases": [
+      "Massachusetts",
+      "Minutemen",
+      "UMass"
+    ],
+    "conference": "MAC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.bowling_green_falcons",
+    "competition": "NCAA",
+    "school": "Bowling Green",
+    "city": "Bowling Green",
+    "nickname": "Falcons",
+    "name": "Bowling Green Falcons",
+    "abbreviations": [
+      "BGSU"
+    ],
+    "aliases": [
+      "Bowling Green",
+      "Falcons"
+    ],
+    "conference": "MAC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.ball_state_cardinals",
+    "competition": "NCAA",
+    "school": "Ball State",
+    "city": "Muncie",
+    "nickname": "Cardinals",
+    "name": "Ball State Cardinals",
+    "abbreviations": [
+      "BALL"
+    ],
+    "aliases": [
+      "Ball State",
+      "Cardinals"
+    ],
+    "conference": "MAC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.kent_state_golden_flashes",
+    "competition": "NCAA",
+    "school": "Kent State",
+    "city": "Kent",
+    "nickname": "Golden Flashes",
+    "name": "Kent State Golden Flashes",
+    "abbreviations": [
+      "KENT"
+    ],
+    "aliases": [
+      "Kent State",
+      "Golden Flashes"
+    ],
+    "conference": "MAC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.akron_zips",
+    "competition": "NCAA",
+    "school": "Akron",
+    "city": "Akron",
+    "nickname": "Zips",
+    "name": "Akron Zips",
+    "abbreviations": [
+      "AKR"
+    ],
+    "aliases": [
+      "Akron",
+      "Zips"
+    ],
+    "conference": "MAC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.sacramento_state_hornets",
+    "competition": "NCAA",
+    "school": "Sacramento State",
+    "city": "Sacramento",
+    "nickname": "Hornets",
+    "name": "Sacramento State Hornets",
+    "abbreviations": [
+      "SAC"
+    ],
+    "aliases": [
+      "Sacramento State",
+      "Hornets",
+      "Sac State"
+    ],
+    "conference": "MAC",
+    "division": "FBS",
+    "season": "2026"
+  }
+]

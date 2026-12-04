@@ -1,0 +1,164 @@
+[
+  {
+    "id": "ncaa.south_dakota_state_jackrabbits",
+    "competition": "NCAA",
+    "school": "South Dakota State",
+    "city": "Brookings",
+    "nickname": "Jackrabbits",
+    "name": "South Dakota State Jackrabbits",
+    "abbreviations": [
+      "SDST"
+    ],
+    "aliases": [
+      "South Dakota State",
+      "Jackrabbits"
+    ],
+    "conference": "MVFC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.south_dakota_coyotes",
+    "competition": "NCAA",
+    "school": "South Dakota",
+    "city": "Vermillion",
+    "nickname": "Coyotes",
+    "name": "South Dakota Coyotes",
+    "abbreviations": [
+      "SDAK"
+    ],
+    "aliases": [
+      "South Dakota",
+      "Coyotes"
+    ],
+    "conference": "MVFC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.youngstown_state_penguins",
+    "competition": "NCAA",
+    "school": "Youngstown State",
+    "city": "Youngstown",
+    "nickname": "Penguins",
+    "name": "Youngstown State Penguins",
+    "abbreviations": [
+      "YSU"
+    ],
+    "aliases": [
+      "Youngstown State",
+      "Penguins"
+    ],
+    "conference": "MVFC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.north_dakota_fighting_hawks",
+    "competition": "NCAA",
+    "school": "North Dakota",
+    "city": "Fargo",
+    "nickname": "Fighting Hawks",
+    "name": "North Dakota Fighting Hawks",
+    "abbreviations": [
+      "UND"
+    ],
+    "aliases": [
+      "North Dakota",
+      "Fighting Hawks"
+    ],
+    "conference": "MVFC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.illinois_state_redbirds",
+    "competition": "NCAA",
+    "school": "Illinois State",
+    "city": "Normal",
+    "nickname": "Redbirds",
+    "name": "Illinois State Redbirds",
+    "abbreviations": [
+      "ILST"
+    ],
+    "aliases": [
+      "Illinois State",
+      "Redbirds"
+    ],
+    "conference": "MVFC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.southern_illinois_salukis",
+    "competition": "NCAA",
+    "school": "Southern Illinois",
+    "city": "Carbondale",
+    "nickname": "Salukis",
+    "name": "Southern Illinois Salukis",
+    "abbreviations": [
+      "SIU"
+    ],
+    "aliases": [
+      "Southern Illinois",
+      "Salukis"
+    ],
+    "conference": "MVFC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.northern_iowa_panthers",
+    "competition": "NCAA",
+    "school": "Northern Iowa",
+    "city": "Cedar Falls",
+    "nickname": "Panthers",
+    "name": "Northern Iowa Panthers",
+    "abbreviations": [
+      "UNI"
+    ],
+    "aliases": [
+      "Northern Iowa",
+      "Panthers"
+    ],
+    "conference": "MVFC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.murray_state_racers",
+    "competition": "NCAA",
+    "school": "Murray State",
+    "city": "Murray",
+    "nickname": "Racers",
+    "name": "Murray State Racers",
+    "abbreviations": [
+      "MUR"
+    ],
+    "aliases": [
+      "Murray State",
+      "Racers"
+    ],
+    "conference": "MVFC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.indiana_state_sycamores",
+    "competition": "NCAA",
+    "school": "Indiana State",
+    "city": "South Bend",
+    "nickname": "Sycamores",
+    "name": "Indiana State Sycamores",
+    "abbreviations": [
+      "INST"
+    ],
+    "aliases": [
+      "Indiana State",
+      "Sycamores"
+    ],
+    "conference": "MVFC",
+    "division": "FCS",
+    "season": "2026"
+  }
+]

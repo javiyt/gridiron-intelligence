@@ -8,14 +8,24 @@
   },
   "sources": [
     {
+      "name": "NCAA.com — 2026 FBS Football Standings (official)",
+      "url": "https://www.ncaa.com/standings/football/fbs",
+      "used_for": "Authoritative 2026 FBS team set (138 programs) grouped by conference: team membership and primary conference for every FBS entry"
+    },
+    {
+      "name": "NCAA.com — 2026 FCS Football Standings (official)",
+      "url": "https://www.ncaa.com/standings/football/fcs",
+      "used_for": "Authoritative 2026 FCS team set (127 programs) grouped by conference: team membership and primary conference for every FCS entry"
+    },
+    {
+      "name": "ESPN site API — college football teams endpoint (unofficial, community-documented)",
+      "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams?limit=1000",
+      "used_for": "NCAA metadata enrichment: institution names, home cities, nicknames and scoreboard abbreviations for the 2026 standings teams"
+    },
+    {
       "name": "ESPN site API — NFL teams endpoint (unofficial, community-documented)",
       "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/teams",
       "used_for": "NFL 2026 active team set (32 franchises), cities, nicknames, scoreboard abbreviations"
-    },
-    {
-      "name": "ESPN API documentation gist (unofficial)",
-      "url": "https://gist.github.com/akeaswaran/b48b02f1c94f873c6655e7129910fc3b",
-      "used_for": "ESPN endpoint shapes and pagination for the sports.site.v2 and sports.core.v2 APIs"
     },
     {
       "name": "Wikipedia — 2026 UFL season",
@@ -23,52 +33,35 @@
       "used_for": "UFL 2026 active team set (8 teams), cities, Arlington-to-Dallas and Roughnecks-to-Gamblers rebrands, teams not returning from 2025"
     },
     {
-      "name": "Wikipedia — United Football League (2024–present)",
-      "url": "https://en.wikipedia.org/wiki/United_Football_League_(2024%E2%80%93present)",
-      "used_for": "UFL league context and franchise continuity"
-    },
-    {
-      "name": "Wikipedia — Houston Gamblers (UFL)",
-      "url": "https://en.wikipedia.org/wiki/Houston_Gamblers_(UFL)",
-      "used_for": "Houston Gamblers/Roughnecks name history (Gamblers 2022-2023 and 2026, Roughnecks 2024-2025)"
-    },
-    {
       "name": "Wikipedia — 2026 CFL season",
       "url": "https://en.wikipedia.org/wiki/2026_CFL_season",
       "used_for": "CFL 2026 active team set (9 teams)"
     },
     {
+      "name": "Wikipedia — Texas A&M International University",
+      "url": "https://en.wikipedia.org/wiki/Texas_A%26M_International_University",
+      "used_for": "UIW Dustdevils metadata (program, city, nickname): the program is not listed in the ESPN college football teams endpoint"
+    },
+    {
+      "name": "Wikipedia — University of Texas Rio Grande Valley",
+      "url": "https://en.wikipedia.org/wiki/University_of_Texas_Rio_Grande_Valley",
+      "used_for": "UTRGV Vaqueros metadata (program, city, nickname): the program is not listed in the ESPN college football teams endpoint"
+    },
+    {
       "name": "League historical records (standard, stable facts)",
       "url": "",
-      "used_for": "NFL historical name windows (Raiders, Rams, Chargers, Commanders, Patriots, Colts, Titans) and the Edmonton Elks/Eskimos rebrand"
-    },
-    {
-      "name": "NCAA Football Data Warehouse (https://www.sports-reference.com/cfb/)",
-      "url": "https://www.sports-reference.com/cfb/",
-      "used_for": "NCAA FBS conference alignments and team directories (illustrative scope per ticket #8)"
-    },
-    {
-      "name": "ESPN College Football (https://www.espn.com/college-football/)",
-      "url": "https://www.espn.com/college-football/",
-      "used_for": "NCAA team rosters and conference structures (illustrative scope per ticket #8)"
-    },
-    {
-      "name": "NCAA Official Rules (FBS and FCS divisions)",
-      "url": "https://www.ncaa.org/sports/2023/6/1/ncaa-football-rules-book.htm",
-      "used_for": "FBS and FCS division definitions and eligibility requirements"
+      "used_for": "NFL historical name windows (Raiders, Rams, Chargers, Commanders, Patriots, Colts, Titans), the Edmonton Elks/Eskimos rebrand and the Houston Roughnecks/Gamblers windows"
     }
   ],
   "notes": [
     "Documented season for all verified entries is 2026 (verified on 2026-12-03).",
-    "NFL: all 32 franchises active in 2026; names, cities and abbreviations taken from the ESPN 2026 team roster. The catalogue includes conference affiliations for season context.",
-    "CFL: all 9 teams active in 2026.",
-    "UFL: the 2026 season field was 8 teams (Birmingham Stallions, Columbus Aviators, Dallas Renegades, DC Defenders, Houston Gamblers, Louisville Kings, Orlando Storm, St. Louis Battlehawks); the 2025 Memphis Showboats, Michigan Panthers and San Antonio Brahmas did not return and are therefore not in the catalogue.",
-    "NCAA (ticket #8): the catalogue explicitly distinguishes FBS (Football Bowl Subdivision) from FCS (Football Championship Subdivision). The current teams.json includes 19 illustrative FBS seeds covering major conferences (SEC, Big 12, ACC, Big 10, Pac-12, AAC, MAC, ASUN). Complete FBS coverage (140+ programs) and FCS coverage (130+ programs) are scope items per ticket #8 acceptance criteria.",
-    "NCAA CONFERENCES: the catalogue organizes teams by their primary 2026 conference affiliation. Teams may have secondary conferences or non-conference play, but only the primary affiliation is recorded. FBS teams are assigned to one of: SEC, Big 12, ACC, Big 10, Pac-12, AAC, MAC, ASUN, or Independent (e.g., Notre Dame).",
-    "NCAA HISTORICAL AFFILIATIONS: teams that have recently changed conferences (e.g., Notre Dame to Independent in 2024) are recorded with their current affiliation as of the documented season.",
-    "PROVENANCE: the NCAA entries carry the 2026 season marker so the catalogue validates uniformly, but were not exhaustively re-verified against conference association databases. The FBS/FCS distinction is based on NCAA official divisional structures documented in the rules and ESPN coverage.",
-    "CONCURRENCY: teams are assigned to a single primary conference to avoid resolution conflicts. Programs with multi-conference membership are assigned to their primary bowl/playoff eligibility conference.",
-    "ABBREVIATIONS: college abbreviations (e.g., UGA, LSU) are catalogued metadata but not indexed as live aliases for the same reasons as the NFL.",
-    "HISTORICAL NAMES: the catalogue focuses on current affiliations; teams may have historical conference names recorded in historical_names arrays where applicable."
+    "TEAM FILES: internal/catalog embeds one JSON file per league (nfl.json, cfl.json, ufl.json) and one per NCAA conference per subdivision (ncaa_fbs_*.json, ncaa_fcs_*.json). The loader merges them in a deterministic order (pro leagues first, then FBS conferences sorted, then FCS conferences sorted).",
+    "NCAA (ticket #8): complete 2026 coverage — 138 FBS programs (including Independents) and 127 FCS programs — taken from the official NCAA.com standings pages; team set and primary conference come from those pages, while school, city, nickname, abbreviation and alias metadata come from the verified table in internal/cataloggen (sourced from the ESPN college football teams endpoint plus the two Wikipedia fallbacks).",
+    "NCAA CONVENTION: school is the institution/program name (e.g. 'Texas A&M International'), city is the geographic city (e.g. 'Laredo') and name is school + ' ' + nickname. Professional teams have no school and name is city + ' ' + nickname.",
+    "PROFESSIONAL LEAGUES: NFL entries carry no conference or FBS/FCS subdivision (those are NCAA-only concepts); every team carries a 2026 season marker.",
+    "GENERATION: cmd/gencatalog is a deterministic generator — identical standings HTML snapshots and metadata table produce byte-identical team files. The committed internal/catalog/snapshots/*.html files are the exact standings HTML the shipped team files were generated from; internal/catalog's TestGeneratorDeterminism re-runs the generator against those snapshots and fails if the committed team files do not match the tool output.",
+    "UIW and UTRGV are the only 2026 NCAA programs absent from the ESPN endpoint; their metadata was verified against Wikipedia (see sources).",
+    "HISTORICAL NAMES: the catalogue focuses on current affiliations and names; long-standing historical name windows are recorded in historical_names arrays for the affected professional franchises.",
+    "AMBIGUOUS ALIASES: bare nicknames shared by multiple programs in one competition (e.g. 'Tigers' across the NCAA) are reported by AmbiguousAliases and resolve to nothing in that competition by design; cross-competition collisions (e.g. 'Lions' in NFL, CFL and NCAA) are resolved by the article's declared competition."
   ]
 }

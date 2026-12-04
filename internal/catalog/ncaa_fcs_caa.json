@@ -1,0 +1,236 @@
+[
+  {
+    "id": "ncaa.monmouth_hawks",
+    "competition": "NCAA",
+    "school": "Monmouth",
+    "city": "West Long Branch",
+    "nickname": "Hawks",
+    "name": "Monmouth Hawks",
+    "abbreviations": [
+      "MONM"
+    ],
+    "aliases": [
+      "Monmouth",
+      "Hawks"
+    ],
+    "conference": "CAA",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.bryant_bulldogs",
+    "competition": "NCAA",
+    "school": "Bryant",
+    "city": "Smithfield",
+    "nickname": "Bulldogs",
+    "name": "Bryant Bulldogs",
+    "abbreviations": [
+      "BRY"
+    ],
+    "aliases": [
+      "Bryant",
+      "Bulldogs"
+    ],
+    "conference": "CAA",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.ualbany_great_danes",
+    "competition": "NCAA",
+    "school": "UAlbany",
+    "city": "Albany",
+    "nickname": "Great Danes",
+    "name": "UAlbany Great Danes",
+    "abbreviations": [
+      "UALB"
+    ],
+    "aliases": [
+      "UAlbany",
+      "Great Danes",
+      "Albany"
+    ],
+    "conference": "CAA",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.campbell_fighting_camels",
+    "competition": "NCAA",
+    "school": "Campbell",
+    "city": "Buies Creek",
+    "nickname": "Fighting Camels",
+    "name": "Campbell Fighting Camels",
+    "abbreviations": [
+      "CAM"
+    ],
+    "aliases": [
+      "Campbell",
+      "Fighting Camels"
+    ],
+    "conference": "CAA",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.stony_brook_seawolves",
+    "competition": "NCAA",
+    "school": "Stony Brook",
+    "city": "Stony Brook",
+    "nickname": "Seawolves",
+    "name": "Stony Brook Seawolves",
+    "abbreviations": [
+      "STBK"
+    ],
+    "aliases": [
+      "Stony Brook",
+      "Seawolves"
+    ],
+    "conference": "CAA",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.elon_phoenix",
+    "competition": "NCAA",
+    "school": "Elon",
+    "city": "Elon",
+    "nickname": "Phoenix",
+    "name": "Elon Phoenix",
+    "aliases": [
+      "Elon",
+      "Phoenix"
+    ],
+    "conference": "CAA",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.sacred_heart_pioneers",
+    "competition": "NCAA",
+    "school": "Sacred Heart",
+    "city": "Fairfield",
+    "nickname": "Pioneers",
+    "name": "Sacred Heart Pioneers",
+    "abbreviations": [
+      "SHU"
+    ],
+    "aliases": [
+      "Sacred Heart",
+      "Pioneers"
+    ],
+    "conference": "CAA",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.new_hampshire_wildcats",
+    "competition": "NCAA",
+    "school": "New Hampshire",
+    "city": "Durham",
+    "nickname": "Wildcats",
+    "name": "New Hampshire Wildcats",
+    "abbreviations": [
+      "UNH"
+    ],
+    "aliases": [
+      "New Hampshire",
+      "Wildcats"
+    ],
+    "conference": "CAA",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.nc_a_t_aggies",
+    "competition": "NCAA",
+    "school": "NC A\u0026T",
+    "city": "Greensboro",
+    "nickname": "Aggies",
+    "name": "NC A\u0026T Aggies",
+    "abbreviations": [
+      "NCAT"
+    ],
+    "aliases": [
+      "NC A\u0026T",
+      "Aggies",
+      "North Carolina A\u0026T",
+      "N.C. A\u0026T"
+    ],
+    "conference": "CAA",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.towson_tigers",
+    "competition": "NCAA",
+    "school": "Towson",
+    "city": "Towson",
+    "nickname": "Tigers",
+    "name": "Towson Tigers",
+    "abbreviations": [
+      "TOW"
+    ],
+    "aliases": [
+      "Towson",
+      "Tigers"
+    ],
+    "conference": "CAA",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.rhode_island_rams",
+    "competition": "NCAA",
+    "school": "Rhode Island",
+    "city": "Kingston",
+    "nickname": "Rams",
+    "name": "Rhode Island Rams",
+    "abbreviations": [
+      "URI"
+    ],
+    "aliases": [
+      "Rhode Island",
+      "Rams"
+    ],
+    "conference": "CAA",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.maine_black_bears",
+    "competition": "NCAA",
+    "school": "Maine",
+    "city": "Orono",
+    "nickname": "Black Bears",
+    "name": "Maine Black Bears",
+    "abbreviations": [
+      "ME"
+    ],
+    "aliases": [
+      "Maine",
+      "Black Bears"
+    ],
+    "conference": "CAA",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.hampton_pirates",
+    "competition": "NCAA",
+    "school": "Hampton",
+    "city": "Hampton",
+    "nickname": "Pirates",
+    "name": "Hampton Pirates",
+    "abbreviations": [
+      "HAMP"
+    ],
+    "aliases": [
+      "Hampton",
+      "Pirates"
+    ],
+    "conference": "CAA",
+    "division": "FCS",
+    "season": "2026"
+  }
+]

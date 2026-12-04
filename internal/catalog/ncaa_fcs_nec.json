@@ -1,0 +1,147 @@
+[
+  {
+    "id": "ncaa.central_connecticut_state_blue_devils",
+    "competition": "NCAA",
+    "school": "Central Connecticut State",
+    "city": "New Britain",
+    "nickname": "Blue Devils",
+    "name": "Central Connecticut State Blue Devils",
+    "abbreviations": [
+      "CCSU"
+    ],
+    "aliases": [
+      "Central Connecticut State",
+      "Blue Devils",
+      "Central Connecticut",
+      "Central Conn State"
+    ],
+    "conference": "NEC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.duquesne_dukes",
+    "competition": "NCAA",
+    "school": "Duquesne",
+    "city": "Pittsburgh",
+    "nickname": "Dukes",
+    "name": "Duquesne Dukes",
+    "abbreviations": [
+      "DUQ"
+    ],
+    "aliases": [
+      "Duquesne",
+      "Dukes"
+    ],
+    "conference": "NEC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.liu_sharks",
+    "competition": "NCAA",
+    "school": "LIU",
+    "city": "Brooklyn",
+    "nickname": "Sharks",
+    "name": "LIU Sharks",
+    "aliases": [
+      "LIU",
+      "Sharks",
+      "Long Island"
+    ],
+    "conference": "NEC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.robert_morris_colonials",
+    "competition": "NCAA",
+    "school": "Robert Morris",
+    "city": "Moon",
+    "nickname": "Colonials",
+    "name": "Robert Morris Colonials",
+    "abbreviations": [
+      "RMU"
+    ],
+    "aliases": [
+      "Robert Morris",
+      "Colonials"
+    ],
+    "conference": "NEC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.stonehill_skyhawks",
+    "competition": "NCAA",
+    "school": "Stonehill",
+    "city": "Easton",
+    "nickname": "Skyhawks",
+    "name": "Stonehill Skyhawks",
+    "abbreviations": [
+      "STO"
+    ],
+    "aliases": [
+      "Stonehill",
+      "Skyhawks"
+    ],
+    "conference": "NEC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.wagner_seahawks",
+    "competition": "NCAA",
+    "school": "Wagner",
+    "city": "Staten Island",
+    "nickname": "Seahawks",
+    "name": "Wagner Seahawks",
+    "abbreviations": [
+      "WAG"
+    ],
+    "aliases": [
+      "Wagner",
+      "Seahawks"
+    ],
+    "conference": "NEC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.mercyhurst_lakers",
+    "competition": "NCAA",
+    "school": "Mercyhurst",
+    "city": "Erie",
+    "nickname": "Lakers",
+    "name": "Mercyhurst Lakers",
+    "abbreviations": [
+      "MERC"
+    ],
+    "aliases": [
+      "Mercyhurst",
+      "Lakers"
+    ],
+    "conference": "NEC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.saint_francis_red_flash",
+    "competition": "NCAA",
+    "school": "Saint Francis",
+    "city": "Jonestown",
+    "nickname": "Red Flash",
+    "name": "Saint Francis Red Flash",
+    "abbreviations": [
+      "SFPA"
+    ],
+    "aliases": [
+      "Saint Francis",
+      "Red Flash",
+      "Saint Francis (PA)"
+    ],
+    "conference": "NEC",
+    "division": "FCS",
+    "season": "2026"
+  }
+]

@@ -1,0 +1,180 @@
+[
+  {
+    "id": "ncaa.liberty_flames",
+    "competition": "NCAA",
+    "school": "Liberty",
+    "city": "Lakeland",
+    "nickname": "Flames",
+    "name": "Liberty Flames",
+    "abbreviations": [
+      "LIB"
+    ],
+    "aliases": [
+      "Liberty",
+      "Flames"
+    ],
+    "conference": "CUSA",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.jacksonville_state_gamecocks",
+    "competition": "NCAA",
+    "school": "Jacksonville State",
+    "city": "Jacksonville",
+    "nickname": "Gamecocks",
+    "name": "Jacksonville State Gamecocks",
+    "abbreviations": [
+      "JXST"
+    ],
+    "aliases": [
+      "Jacksonville State",
+      "Gamecocks"
+    ],
+    "conference": "CUSA",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.middle_tennessee_blue_raiders",
+    "competition": "NCAA",
+    "school": "Middle Tennessee",
+    "city": "Murfreesboro",
+    "nickname": "Blue Raiders",
+    "name": "Middle Tennessee Blue Raiders",
+    "abbreviations": [
+      "MTSU"
+    ],
+    "aliases": [
+      "Middle Tennessee",
+      "Blue Raiders"
+    ],
+    "conference": "CUSA",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.kennesaw_state_owls",
+    "competition": "NCAA",
+    "school": "Kennesaw State",
+    "city": "Kennesaw",
+    "nickname": "Owls",
+    "name": "Kennesaw State Owls",
+    "abbreviations": [
+      "KENN"
+    ],
+    "aliases": [
+      "Kennesaw State",
+      "Owls"
+    ],
+    "conference": "CUSA",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.delaware_blue_hens",
+    "competition": "NCAA",
+    "school": "Delaware",
+    "city": "Newark",
+    "nickname": "Blue Hens",
+    "name": "Delaware Blue Hens",
+    "abbreviations": [
+      "DEL"
+    ],
+    "aliases": [
+      "Delaware",
+      "Blue Hens"
+    ],
+    "conference": "CUSA",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.fiu_panthers",
+    "competition": "NCAA",
+    "school": "FIU",
+    "city": "Miami",
+    "nickname": "Panthers",
+    "name": "FIU Panthers",
+    "aliases": [
+      "FIU",
+      "Panthers"
+    ],
+    "conference": "CUSA",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.missouri_state_bears",
+    "competition": "NCAA",
+    "school": "Missouri State",
+    "city": "Springfield",
+    "nickname": "Bears",
+    "name": "Missouri State Bears",
+    "abbreviations": [
+      "MOST"
+    ],
+    "aliases": [
+      "Missouri State",
+      "Bears"
+    ],
+    "conference": "CUSA",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.western_kentucky_hilltoppers",
+    "competition": "NCAA",
+    "school": "Western Kentucky",
+    "city": "Bowling Green",
+    "nickname": "Hilltoppers",
+    "name": "Western Kentucky Hilltoppers",
+    "abbreviations": [
+      "WKU"
+    ],
+    "aliases": [
+      "Western Kentucky",
+      "Hilltoppers"
+    ],
+    "conference": "CUSA",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.new_mexico_state_aggies",
+    "competition": "NCAA",
+    "school": "New Mexico State",
+    "city": "Las Cruces",
+    "nickname": "Aggies",
+    "name": "New Mexico State Aggies",
+    "abbreviations": [
+      "NMSU"
+    ],
+    "aliases": [
+      "New Mexico State",
+      "Aggies"
+    ],
+    "conference": "CUSA",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.sam_houston_bearkats",
+    "competition": "NCAA",
+    "school": "Sam Houston",
+    "city": "Huntsville",
+    "nickname": "Bearkats",
+    "name": "Sam Houston Bearkats",
+    "abbreviations": [
+      "SHSU"
+    ],
+    "aliases": [
+      "Sam Houston",
+      "Bearkats",
+      "Sam Houston State"
+    ],
+    "conference": "CUSA",
+    "division": "FBS",
+    "season": "2026"
+  }
+]

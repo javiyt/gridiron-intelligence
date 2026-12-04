@@ -1,0 +1,114 @@
+[
+  {
+    "id": "ufl.birmingham_stallions",
+    "competition": "UFL",
+    "city": "Birmingham",
+    "nickname": "Stallions",
+    "name": "Birmingham Stallions",
+    "aliases": [
+      "Stallions",
+      "Birmingham"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "ufl.columbus_aviators",
+    "competition": "UFL",
+    "city": "Columbus",
+    "nickname": "Aviators",
+    "name": "Columbus Aviators",
+    "aliases": [
+      "Aviators",
+      "Columbus"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "ufl.dallas_renegades",
+    "competition": "UFL",
+    "city": "Dallas",
+    "nickname": "Renegades",
+    "name": "Dallas Renegades",
+    "aliases": [
+      "Renegades",
+      "Dallas"
+    ],
+    "historical_names": [
+      {
+        "name": "Arlington Renegades",
+        "from": "2024",
+        "to": "2025",
+        "note": "rebranded back to Dallas Renegades for the 2026 UFL season"
+      }
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "ufl.dc_defenders",
+    "competition": "UFL",
+    "city": "DC",
+    "nickname": "Defenders",
+    "name": "DC Defenders",
+    "aliases": [
+      "Defenders",
+      "DC"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "ufl.houston_gamblers",
+    "competition": "UFL",
+    "city": "Houston",
+    "nickname": "Gamblers",
+    "name": "Houston Gamblers",
+    "aliases": [
+      "Gamblers",
+      "Houston"
+    ],
+    "historical_names": [
+      {
+        "name": "Houston Roughnecks",
+        "from": "2024",
+        "to": "2025",
+        "note": "rebranded back to Houston Gamblers for the 2026 UFL season"
+      }
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "ufl.louisville_kings",
+    "competition": "UFL",
+    "city": "Louisville",
+    "nickname": "Kings",
+    "name": "Louisville Kings",
+    "aliases": [
+      "Kings",
+      "Louisville"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "ufl.orlando_storm",
+    "competition": "UFL",
+    "city": "Orlando",
+    "nickname": "Storm",
+    "name": "Orlando Storm",
+    "aliases": [
+      "Storm",
+      "Orlando"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "ufl.st_louis_battlehawks",
+    "competition": "UFL",
+    "city": "St. Louis",
+    "nickname": "Battlehawks",
+    "name": "St. Louis Battlehawks",
+    "aliases": [
+      "Battlehawks",
+      "St. Louis"
+    ],
+    "season": "2026"
+  }
+]

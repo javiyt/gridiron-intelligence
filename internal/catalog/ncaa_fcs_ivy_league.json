@@ -1,0 +1,141 @@
+[
+  {
+    "id": "ncaa.harvard_crimson",
+    "competition": "NCAA",
+    "school": "Harvard",
+    "city": "Cambridge",
+    "nickname": "Crimson",
+    "name": "Harvard Crimson",
+    "abbreviations": [
+      "HARV"
+    ],
+    "aliases": [
+      "Harvard",
+      "Crimson"
+    ],
+    "conference": "Ivy League",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.yale_bulldogs",
+    "competition": "NCAA",
+    "school": "Yale",
+    "city": "New Haven",
+    "nickname": "Bulldogs",
+    "name": "Yale Bulldogs",
+    "aliases": [
+      "Yale",
+      "Bulldogs"
+    ],
+    "conference": "Ivy League",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.brown_bears",
+    "competition": "NCAA",
+    "school": "Brown",
+    "city": "Providence",
+    "nickname": "Bears",
+    "name": "Brown Bears",
+    "abbreviations": [
+      "BRWN"
+    ],
+    "aliases": [
+      "Brown",
+      "Bears"
+    ],
+    "conference": "Ivy League",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.princeton_tigers",
+    "competition": "NCAA",
+    "school": "Princeton",
+    "city": "Princeton",
+    "nickname": "Tigers",
+    "name": "Princeton Tigers",
+    "abbreviations": [
+      "PRIN"
+    ],
+    "aliases": [
+      "Princeton",
+      "Tigers"
+    ],
+    "conference": "Ivy League",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.dartmouth_big_green",
+    "competition": "NCAA",
+    "school": "Dartmouth",
+    "city": "Hanover",
+    "nickname": "Big Green",
+    "name": "Dartmouth Big Green",
+    "abbreviations": [
+      "DART"
+    ],
+    "aliases": [
+      "Dartmouth",
+      "Big Green"
+    ],
+    "conference": "Ivy League",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.penn_quakers",
+    "competition": "NCAA",
+    "school": "Penn",
+    "city": "Philadelphia",
+    "nickname": "Quakers",
+    "name": "Penn Quakers",
+    "aliases": [
+      "Penn",
+      "Quakers",
+      "Pennsylvania"
+    ],
+    "conference": "Ivy League",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.columbia_lions",
+    "competition": "NCAA",
+    "school": "Columbia",
+    "city": "New York",
+    "nickname": "Lions",
+    "name": "Columbia Lions",
+    "abbreviations": [
+      "COLU"
+    ],
+    "aliases": [
+      "Columbia",
+      "Lions"
+    ],
+    "conference": "Ivy League",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.cornell_big_red",
+    "competition": "NCAA",
+    "school": "Cornell",
+    "city": "Ithaca",
+    "nickname": "Big Red",
+    "name": "Cornell Big Red",
+    "abbreviations": [
+      "COR"
+    ],
+    "aliases": [
+      "Cornell",
+      "Big Red"
+    ],
+    "conference": "Ivy League",
+    "division": "FCS",
+    "season": "2026"
+  }
+]

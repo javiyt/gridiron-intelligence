@@ -148,11 +148,23 @@ func ValidateConfig(c domain.Config) error {
 		if strings.TrimSpace(t.Nickname) == "" {
 			return validationError(f+".nickname", "is required and must not be empty", ErrInvalidConfig)
 		}
-		if normalization.Norm(t.Name) != normalization.Norm(t.City+" "+t.Nickname) {
-			return validationError(f+".name", "must be the city and nickname joined by a space (got "+t.Name+", want "+t.City+" "+t.Nickname+")", ErrInvalidConfig)
+		base := t.City
+		if t.School != "" {
+			base = t.School
+		}
+		if normalization.Norm(t.Name) != normalization.Norm(base+" "+t.Nickname) {
+			return validationError(f+".name", "must be the school (or city when no school is set) and nickname joined by a space (got "+t.Name+", want "+base+" "+t.Nickname+")", ErrInvalidConfig)
 		}
 		if !isSeasonYear(t.Season) {
 			return validationError(f+".season", "is required and must be a documented 4-digit season year", ErrInvalidConfig)
+		}
+		if t.Competition == domain.NCAA {
+			if strings.TrimSpace(t.Conference) == "" {
+				return validationError(f+".conference", "is required for NCAA teams (primary conference for the documented season)", ErrInvalidConfig)
+			}
+			if t.Division != "FBS" && t.Division != "FCS" {
+				return validationError(f+".division", "must be FBS or FCS for NCAA teams (got "+t.Division+")", ErrInvalidConfig)
+			}
 		}
 		seenAlias := map[string]bool{normalization.Norm(t.Name): true}
 		for j, a := range t.Aliases {

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "ncaa.stetson_hatters",
+    "competition": "NCAA",
+    "school": "Stetson",
+    "city": "DeLand",
+    "nickname": "Hatters",
+    "name": "Stetson Hatters",
+    "abbreviations": [
+      "STET"
+    ],
+    "aliases": [
+      "Stetson",
+      "Hatters"
+    ],
+    "conference": "Pioneer",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.marist_red_foxes",
+    "competition": "NCAA",
+    "school": "Marist",
+    "city": "Poughkeepsie",
+    "nickname": "Red Foxes",
+    "name": "Marist Red Foxes",
+    "abbreviations": [
+      "MRST"
+    ],
+    "aliases": [
+      "Marist",
+      "Red Foxes"
+    ],
+    "conference": "Pioneer",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.butler_bulldogs",
+    "competition": "NCAA",
+    "school": "Butler",
+    "city": "Indianapolis",
+    "nickname": "Bulldogs",
+    "name": "Butler Bulldogs",
+    "abbreviations": [
+      "BTLR"
+    ],
+    "aliases": [
+      "Butler",
+      "Bulldogs"
+    ],
+    "conference": "Pioneer",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.dayton_flyers",
+    "competition": "NCAA",
+    "school": "Dayton",
+    "city": "Dayton",
+    "nickname": "Flyers",
+    "name": "Dayton Flyers",
+    "abbreviations": [
+      "DAY"
+    ],
+    "aliases": [
+      "Dayton",
+      "Flyers"
+    ],
+    "conference": "Pioneer",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.saint_thomas_tommies",
+    "competition": "NCAA",
+    "school": "Saint Thomas",
+    "city": "St. Paul",
+    "nickname": "Tommies",
+    "name": "Saint Thomas Tommies",
+    "abbreviations": [
+      "STMN"
+    ],
+    "aliases": [
+      "Saint Thomas",
+      "Tommies",
+      "St. Thomas (MN)"
+    ],
+    "conference": "Pioneer",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.san_diego_toreros",
+    "competition": "NCAA",
+    "school": "San Diego",
+    "city": "San Diego",
+    "nickname": "Toreros",
+    "name": "San Diego Toreros",
+    "abbreviations": [
+      "USD"
+    ],
+    "aliases": [
+      "San Diego",
+      "Toreros",
+      "University of San Diego"
+    ],
+    "conference": "Pioneer",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.valparaiso_beacons",
+    "competition": "NCAA",
+    "school": "Valparaiso",
+    "city": "Valparaiso",
+    "nickname": "Beacons",
+    "name": "Valparaiso Beacons",
+    "abbreviations": [
+      "VAL"
+    ],
+    "aliases": [
+      "Valparaiso",
+      "Beacons"
+    ],
+    "conference": "Pioneer",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.presbyterian_blue_hose",
+    "competition": "NCAA",
+    "school": "Presbyterian",
+    "city": "Clinton",
+    "nickname": "Blue Hose",
+    "name": "Presbyterian Blue Hose",
+    "abbreviations": [
+      "PRES"
+    ],
+    "aliases": [
+      "Presbyterian",
+      "Blue Hose"
+    ],
+    "conference": "Pioneer",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.drake_bulldogs",
+    "competition": "NCAA",
+    "school": "Drake",
+    "city": "Des Moines",
+    "nickname": "Bulldogs",
+    "name": "Drake Bulldogs",
+    "abbreviations": [
+      "DRKE"
+    ],
+    "aliases": [
+      "Drake",
+      "Bulldogs"
+    ],
+    "conference": "Pioneer",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.davidson_wildcats",
+    "competition": "NCAA",
+    "school": "Davidson",
+    "city": "Davidson",
+    "nickname": "Wildcats",
+    "name": "Davidson Wildcats",
+    "abbreviations": [
+      "DAV"
+    ],
+    "aliases": [
+      "Davidson",
+      "Wildcats"
+    ],
+    "conference": "Pioneer",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.morehead_state_eagles",
+    "competition": "NCAA",
+    "school": "Morehead State",
+    "city": "Morehead",
+    "nickname": "Eagles",
+    "name": "Morehead State Eagles",
+    "abbreviations": [
+      "MORE"
+    ],
+    "aliases": [
+      "Morehead State",
+      "Eagles"
+    ],
+    "conference": "Pioneer",
+    "division": "FCS",
+    "season": "2026"
+  }
+]

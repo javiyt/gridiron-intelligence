@@ -1,6 +1,7 @@
 package gridironintelligence
 
 import (
+	"reflect"
 	"testing"
 )
 
@@ -54,6 +55,17 @@ func TestCatalogCompleteness(t *testing.T) {
 		if tm.City == "" || tm.Nickname == "" {
 			t.Fatalf("%s: city and nickname are required", tm.ID)
 		}
+		if tm.Competition == NCAA {
+			if tm.School == "" {
+				t.Fatalf("%s: school is required for NCAA teams", tm.ID)
+			}
+			if tm.Division != "FBS" && tm.Division != "FCS" {
+				t.Fatalf("%s: NCAA division must be FBS or FCS, got %q", tm.ID, tm.Division)
+			}
+			if tm.Conference == "" {
+				t.Fatalf("%s: conference is required for NCAA teams", tm.ID)
+			}
+		}
 	}
 	if count[NFL] != 32 {
 		t.Fatalf("NFL must have 32 teams for 2026, got %d", count[NFL])
@@ -64,34 +76,64 @@ func TestCatalogCompleteness(t *testing.T) {
 	if count[UFL] != 8 {
 		t.Fatalf("UFL must have 8 teams for 2026, got %d", count[UFL])
 	}
+	if count[NCAA] != 265 {
+		t.Fatalf("NCAA must have 265 teams for 2026 (138 FBS + 127 FCS), got %d", count[NCAA])
+	}
 	if err := ValidateConfig(DefaultConfig()); err != nil {
 		t.Fatal("shipped catalogue must validate:", err)
 	}
 }
 
 func TestCatalogAmbiguousAliases(t *testing.T) {
-	// The shipped catalogue has exactly three same-competition alias
-	// collisions: "Los Angeles" and "New York" in the NFL (two franchises
-	// each) and "Tigers" in the NCAA seed (four programs). They resolve to
-	// nothing by design; everything else is disambiguated by the article's
-	// declared competition.
-	conflicts := AmbiguousAliases(DefaultConfig().Teams)
-	want := []AliasConflict{
-		{Alias: "los angeles", Competition: NFL, Teams: []string{"nfl.los_angeles_chargers", "nfl.los_angeles_rams"}},
-		{Alias: "new york", Competition: NFL, Teams: []string{"nfl.new_york_giants", "nfl.new_york_jets"}},
-		{Alias: "tigers", Competition: NCAA, Teams: []string{"ncaa.lsu_tigers", "ncaa.auburn_tigers", "ncaa.clemson_tigers", "ncaa.missouri_tigers"}},
+	// With full NCAA coverage, same-competition nickname collisions are
+	// expected and reported: a bare nickname mention in an article of that
+	// competition resolves to nothing by design. The report must be
+	// deterministic, cross-competition free, and must include the known
+	// structural collisions.
+	teams := DefaultConfig().Teams
+	conflicts := AmbiguousAliases(teams)
+	again := AmbiguousAliases(teams)
+	if len(conflicts) == 0 {
+		t.Fatal("expected same-competition alias conflicts with full NCAA coverage")
 	}
-	if len(conflicts) != len(want) {
-		t.Fatalf("got %+v, want %+v", conflicts, want)
+	if !reflect.DeepEqual(conflicts, again) {
+		t.Fatal("AmbiguousAliases is not deterministic")
 	}
-	for i := range want {
-		if conflicts[i].Alias != want[i].Alias || conflicts[i].Competition != want[i].Competition || len(conflicts[i].Teams) != len(want[i].Teams) {
-			t.Fatalf("got %+v, want %+v", conflicts[i], want[i])
+	byKey := map[string]AliasConflict{}
+	for _, c := range conflicts {
+		byKey[string(c.Competition)+"/"+c.Alias] = c
+		if c.Competition != NFL && c.Competition != NCAA && c.Competition != CFL && c.Competition != UFL {
+			t.Fatalf("unknown competition in conflict %+v", c)
 		}
-		for j := range want[i].Teams {
-			if conflicts[i].Teams[j] != want[i].Teams[j] {
-				t.Fatalf("got %+v, want %+v", conflicts[i], want[i])
-			}
+	}
+	// Known structural collisions.
+	wantLA := byKey["NFL/los angeles"]
+	if !reflect.DeepEqual(wantLA.Teams, []string{"nfl.los_angeles_chargers", "nfl.los_angeles_rams"}) {
+		t.Fatalf("los angeles conflict: %+v", wantLA)
+	}
+	wantNY := byKey["NFL/new york"]
+	if !reflect.DeepEqual(wantNY.Teams, []string{"nfl.new_york_giants", "nfl.new_york_jets"}) {
+		t.Fatalf("new york conflict: %+v", wantNY)
+	}
+	wantTigers := byKey["NCAA/tigers"]
+	tigers := map[string]bool{}
+	for _, id := range wantTigers.Teams {
+		tigers[id] = true
+	}
+	if len(wantTigers.Teams) < 8 {
+		t.Fatalf("tigers conflict must cover at least 8 programs, got %+v", wantTigers)
+	}
+	for _, id := range []string{"ncaa.lsu_tigers", "ncaa.auburn_tigers", "ncaa.clemson_tigers", "ncaa.missouri_tigers"} {
+		if !tigers[id] {
+			t.Fatalf("tigers conflict missing %s: %+v", id, wantTigers)
+		}
+	}
+	// Cross-competition collisions must not be reported: "Lions" appears in
+	// the NFL (Detroit), the CFL (BC) and the NCAA, but no single pro league
+	// carries two Lions franchises.
+	for _, key := range []string{"NFL/lions", "CFL/lions"} {
+		if c, ok := byKey[key]; ok {
+			t.Fatalf("%s must not be a same-competition conflict: %+v", key, c)
 		}
 	}
 }
