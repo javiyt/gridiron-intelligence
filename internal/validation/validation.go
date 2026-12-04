@@ -174,6 +174,8 @@ func ValidateConfig(c domain.Config) error {
 			if t.Division != "FBS" && t.Division != "FCS" {
 				return validationError(f+".division", "must be FBS or FCS for NCAA teams (got "+t.Division+")", ErrInvalidConfig)
 			}
+		} else if t.Division != "" {
+			return validationError(f+".division", "must be empty for professional teams (FBS/FCS are NCAA-only subdivisions; got "+t.Division+")", ErrInvalidConfig)
 		}
 		seenAlias := map[string]bool{normalization.Norm(t.Name): true}
 		for j, a := range t.Aliases {

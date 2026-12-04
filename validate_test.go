@@ -116,6 +116,10 @@ func TestValidateConfig(t *testing.T) {
 			{"duplicate id", func(c *Config) { c.Teams[1].ID = c.Teams[0].ID }, ErrInvalidConfig},
 			{"empty name", func(c *Config) { c.Teams[0].Name = "\t" }, ErrInvalidConfig},
 			{"invalid competition", func(c *Config) { c.Teams[0].Competition = "NHL" }, ErrInvalidCompetition},
+			// FBS/FCS are NCAA-only subdivisions: a professional team carrying
+			// one must be rejected (ticket #54).
+			{"FBS division on pro team", func(c *Config) { c.Teams[0].Division = "FBS" }, ErrInvalidConfig},
+			{"FCS division on pro team", func(c *Config) { c.Teams[0].Division = "FCS" }, ErrInvalidConfig},
 		}
 		for _, c := range cases {
 			t.Run(c.name, func(t *testing.T) {
