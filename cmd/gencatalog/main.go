@@ -13,6 +13,9 @@
 //	gencatalog -validate       # offline: validate all catalogue documents
 //	                           # against the schemas (internal/catalogcheck)
 //	gencatalog -root DIR -validate  # validate the tree at DIR (default ".")
+//	gencatalog -check DIR      # offline: regenerate from snapshots and compare
+//	                           # DIR's committed team files id-by-id
+//	                           # (default internal/catalog)
 //
 // With identical inputs (snapshot HTML + metadata table) the tool writes
 // byte-identical files.
@@ -43,6 +46,8 @@ func main() {
 		snapDir  = flag.String("snap", "internal/catalog/snapshots", "directory holding the standings HTML snapshots")
 		validate = flag.Bool("validate", false, "offline: validate every catalogue document (team, rules, roles, provenance, taxonomy) against the schemas via internal/catalogcheck and exit")
 		root     = flag.String("root", ".", "repository root for -validate (must contain internal/catalog and internal/taxonomy)")
+		check    = flag.Bool("check", false, "offline: regenerate from the committed snapshots and compare the committed team files id-by-id, reporting affected ids")
+		checkDir = flag.String("check-dir", "internal/catalog", "directory of committed team files for -check")
 	)
 	flag.Parse()
 
@@ -51,6 +56,18 @@ func main() {
 			fatal("%v", err)
 		}
 		fmt.Println("catalogue documents valid (schemas v1: strict JSON, canonical form, ordering, cross-file contracts)")
+		return
+	}
+
+	if *check {
+		files, err := regenerateFromSnapshots(*snapDir)
+		if err != nil {
+			fatal("regenerating from snapshots: %v", err)
+		}
+		if err := cataloggen.Compare(*checkDir, files); err != nil {
+			fatal("%v", err)
+		}
+		fmt.Println("committed team files match the regenerated snapshot output (byte-identical, no id-level drift)")
 		return
 	}
 
@@ -87,6 +104,22 @@ func main() {
 		total += len(b)
 	}
 	fmt.Printf("total: %d files, %d bytes\n", len(files), total)
+}
+
+func regenerateFromSnapshots(snapDir string) (cataloggen.Files, error) {
+	fbsHTML, fcsHTML, err := loadStandings(false, snapDir)
+	if err != nil {
+		return nil, err
+	}
+	fbsBlocks, err := cataloggen.ParseStandingsHTML(fbsHTML)
+	if err != nil {
+		return nil, fmt.Errorf("parsing FBS standings: %w", err)
+	}
+	fcsBlocks, err := cataloggen.ParseStandingsHTML(fcsHTML)
+	if err != nil {
+		return nil, fmt.Errorf("parsing FCS standings: %w", err)
+	}
+	return cataloggen.Generate(fbsBlocks, fcsBlocks)
 }
 
 func loadStandings(live bool, snapDir string) (fbs, fcs string, err error) {

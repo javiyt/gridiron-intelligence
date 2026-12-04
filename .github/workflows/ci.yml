@@ -69,21 +69,13 @@ jobs:
 
       # Deterministic generation: regenerating the team files from the
       # reviewed sources (standings snapshots + verified metadata) must
-      # produce byte-identical output; the committed catalogue is the
+      # produce byte-identical output; the check additionally compares the
+      # committed files against the snapshot-derived output id-by-id and
+      # reports the affected team ids on any missing, unexpected, duplicate
+      # or misclassified entry. The committed catalogue is the
       # reproducible output of the tool.
-      - name: Deterministic regeneration (byte-identical)
-        run: |
-          out="$(mktemp -d)"
-          go run ./cmd/gencatalog -out "$out"
-          status=0
-          for f in "$out"/*.json; do
-            base="$(basename "$f")"
-            if ! cmp -s "$f" "internal/catalog/$base"; then
-              echo "FAIL: internal/catalog/$base differs from regenerated output"
-              status=1
-            fi
-          done
-          exit $status
+      - name: Deterministic regeneration (byte-identical, id-level report)
+        run: go run ./cmd/gencatalog -check internal/catalog
 
   lint:
     name: Lint (golangci-lint v2.15.0)

@@ -1,8 +1,11 @@
 package cataloggen
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
+	"os"
+	"path/filepath"
 	"sort"
 	"strings"
 	"unicode"
@@ -218,6 +221,157 @@ func Generate(fbs, fcs []ConferenceBlock) (Files, error) {
 		}
 	}
 	return files, nil
+}
+
+// Compare checks the committed team files under dir against the files
+// regenerated from the reviewed source snapshots and reports every
+// difference at team-id granularity (ticket #54): files that differ only
+// byte-wise still list the affected ids, and unexpected files list their
+// ids. It returns an error listing all problems, or nil when the committed
+// files are byte-identical to the regenerated output.
+func Compare(dir string, files Files) error {
+	var problems []string
+
+	committed, err := os.ReadDir(dir) // #nosec G304 -- developer tool, operator-supplied dir
+	if err != nil {
+		return fmt.Errorf("reading team dir %s: %w", dir, err)
+	}
+	committedNames := map[string]bool{}
+	for _, e := range committed {
+		if e.IsDir() || !isTeamFileName(e.Name()) {
+			continue
+		}
+		committedNames[e.Name()] = true
+	}
+	for name := range files {
+		committedNames[name] = false
+	}
+
+	for name := range committedNames {
+		want, inRegen := files[name]
+		if !inRegen {
+			ids, _ := teamIDs(filepath.Join(dir, name)) // #nosec G304
+			problems = append(problems, fmt.Sprintf("%s: unexpected team file (not produced by the snapshots); ids: %s", name, orNone(ids)))
+			continue
+		}
+		b, err := os.ReadFile(filepath.Join(dir, name)) // #nosec G304
+		if err != nil {
+			problems = append(problems, fmt.Sprintf("%s: unreadable: %v", name, err))
+			continue
+		}
+		if bytes.Equal(b, want) {
+			continue
+		}
+		problems = append(problems, diffFile(name, b, want))
+	}
+	if len(problems) == 0 {
+		return nil
+	}
+	sort.Strings(problems)
+	return fmt.Errorf("committed team files differ from the regenerated output (regenerate with cmd/gencatalog):\n  - %s", strings.Join(problems, "\n  - "))
+}
+
+// diffFile describes one team file that is not byte-identical to the
+// regenerated output, reporting the affected team ids: ids missing from the
+// committed file, ids present only in the committed file and ids whose
+// record changed (subdivision, conference, metadata, ordering, byte form).
+func diffFile(name string, committed, regen []byte) string {
+	cTeams, cErr := parseTeams(committed)
+	rTeams, rErr := parseTeams(regen)
+	if cErr != nil || rErr != nil {
+		return name + ": not JSON (" + strings.Join(filterNil([]string{errText(cErr), errText(rErr)}), "; ") + ")"
+	}
+	cByID := map[string]int{}
+	for i, t := range cTeams {
+		cByID[t.ID] = i
+	}
+	var missing, extra []string
+	var changed []string
+	for _, t := range cTeams {
+		_, ok := findID(rTeams, t.ID)
+		if !ok {
+			extra = append(extra, t.ID)
+		}
+	}
+	for _, t := range rTeams {
+		i, ok := cByID[t.ID]
+		if !ok {
+			missing = append(missing, t.ID)
+			continue
+		}
+		cb, _ := json.MarshalIndent(cTeams[i], "", "  ")
+		rb, _ := json.MarshalIndent(t, "", "  ")
+		if !bytes.Equal(cb, rb) {
+			changed = append(changed, t.ID)
+		}
+	}
+	parts := []string{"byte-level drift"}
+	parts = append(parts, "missing ids: "+orNone(missing))
+	parts = append(parts, "unexpected ids: "+orNone(extra))
+	parts = append(parts, "changed records: "+orNone(changed))
+	return name + ": " + strings.Join(parts, "; ")
+}
+
+func parseTeams(b []byte) ([]domain.Team, error) {
+	var teams []domain.Team
+	err := json.Unmarshal(b, &teams)
+	return teams, err
+}
+
+func findID(teams []domain.Team, id string) (int, bool) {
+	for i, t := range teams {
+		if t.ID == id {
+			return i, true
+		}
+	}
+	return 0, false
+}
+
+func teamIDs(path string) ([]string, error) {
+	b, err := os.ReadFile(path) // #nosec G304
+	if err != nil {
+		return nil, err
+	}
+	teams, _ := parseTeams(b)
+	ids := make([]string, 0, len(teams))
+	for _, t := range teams {
+		ids = append(ids, t.ID)
+	}
+	return ids, nil
+}
+
+// isTeamFileName reports whether a catalogue JSON document is a team file
+// (the generator's output); rules.json, roles.json and provenance.json are
+// versioned catalogue documents, not team files, and are out of scope here.
+func isTeamFileName(name string) bool {
+	if name == "nfl.json" || name == "cfl.json" || name == "ufl.json" {
+		return true
+	}
+	return strings.HasPrefix(name, "ncaa_") && strings.HasSuffix(name, ".json")
+}
+
+func errText(err error) string {
+	if err == nil {
+		return ""
+	}
+	return err.Error()
+}
+
+func filterNil(parts []string) []string {
+	out := parts[:0]
+	for _, p := range parts {
+		if p != "" {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
+func orNone(ids []string) string {
+	if len(ids) == 0 {
+		return "none"
+	}
+	return strings.Join(ids, ", ")
 }
 
 // sortTeamsByID applies the canonical ordering of team files: records

@@ -84,6 +84,32 @@ func TestCatalogCompleteness(t *testing.T) {
 	}
 }
 
+// Ticket #54: an FCS team resolves by its full name and the resolved entry
+// carries the FCS subdivision (the shipped catalogue is complete for both
+// NCAA subdivisions, not just FBS).
+func TestFCSTeamLookup(t *testing.T) {
+	e := newEngine(t)
+	f := extract(t, e, article("1", NCAA, "Yale Bulldogs sign John Smith", ""))
+	if len(f.Teams) != 1 || f.Teams[0] != "ncaa.yale_bulldogs" {
+		t.Fatalf("FCS lookup: expected ncaa.yale_bulldogs, got %v", f.Teams)
+	}
+	var found bool
+	for _, tm := range DefaultConfig().Teams {
+		if tm.ID == "ncaa.yale_bulldogs" {
+			found = true
+			if tm.Division != "FCS" {
+				t.Fatalf("ncaa.yale_bulldogs: division must be FCS, got %q", tm.Division)
+			}
+			if tm.Competition != NCAA || tm.School == "" {
+				t.Fatalf("ncaa.yale_bulldogs: bad entry %+v", tm)
+			}
+		}
+	}
+	if !found {
+		t.Fatal("ncaa.yale_bulldogs missing from the shipped catalogue")
+	}
+}
+
 func TestCatalogAmbiguousAliases(t *testing.T) {
 	// With full NCAA coverage, same-competition nickname collisions are
 	// expected and reported: a bare nickname mention in an article of that
