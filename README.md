@@ -189,7 +189,7 @@ Rules are evaluated for the supplied league. Explicit full team names may resolv
 
 ## Event taxonomy
 
-The event taxonomy is a versioned, static registry (`internal/taxonomy`, current version `1.0.0`; see ARCHITECTURE.md A5). It is the canonical vocabulary for every structured event the library emits or accepts:
+The event taxonomy is a versioned, static registry shipped as the embedded JSON catalogue `internal/taxonomy/taxonomy.json` (current version `1.0.0`; see ARCHITECTURE.md A5). It is the canonical vocabulary for every structured event the library emits or accepts:
 
 - **Families** (event `category`): roster moves (`roster_transaction`), injuries (`injury`), injury designations (`injury_transaction`), contracts (`contract`), trades (`trade`), coaching (`coaching`), games (`game`), draft (`draft`), tryouts (`tryout`), practice (`practice`), discipline (`discipline`), recruiting (`recruiting`), transfer portal (`transfer_portal`), retirement (`retirement`) and league-specific transactions (`league_transaction`).
 - **Canonical event ids** (event `action`, rule `id`): e.g. `placed_on_ir`, `activated_from_ir`, `signed`, `released`, `traded`, `hired`, `game_win`, `draft_selected`, `committed`, `transfer_portal_entered`, `negotiation_list_added`.
