@@ -1,54 +1,35 @@
 [
   {
-    "id": "ncaa.miami_hurricanes",
+    "id": "ncaa.boston_college_eagles",
     "competition": "NCAA",
-    "school": "Miami",
-    "city": "Coral Gables",
-    "nickname": "Hurricanes",
-    "name": "Miami Hurricanes",
+    "school": "Boston College",
+    "city": "Chestnut Hill",
+    "nickname": "Eagles",
+    "name": "Boston College Eagles",
     "abbreviations": [
-      "MIA"
+      "BC"
     ],
     "aliases": [
-      "Miami",
-      "Hurricanes",
-      "UMiami"
+      "Boston College",
+      "Eagles"
     ],
     "conference": "ACC",
     "division": "FBS",
     "season": "2026"
   },
   {
-    "id": "ncaa.wake_forest_demon_deacons",
+    "id": "ncaa.california_golden_bears",
     "competition": "NCAA",
-    "school": "Wake Forest",
-    "city": "Winston-Salem",
-    "nickname": "Demon Deacons",
-    "name": "Wake Forest Demon Deacons",
+    "school": "California",
+    "city": "Berkeley",
+    "nickname": "Golden Bears",
+    "name": "California Golden Bears",
     "abbreviations": [
-      "WAKE"
+      "CAL"
     ],
     "aliases": [
-      "Wake Forest",
-      "Demon Deacons"
-    ],
-    "conference": "ACC",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.louisville_cardinals",
-    "competition": "NCAA",
-    "school": "Louisville",
-    "city": "Louisville",
-    "nickname": "Cardinals",
-    "name": "Louisville Cardinals",
-    "abbreviations": [
-      "LOU"
-    ],
-    "aliases": [
-      "Louisville",
-      "Cardinals"
+      "California",
+      "Golden Bears"
     ],
     "conference": "ACC",
     "division": "FBS",
@@ -73,57 +54,6 @@
     "season": "2026"
   },
   {
-    "id": "ncaa.smu_mustangs",
-    "competition": "NCAA",
-    "school": "SMU",
-    "city": "Dallas",
-    "nickname": "Mustangs",
-    "name": "SMU Mustangs",
-    "aliases": [
-      "SMU",
-      "Mustangs"
-    ],
-    "conference": "ACC",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.virginia_cavaliers",
-    "competition": "NCAA",
-    "school": "Virginia",
-    "city": "Charlottesville",
-    "nickname": "Cavaliers",
-    "name": "Virginia Cavaliers",
-    "abbreviations": [
-      "UVA"
-    ],
-    "aliases": [
-      "Virginia",
-      "Cavaliers"
-    ],
-    "conference": "ACC",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.stanford_cardinal",
-    "competition": "NCAA",
-    "school": "Stanford",
-    "city": "Stanford",
-    "nickname": "Cardinal",
-    "name": "Stanford Cardinal",
-    "abbreviations": [
-      "STAN"
-    ],
-    "aliases": [
-      "Stanford",
-      "Cardinal"
-    ],
-    "conference": "ACC",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
     "id": "ncaa.duke_blue_devils",
     "competition": "NCAA",
     "school": "Duke",
@@ -133,24 +63,6 @@
     "aliases": [
       "Duke",
       "Blue Devils"
-    ],
-    "conference": "ACC",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.north_carolina_tar_heels",
-    "competition": "NCAA",
-    "school": "North Carolina",
-    "city": "Chapel Hill",
-    "nickname": "Tar Heels",
-    "name": "North Carolina Tar Heels",
-    "abbreviations": [
-      "UNC"
-    ],
-    "aliases": [
-      "North Carolina",
-      "Tar Heels"
     ],
     "conference": "ACC",
     "division": "FBS",
@@ -176,72 +88,55 @@
     "season": "2026"
   },
   {
-    "id": "ncaa.boston_college_eagles",
+    "id": "ncaa.georgia_tech_yellow_jackets",
     "competition": "NCAA",
-    "school": "Boston College",
-    "city": "Chestnut Hill",
-    "nickname": "Eagles",
-    "name": "Boston College Eagles",
+    "school": "Georgia Tech",
+    "city": "Atlanta",
+    "nickname": "Yellow Jackets",
+    "name": "Georgia Tech Yellow Jackets",
     "abbreviations": [
-      "BC"
+      "GT"
     ],
     "aliases": [
-      "Boston College",
-      "Eagles"
+      "Georgia Tech",
+      "Yellow Jackets"
     ],
     "conference": "ACC",
     "division": "FBS",
     "season": "2026"
   },
   {
-    "id": "ncaa.virginia_tech_hokies",
+    "id": "ncaa.louisville_cardinals",
     "competition": "NCAA",
-    "school": "Virginia Tech",
-    "city": "Blacksburg",
-    "nickname": "Hokies",
-    "name": "Virginia Tech Hokies",
+    "school": "Louisville",
+    "city": "Louisville",
+    "nickname": "Cardinals",
+    "name": "Louisville Cardinals",
     "abbreviations": [
-      "VT"
+      "LOU"
     ],
     "aliases": [
-      "Virginia Tech",
-      "Hokies"
+      "Louisville",
+      "Cardinals"
     ],
     "conference": "ACC",
     "division": "FBS",
     "season": "2026"
   },
   {
-    "id": "ncaa.pittsburgh_panthers",
+    "id": "ncaa.miami_hurricanes",
     "competition": "NCAA",
-    "school": "Pittsburgh",
-    "city": "Pittsburgh",
-    "nickname": "Panthers",
-    "name": "Pittsburgh Panthers",
+    "school": "Miami",
+    "city": "Coral Gables",
+    "nickname": "Hurricanes",
+    "name": "Miami Hurricanes",
     "abbreviations": [
-      "PITT"
+      "MIA"
     ],
     "aliases": [
-      "Pittsburgh",
-      "Panthers"
-    ],
-    "conference": "ACC",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.syracuse_orange",
-    "competition": "NCAA",
-    "school": "Syracuse",
-    "city": "Syracuse",
-    "nickname": "Orange",
-    "name": "Syracuse Orange",
-    "abbreviations": [
-      "SYR"
-    ],
-    "aliases": [
-      "Syracuse",
-      "Orange"
+      "Miami",
+      "Hurricanes",
+      "UMiami"
     ],
     "conference": "ACC",
     "division": "FBS",
@@ -267,36 +162,141 @@
     "season": "2026"
   },
   {
-    "id": "ncaa.california_golden_bears",
+    "id": "ncaa.north_carolina_tar_heels",
     "competition": "NCAA",
-    "school": "California",
-    "city": "Berkeley",
-    "nickname": "Golden Bears",
-    "name": "California Golden Bears",
+    "school": "North Carolina",
+    "city": "Chapel Hill",
+    "nickname": "Tar Heels",
+    "name": "North Carolina Tar Heels",
     "abbreviations": [
-      "CAL"
+      "UNC"
     ],
     "aliases": [
-      "California",
-      "Golden Bears"
+      "North Carolina",
+      "Tar Heels"
     ],
     "conference": "ACC",
     "division": "FBS",
     "season": "2026"
   },
   {
-    "id": "ncaa.georgia_tech_yellow_jackets",
+    "id": "ncaa.pittsburgh_panthers",
     "competition": "NCAA",
-    "school": "Georgia Tech",
-    "city": "Atlanta",
-    "nickname": "Yellow Jackets",
-    "name": "Georgia Tech Yellow Jackets",
+    "school": "Pittsburgh",
+    "city": "Pittsburgh",
+    "nickname": "Panthers",
+    "name": "Pittsburgh Panthers",
     "abbreviations": [
-      "GT"
+      "PITT"
     ],
     "aliases": [
-      "Georgia Tech",
-      "Yellow Jackets"
+      "Pittsburgh",
+      "Panthers"
+    ],
+    "conference": "ACC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.smu_mustangs",
+    "competition": "NCAA",
+    "school": "SMU",
+    "city": "Dallas",
+    "nickname": "Mustangs",
+    "name": "SMU Mustangs",
+    "aliases": [
+      "SMU",
+      "Mustangs"
+    ],
+    "conference": "ACC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.stanford_cardinal",
+    "competition": "NCAA",
+    "school": "Stanford",
+    "city": "Stanford",
+    "nickname": "Cardinal",
+    "name": "Stanford Cardinal",
+    "abbreviations": [
+      "STAN"
+    ],
+    "aliases": [
+      "Stanford",
+      "Cardinal"
+    ],
+    "conference": "ACC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.syracuse_orange",
+    "competition": "NCAA",
+    "school": "Syracuse",
+    "city": "Syracuse",
+    "nickname": "Orange",
+    "name": "Syracuse Orange",
+    "abbreviations": [
+      "SYR"
+    ],
+    "aliases": [
+      "Syracuse",
+      "Orange"
+    ],
+    "conference": "ACC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.virginia_cavaliers",
+    "competition": "NCAA",
+    "school": "Virginia",
+    "city": "Charlottesville",
+    "nickname": "Cavaliers",
+    "name": "Virginia Cavaliers",
+    "abbreviations": [
+      "UVA"
+    ],
+    "aliases": [
+      "Virginia",
+      "Cavaliers"
+    ],
+    "conference": "ACC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.virginia_tech_hokies",
+    "competition": "NCAA",
+    "school": "Virginia Tech",
+    "city": "Blacksburg",
+    "nickname": "Hokies",
+    "name": "Virginia Tech Hokies",
+    "abbreviations": [
+      "VT"
+    ],
+    "aliases": [
+      "Virginia Tech",
+      "Hokies"
+    ],
+    "conference": "ACC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.wake_forest_demon_deacons",
+    "competition": "NCAA",
+    "school": "Wake Forest",
+    "city": "Winston-Salem",
+    "nickname": "Demon Deacons",
+    "name": "Wake Forest Demon Deacons",
+    "abbreviations": [
+      "WAKE"
+    ],
+    "aliases": [
+      "Wake Forest",
+      "Demon Deacons"
     ],
     "conference": "ACC",
     "division": "FBS",

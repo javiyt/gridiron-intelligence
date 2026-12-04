@@ -18,24 +18,6 @@
     "season": "2026"
   },
   {
-    "id": "ncaa.jackson_state_tigers",
-    "competition": "NCAA",
-    "school": "Jackson State",
-    "city": "Jackson",
-    "nickname": "Tigers",
-    "name": "Jackson State Tigers",
-    "abbreviations": [
-      "JKST"
-    ],
-    "aliases": [
-      "Jackson State",
-      "Tigers"
-    ],
-    "conference": "SWAC",
-    "division": "FCS",
-    "season": "2026"
-  },
-  {
     "id": "ncaa.alabama_state_hornets",
     "competition": "NCAA",
     "school": "Alabama State",
@@ -48,6 +30,43 @@
     "aliases": [
       "Alabama State",
       "Hornets"
+    ],
+    "conference": "SWAC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.alcorn_state_braves",
+    "competition": "NCAA",
+    "school": "Alcorn State",
+    "city": "Starkville",
+    "nickname": "Braves",
+    "name": "Alcorn State Braves",
+    "abbreviations": [
+      "ALCN"
+    ],
+    "aliases": [
+      "Alcorn State",
+      "Braves"
+    ],
+    "conference": "SWAC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.arkansas_pine_bluff_golden_lions",
+    "competition": "NCAA",
+    "school": "Arkansas-Pine Bluff",
+    "city": "Pine Bluff",
+    "nickname": "Golden Lions",
+    "name": "Arkansas-Pine Bluff Golden Lions",
+    "abbreviations": [
+      "UAPB"
+    ],
+    "aliases": [
+      "Arkansas-Pine Bluff",
+      "Golden Lions",
+      "Arkansas Pine Bluff"
     ],
     "conference": "SWAC",
     "division": "FCS",
@@ -90,6 +109,43 @@
     "season": "2026"
   },
   {
+    "id": "ncaa.grambling_tigers",
+    "competition": "NCAA",
+    "school": "Grambling",
+    "city": "Grambling",
+    "nickname": "Tigers",
+    "name": "Grambling Tigers",
+    "abbreviations": [
+      "GRAM"
+    ],
+    "aliases": [
+      "Grambling",
+      "Tigers",
+      "Grambling State"
+    ],
+    "conference": "SWAC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.jackson_state_tigers",
+    "competition": "NCAA",
+    "school": "Jackson State",
+    "city": "Jackson",
+    "nickname": "Tigers",
+    "name": "Jackson State Tigers",
+    "abbreviations": [
+      "JKST"
+    ],
+    "aliases": [
+      "Jackson State",
+      "Tigers"
+    ],
+    "conference": "SWAC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
     "id": "ncaa.mississippi_valley_state_delta_devils",
     "competition": "NCAA",
     "school": "Mississippi Valley State",
@@ -126,25 +182,6 @@
     "season": "2026"
   },
   {
-    "id": "ncaa.arkansas_pine_bluff_golden_lions",
-    "competition": "NCAA",
-    "school": "Arkansas-Pine Bluff",
-    "city": "Pine Bluff",
-    "nickname": "Golden Lions",
-    "name": "Arkansas-Pine Bluff Golden Lions",
-    "abbreviations": [
-      "UAPB"
-    ],
-    "aliases": [
-      "Arkansas-Pine Bluff",
-      "Golden Lions",
-      "Arkansas Pine Bluff"
-    ],
-    "conference": "SWAC",
-    "division": "FCS",
-    "season": "2026"
-  },
-  {
     "id": "ncaa.southern_jaguars",
     "competition": "NCAA",
     "school": "Southern",
@@ -159,43 +196,6 @@
       "Jaguars",
       "Southern University",
       "USL"
-    ],
-    "conference": "SWAC",
-    "division": "FCS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.alcorn_state_braves",
-    "competition": "NCAA",
-    "school": "Alcorn State",
-    "city": "Starkville",
-    "nickname": "Braves",
-    "name": "Alcorn State Braves",
-    "abbreviations": [
-      "ALCN"
-    ],
-    "aliases": [
-      "Alcorn State",
-      "Braves"
-    ],
-    "conference": "SWAC",
-    "division": "FCS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.grambling_tigers",
-    "competition": "NCAA",
-    "school": "Grambling",
-    "city": "Grambling",
-    "nickname": "Tigers",
-    "name": "Grambling Tigers",
-    "abbreviations": [
-      "GRAM"
-    ],
-    "aliases": [
-      "Grambling",
-      "Tigers",
-      "Grambling State"
     ],
     "conference": "SWAC",
     "division": "FCS",

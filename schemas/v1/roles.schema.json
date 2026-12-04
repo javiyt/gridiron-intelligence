@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/javiyt/gridiron-intelligence/schemas/v1/roles.schema.json",
+  "title": "Versioned role dictionary document (schemas v1)",
+  "description": "internal/catalog/roles.json: the versioned role dictionary shipped as embedded defaults (ticket #12). version is a semver string. roles is the list of recognized role text forms (position abbreviations and names, coaching and front-office titles, roster designations, competition-specific terminology), byte-sorted and unique case-insensitively; every entry must resolve to a canonical taxonomy role (canonical id or alias, case-insensitive) via internal/taxonomy. The Go validator mirroring this schema is internal/catalogcheck.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "roles"],
+  "properties": {
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

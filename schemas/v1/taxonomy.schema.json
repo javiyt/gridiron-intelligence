@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/javiyt/gridiron-intelligence/schemas/v1/taxonomy.schema.json",
+  "title": "Versioned event taxonomy document (schemas v1)",
+  "description": "internal/taxonomy/taxonomy.json: one versioned snapshot of the American football event taxonomy (ARCHITECTURE.md A5). version is semver (minor bump for added families/events/roles, major for meaning changes). families, roles and events are sorted by id. The Go validator mirroring this schema is internal/catalogcheck (plus the fail-closed contract in internal/taxonomy.Load).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "statuses", "families", "roles", "events"],
+  "properties": {
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "statuses": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "enum": ["asserted", "planned", "rumored", "negated"] },
+      "description": "Exactly the four canonical linguistic statuses, in this order."
+    },
+    "families": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "Canonical snake_case family id (Event.Category / Rule.Category)." },
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "Canonical snake_case role id, unique." },
+          "name": { "type": "string", "minLength": 1 },
+          "aliases": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "description": "Recognized text forms (case-insensitive, punctuation-insensitive); unique within the role."
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "family", "kind", "required"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "Canonical event id (Rule.ID / Event.Action), unique." },
+          "family": { "type": "string", "description": "Must reference a declared family id." },
+          "kind": { "enum": ["person", "team_pair", "team", "league"] },
+          "roles": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Participant role ids; each must reference a declared role id."
+          },
+          "required": {
+            "type": "array",
+            "items": { "enum": ["team", "origin", "opponent", "person", "event_date"] },
+            "description": "Identity attributes that must be present on events of this id."
+          },
+          "optional": {
+            "type": "array",
+            "items": { "enum": ["team", "origin", "opponent", "person", "event_date"] },
+            "description": "Identity attributes that may be present; must not overlap required."
+          },
+          "competitions": {
+            "type": "array",
+            "items": { "enum": ["NFL", "CFL", "UFL", "NCAA"] },
+            "description": "Article competitions the event is defined for (empty means all)."
+          },
+          "cross_league": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

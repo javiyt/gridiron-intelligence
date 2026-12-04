@@ -1,23 +1,5 @@
 [
   {
-    "id": "ncaa.merrimack_warriors",
-    "competition": "NCAA",
-    "school": "Merrimack",
-    "city": "North Andover",
-    "nickname": "Warriors",
-    "name": "Merrimack Warriors",
-    "abbreviations": [
-      "MRMK"
-    ],
-    "aliases": [
-      "Merrimack",
-      "Warriors"
-    ],
-    "conference": "FCS Independent",
-    "division": "FCS",
-    "season": "2026"
-  },
-  {
     "id": "ncaa.chicago_state_cougars",
     "competition": "NCAA",
     "school": "Chicago State",
@@ -30,6 +12,24 @@
     "aliases": [
       "Chicago State",
       "Cougars"
+    ],
+    "conference": "FCS Independent",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.merrimack_warriors",
+    "competition": "NCAA",
+    "school": "Merrimack",
+    "city": "North Andover",
+    "nickname": "Warriors",
+    "name": "Merrimack Warriors",
+    "abbreviations": [
+      "MRMK"
+    ],
+    "aliases": [
+      "Merrimack",
+      "Warriors"
     ],
     "conference": "FCS Independent",
     "division": "FCS",

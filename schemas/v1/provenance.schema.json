@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/javiyt/gridiron-intelligence/schemas/v1/provenance.schema.json",
+  "title": "Source provenance record (schemas v1)",
+  "description": "internal/catalog/provenance.json: the authoritative sources and documented seasons a team catalogue was verified against (internal/catalog/PROVENANCE.md). verified_on is the verification date; seasons carries a 4-digit documented season for every supported competition; at least five sources must carry a URL citation (the documented exception is standard, stable facts). The Go validator mirroring this schema is internal/catalogcheck.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["verified_on", "seasons", "sources"],
+  "properties": {
+    "verified_on": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "seasons": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^[0-9]{4}$" },
+      "required": ["NFL", "NCAA", "CFL", "UFL"]
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "used_for"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "description": "Citation URL; required for web sources, optional for standard, stable facts." },
+          "used_for": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

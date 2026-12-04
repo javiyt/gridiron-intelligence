@@ -79,6 +79,25 @@ type Rule struct {
 	Kind         string        `json:"kind,omitempty"` // person, team_pair, league, team
 }
 
+// RulesCatalogue is the versioned rule catalogue document
+// (internal/catalog/rules.json). Version is a semver string; Rules is the
+// rule list in canonical (sorted by id) order. Machine-readable schema:
+// schemas/v1/rules.schema.json.
+type RulesCatalogue struct {
+	Version string `json:"version"`
+	Rules   []Rule `json:"rules"`
+}
+
+// RolesCatalogue is the versioned role dictionary document
+// (internal/catalog/roles.json). Version is a semver string; Roles is the
+// list of recognized role text forms in canonical (byte-sorted) order. Every
+// entry must resolve to a canonical taxonomy role (internal/taxonomy).
+// Machine-readable schema: schemas/v1/roles.schema.json.
+type RolesCatalogue struct {
+	Version string   `json:"version"`
+	Roles   []string `json:"roles"`
+}
+
 // Config is the full library configuration: static catalogues plus bounded
 // numeric settings. The engine deep-copies it at construction so a live
 // engine can never be mutated by a caller.

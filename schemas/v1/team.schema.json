@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/javiyt/gridiron-intelligence/schemas/v1/team.schema.json",
+  "title": "Team catalogue file (schemas v1)",
+  "description": "One embedded team catalogue file (nfl.json, cfl.json, ufl.json, ncaa_fbs_<conference>.json or ncaa_fcs_<conference>.json): a non-empty array of team records sorted by canonical id. The file name encodes the competition (and, for NCAA, the subdivision and conference), which the record's competition/division/conference fields must match. There is no player or coach catalogue by design (ARCHITECTURE.md A2/A3). The Go validator mirroring this schema is internal/catalogcheck.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "competition", "city", "nickname", "name", "season"],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^(nfl|cfl|ufl|ncaa)\\.[a-z0-9_]+$",
+        "description": "Canonical competition-qualified id, unique across all team files."
+      },
+      "competition": {
+        "enum": ["NFL", "CFL", "UFL", "NCAA"],
+        "description": "Must match the file name."
+      },
+      "school": {
+        "type": "string",
+        "description": "Program or institution name (NCAA only; empty for professional teams)."
+      },
+      "city": {
+        "type": "string",
+        "minLength": 1
+      },
+      "nickname": {
+        "type": "string",
+        "minLength": 1
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "(school or city) + \" \" + nickname."
+      },
+      "abbreviations": {
+        "type": "array",
+        "items": { "type": "string", "minLength": 1 },
+        "description": "Scoreboard abbreviations; not indexed as live resolution aliases."
+      },
+      "aliases": {
+        "type": "array",
+        "items": { "type": "string", "minLength": 1 },
+        "description": "Indexed team-resolution aliases; unique within the team."
+      },
+      "conference": {
+        "type": "string",
+        "description": "Primary conference (NCAA only; must match the file name segment)."
+      },
+      "division": {
+        "enum": ["FBS", "FCS"],
+        "description": "Football subdivision (NCAA only; must match the file name prefix)."
+      },
+      "historical_names": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "from"],
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "from": { "type": "string", "pattern": "^[0-9]{4}$" },
+            "to": { "type": "string", "pattern": "^[0-9]{4}$", "description": "Empty means open-ended." },
+            "note": { "type": "string" }
+          }
+        }
+      },
+      "season": {
+        "type": "string",
+        "pattern": "^[0-9]{4}$",
+        "description": "Documented season the entry was verified for (provenance.json)."
+      }
+    }
+  }
+}

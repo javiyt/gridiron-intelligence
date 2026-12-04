@@ -1,53 +1,17 @@
 [
   {
-    "id": "ncaa.lehigh_mountain_hawks",
+    "id": "ncaa.bucknell_bison",
     "competition": "NCAA",
-    "school": "Lehigh",
-    "city": "Bethlehem",
-    "nickname": "Mountain Hawks",
-    "name": "Lehigh Mountain Hawks",
+    "school": "Bucknell",
+    "city": "Lewisburg",
+    "nickname": "Bison",
+    "name": "Bucknell Bison",
     "abbreviations": [
-      "LEH"
+      "BUCK"
     ],
     "aliases": [
-      "Lehigh",
-      "Mountain Hawks"
-    ],
-    "conference": "Patriot",
-    "division": "FCS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.holy_cross_crusaders",
-    "competition": "NCAA",
-    "school": "Holy Cross",
-    "city": "Worcester",
-    "nickname": "Crusaders",
-    "name": "Holy Cross Crusaders",
-    "abbreviations": [
-      "HC"
-    ],
-    "aliases": [
-      "Holy Cross",
-      "Crusaders"
-    ],
-    "conference": "Patriot",
-    "division": "FCS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.villanova_wildcats",
-    "competition": "NCAA",
-    "school": "Villanova",
-    "city": "Villanova",
-    "nickname": "Wildcats",
-    "name": "Villanova Wildcats",
-    "abbreviations": [
-      "VILL"
-    ],
-    "aliases": [
-      "Villanova",
-      "Wildcats"
+      "Bucknell",
+      "Bison"
     ],
     "conference": "Patriot",
     "division": "FCS",
@@ -72,24 +36,6 @@
     "season": "2026"
   },
   {
-    "id": "ncaa.richmond_spiders",
-    "competition": "NCAA",
-    "school": "Richmond",
-    "city": "Richmond",
-    "nickname": "Spiders",
-    "name": "Richmond Spiders",
-    "abbreviations": [
-      "RICH"
-    ],
-    "aliases": [
-      "Richmond",
-      "Spiders"
-    ],
-    "conference": "Patriot",
-    "division": "FCS",
-    "season": "2026"
-  },
-  {
     "id": "ncaa.fordham_rams",
     "competition": "NCAA",
     "school": "Fordham",
@@ -102,24 +48,6 @@
     "aliases": [
       "Fordham",
       "Rams"
-    ],
-    "conference": "Patriot",
-    "division": "FCS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.lafayette_leopards",
-    "competition": "NCAA",
-    "school": "Lafayette",
-    "city": "Easton",
-    "nickname": "Leopards",
-    "name": "Lafayette Leopards",
-    "abbreviations": [
-      "LAF"
-    ],
-    "aliases": [
-      "Lafayette",
-      "Leopards"
     ],
     "conference": "Patriot",
     "division": "FCS",
@@ -144,6 +72,96 @@
     "season": "2026"
   },
   {
+    "id": "ncaa.holy_cross_crusaders",
+    "competition": "NCAA",
+    "school": "Holy Cross",
+    "city": "Worcester",
+    "nickname": "Crusaders",
+    "name": "Holy Cross Crusaders",
+    "abbreviations": [
+      "HC"
+    ],
+    "aliases": [
+      "Holy Cross",
+      "Crusaders"
+    ],
+    "conference": "Patriot",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.lafayette_leopards",
+    "competition": "NCAA",
+    "school": "Lafayette",
+    "city": "Easton",
+    "nickname": "Leopards",
+    "name": "Lafayette Leopards",
+    "abbreviations": [
+      "LAF"
+    ],
+    "aliases": [
+      "Lafayette",
+      "Leopards"
+    ],
+    "conference": "Patriot",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.lehigh_mountain_hawks",
+    "competition": "NCAA",
+    "school": "Lehigh",
+    "city": "Bethlehem",
+    "nickname": "Mountain Hawks",
+    "name": "Lehigh Mountain Hawks",
+    "abbreviations": [
+      "LEH"
+    ],
+    "aliases": [
+      "Lehigh",
+      "Mountain Hawks"
+    ],
+    "conference": "Patriot",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.richmond_spiders",
+    "competition": "NCAA",
+    "school": "Richmond",
+    "city": "Richmond",
+    "nickname": "Spiders",
+    "name": "Richmond Spiders",
+    "abbreviations": [
+      "RICH"
+    ],
+    "aliases": [
+      "Richmond",
+      "Spiders"
+    ],
+    "conference": "Patriot",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.villanova_wildcats",
+    "competition": "NCAA",
+    "school": "Villanova",
+    "city": "Villanova",
+    "nickname": "Wildcats",
+    "name": "Villanova Wildcats",
+    "abbreviations": [
+      "VILL"
+    ],
+    "aliases": [
+      "Villanova",
+      "Wildcats"
+    ],
+    "conference": "Patriot",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
     "id": "ncaa.william_mary_tribe",
     "competition": "NCAA",
     "school": "William \u0026 Mary",
@@ -156,24 +174,6 @@
     "aliases": [
       "William \u0026 Mary",
       "Tribe"
-    ],
-    "conference": "Patriot",
-    "division": "FCS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.bucknell_bison",
-    "competition": "NCAA",
-    "school": "Bucknell",
-    "city": "Lewisburg",
-    "nickname": "Bison",
-    "name": "Bucknell Bison",
-    "abbreviations": [
-      "BUCK"
-    ],
-    "aliases": [
-      "Bucknell",
-      "Bison"
     ],
     "conference": "Patriot",
     "division": "FCS",

@@ -1,86 +1,17 @@
 [
   {
-    "id": "ncaa.stephen_f_austin_lumberjacks",
+    "id": "ncaa.east_texas_a_m_lions",
     "competition": "NCAA",
-    "school": "Stephen F. Austin",
-    "city": "Nacogdoches",
-    "nickname": "Lumberjacks",
-    "name": "Stephen F. Austin Lumberjacks",
+    "school": "East Texas A\u0026M",
+    "city": "Commerce",
+    "nickname": "Lions",
+    "name": "East Texas A\u0026M Lions",
     "abbreviations": [
-      "SFA"
+      "ETAM"
     ],
     "aliases": [
-      "Stephen F. Austin",
-      "Lumberjacks",
-      "Stephen F Austin"
-    ],
-    "conference": "Southland",
-    "division": "FCS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.lamar_cardinals",
-    "competition": "NCAA",
-    "school": "Lamar",
-    "city": "Beaumont",
-    "nickname": "Cardinals",
-    "name": "Lamar Cardinals",
-    "abbreviations": [
-      "LAM"
-    ],
-    "aliases": [
-      "Lamar",
-      "Cardinals"
-    ],
-    "conference": "Southland",
-    "division": "FCS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.texas_a_m_international_dustdevils",
-    "competition": "NCAA",
-    "school": "Texas A\u0026M International",
-    "city": "Laredo",
-    "nickname": "Dustdevils",
-    "name": "Texas A\u0026M International Dustdevils",
-    "aliases": [
-      "Texas A\u0026M International",
-      "Dustdevils",
-      "UIW"
-    ],
-    "conference": "Southland",
-    "division": "FCS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.southeastern_louisiana_fires",
-    "competition": "NCAA",
-    "school": "Southeastern Louisiana",
-    "city": "Hammond",
-    "nickname": "Fires",
-    "name": "Southeastern Louisiana Fires",
-    "abbreviations": [
-      "SEU"
-    ],
-    "aliases": [
-      "Southeastern Louisiana",
-      "Fires"
-    ],
-    "conference": "Southland",
-    "division": "FCS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.utrgv_vaqueros",
-    "competition": "NCAA",
-    "school": "UTRGV",
-    "city": "Edinburg",
-    "nickname": "Vaqueros",
-    "name": "UTRGV Vaqueros",
-    "aliases": [
-      "UTRGV",
-      "Vaqueros",
-      "University of Texas Rio Grande Valley"
+      "East Texas A\u0026M",
+      "Lions"
     ],
     "conference": "Southland",
     "division": "FCS",
@@ -99,6 +30,24 @@
     "aliases": [
       "Houston Christian",
       "Huskies"
+    ],
+    "conference": "Southland",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.lamar_cardinals",
+    "competition": "NCAA",
+    "school": "Lamar",
+    "city": "Beaumont",
+    "nickname": "Cardinals",
+    "name": "Lamar Cardinals",
+    "abbreviations": [
+      "LAM"
+    ],
+    "aliases": [
+      "Lamar",
+      "Cardinals"
     ],
     "conference": "Southland",
     "division": "FCS",
@@ -143,24 +92,6 @@
     "season": "2026"
   },
   {
-    "id": "ncaa.east_texas_a_m_lions",
-    "competition": "NCAA",
-    "school": "East Texas A\u0026M",
-    "city": "Commerce",
-    "nickname": "Lions",
-    "name": "East Texas A\u0026M Lions",
-    "abbreviations": [
-      "ETAM"
-    ],
-    "aliases": [
-      "East Texas A\u0026M",
-      "Lions"
-    ],
-    "conference": "Southland",
-    "division": "FCS",
-    "season": "2026"
-  },
-  {
     "id": "ncaa.northwestern_state_demons",
     "competition": "NCAA",
     "school": "Northwestern State",
@@ -173,6 +104,75 @@
     "aliases": [
       "Northwestern State",
       "Demons"
+    ],
+    "conference": "Southland",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.southeastern_louisiana_fires",
+    "competition": "NCAA",
+    "school": "Southeastern Louisiana",
+    "city": "Hammond",
+    "nickname": "Fires",
+    "name": "Southeastern Louisiana Fires",
+    "abbreviations": [
+      "SEU"
+    ],
+    "aliases": [
+      "Southeastern Louisiana",
+      "Fires"
+    ],
+    "conference": "Southland",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.stephen_f_austin_lumberjacks",
+    "competition": "NCAA",
+    "school": "Stephen F. Austin",
+    "city": "Nacogdoches",
+    "nickname": "Lumberjacks",
+    "name": "Stephen F. Austin Lumberjacks",
+    "abbreviations": [
+      "SFA"
+    ],
+    "aliases": [
+      "Stephen F. Austin",
+      "Lumberjacks",
+      "Stephen F Austin"
+    ],
+    "conference": "Southland",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.texas_a_m_international_dustdevils",
+    "competition": "NCAA",
+    "school": "Texas A\u0026M International",
+    "city": "Laredo",
+    "nickname": "Dustdevils",
+    "name": "Texas A\u0026M International Dustdevils",
+    "aliases": [
+      "Texas A\u0026M International",
+      "Dustdevils",
+      "UIW"
+    ],
+    "conference": "Southland",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.utrgv_vaqueros",
+    "competition": "NCAA",
+    "school": "UTRGV",
+    "city": "Edinburg",
+    "nickname": "Vaqueros",
+    "name": "UTRGV Vaqueros",
+    "aliases": [
+      "UTRGV",
+      "Vaqueros",
+      "University of Texas Rio Grande Valley"
     ],
     "conference": "Southland",
     "division": "FCS",

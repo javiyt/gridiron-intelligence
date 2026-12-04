@@ -1,74 +1,5 @@
 [
   {
-    "id": "ncaa.new_mexico_lobos",
-    "competition": "NCAA",
-    "school": "New Mexico",
-    "city": "Las Cruces",
-    "nickname": "Lobos",
-    "name": "New Mexico Lobos",
-    "abbreviations": [
-      "UNM"
-    ],
-    "aliases": [
-      "New Mexico",
-      "Lobos"
-    ],
-    "conference": "Mountain West",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.north_dakota_state_bison",
-    "competition": "NCAA",
-    "school": "North Dakota State",
-    "city": "Fargo",
-    "nickname": "Bison",
-    "name": "North Dakota State Bison",
-    "abbreviations": [
-      "NDSU"
-    ],
-    "aliases": [
-      "North Dakota State",
-      "Bison"
-    ],
-    "conference": "Mountain West",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.unlv_rebels",
-    "competition": "NCAA",
-    "school": "UNLV",
-    "city": "Las Vegas",
-    "nickname": "Rebels",
-    "name": "UNLV Rebels",
-    "aliases": [
-      "UNLV",
-      "Rebels"
-    ],
-    "conference": "Mountain West",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.wyoming_cowboys",
-    "competition": "NCAA",
-    "school": "Wyoming",
-    "city": "Laramie",
-    "nickname": "Cowboys",
-    "name": "Wyoming Cowboys",
-    "abbreviations": [
-      "WYO"
-    ],
-    "aliases": [
-      "Wyoming",
-      "Cowboys"
-    ],
-    "conference": "Mountain West",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
     "id": "ncaa.air_force_falcons",
     "competition": "NCAA",
     "school": "Air Force",
@@ -81,42 +12,6 @@
     "aliases": [
       "Air Force",
       "Falcons"
-    ],
-    "conference": "Mountain West",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.nevada_wolf_pack",
-    "competition": "NCAA",
-    "school": "Nevada",
-    "city": "Reno",
-    "nickname": "Wolf Pack",
-    "name": "Nevada Wolf Pack",
-    "abbreviations": [
-      "NEV"
-    ],
-    "aliases": [
-      "Nevada",
-      "Wolf Pack"
-    ],
-    "conference": "Mountain West",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.san_jose_state_spartans",
-    "competition": "NCAA",
-    "school": "San Jose State",
-    "city": "San Jose",
-    "nickname": "Spartans",
-    "name": "San Jose State Spartans",
-    "abbreviations": [
-      "SJSU"
-    ],
-    "aliases": [
-      "San Jose State",
-      "Spartans"
     ],
     "conference": "Mountain West",
     "division": "FBS",
@@ -141,6 +36,42 @@
     "season": "2026"
   },
   {
+    "id": "ncaa.nevada_wolf_pack",
+    "competition": "NCAA",
+    "school": "Nevada",
+    "city": "Reno",
+    "nickname": "Wolf Pack",
+    "name": "Nevada Wolf Pack",
+    "abbreviations": [
+      "NEV"
+    ],
+    "aliases": [
+      "Nevada",
+      "Wolf Pack"
+    ],
+    "conference": "Mountain West",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.new_mexico_lobos",
+    "competition": "NCAA",
+    "school": "New Mexico",
+    "city": "Las Cruces",
+    "nickname": "Lobos",
+    "name": "New Mexico Lobos",
+    "abbreviations": [
+      "UNM"
+    ],
+    "aliases": [
+      "New Mexico",
+      "Lobos"
+    ],
+    "conference": "Mountain West",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
     "id": "ncaa.niu_huskies",
     "competition": "NCAA",
     "school": "NIU",
@@ -157,6 +88,57 @@
     "season": "2026"
   },
   {
+    "id": "ncaa.north_dakota_state_bison",
+    "competition": "NCAA",
+    "school": "North Dakota State",
+    "city": "Fargo",
+    "nickname": "Bison",
+    "name": "North Dakota State Bison",
+    "abbreviations": [
+      "NDSU"
+    ],
+    "aliases": [
+      "North Dakota State",
+      "Bison"
+    ],
+    "conference": "Mountain West",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.san_jose_state_spartans",
+    "competition": "NCAA",
+    "school": "San Jose State",
+    "city": "San Jose",
+    "nickname": "Spartans",
+    "name": "San Jose State Spartans",
+    "abbreviations": [
+      "SJSU"
+    ],
+    "aliases": [
+      "San Jose State",
+      "Spartans"
+    ],
+    "conference": "Mountain West",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.unlv_rebels",
+    "competition": "NCAA",
+    "school": "UNLV",
+    "city": "Las Vegas",
+    "nickname": "Rebels",
+    "name": "UNLV Rebels",
+    "aliases": [
+      "UNLV",
+      "Rebels"
+    ],
+    "conference": "Mountain West",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
     "id": "ncaa.utep_miners",
     "competition": "NCAA",
     "school": "UTEP",
@@ -166,6 +148,24 @@
     "aliases": [
       "UTEP",
       "Miners"
+    ],
+    "conference": "Mountain West",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.wyoming_cowboys",
+    "competition": "NCAA",
+    "school": "Wyoming",
+    "city": "Laramie",
+    "nickname": "Cowboys",
+    "name": "Wyoming Cowboys",
+    "abbreviations": [
+      "WYO"
+    ],
+    "aliases": [
+      "Wyoming",
+      "Cowboys"
     ],
     "conference": "Mountain West",
     "division": "FBS",

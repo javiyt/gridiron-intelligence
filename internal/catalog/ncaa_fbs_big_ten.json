@@ -1,195 +1,5 @@
 [
   {
-    "id": "ncaa.indiana_hoosiers",
-    "competition": "NCAA",
-    "school": "Indiana",
-    "city": "Bloomington",
-    "nickname": "Hoosiers",
-    "name": "Indiana Hoosiers",
-    "abbreviations": [
-      "IU"
-    ],
-    "aliases": [
-      "Indiana",
-      "Hoosiers"
-    ],
-    "conference": "Big Ten",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.ucla_bruins",
-    "competition": "NCAA",
-    "school": "UCLA",
-    "city": "Los Angeles",
-    "nickname": "Bruins",
-    "name": "UCLA Bruins",
-    "aliases": [
-      "UCLA",
-      "Bruins"
-    ],
-    "conference": "Big Ten",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.iowa_hawkeyes",
-    "competition": "NCAA",
-    "school": "Iowa",
-    "city": "Iowa City",
-    "nickname": "Hawkeyes",
-    "name": "Iowa Hawkeyes",
-    "aliases": [
-      "Iowa",
-      "Hawkeyes"
-    ],
-    "conference": "Big Ten",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.usc_trojans",
-    "competition": "NCAA",
-    "school": "USC",
-    "city": "Los Angeles",
-    "nickname": "Trojans",
-    "name": "USC Trojans",
-    "aliases": [
-      "USC",
-      "Trojans",
-      "Southern California"
-    ],
-    "conference": "Big Ten",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.ohio_state_buckeyes",
-    "competition": "NCAA",
-    "school": "Ohio State",
-    "city": "Columbus",
-    "nickname": "Buckeyes",
-    "name": "Ohio State Buckeyes",
-    "abbreviations": [
-      "OSU"
-    ],
-    "aliases": [
-      "Ohio State",
-      "Buckeyes"
-    ],
-    "conference": "Big Ten",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.oregon_ducks",
-    "competition": "NCAA",
-    "school": "Oregon",
-    "city": "Eugene",
-    "nickname": "Ducks",
-    "name": "Oregon Ducks",
-    "abbreviations": [
-      "ORE"
-    ],
-    "aliases": [
-      "Oregon",
-      "Ducks"
-    ],
-    "conference": "Big Ten",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.wisconsin_badgers",
-    "competition": "NCAA",
-    "school": "Wisconsin",
-    "city": "Madison",
-    "nickname": "Badgers",
-    "name": "Wisconsin Badgers",
-    "abbreviations": [
-      "WIS"
-    ],
-    "aliases": [
-      "Wisconsin",
-      "Badgers"
-    ],
-    "conference": "Big Ten",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.washington_huskies",
-    "competition": "NCAA",
-    "school": "Washington",
-    "city": "Seattle",
-    "nickname": "Huskies",
-    "name": "Washington Huskies",
-    "abbreviations": [
-      "WASH"
-    ],
-    "aliases": [
-      "Washington",
-      "Huskies"
-    ],
-    "conference": "Big Ten",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.penn_state_nittany_lions",
-    "competition": "NCAA",
-    "school": "Penn State",
-    "city": "State College",
-    "nickname": "Nittany Lions",
-    "name": "Penn State Nittany Lions",
-    "abbreviations": [
-      "PSU"
-    ],
-    "aliases": [
-      "Penn State",
-      "Nittany Lions"
-    ],
-    "conference": "Big Ten",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.northwestern_wildcats",
-    "competition": "NCAA",
-    "school": "Northwestern",
-    "city": "Evanston",
-    "nickname": "Wildcats",
-    "name": "Northwestern Wildcats",
-    "abbreviations": [
-      "NU"
-    ],
-    "aliases": [
-      "Northwestern",
-      "Wildcats"
-    ],
-    "conference": "Big Ten",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.nebraska_cornhuskers",
-    "competition": "NCAA",
-    "school": "Nebraska",
-    "city": "Lincoln",
-    "nickname": "Cornhuskers",
-    "name": "Nebraska Cornhuskers",
-    "abbreviations": [
-      "NEB"
-    ],
-    "aliases": [
-      "Nebraska",
-      "Cornhuskers"
-    ],
-    "conference": "Big Ten",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
     "id": "ncaa.illinois_fighting_illini",
     "competition": "NCAA",
     "school": "Illinois",
@@ -208,36 +18,33 @@
     "season": "2026"
   },
   {
-    "id": "ncaa.minnesota_golden_gophers",
+    "id": "ncaa.indiana_hoosiers",
     "competition": "NCAA",
-    "school": "Minnesota",
-    "city": "Minneapolis",
-    "nickname": "Golden Gophers",
-    "name": "Minnesota Golden Gophers",
+    "school": "Indiana",
+    "city": "Bloomington",
+    "nickname": "Hoosiers",
+    "name": "Indiana Hoosiers",
     "abbreviations": [
-      "MINN"
+      "IU"
     ],
     "aliases": [
-      "Minnesota",
-      "Golden Gophers"
+      "Indiana",
+      "Hoosiers"
     ],
     "conference": "Big Ten",
     "division": "FBS",
     "season": "2026"
   },
   {
-    "id": "ncaa.michigan_wolverines",
+    "id": "ncaa.iowa_hawkeyes",
     "competition": "NCAA",
-    "school": "Michigan",
-    "city": "Ann Arbor",
-    "nickname": "Wolverines",
-    "name": "Michigan Wolverines",
-    "abbreviations": [
-      "MICH"
-    ],
+    "school": "Iowa",
+    "city": "Iowa City",
+    "nickname": "Hawkeyes",
+    "name": "Iowa Hawkeyes",
     "aliases": [
-      "Michigan",
-      "Wolverines"
+      "Iowa",
+      "Hawkeyes"
     ],
     "conference": "Big Ten",
     "division": "FBS",
@@ -280,6 +87,132 @@
     "season": "2026"
   },
   {
+    "id": "ncaa.michigan_wolverines",
+    "competition": "NCAA",
+    "school": "Michigan",
+    "city": "Ann Arbor",
+    "nickname": "Wolverines",
+    "name": "Michigan Wolverines",
+    "abbreviations": [
+      "MICH"
+    ],
+    "aliases": [
+      "Michigan",
+      "Wolverines"
+    ],
+    "conference": "Big Ten",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.minnesota_golden_gophers",
+    "competition": "NCAA",
+    "school": "Minnesota",
+    "city": "Minneapolis",
+    "nickname": "Golden Gophers",
+    "name": "Minnesota Golden Gophers",
+    "abbreviations": [
+      "MINN"
+    ],
+    "aliases": [
+      "Minnesota",
+      "Golden Gophers"
+    ],
+    "conference": "Big Ten",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.nebraska_cornhuskers",
+    "competition": "NCAA",
+    "school": "Nebraska",
+    "city": "Lincoln",
+    "nickname": "Cornhuskers",
+    "name": "Nebraska Cornhuskers",
+    "abbreviations": [
+      "NEB"
+    ],
+    "aliases": [
+      "Nebraska",
+      "Cornhuskers"
+    ],
+    "conference": "Big Ten",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.northwestern_wildcats",
+    "competition": "NCAA",
+    "school": "Northwestern",
+    "city": "Evanston",
+    "nickname": "Wildcats",
+    "name": "Northwestern Wildcats",
+    "abbreviations": [
+      "NU"
+    ],
+    "aliases": [
+      "Northwestern",
+      "Wildcats"
+    ],
+    "conference": "Big Ten",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.ohio_state_buckeyes",
+    "competition": "NCAA",
+    "school": "Ohio State",
+    "city": "Columbus",
+    "nickname": "Buckeyes",
+    "name": "Ohio State Buckeyes",
+    "abbreviations": [
+      "OSU"
+    ],
+    "aliases": [
+      "Ohio State",
+      "Buckeyes"
+    ],
+    "conference": "Big Ten",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.oregon_ducks",
+    "competition": "NCAA",
+    "school": "Oregon",
+    "city": "Eugene",
+    "nickname": "Ducks",
+    "name": "Oregon Ducks",
+    "abbreviations": [
+      "ORE"
+    ],
+    "aliases": [
+      "Oregon",
+      "Ducks"
+    ],
+    "conference": "Big Ten",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.penn_state_nittany_lions",
+    "competition": "NCAA",
+    "school": "Penn State",
+    "city": "State College",
+    "nickname": "Nittany Lions",
+    "name": "Penn State Nittany Lions",
+    "abbreviations": [
+      "PSU"
+    ],
+    "aliases": [
+      "Penn State",
+      "Nittany Lions"
+    ],
+    "conference": "Big Ten",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
     "id": "ncaa.purdue_boilermakers",
     "competition": "NCAA",
     "school": "Purdue",
@@ -310,6 +243,73 @@
     "aliases": [
       "Rutgers",
       "Scarlet Knights"
+    ],
+    "conference": "Big Ten",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.ucla_bruins",
+    "competition": "NCAA",
+    "school": "UCLA",
+    "city": "Los Angeles",
+    "nickname": "Bruins",
+    "name": "UCLA Bruins",
+    "aliases": [
+      "UCLA",
+      "Bruins"
+    ],
+    "conference": "Big Ten",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.usc_trojans",
+    "competition": "NCAA",
+    "school": "USC",
+    "city": "Los Angeles",
+    "nickname": "Trojans",
+    "name": "USC Trojans",
+    "aliases": [
+      "USC",
+      "Trojans",
+      "Southern California"
+    ],
+    "conference": "Big Ten",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.washington_huskies",
+    "competition": "NCAA",
+    "school": "Washington",
+    "city": "Seattle",
+    "nickname": "Huskies",
+    "name": "Washington Huskies",
+    "abbreviations": [
+      "WASH"
+    ],
+    "aliases": [
+      "Washington",
+      "Huskies"
+    ],
+    "conference": "Big Ten",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.wisconsin_badgers",
+    "competition": "NCAA",
+    "school": "Wisconsin",
+    "city": "Madison",
+    "nickname": "Badgers",
+    "name": "Wisconsin Badgers",
+    "abbreviations": [
+      "WIS"
+    ],
+    "aliases": [
+      "Wisconsin",
+      "Badgers"
     ],
     "conference": "Big Ten",
     "division": "FBS",
