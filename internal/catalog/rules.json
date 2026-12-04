@@ -181,7 +181,7 @@
   },
   {
     "id": "negotiation_list_added",
-    "category": "roster_transaction",
+    "category": "league_transaction",
     "competitions": [
       "CFL"
     ],

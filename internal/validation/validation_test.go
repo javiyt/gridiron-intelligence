@@ -23,8 +23,8 @@ func teamFixture() domain.Team {
 func configWithTeams(teams ...domain.Team) domain.Config {
 	return domain.Config{
 		Teams:         teams,
-		Rules:         []domain.Rule{{ID: "r1", Category: "c", Patterns: []string{"x"}}},
-		Roles:         []string{"qb"},
+		Rules:         []domain.Rule{{ID: "signed", Category: "roster_transaction", Patterns: []string{"x"}}},
+		Roles:         []string{"quarterback"},
 		WindowHours:   48,
 		TextThreshold: 0.45,
 	}
@@ -81,6 +81,148 @@ func TestValidateConfigTeamFields(t *testing.T) {
 		f.HistoricalNames[0].To = ""
 		if err := ValidateConfig(configWithTeams(f)); err != nil {
 			t.Fatal("open-ended to must be valid:", err)
+		}
+	})
+}
+
+func TestValidateConfigTaxonomy(t *testing.T) {
+	base := func() domain.Config { return configWithTeams(teamFixture()) }
+	cases := []struct {
+		name  string
+		mod   func(*domain.Config)
+		want  error
+		field string
+	}{
+		{"unknown event id", func(c *domain.Config) { c.Rules[0].ID = "made_up_event" }, ErrUnknownTaxonomy, "rules[0].id"},
+		{"wrong family", func(c *domain.Config) { c.Rules[0].Category = "injury" }, ErrIncompatibleTaxonomy, "rules[0].category"},
+		{"incompatible kind", func(c *domain.Config) { c.Rules[0].Kind = "team_pair" }, ErrIncompatibleTaxonomy, "rules[0].kind"},
+		{"cross_league on non-cross event", func(c *domain.Config) {
+			c.Rules[0] = domain.Rule{ID: "released", Category: "roster_transaction", Patterns: []string{"x"}, CrossLeague: true}
+		}, ErrIncompatibleTaxonomy, "rules[0].cross_league"},
+		{"unknown role", func(c *domain.Config) { c.Roles = []string{"point guard"} }, ErrUnknownTaxonomy, "roles[0]"},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			cfg := base()
+			c.mod(&cfg)
+			err := ValidateConfig(cfg)
+			ve := mustVE(t, err)
+			if !errors.Is(err, c.want) || !strings.HasPrefix(ve.Field, c.field) {
+				t.Fatalf("got %+v", ve)
+			}
+		})
+	}
+	t.Run("competition scope", func(t *testing.T) {
+		cfg := base()
+		cfg.Rules[0] = domain.Rule{ID: "placed_on_pup", Category: "injury_transaction", Patterns: []string{"x"}, Competitions: []domain.Competition{domain.NCAA}}
+		err := ValidateConfig(cfg)
+		ve := mustVE(t, err)
+		if !errors.Is(err, ErrIncompatibleTaxonomy) || ve.Field != "rules[0].competitions[0]" {
+			t.Fatalf("got %+v", ve)
+		}
+	})
+	t.Run("scope allowed", func(t *testing.T) {
+		cfg := base()
+		cfg.Rules[0] = domain.Rule{ID: "placed_on_pup", Category: "injury_transaction", Patterns: []string{"x"}, Competitions: []domain.Competition{domain.NFL}}
+		if err := ValidateConfig(cfg); err != nil {
+			t.Fatal("NFL-scoped PUP rule must validate:", err)
+		}
+	})
+}
+
+func mustVE(t *testing.T, err error) *ValidationError {
+	t.Helper()
+	if err == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var ve *ValidationError
+	if !errors.As(err, &ve) {
+		t.Fatalf("expected *ValidationError, got %v", err)
+	}
+	return ve
+}
+
+func TestValidateEvent(t *testing.T) {
+	base := func() domain.Event {
+		return domain.Event{Competition: domain.NFL, ArticleCompetition: domain.NFL, Category: "roster_transaction", Action: "signed", Team: "nfl.a_lions", Status: domain.Asserted, Kind: "person", Person: &domain.Person{Name: "John Smith", Key: "johnsmith"}}
+	}
+	if err := ValidateEvent(base()); err != nil {
+		t.Fatal("valid event must pass:", err)
+	}
+	cases := []struct {
+		name  string
+		mod   func(*domain.Event)
+		want  error
+		field string
+	}{
+		{"invalid competition", func(e *domain.Event) { e.Competition = "NHL" }, ErrInvalidCompetition, "competition"},
+		{"unknown status", func(e *domain.Event) { e.Status = "confirmed" }, ErrUnknownTaxonomy, "status"},
+		{"unknown action", func(e *domain.Event) { e.Action = "yelled" }, ErrUnknownTaxonomy, "action"},
+		{"wrong family", func(e *domain.Event) { e.Category = "game" }, ErrIncompatibleTaxonomy, "category"},
+		{"incompatible kind", func(e *domain.Event) { e.Kind = "team_pair" }, ErrIncompatibleTaxonomy, "kind"},
+		{"missing required team", func(e *domain.Event) { e.Team = "" }, ErrInvalidConfig, "team"},
+		{"missing required person", func(e *domain.Event) { e.Person = nil }, ErrInvalidConfig, "person"},
+		{"invalid article competition", func(e *domain.Event) { e.ArticleCompetition = "NHL" }, ErrInvalidCompetition, "article_competition"},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			e := base()
+			c.mod(&e)
+			err := ValidateEvent(e)
+			ve := mustVE(t, err)
+			if !errors.Is(err, c.want) || ve.Field != c.field {
+				t.Fatalf("got %+v", ve)
+			}
+		})
+	}
+	t.Run("competition scope", func(t *testing.T) {
+		e := base()
+		e.Category = "injury_transaction"
+		e.Action = "placed_on_pup"
+		e.ArticleCompetition = domain.NCAA
+		err := ValidateEvent(e)
+		ve := mustVE(t, err)
+		if !errors.Is(err, ErrIncompatibleTaxonomy) || ve.Field != "article_competition" {
+			t.Fatalf("got %+v", ve)
+		}
+	})
+	t.Run("cross league allowed", func(t *testing.T) {
+		e := base()
+		e.ArticleCompetition = domain.UFL
+		if err := ValidateEvent(e); err != nil {
+			t.Fatal("signed is a cross-league event:", err)
+		}
+		c := base()
+		c.Action = "released"
+		c.ArticleCompetition = domain.UFL
+		if err := ValidateEvent(c); err == nil {
+			t.Fatal("non-cross event with a different article competition must fail")
+		}
+	})
+	t.Run("trade requires origin", func(t *testing.T) {
+		e := base()
+		e.Category = "trade"
+		e.Action = "traded"
+		if err := ValidateEvent(e); !errors.Is(err, ErrInvalidConfig) {
+			t.Fatal("trade without origin must fail:", err)
+		}
+		e.Origin = "nfl.b_lions"
+		if err := ValidateEvent(e); err != nil {
+			t.Fatal(err)
+		}
+	})
+	t.Run("game requires opponent", func(t *testing.T) {
+		e := base()
+		e.Category = "game"
+		e.Action = "game_win"
+		e.Kind = "team_pair"
+		e.Person = nil
+		if err := ValidateEvent(e); !errors.Is(err, ErrInvalidConfig) {
+			t.Fatal("game without opponent must fail:", err)
+		}
+		e.Opponent = "nfl.b_lions"
+		if err := ValidateEvent(e); err != nil {
+			t.Fatal(err)
 		}
 	})
 }

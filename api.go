@@ -5,6 +5,7 @@ import (
 	"github.com/javiyt/gridiron-intelligence/internal/domain"
 	"github.com/javiyt/gridiron-intelligence/internal/engine"
 	"github.com/javiyt/gridiron-intelligence/internal/matching"
+	"github.com/javiyt/gridiron-intelligence/internal/taxonomy"
 	"github.com/javiyt/gridiron-intelligence/internal/validation"
 )
 
@@ -29,6 +30,10 @@ type (
 	AliasConflict    = validation.AliasConflict
 	Provenance       = domain.Provenance
 	ProvenanceSource = domain.ProvenanceSource
+	Taxonomy         = taxonomy.Taxonomy
+	TaxonomyFamily   = taxonomy.Family
+	TaxonomyEvent    = taxonomy.Event
+	TaxonomyRole     = taxonomy.Role
 )
 
 const (
@@ -52,12 +57,14 @@ const (
 // Sentinel error classes returned, directly or wrapped, by the validation
 // entry points. Use errors.Is to identify the failure class programmatically.
 var (
-	ErrInvalidCompetition = validation.ErrInvalidCompetition
-	ErrMissingText        = validation.ErrMissingText
-	ErrMissingPublishedAt = validation.ErrMissingPublishedAt
-	ErrInvalidEventDate   = validation.ErrInvalidEventDate
-	ErrDuplicateID        = validation.ErrDuplicateID
-	ErrInvalidConfig      = validation.ErrInvalidConfig
+	ErrInvalidCompetition   = validation.ErrInvalidCompetition
+	ErrMissingText          = validation.ErrMissingText
+	ErrMissingPublishedAt   = validation.ErrMissingPublishedAt
+	ErrInvalidEventDate     = validation.ErrInvalidEventDate
+	ErrDuplicateID          = validation.ErrDuplicateID
+	ErrInvalidConfig        = validation.ErrInvalidConfig
+	ErrUnknownTaxonomy      = validation.ErrUnknownTaxonomy
+	ErrIncompatibleTaxonomy = validation.ErrIncompatibleTaxonomy
 )
 
 // Engine is the deterministic processing engine (internal/engine).
@@ -88,6 +95,16 @@ func ValidateArticles(articles []Article) error { return validation.ValidateArti
 
 // ValidateConfig checks the full configuration contract used by New.
 func ValidateConfig(c Config) error { return validation.ValidateConfig(c) }
+
+// ValidateEvent checks one structured event against the versioned event
+// taxonomy: canonical competition, status and action, canonical family and
+// kind, competition scope and required identity attributes.
+func ValidateEvent(v Event) error { return validation.ValidateEvent(v) }
+
+// EventTaxonomy returns the current versioned event taxonomy: the canonical
+// event families, event ids, participant roles and valid statuses that
+// configuration rules and structured events must reference.
+func EventTaxonomy() Taxonomy { return taxonomy.Current() }
 
 // CatalogProvenance returns the source provenance record of the default
 // team catalogue: the documented season each entry was verified for, the

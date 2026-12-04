@@ -156,7 +156,7 @@ Competition, publication timestamp and text are required. The consumer supplies 
 
 ### Input and configuration validation
 
-`New(Config)`, `Extract(Article)` and `ValidateArticles([]Article)` enforce the public contracts and never panic. Failures are returned as `*ValidationError` with a dotted `Field` path (e.g. `teams[3].id`, `articles[1].id`, `event_date`) and a `Message` stating what is accepted. Errors wrap sentinel classes checkable via `errors.Is`: `ErrInvalidCompetition`, `ErrMissingText`, `ErrMissingPublishedAt`, `ErrInvalidEventDate`, `ErrDuplicateID` and `ErrInvalidConfig`.
+`New(Config)`, `Extract(Article)` and `ValidateArticles([]Article)` enforce the public contracts and never panic. Failures are returned as `*ValidationError` with a dotted `Field` path (e.g. `teams[3].id`, `articles[1].id`, `event_date`) and a `Message` stating what is accepted. Errors wrap sentinel classes checkable via `errors.Is`: `ErrInvalidCompetition`, `ErrMissingText`, `ErrMissingPublishedAt`, `ErrInvalidEventDate`, `ErrDuplicateID`, `ErrInvalidConfig`, `ErrUnknownTaxonomy` and `ErrIncompatibleTaxonomy`.
 
 Article contract, enforced by `ValidateArticle` / `Extract`:
 
@@ -172,8 +172,8 @@ Configuration contract, enforced by `ValidateConfig` (used by `New`):
 - `window_hours` must be greater than zero; `text_threshold` must be a number in `(0, 1]` (NaN rejected).
 - `teams`, `rules` and `roles` are required and non-empty.
 - Teams need a non-empty `id` (unique) and non-whitespace `name`, with a valid `competition`.
-- Rules need a non-empty `id` (unique), non-whitespace `category`, at least one non-empty `patterns` entry (Go RE2, compiled with `{{team}}`, `{{origin}}`, `{{opponent}}`, `{{person}}` expansion), `kind` in `person`, `team_pair`, `team`, `league` (empty defaults to `person`), and valid `competitions`.
-- Roles must be non-whitespace strings; an empty role would corrupt the role regular expression and is rejected.
+- Rules need a non-empty `id` (unique), non-whitespace `category`, at least one non-empty `patterns` entry (Go RE2, compiled with `{{team}}`, `{{origin}}`, `{{opponent}}`, `{{person}}` expansion), `kind` in `person`, `team_pair`, `team`, `league` (empty defaults to `person`), and valid `competitions`. The rule `id` must be a canonical event id of the versioned event taxonomy, its `category` must be that event's family, and its `kind`, `cross_league` and `competitions` must be compatible with the canonical definition (`ErrUnknownTaxonomy` / `ErrIncompatibleTaxonomy` otherwise).
+- Roles must be non-whitespace strings that resolve to a canonical taxonomy role (canonical id or alias, case-insensitive; e.g. `QB` or `quarterback`); an empty role would corrupt the role regular expression and is rejected.
 
 ### Determinism and compatibility
 
@@ -186,6 +186,18 @@ A regression baseline (fixtures, golden outputs, coverage and benchmark figures)
 Rules use Go RE2 expressions. `{{team}}`, `{{origin}}`, `{{opponent}}` and `{{person}}` expand to named capture groups. Names are recognized through action patterns, capitalized tokens and role prefixes; no lookup of people is used.
 
 Rules are evaluated for the supplied league. Explicit full team names may resolve outside it for rules marked `cross_league`. An ambiguous team alias is not assigned an ID. The supplied league is retained in each event as `article_competition`.
+
+## Event taxonomy
+
+The event taxonomy is a versioned, static registry (`internal/taxonomy`, current version `1.0.0`; see ARCHITECTURE.md A5). It is the canonical vocabulary for every structured event the library emits or accepts:
+
+- **Families** (event `category`): roster moves (`roster_transaction`), injuries (`injury`), injury designations (`injury_transaction`), contracts (`contract`), trades (`trade`), coaching (`coaching`), games (`game`), draft (`draft`), tryouts (`tryout`), practice (`practice`), discipline (`discipline`), recruiting (`recruiting`), transfer portal (`transfer_portal`), retirement (`retirement`) and league-specific transactions (`league_transaction`).
+- **Canonical event ids** (event `action`, rule `id`): e.g. `placed_on_ir`, `activated_from_ir`, `signed`, `released`, `traded`, `hired`, `game_win`, `draft_selected`, `committed`, `transfer_portal_entered`, `negotiation_list_added`.
+- **Participant roles**: canonical role ids (e.g. `quarterback`, `safety`, `head_coach`) with recognized text aliases (`QB`, `S`, `head coach`, ...).
+- **Identity attributes**: each canonical event declares its required attributes (`team`, `origin`, `opponent`, `person`) and optional attributes (`event_date`); `ValidateEvent` enforces required presence.
+- **Statuses**: the valid linguistic statuses are `asserted`, `planned`, `rumored`, `negated`.
+
+Common rules coexist with competition-specific extensions: canonical events declare the competitions they are defined for (e.g. `placed_on_pup` NFL-only, `committed` and transfer-portal events NCAA-only, `negotiation_list_added` CFL-only) and whether they are cross-league (e.g. `traded`, `draft_declared`). `ValidateConfig` rejects configuration rules and role entries that reference unknown or incompatible taxonomy ids, and `ValidateEvent` applies the same contract to structured events. `EventTaxonomy()` returns the current versioned snapshot.
 
 Each extracted event includes its rule, matched text, field, actor/participants, reported status and primary/context flag. `asserted` is a linguistic status, **not** independent verification. Status and prominence are heuristic.
 
