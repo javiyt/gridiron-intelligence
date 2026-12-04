@@ -35,12 +35,17 @@ type Evidence struct {
 }
 
 // Person is a discovered person mention: a name found in text, not a
-// roster lookup. Key is the normalized form used for event keying and
-// matching.
+// roster lookup. Name is the original display text as found; Key is the
+// normalized form used for event keying and matching. Start and End are
+// byte offsets (start-inclusive, end-exclusive) of Name in the clause text
+// the extraction rule matched, so clause[Start:End] reproduces Name
+// exactly; both are zero when the span is untracked (synthesized persons).
 type Person struct {
-	Name string `json:"name"`
-	Key  string `json:"key"`
-	Role string `json:"role,omitempty"`
+	Name  string `json:"name"`
+	Key   string `json:"key"`
+	Role  string `json:"role,omitempty"`
+	Start int    `json:"start"`
+	End   int    `json:"end"`
 }
 
 // Event is one atomic structured news event extracted from an article.

@@ -18,7 +18,9 @@
         "person": {
           "name": "Malik Washington",
           "key": "malik washington",
-          "role": "wide receiver"
+          "role": "wide receiver",
+          "start": 40,
+          "end": 56
         },
         "status": "asserted",
         "published_at": "2026-12-02T01:10:00Z",
@@ -39,9 +41,11 @@
         "action": "placed_on_ir",
         "team": "nfl.miami_dolphins",
         "person": {
-          "name": "Ronnie Harrison Jr",
+          "name": "Ronnie Harrison Jr.",
           "key": "ronnie harrison jr",
-          "role": "safety"
+          "role": "safety",
+          "start": 68,
+          "end": 87
         },
         "status": "asserted",
         "published_at": "2026-12-02T01:10:00Z",
@@ -79,7 +83,9 @@
         "person": {
           "name": "Malik Washington",
           "key": "malik washington",
-          "role": "wide receiver"
+          "role": "wide receiver",
+          "start": 71,
+          "end": 87
         },
         "status": "asserted",
         "published_at": "2026-12-01T21:00:00Z",
@@ -100,9 +106,11 @@
         "action": "placed_on_ir",
         "team": "nfl.miami_dolphins",
         "person": {
-          "name": "Ronnie Harrison Jr",
+          "name": "Ronnie Harrison Jr.",
           "key": "ronnie harrison jr",
-          "role": "safety"
+          "role": "safety",
+          "start": 33,
+          "end": 52
         },
         "status": "asserted",
         "published_at": "2026-12-01T21:00:00Z",
@@ -140,7 +148,9 @@
         "person": {
           "name": "John Smith",
           "key": "john smith",
-          "role": "QB"
+          "role": "QB",
+          "start": 12,
+          "end": 22
         },
         "status": "asserted",
         "published_at": "2026-12-01T22:00:00Z",
@@ -222,7 +232,9 @@
         "team": "nfl.miami_dolphins",
         "person": {
           "name": "Malik Washington",
-          "key": "malik washington"
+          "key": "malik washington",
+          "start": 15,
+          "end": 31
         },
         "status": "asserted",
         "published_at": "2026-12-01T23:30:00Z",

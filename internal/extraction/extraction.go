@@ -18,6 +18,7 @@ import (
 
 var (
 	separators = regexp.MustCompile(`\s*,\s*(?:(?i:and)\s+)?|\s+(?i:and)\s+`)
+	wordRE     = regexp.MustCompile(`\S+`)
 	rumorRE    = regexp.MustCompile(`(?i)\b(rumou?rs?|rumou?red|reportedly|could|may|might|considering|interest(?:ed)?)\b`)
 	planRE     = regexp.MustCompile(`(?i)\b(will|plans? to|expected to|set to|intends? to)\b`)
 	negativeRE = regexp.MustCompile(`(?i)\b(not|never|denies|denied|false|won't|didn't|hasn't)\b`)
@@ -37,24 +38,49 @@ func statusOf(s string) domain.Status {
 	return domain.Asserted
 }
 
-// people discovers person mentions inside a rule's {{person}} span: name
-// lists split on commas/and, a leading team name stripped, a configured
-// role prefix captured, and team-alias spans discarded. No roster lookup.
-func people(book *rules.Rulebook, s string) []domain.Person {
+// people discovers person mentions inside a rule's {{person}} span
+// (cl[ps:pe]): name lists split on commas/and, a leading team name
+// stripped, a configured role prefix captured, and team-alias spans
+// discarded. Each mention keeps its original display text and byte span
+// (Start/End are byte offsets into cl, so cl[Start:End] == Name) alongside
+// the normalized key. No roster lookup.
+func people(book *rules.Rulebook, cl string, ps, pe int) []domain.Person {
+	if ps < 0 || pe < ps {
+		return nil
+	}
+	cap := cl[ps:pe]
+	// Partition the capture on comma/and separators while tracking byte
+	// offsets, so each name keeps its span.
+	var parts [][2]int
+	last := 0
+	for _, m := range separators.FindAllStringIndex(cap, -1) {
+		if m[0] > last {
+			parts = append(parts, [2]int{last, m[0]})
+		}
+		last = m[1]
+	}
+	if last < len(cap) {
+		parts = append(parts, [2]int{last, len(cap)})
+	}
 	var out []domain.Person
-	for _, p := range separators.Split(s, -1) {
-		p = strings.TrimSpace(p)
+	for _, part := range parts {
+		s, e := part[0], part[1]
+		p := cap[s:e]
 		// Remove a leading explicit team name (e.g. Dolphins QB John Smith).
 		words := strings.Fields(p)
-		for j := len(words) - 2; j > 0; j-- {
-			if _, ok := book.Aliases[normalization.Norm(strings.Join(words[:j], " "))]; ok {
-				p = strings.Join(words[j:], " ")
-				break
+		if ws := wordRE.FindAllStringIndex(p, -1); len(ws) == len(words) {
+			for j := len(words) - 2; j > 0; j-- {
+				if _, ok := book.Aliases[normalization.Norm(strings.Join(words[:j], " "))]; ok {
+					s += ws[j][0]
+					p = p[ws[j][0]:]
+					break
+				}
 			}
 		}
 		role := ""
 		if loc := book.RoleRE.FindStringIndex(p); loc != nil {
 			role = strings.TrimSpace(p[:loc[1]])
+			s += loc[1]
 			p = p[loc[1]:]
 		}
 		// Normalize the captured role: drop dots and collapse whitespace so
@@ -67,17 +93,25 @@ func people(book *rules.Rulebook, s string) []domain.Person {
 			role = strings.Join(ws, " ")
 		}
 		// Strip a trailing role from the name ("John Smith QB" -> "John Smith").
-		for loc := book.RoleTailRE.FindStringIndex(p); loc != nil; loc = book.RoleTailRE.FindStringIndex(p) {
+		for loc := book.RoleTailRE.FindStringIndex(p); loc != nil; {
+			e = s + loc[0]
 			p = p[:loc[0]]
+			loc = book.RoleTailRE.FindStringIndex(p)
 		}
-		p = strings.Trim(p, " .,:;")
+		// Trim surrounding whitespace. Dots stay: they can belong to name
+		// tokens ("Jr.", "St.", "J.J."), and no other punctuation is
+		// reachable inside a person span (grammar: letters, apostrophes,
+		// hyphens, dots, whitespace, comma/and separators).
+		s += len(p) - len(strings.TrimLeft(p, " \t"))
+		e -= len(p) - len(strings.TrimRight(p, " \t"))
+		p = strings.Trim(p, " \t")
 		if len(strings.Fields(p)) < 2 {
 			continue
 		}
 		if _, ok := book.Aliases[normalization.Norm(p)]; ok {
 			continue
 		}
-		out = append(out, domain.Person{Name: p, Key: normalization.PersonKey(p), Role: role})
+		out = append(out, domain.Person{Name: p, Key: normalization.PersonKey(p), Role: role, Start: ps + s, End: ps + e})
 	}
 	return out
 }
@@ -179,14 +213,18 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 					continue
 				}
 				for _, re := range cr.Patterns {
-					for _, m := range re.FindAllStringSubmatch(cl, -1) {
+					for _, m := range re.FindAllStringSubmatchIndex(cl, -1) {
+						full := cl[m[0]:m[1]]
 						cap := map[string]string{}
+						capIdx := map[string][2]int{}
 						for i, n := range re.SubexpNames() {
-							if i > 0 && n != "" {
-								cap[n] = m[i]
+							if i > 0 && n != "" && m[2*i] >= 0 {
+								cap[n] = cl[m[2*i]:m[2*i+1]]
+								capIdx[n] = [2]int{m[2*i], m[2*i+1]}
 							}
 						}
-						ps := people(book, cap["person"])
+						span := capIdx["person"]
+						ps := people(book, cl, span[0], span[1])
 						if r.Kind == "person" && len(ps) == 0 {
 							continue
 						}
@@ -222,10 +260,10 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 							league = domain.NFL
 						}
 						st := statusOf(cl)
-						if r.ID == "practice_absence" && strings.Contains(strings.ToLower(m[0]), "did not participate in") {
+						if r.ID == "practice_absence" && strings.Contains(strings.ToLower(full), "did not participate in") {
 							st = statusOf(strings.ReplaceAll(strings.ToLower(cl), "did not participate in", "missed"))
 						}
-						v := domain.Event{Competition: league, ArticleCompetition: a.Competition, Category: r.Category, Action: r.ID, Team: team, Origin: origin, Opponent: opponent, Status: st, EventDate: a.EventDate, PublishedAt: a.PublishedAt, Evidence: []domain.Evidence{{Field: field.name, Text: m[0], Rule: r.ID}}, CrossLeague: r.CrossLeague, Kind: r.Kind, Primary: primary}
+						v := domain.Event{Competition: league, ArticleCompetition: a.Competition, Category: r.Category, Action: r.ID, Team: team, Origin: origin, Opponent: opponent, Status: st, EventDate: a.EventDate, PublishedAt: a.PublishedAt, Evidence: []domain.Evidence{{Field: field.name, Text: full, Rule: r.ID}}, CrossLeague: r.CrossLeague, Kind: r.Kind, Primary: primary}
 						if historyRE.MatchString(cl) {
 							v.EventDate = ""
 						}
