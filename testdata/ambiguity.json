@@ -1,0 +1,16 @@
+[
+  {"id": "lions-nfl", "competition": "NFL", "source": "Detroit Wire", "title": "Lions sign John Smith", "published_at": "2026-12-01T21:00:00Z"},
+  {"id": "lions-cfl", "competition": "CFL", "source": "BC Sports", "title": "BC Lions add John Smith to negotiation list", "published_at": "2026-12-01T21:00:00Z"},
+  {"id": "lions-cfl-bare", "competition": "CFL", "source": "BC Sports", "title": "Lions sign John Smith", "published_at": "2026-12-01T21:00:00Z"},
+  {"id": "lions-ncaa-ambiguous", "competition": "NCAA", "source": "College Wire", "title": "Lions sign John Smith", "published_at": "2026-12-01T21:00:00Z"},
+  {"id": "tigers-ncaa-ambiguous", "competition": "NCAA", "source": "College Wire", "title": "Tigers sign John Smith", "published_at": "2026-12-01T21:00:00Z"},
+  {"id": "tigers-ncaa-qualified", "competition": "NCAA", "source": "SEC Watch", "title": "LSU Tigers sign John Smith", "published_at": "2026-12-01T21:00:00Z"},
+  {"id": "eagles-nfl", "competition": "NFL", "source": "Philly Watch", "title": "Eagles sign John Smith", "published_at": "2026-12-01T21:00:00Z"},
+  {"id": "eagles-ncaa-ambiguous", "competition": "NCAA", "source": "College Wire", "title": "Eagles sign John Smith", "published_at": "2026-12-01T21:00:00Z"},
+  {"id": "miami-nfl", "competition": "NFL", "source": "Miami Wire", "title": "Miami signs John Smith", "published_at": "2026-12-01T21:00:00Z"},
+  {"id": "miami-ncaa", "competition": "NCAA", "source": "ACC Watch", "title": "Miami signs John Smith", "published_at": "2026-12-01T21:00:00Z"},
+  {"id": "washington-nfl", "competition": "NFL", "source": "NFC East Wire", "title": "Washington signs John Smith", "published_at": "2026-12-01T21:00:00Z"},
+  {"id": "washington-ncaa", "competition": "NCAA", "source": "Pac-12 Watch", "title": "Washington signs John Smith", "published_at": "2026-12-01T21:00:00Z"},
+  {"id": "washington-player-nfl", "competition": "NFL", "source": "Commanders Wire", "title": "Commanders place Malik Washington on injured reserve", "content": "The Washington Commanders placed wide receiver Malik Washington on injured reserve.", "published_at": "2026-12-01T21:00:00Z"},
+  {"id": "cross-league-explicit-ncaa", "competition": "NCAA", "source": "Transfer Wire", "title": "Miami Dolphins sign John Smith", "published_at": "2026-12-01T21:00:00Z"}
+]

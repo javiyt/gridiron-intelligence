@@ -20,6 +20,31 @@ Expected regression output:
   `jaccard` = 1. The golden output is `dolphins-ir-result.json`.
 - `cluster`: both articles form a single cluster `[a, b]`.
 
+## `ambiguity.json`
+
+Synthetic single-article fixtures pinning the competition-aware team
+resolution contract (ticket #9). Every article is a team-first rule span
+with a synthetic name; the only real-world fact pattern reused is the
+Commanders/Malik Washington person-vs-team case.
+
+| id                          | purpose                                                                                  |
+| --------------------------- | ---------------------------------------------------------------------------------------- |
+| lions-nfl                   | Bare `Lions` alias in an NFL article resolves to the Detroit Lions.                        |
+| lions-cfl, lions-cfl-bare   | Qualified `BC Lions` and bare `Lions` in a CFL article resolve to the BC Lions.            |
+| lions-ncaa-ambiguous        | Bare `Lions` in an NCAA article is ambiguous (four NCAA Lions teams): no event, no team.   |
+| tigers-ncaa-ambiguous       | Bare `Tigers` in an NCAA article is ambiguous (ten NCAA Tigers teams): no event, no team.  |
+| tigers-ncaa-qualified       | Qualified `LSU Tigers` resolves to the LSU Tigers inside the ambiguous alias set.          |
+| eagles-nfl                  | Bare `Eagles` in an NFL article resolves to the Philadelphia Eagles.                       |
+| eagles-ncaa-ambiguous       | Bare `Eagles` in an NCAA article is ambiguous (six NCAA Eagles teams): no event, no team.  |
+| miami-nfl                   | Bare `Miami` alias in an NFL article resolves to the Miami Dolphins.                       |
+| miami-ncaa                  | Bare `Miami` alias in an NCAA article resolves to the Miami Hurricanes (not Miami (OH)).   |
+| washington-nfl              | Bare `Washington` alias in an NFL article resolves to the Washington Commanders.           |
+| washington-ncaa             | Bare `Washington` alias in an NCAA article resolves to the Washington Huskies.             |
+| washington-player-nfl       | Malik Washington is extracted as the event person; the team resolves from context, never from the surname. |
+| cross-league-explicit-ncaa  | Fully-qualified `Miami Dolphins` reference inside an NCAA article resolves cross-league; the event keeps the article competition (NCAA) while carrying the team's competition (NFL). |
+
+The expected resolution output is asserted in `ambiguity_test.go`.
+
 ## `batch.json`
 
 Synthetic multi-article batch built from the same fact pattern as
