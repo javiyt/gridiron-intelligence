@@ -277,12 +277,18 @@ func DefaultConfig() (domain.Config, error) {
 	}
 
 	// Default role dictionary and settings
+	// Default role dictionary (ticket #11): position abbreviations and full
+	// position names, coaching and front-office titles, roster designations
+	// and competition-specific terminology (e.g. the CFL designated player).
 	c.Roles = []string{
 		"QB", "RB", "FB", "WR", "TE", "OL", "OT", "OG", "C", "G", "T", "DL", "DT", "DE", "EDGE", "LB", "ILB", "OLB",
-		"CB", "DB", "S", "FS", "SS", "K", "P", "LS", "quarterback", "running back", "wide receiver", "safety",
-		"cornerback", "linebacker", "defensive tackle", "defensive end", "offensive tackle", "offensive lineman",
+		"CB", "DB", "S", "FS", "SS", "K", "P", "LS", "HC", "OC", "DC", "STC", "GM", "PS", "DP",
+		"quarterback", "running back", "fullback", "wide receiver", "tight end", "offensive lineman", "offensive tackle",
+		"offensive guard", "center", "guard", "defensive lineman", "defensive tackle", "defensive end", "edge rusher",
+		"linebacker", "inside linebacker", "outside linebacker", "cornerback", "defensive back", "safety", "free safety",
+		"strong safety", "kicker", "punter", "long snapper",
 		"head coach", "offensive coordinator", "defensive coordinator", "special teams coordinator", "general manager",
-		"coach", "kicker", "punter", "center", "guard", "tight end",
+		"coach", "owner", "team president", "practice squad", "designated player",
 	}
 	c.WindowHours = 48
 	c.TextThreshold = .45

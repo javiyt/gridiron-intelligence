@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "statuses": [
     "asserted",
     "planned",
@@ -259,32 +259,68 @@
     {
       "id": "head_coach",
       "name": "Head coach",
-      "aliases": []
+      "aliases": [
+        "HC"
+      ]
     },
     {
       "id": "offensive_coordinator",
       "name": "Offensive coordinator",
-      "aliases": []
+      "aliases": [
+        "OC"
+      ]
     },
     {
       "id": "defensive_coordinator",
       "name": "Defensive coordinator",
-      "aliases": []
+      "aliases": [
+        "DC"
+      ]
     },
     {
       "id": "special_teams_coordinator",
       "name": "Special teams coordinator",
-      "aliases": []
+      "aliases": [
+        "STC"
+      ]
     },
     {
       "id": "general_manager",
       "name": "General manager",
-      "aliases": []
+      "aliases": [
+        "GM"
+      ]
     },
     {
       "id": "coach",
       "name": "Coach",
       "aliases": []
+    },
+    {
+      "id": "owner",
+      "name": "Owner",
+      "aliases": []
+    },
+    {
+      "id": "team_president",
+      "name": "Team president",
+      "aliases": [
+        "President"
+      ]
+    },
+    {
+      "id": "practice_squad",
+      "name": "Practice squad",
+      "aliases": [
+        "PS"
+      ]
+    },
+    {
+      "id": "designated_player",
+      "name": "Designated player",
+      "aliases": [
+        "DP"
+      ]
     }
   ],
   "events": [
@@ -907,7 +943,9 @@
         "defensive_coordinator",
         "special_teams_coordinator",
         "general_manager",
-        "coach"
+        "coach",
+        "owner",
+        "team_president"
       ],
       "required": [
         "team",
@@ -929,7 +967,9 @@
         "defensive_coordinator",
         "special_teams_coordinator",
         "general_manager",
-        "coach"
+        "coach",
+        "owner",
+        "team_president"
       ],
       "required": [
         "team",
@@ -949,7 +989,9 @@
         "defensive_coordinator",
         "special_teams_coordinator",
         "general_manager",
-        "coach"
+        "coach",
+        "owner",
+        "team_president"
       ],
       "required": [
         "team",
@@ -969,7 +1011,9 @@
         "defensive_coordinator",
         "special_teams_coordinator",
         "general_manager",
-        "coach"
+        "coach",
+        "owner",
+        "team_president"
       ],
       "required": [
         "team",

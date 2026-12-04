@@ -6,6 +6,7 @@ import (
 
 	"github.com/javiyt/gridiron-intelligence/internal/cataloggen"
 	"github.com/javiyt/gridiron-intelligence/internal/domain"
+	"github.com/javiyt/gridiron-intelligence/internal/taxonomy"
 )
 
 // TestDefaultConfig verifies the merged catalogue loads with the expected
@@ -48,6 +49,36 @@ func TestDefaultConfig(t *testing.T) {
 // program name, division is the subdivision, conference is the primary
 // conference, season matches provenance and the name composes school and
 // nickname.
+// TestDefaultConfigRoles verifies the default role dictionary (ticket #11):
+// every entry resolves to a canonical taxonomy role and the dictionary spans
+// positions, coaching, front office, roster designations and
+// competition-specific terminology.
+func TestDefaultConfigRoles(t *testing.T) {
+	c, err := DefaultConfig()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, r := range c.Roles {
+		if _, ok := taxonomy.LookupRole(r); !ok {
+			t.Fatalf("role %q does not resolve to a canonical taxonomy role", r)
+		}
+	}
+	for i, a := range c.Roles {
+		for _, b := range c.Roles[i+1:] {
+			if a == b {
+				t.Fatalf("duplicate role entry %q", a)
+			}
+		}
+	}
+	// The ticket-required categories must each be represented by the default
+	// dictionary.
+	for _, form := range []string{"QB", "running back", "HC", "special teams coordinator", "GM", "owner", "practice squad", "designated player"} {
+		if _, ok := taxonomy.LookupRole(form); !ok {
+			t.Fatal("default dictionary must resolve", form)
+		}
+	}
+}
+
 func TestNCAAStructure(t *testing.T) {
 	c, err := DefaultConfig()
 	if err != nil {

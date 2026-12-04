@@ -57,6 +57,19 @@ func people(book *rules.Rulebook, s string) []domain.Person {
 			role = strings.TrimSpace(p[:loc[1]])
 			p = p[loc[1]:]
 		}
+		// Normalize the captured role: drop dots and collapse whitespace so
+		// "HC.", "S. T. C." and "Special  Teams Coordinator" key identically.
+		if role != "" {
+			ws := strings.Fields(role)
+			for i := range ws {
+				ws[i] = strings.Trim(ws[i], ".")
+			}
+			role = strings.Join(ws, " ")
+		}
+		// Strip a trailing role from the name ("John Smith QB" -> "John Smith").
+		for loc := book.RoleTailRE.FindStringIndex(p); loc != nil; loc = book.RoleTailRE.FindStringIndex(p) {
+			p = p[:loc[0]]
+		}
 		p = strings.Trim(p, " .,:;")
 		if len(strings.Fields(p)) < 2 {
 			continue
