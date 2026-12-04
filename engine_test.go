@@ -52,6 +52,42 @@ func TestDolphinsRegression(t *testing.T) {
 		t.Fatal("unknown actual date must not get strict fingerprint")
 	}
 }
+
+// TestRoleGrammar pins the role-dictionary extraction behavior (ticket #11):
+// multiword role prefixes, trailing-dot abbreviations, single-letter roles
+// versus person initials, trailing role reduction and compound role chains.
+func TestRoleGrammar(t *testing.T) {
+	e := newEngine(t)
+	cases := []struct {
+		name     string
+		title    string
+		wantName string
+		wantRole string
+	}{
+		{"multiword role prefix", "Dolphins hire special teams coordinator John Smith", "John Smith", "special teams coordinator"},
+		{"abbreviated coaching role", "Dolphins named GM John Smith", "John Smith", "GM"},
+		{"initials not a role", "Lions sign C. Smith", "C. Smith", ""},
+		{"single-letter role", "Lions sign P Parker Jones", "Parker Jones", "P"},
+		{"compound role chain", "Dolphins sign practice squad wide receiver John Smith", "John Smith", "practice squad wide receiver"},
+		{"trailing role", "Dolphins sign John Smith QB", "John Smith", ""},
+		{"cfl designated player", "Lions sign designated player John Smith", "John Smith", "designated player"},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			f := extract(t, e, article("role", NFL, c.title, ""))
+			if len(f.Events) != 1 || f.Events[0].Person == nil {
+				t.Fatalf("want one person event, got %+v", f.Events)
+			}
+			p := f.Events[0].Person
+			if p.Name != c.wantName {
+				t.Fatalf("name %q, want %q", p.Name, c.wantName)
+			}
+			if p.Role != c.wantRole {
+				t.Fatalf("role %q, want %q", p.Role, c.wantRole)
+			}
+		})
+	}
+}
 func TestMatchDecisions(t *testing.T) {
 	e := newEngine(t)
 	cases := []struct {

@@ -25,10 +25,11 @@ type CompiledRule struct {
 // set plus the normalized alias→team and id→team indexes. Construct it with
 // NewBook after ValidateConfig has passed.
 type Rulebook struct {
-	Rules   []CompiledRule
-	Aliases map[string][]domain.Team // normalized name/alias -> candidate teams
-	Names   map[string]domain.Team   // team id -> team
-	RoleRE  *regexp.Regexp           // ^<role>\s+
+	Rules      []CompiledRule
+	Aliases    map[string][]domain.Team // normalized name/alias -> candidate teams
+	Names      map[string]domain.Team   // team id -> team
+	RoleRE     *regexp.Regexp           // ^(role prefix)+: one or more chained role prefixes
+	RoleTailRE *regexp.Regexp           // trailing role of a person span ("John Smith QB")
 }
 
 func alternatives(v []string) string {
@@ -68,12 +69,37 @@ func NewBook(c domain.Config) (*Rulebook, error) {
 		}
 	}
 	team := `(?i:` + alternatives(all) + `)`
-	roles := `(?i:` + alternatives(append([]string(nil), c.Roles...)) + `)`
-	b.RoleRE = regexp.MustCompile(`^` + roles + `\s+`)
+	// Ticket #11: role grammar. Single-letter roles (C, G, Q, S, ...) never
+	// consume a following dot: "C. Smith" is an initial, not center Smith.
+	// Multi-letter forms may carry a trailing dot ("HC.", "QB.").
+	single, multi := []string{}, []string{}
+	for _, r := range c.Roles {
+		if len(r) == 1 {
+			single = append(single, r)
+		} else {
+			multi = append(multi, r)
+		}
+	}
+	singleAlt := `(?i:` + alternatives(single) + `)`
+	multiAlt := `(?i:` + alternatives(multi) + `)`
+	var prefixParts, tailParts []string
+	if len(multi) > 0 {
+		prefixParts = append(prefixParts, `(?:`+multiAlt+`)[ \t]*\.?[ \t]+`)
+		tailParts = append(tailParts, `(?:`+multiAlt+`)[ \t]*\.?`)
+	}
+	if len(single) > 0 {
+		prefixParts = append(prefixParts, `(?:`+singleAlt+`)[ \t]+`)
+		tailParts = append(tailParts, `(?:`+singleAlt+`)`)
+	}
+	rolePrefix := `(?:` + strings.Join(prefixParts, `|`) + `)`
+	roleTail := `(?:` + strings.Join(tailParts, `|`) + `)`
+	// Chained prefixes capture compound roles ("practice squad wide receiver").
+	b.RoleRE = regexp.MustCompile(`^(?:` + rolePrefix + `)+`)
+	b.RoleTailRE = regexp.MustCompile(`[ \t]*(?:,\s*|\s+)` + roleTail + `[ \t]*$`)
 	// A name requires two capitalized tokens; permits initials, apostrophes, hyphens, suffixes.
 	word := `(?:\p{Lu}[\p{L}\p{M}'’.-]*|[A-Z]{2,})`
 	name := word + `(?:[ \t]+(?:` + word + `|(?:de|van|von|da|del|la|st\.))){1,5}`
-	person := `(?:(?:` + roles + `)\s+)?` + name + `(?:\s*(?:,\s*|\s+)(?:` + roles + `))?`
+	person := `(?:(?:` + rolePrefix + `)+)?` + name + `(?:[ \t]*(?:,\s*|\s+)` + roleTail + `)?`
 	list := person + `(?:\s*(?:,\s*(?:(?i:and)\s+)?|\s+(?i:and)\s+)` + person + `)*`
 	for i := range c.Rules {
 		r := c.Rules[i]

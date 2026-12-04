@@ -151,6 +151,28 @@ func TestRoleResolution(t *testing.T) {
 		{"S", "safety"},
 		{"LS", "long_snapper"},
 		{"quarterback", "quarterback"},
+		// Ticket #11: coaching and front-office abbreviations, roster
+		// designations and competition-specific terminology, with case and
+		// punctuation normalization.
+		{"HC", "head_coach"},
+		{"hc.", "head_coach"},
+		{"OC", "offensive_coordinator"},
+		{"DC", "defensive_coordinator"},
+		{"STC", "special_teams_coordinator"},
+		{"S.T.C.", "special_teams_coordinator"},
+		{"GM", "general_manager"},
+		{"DP", "designated_player"},
+		{"designated player", "designated_player"},
+		{"PS", "practice_squad"},
+		{"practice squad", "practice_squad"},
+		{"Team President", "team_president"},
+		{"president", "team_president"},
+		{"Owner", "owner"},
+		// Conflicting single-letter forms resolve by exact normalized form.
+		{"C", "center"},
+		{"P", "punter"},
+		{"SS", "strong_safety"},
+		{"S.S.", "strong_safety"},
 	}
 	for _, c := range cases {
 		got, ok := LookupRole(c.form)

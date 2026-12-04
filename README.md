@@ -189,11 +189,11 @@ Rules are evaluated for the supplied league. Explicit full team names may resolv
 
 ## Event taxonomy
 
-The event taxonomy is a versioned, static registry shipped as the embedded JSON catalogue `internal/taxonomy/taxonomy.json` (current version `1.0.0`; see ARCHITECTURE.md A5). It is the canonical vocabulary for every structured event the library emits or accepts:
+The event taxonomy is a versioned, static registry shipped as the embedded JSON catalogue `internal/taxonomy/taxonomy.json` (current version `1.1.0`; see ARCHITECTURE.md A5). It is the canonical vocabulary for every structured event the library emits or accepts:
 
 - **Families** (event `category`): roster moves (`roster_transaction`), injuries (`injury`), injury designations (`injury_transaction`), contracts (`contract`), trades (`trade`), coaching (`coaching`), games (`game`), draft (`draft`), tryouts (`tryout`), practice (`practice`), discipline (`discipline`), recruiting (`recruiting`), transfer portal (`transfer_portal`), retirement (`retirement`) and league-specific transactions (`league_transaction`).
 - **Canonical event ids** (event `action`, rule `id`): e.g. `placed_on_ir`, `activated_from_ir`, `signed`, `released`, `traded`, `hired`, `game_win`, `draft_selected`, `committed`, `transfer_portal_entered`, `negotiation_list_added`.
-- **Participant roles**: canonical role ids (e.g. `quarterback`, `safety`, `head_coach`) with recognized text aliases (`QB`, `S`, `head coach`, ...).
+- **Participant roles**: canonical role ids (e.g. `quarterback`, `safety`, `head_coach`) with recognized text aliases (`QB`, `S`, `head coach`, `HC`, `GM`, `designated player`, ...). The dictionary spans position abbreviations, coaching and front-office titles, roster designations (e.g. `practice squad`) and competition-specific terminology (e.g. the CFL `designated player`). Role forms resolve case-insensitively and ignoring punctuation (`hc.` and `H C` both match `head_coach`); single-letter roles never consume a following dot so person initials (`C. Smith`) are never read as a position.
 - **Identity attributes**: each canonical event declares its required attributes (`team`, `origin`, `opponent`, `person`) and optional attributes (`event_date`); `ValidateEvent` enforces required presence.
 - **Statuses**: the valid linguistic statuses are `asserted`, `planned`, `rumored`, `negated`.
 
