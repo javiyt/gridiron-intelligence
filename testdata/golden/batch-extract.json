@@ -19,6 +19,7 @@
           "name": "Malik Washington",
           "key": "malik washington",
           "role": "wide receiver",
+          "uncertainty": "medium",
           "start": 40,
           "end": 56
         },
@@ -44,6 +45,7 @@
           "name": "Ronnie Harrison Jr.",
           "key": "ronnie harrison jr",
           "role": "safety",
+          "uncertainty": "medium",
           "start": 68,
           "end": 87
         },
@@ -84,6 +86,7 @@
           "name": "Malik Washington",
           "key": "malik washington",
           "role": "wide receiver",
+          "uncertainty": "medium",
           "start": 71,
           "end": 87
         },
@@ -109,6 +112,7 @@
           "name": "Ronnie Harrison Jr.",
           "key": "ronnie harrison jr",
           "role": "safety",
+          "uncertainty": "medium",
           "start": 33,
           "end": 52
         },
@@ -149,6 +153,7 @@
           "name": "John Smith",
           "key": "john smith",
           "role": "QB",
+          "uncertainty": "medium",
           "start": 12,
           "end": 22
         },
@@ -233,6 +238,7 @@
         "person": {
           "name": "Malik Washington",
           "key": "malik washington",
+          "uncertainty": "low",
           "start": 15,
           "end": 31
         },

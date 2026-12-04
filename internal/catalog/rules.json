@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "rules": [
     {
       "id": "activated_from_ir",
@@ -38,7 +38,8 @@
       "id": "draft_selected",
       "category": "draft",
       "patterns": [
-        "{{team}}\\s+(?i:drafts?|drafted|selects?|selected)\\s+{{person}}"
+        "{{team}}\\s+(?i:drafts?|drafted|selects?|selected)\\s+{{person}}",
+        "{{person}}\\s+(?i:(?:was |is |were )?drafted)\\s+(?i:by)\\s+(?i:(?:the )?){{team}}"
       ],
       "cross_league": true
     },
@@ -53,7 +54,8 @@
       "id": "fired",
       "category": "coaching",
       "patterns": [
-        "{{team}}\\s+(?i:fires?|fired|dismisses?|dismissed|will fire|may fire)\\s+{{person}}"
+        "{{team}}\\s+(?i:fires?|fired|dismisses?|dismissed|will fire|may fire)\\s+{{person}}",
+        "{{person}}\\s+(?i:(?:was |is |were )?fired)\\s+(?i:by)\\s+(?i:(?:the )?){{team}}"
       ]
     },
     {
@@ -146,7 +148,8 @@
       "patterns": [
         "{{team}}\\s+(?i:signs?|signed|has signed|will sign|plans? to sign|may sign|could sign|did not sign|is expected to sign|is reportedly signing)\\s+{{person}}",
         "{{person}}\\s+(?i:signs?|signed|has signed|will sign|may sign|agrees? to terms)\\s+(?i:with)\\s+{{team}}",
-        "^(?i:(?:[-•]\\s*)?(?:signs?|signed))\\s+{{person}}"
+        "^(?i:(?:[-•]\\s*)?(?:signs?|signed))\\s+{{person}}",
+        "{{person}}\\s+(?i:(?:was |is |were )?signed)\\s+(?i:by)\\s+(?i:(?:the )?){{team}}"
       ],
       "cross_league": true
     },
@@ -162,7 +165,8 @@
       "id": "traded",
       "category": "trade",
       "patterns": [
-        "{{origin}}\\s+(?i:trades?|traded)\\s+{{person}}\\s+(?i:to)\\s+{{team}}"
+        "{{origin}}\\s+(?i:trades?|traded)\\s+{{person}}\\s+(?i:to)\\s+{{team}}",
+        "{{person}}\\s+(?i:(?:was |is |were )?traded)\\s+(?i:by)\\s+(?i:(?:the )?){{origin}}\\s+(?i:to)\\s+(?i:(?:the )?){{team}}"
       ],
       "cross_league": true
     },
@@ -188,7 +192,8 @@
       "id": "waived",
       "category": "roster_transaction",
       "patterns": [
-        "{{team}}\\s+(?i:waives?|waived)\\s+{{person}}"
+        "{{team}}\\s+(?i:waives?|waived)\\s+{{person}}",
+        "{{person}}\\s+(?i:(?:was |is |were )?waived)\\s+(?i:by)\\s+(?i:(?:the )?){{team}}"
       ]
     }
   ]

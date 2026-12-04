@@ -25,6 +25,64 @@ var (
 	historyRE  = regexp.MustCompile(`(?i)\b(last (?:year|season|week)|previously|years? ago|in (?:19|20)\d{2})\b`)
 )
 
+// descriptorWords are title-case lead-in adjectives that are not person-name
+// tokens (ticket #14): "Rookie John Smith" yields John Smith with raised
+// uncertainty rather than a "Rookie John" capture.
+var descriptorWords = map[string]bool{
+	"new": true, "veteran": true, "rookie": true, "former": true, "current": true,
+	"young": true, "star": true, "assistant": true, "future": true, "undrafted": true,
+}
+
+// locationPhrases are capitalized two-word place names that read like name
+// tokens (ticket #14 hard negatives): a person candidate that normalizes to
+// one of these is a location, not a person. The set is a static deny list of
+// US cities, states and regions; it is deliberately small and explicit.
+var locationPhrases = map[string]bool{
+	"new orleans": true, "new england": true, "green bay": true, "st louis": true,
+	"los angeles": true, "san diego": true, "miami beach": true, "new york": true,
+	"new jersey": true, "new mexico": true, "new hampshire": true, "north carolina": true,
+	"south carolina": true, "north dakota": true, "south dakota": true, "west virginia": true,
+}
+
+// nonNameWords are capitalized title-case nouns that are not person-name
+// tokens even when attached to descriptors (ticket #14): "New Offensive
+// Line" is a position phrase, not a name. The set is a static, explicit
+// deny list; every word here fails validation wherever it occurs in a
+// candidate.
+var nonNameWords = map[string]bool{
+	"line": true, "leader": true, "star": true, "option": true, "choice": true,
+	"addition": true, "acquisition": true, "candidate": true, "target": true, "factor": true,
+}
+
+// normToken lowercases a name token and drops dots so initials and
+// suffixes ("J.J.", "Jr.") key without punctuation.
+func normToken(s string) string {
+	return strings.ToLower(strings.Trim(s, "."))
+}
+
+// containsRolePhrase reports whether any contiguous run of two-or-more-letter
+// tokens in toks matches a configured role form (ticket #14): a capture like
+// "Veteran Outside Linebacker" is role boilerplate, not a name. Single-letter
+// tokens are skipped so person initials ("C.", "K.") are never read as the
+// center/kicker roles.
+func containsRolePhrase(roleSet map[string]bool, toks []string) bool {
+	for i := 0; i < len(toks); i++ {
+		for j := i + 1; j <= len(toks); j++ {
+			all := true
+			for _, tk := range toks[i:j] {
+				if len(tk) < 2 {
+					all = false
+					break
+				}
+			}
+			if all && roleSet[strings.Join(toks[i:j], " ")] {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 func statusOf(s string) domain.Status {
 	if negativeRE.MatchString(s) {
 		return domain.Negated
@@ -40,10 +98,16 @@ func statusOf(s string) domain.Status {
 
 // people discovers person mentions inside a rule's {{person}} span
 // (cl[ps:pe]): name lists split on commas/and, a leading team name
-// stripped, a configured role prefix captured, and team-alias spans
-// discarded. Each mention keeps its original display text and byte span
-// (Start/End are byte offsets into cl, so cl[Start:End] == Name) alongside
-// the normalized key. No roster lookup.
+// stripped, a configured role prefix captured, a trailing role stripped,
+// and title-case descriptors removed. Each mention keeps its original
+// display text and byte span (Start/End are byte offsets into cl, so
+// cl[Start:End] == Name) alongside the normalized key and an uncertainty
+// grade. No roster lookup.
+//
+// Candidate detection is deliberately separated from validation (ticket
+// #14): a captured span is only a *candidate* until it survives validatePerson
+// (enough name tokens, not a team alias, not a location phrase, no role
+// boilerplate).
 func people(book *rules.Rulebook, cl string, ps, pe int) []domain.Person {
 	if ps < 0 || pe < ps {
 		return nil
@@ -105,15 +169,83 @@ func people(book *rules.Rulebook, cl string, ps, pe int) []domain.Person {
 		s += len(p) - len(strings.TrimLeft(p, " \t"))
 		e -= len(p) - len(strings.TrimRight(p, " \t"))
 		p = strings.Trim(p, " \t")
-		if len(strings.Fields(p)) < 2 {
-			continue
+		// Strip title-case descriptor lead-ins ("Rookie John Smith" ->
+		// "John Smith") and mark the span as high uncertainty. Re-anchor
+		// s/e to the surviving name words so the span stays exact.
+		stripped := false
+		for {
+			ws := wordRE.FindAllStringIndex(p, -1)
+			if len(ws) == 0 || !descriptorWords[normToken(p[ws[0][0]:ws[0][1]])] {
+				break
+			}
+			s += ws[0][1]
+			p = p[ws[0][1]:]
+			stripped = true
 		}
-		if _, ok := book.Aliases[normalization.Norm(p)]; ok {
-			continue
+		// Re-anchor s/e to the surviving name words (e first: it is measured
+		// from s before the leading whitespace of the name is folded in).
+		if ws := wordRE.FindAllStringIndex(p, -1); len(ws) > 0 {
+			e = s + ws[len(ws)-1][1]
+			s += ws[0][0]
+			p = p[ws[0][0]:ws[len(ws)-1][1]]
 		}
-		out = append(out, domain.Person{Name: p, Key: normalization.PersonKey(p), Role: role, Start: ps + s, End: ps + e})
+		cand := personCandidate{name: p, role: role, start: s, end: e, stripped: stripped}
+		if person, ok := validatePerson(book, cand); ok {
+			person.Start += ps
+			person.End += ps
+			out = append(out, person)
+		}
 	}
 	return out
+}
+
+// personCandidate is one detected but not yet validated person span inside
+// a {{person}} capture: the cleaned display text plus its role, with byte
+// offsets relative to the capture start (people() shifts them by ps).
+type personCandidate struct {
+	name     string
+	role     string
+	start    int
+	end      int
+	stripped bool // a title-case descriptor was stripped from the front
+}
+
+// validatePerson applies the deterministic hard negatives (ticket #14) to
+// one cleaned person candidate: at least two name tokens, not a known team
+// alias, not a location phrase, and no role boilerplate inside the capture.
+// Rejected candidates return ok == false. Accepted ones carry the
+// uncertainty grade: low for a plain capture, medium when a role prefix or
+// suffix is present, high when descriptors had to be stripped.
+func validatePerson(book *rules.Rulebook, c personCandidate) (domain.Person, bool) {
+	toks := []string{}
+	for _, w := range strings.Fields(c.name) {
+		toks = append(toks, normToken(w))
+	}
+	if len(toks) < 2 {
+		return domain.Person{}, false
+	}
+	if _, ok := book.Aliases[normalization.Norm(c.name)]; ok {
+		return domain.Person{}, false // a person is not a team
+	}
+	if locationPhrases[strings.Join(toks, " ")] {
+		return domain.Person{}, false // a person is not a place
+	}
+	if containsRolePhrase(book.RoleSet, toks) {
+		return domain.Person{}, false // title-case role boilerplate
+	}
+	for _, tk := range toks {
+		if nonNameWords[tk] {
+			return domain.Person{}, false // title-case boilerplate noun
+		}
+	}
+	u := domain.UncertaintyLow
+	if c.role != "" {
+		u = domain.UncertaintyMedium
+	}
+	if c.stripped {
+		u = domain.UncertaintyHigh
+	}
+	return domain.Person{Name: c.name, Key: normalization.PersonKey(c.name), Role: c.role, Uncertainty: u, Start: c.start, End: c.end}, true
 }
 
 // resolve maps a team span to a team id. Fully qualified names override the
