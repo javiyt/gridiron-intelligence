@@ -14,17 +14,20 @@ import (
 
 	"github.com/javiyt/gridiron-intelligence/internal/domain"
 	"github.com/javiyt/gridiron-intelligence/internal/normalization"
+	"github.com/javiyt/gridiron-intelligence/internal/taxonomy"
 )
 
 // Sentinel error classes returned, directly or wrapped, by the validation
 // entry points. Use errors.Is to identify the failure class programmatically.
 var (
-	ErrInvalidCompetition = errors.New("competition must be one of NFL, NCAA, CFL or UFL")
-	ErrMissingText        = errors.New("title, description or content must contain text")
-	ErrMissingPublishedAt = errors.New("published_at is required and must not be zero")
-	ErrInvalidEventDate   = errors.New("event_date must be a real date in YYYY-MM-DD format")
-	ErrDuplicateID        = errors.New("duplicate article id in batch")
-	ErrInvalidConfig      = errors.New("invalid configuration")
+	ErrInvalidCompetition   = errors.New("competition must be one of NFL, NCAA, CFL or UFL")
+	ErrMissingText          = errors.New("title, description or content must contain text")
+	ErrMissingPublishedAt   = errors.New("published_at is required and must not be zero")
+	ErrInvalidEventDate     = errors.New("event_date must be a real date in YYYY-MM-DD format")
+	ErrDuplicateID          = errors.New("duplicate article id in batch")
+	ErrInvalidConfig        = errors.New("invalid configuration")
+	ErrUnknownTaxonomy      = errors.New("unknown event taxonomy reference (event id, family, role or status)")
+	ErrIncompatibleTaxonomy = errors.New("event taxonomy reference is incompatible with the canonical definition")
 )
 
 // ValidationError describes one rejected field of public input or
@@ -105,8 +108,14 @@ func ValidateArticles(articles []domain.Article) error {
 // ValidateConfig checks the full configuration contract used by the engine
 // constructor: required collections, usable team/rule identifiers, valid
 // competition values, non-empty rule patterns and roles, and bounded
-// numeric settings. The rules package performs additional pattern
-// compilation on top of these checks.
+// numeric settings. On top of these checks every rule must reference the
+// canonical event taxonomy (internal/taxonomy): the rule id must be a
+// canonical event id, its category must be that event's family, its kind,
+// cross-league flag and declared competitions must be compatible with the
+// canonical definition, and every configured role must resolve to a
+// canonical taxonomy role. Unknown or incompatible references are rejected
+// with ErrUnknownTaxonomy / ErrIncompatibleTaxonomy. The rules package
+// performs additional pattern compilation on top of these checks.
 func ValidateConfig(c domain.Config) error {
 	if c.WindowHours <= 0 {
 		return validationError("window_hours", "must be greater than zero", ErrInvalidConfig)
@@ -232,13 +241,128 @@ func ValidateConfig(c domain.Config) error {
 				return validationError(fmt.Sprintf("%s.competitions[%d]", f, j), "must be one of NFL, NCAA, CFL or UFL", ErrInvalidCompetition)
 			}
 		}
+		// Taxonomy reference checks: the rule must name a canonical event and
+		// be compatible with its definition (ticket #10).
+		ev, ok := taxonomy.LookupEvent(r.ID)
+		if !ok {
+			return validationError(f+".id", "unknown canonical event id "+r.ID+" (event taxonomy v"+taxonomy.Version+"); rules must reference canonical event ids", ErrUnknownTaxonomy)
+		}
+		if r.Category != ev.Family {
+			return validationError(f+".category", "must be the canonical family "+ev.Family+" for event "+r.ID+" (got "+r.Category+")", ErrIncompatibleTaxonomy)
+		}
+		kind := r.Kind
+		if kind == "" {
+			kind = taxonomy.KindPerson
+		}
+		if kind != ev.Kind {
+			return validationError(f+".kind", "must be "+ev.Kind+" for canonical event "+r.ID+" (got "+kind+")", ErrIncompatibleTaxonomy)
+		}
+		if r.CrossLeague && !ev.CrossLeague {
+			return validationError(f+".cross_league", "event "+r.ID+" is not defined as a cross-league event", ErrIncompatibleTaxonomy)
+		}
+		for j, l := range r.Competitions {
+			if len(ev.Competitions) == 0 {
+				continue
+			}
+			allowed := false
+			for _, e := range ev.Competitions {
+				if e == l {
+					allowed = true
+					break
+				}
+			}
+			if !allowed {
+				return validationError(fmt.Sprintf("%s.competitions[%d]", f, j), "event "+r.ID+" is not defined for competition "+string(l)+" (defined for "+joinCompetitions(ev.Competitions)+")", ErrIncompatibleTaxonomy)
+			}
+		}
 	}
 	for i, role := range c.Roles {
 		if strings.TrimSpace(role) == "" {
 			return validationError(fmt.Sprintf("roles[%d]", i), "must not be empty or whitespace-only", ErrInvalidConfig)
 		}
+		if _, ok := taxonomy.LookupRole(role); !ok {
+			return validationError(fmt.Sprintf("roles[%d]", i), "not a canonical taxonomy role: "+role+" (event taxonomy v"+taxonomy.Version+")", ErrUnknownTaxonomy)
+		}
 	}
 	return nil
+}
+
+func joinCompetitions(cs []domain.Competition) string {
+	parts := make([]string, 0, len(cs))
+	for _, c := range cs {
+		parts = append(parts, string(c))
+	}
+	return strings.Join(parts, ", ")
+}
+
+// ValidateEvent checks one structured event against the event taxonomy
+// (ticket #10): the competition, status and action must be canonical, the
+// category and kind must match the canonical event, the article
+// competition must be one the event is defined for (cross-league events are
+// the only ones allowed to carry a different article competition), and the
+// event's required identity attributes must be present.
+func ValidateEvent(v domain.Event) error {
+	if !v.Competition.Valid() {
+		return validationError("competition", "must be one of NFL, NCAA, CFL or UFL", ErrInvalidCompetition)
+	}
+	if !v.Status.Valid() {
+		return validationError("status", "must be one of asserted, planned, rumored or negated (got "+string(v.Status)+")", ErrUnknownTaxonomy)
+	}
+	ev, ok := taxonomy.LookupEvent(v.Action)
+	if !ok {
+		return validationError("action", "unknown canonical event id "+v.Action+" (event taxonomy v"+taxonomy.Version+")", ErrUnknownTaxonomy)
+	}
+	if v.Category != "" && v.Category != ev.Family {
+		return validationError("category", "must be the canonical family "+ev.Family+" for event "+v.Action+" (got "+v.Category+")", ErrIncompatibleTaxonomy)
+	}
+	kind := v.Kind
+	if kind == "" {
+		kind = taxonomy.KindPerson
+	}
+	if kind != ev.Kind {
+		return validationError("kind", "must be "+ev.Kind+" for canonical event "+v.Action+" (got "+kind+")", ErrIncompatibleTaxonomy)
+	}
+	if v.ArticleCompetition != "" {
+		if !v.ArticleCompetition.Valid() {
+			return validationError("article_competition", "must be one of NFL, NCAA, CFL or UFL", ErrInvalidCompetition)
+		}
+		if len(ev.Competitions) > 0 && !containsCompetition(ev.Competitions, v.ArticleCompetition) {
+			return validationError("article_competition", "event "+v.Action+" is not defined for competition "+string(v.ArticleCompetition), ErrIncompatibleTaxonomy)
+		}
+		if !ev.CrossLeague && v.ArticleCompetition != v.Competition {
+			return validationError("article_competition", "event "+v.Action+" is not a cross-league event and must carry the action competition", ErrIncompatibleTaxonomy)
+		}
+	}
+	for _, a := range ev.Required {
+		switch a {
+		case taxonomy.AttrTeam:
+			if v.Team == "" {
+				return validationError("team", "is required for event "+v.Action, ErrInvalidConfig)
+			}
+		case taxonomy.AttrOrigin:
+			if v.Origin == "" {
+				return validationError("origin", "is required for event "+v.Action, ErrInvalidConfig)
+			}
+		case taxonomy.AttrOpponent:
+			if v.Opponent == "" {
+				return validationError("opponent", "is required for event "+v.Action, ErrInvalidConfig)
+			}
+		case taxonomy.AttrPerson:
+			if v.Person == nil || v.Person.Key == "" {
+				return validationError("person", "is required for event "+v.Action, ErrInvalidConfig)
+			}
+		}
+	}
+	return nil
+}
+
+func containsCompetition(cs []domain.Competition, c domain.Competition) bool {
+	for _, e := range cs {
+		if e == c {
+			return true
+		}
+	}
+	return false
 }
 
 // AliasConflict names one alias that resolves to more than one team inside

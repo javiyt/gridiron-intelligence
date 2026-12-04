@@ -17,6 +17,16 @@ const (
 	Negated  Status = "negated"
 )
 
+// Valid reports whether the status is one of the canonical taxonomy
+// statuses (asserted, planned, rumored, negated; internal/taxonomy).
+func (s Status) Valid() bool {
+	switch s {
+	case Asserted, Planned, Rumored, Negated:
+		return true
+	}
+	return false
+}
+
 // Evidence records where an event was found: field, matched text, rule id.
 type Evidence struct {
 	Field string `json:"field"`

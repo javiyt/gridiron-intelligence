@@ -165,6 +165,68 @@ func TestValidateConfig(t *testing.T) {
 		}
 	})
 }
+func TestEventTaxonomyContract(t *testing.T) {
+	tax := EventTaxonomy()
+	if tax.Version == "" || len(tax.Families) == 0 || len(tax.Events) == 0 || len(tax.Roles) == 0 || len(tax.Statuses) != 4 {
+		t.Fatalf("bad taxonomy snapshot: %+v", tax)
+	}
+	// The default config references only canonical events, families, roles
+	// and competitions, so it validates against the taxonomy.
+	if err := ValidateConfig(DefaultConfig()); err != nil {
+		t.Fatal("default config must validate against the taxonomy:", err)
+	}
+	c := DefaultConfig()
+	c.Rules[0].ID = "made_up_event"
+	if err := ValidateConfig(c); !errors.Is(err, ErrUnknownTaxonomy) {
+		t.Fatal("unknown rule event id must be rejected:", err)
+	}
+	c = DefaultConfig()
+	c.Rules[0].Category = "game"
+	if err := ValidateConfig(c); !errors.Is(err, ErrIncompatibleTaxonomy) {
+		t.Fatal("wrong rule family must be rejected:", err)
+	}
+	c = DefaultConfig()
+	c.Roles = append(c.Roles, "point guard")
+	if err := ValidateConfig(c); !errors.Is(err, ErrUnknownTaxonomy) {
+		t.Fatal("unknown role must be rejected:", err)
+	}
+	// The public taxonomy snapshot must stay in sync with config checks:
+	// every default rule id is a canonical event id of its category family.
+	byID := map[string]TaxonomyEvent{}
+	for _, e := range EventTaxonomy().Events {
+		byID[e.ID] = e
+	}
+	for _, r := range DefaultConfig().Rules {
+		ev, ok := byID[r.ID]
+		if !ok {
+			t.Fatal("shipped rule references unknown canonical event:", r.ID)
+		}
+		if ev.Family != r.Category {
+			t.Fatal("shipped rule category does not match canonical family:", r.ID)
+		}
+	}
+}
+func TestValidateEventPublic(t *testing.T) {
+	valid := Event{Competition: NFL, ArticleCompetition: NFL, Category: "roster_transaction", Action: "signed", Team: "nfl.miami_dolphins", Status: Asserted, Kind: "person", Person: &Person{Name: "John Smith", Key: "johnsmith"}}
+	if err := ValidateEvent(valid); err != nil {
+		t.Fatal("valid event must pass:", err)
+	}
+	bad := valid
+	bad.Action = "yelled"
+	if err := ValidateEvent(bad); !errors.Is(err, ErrUnknownTaxonomy) {
+		t.Fatal("unknown action must be rejected:", err)
+	}
+	bad = valid
+	bad.Status = "confirmed"
+	if err := ValidateEvent(bad); !errors.Is(err, ErrUnknownTaxonomy) {
+		t.Fatal("non-canonical status must be rejected:", err)
+	}
+	bad = valid
+	bad.Team = ""
+	if err := ValidateEvent(bad); !errors.Is(err, ErrInvalidConfig) {
+		t.Fatal("missing required team must be rejected:", err)
+	}
+}
 func TestNewRejectsInvalidConfig(t *testing.T) {
 	c := DefaultConfig()
 	c.Roles[0] = ""
