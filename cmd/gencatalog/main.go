@@ -58,11 +58,12 @@ func main() {
 		fatal("generating catalogue: %v", err)
 	}
 
-	if err := os.MkdirAll(*out, 0o755); err != nil {
+	if err := os.MkdirAll(*out, 0o750); err != nil {
 		fatal("creating output dir: %v", err)
 	}
 	for _, name := range cataloggen.SortedNames(files) {
-		if err := os.WriteFile(filepath.Join(*out, name), files[name], 0o644); err != nil {
+		// G306: generated catalogue source files; written owner-only.
+		if err := os.WriteFile(filepath.Join(*out, name), files[name], 0o600); err != nil {
 			fatal("writing %s: %v", name, err)
 		}
 		fmt.Printf("wrote %-24s %6d bytes\n", name, len(files[name]))
@@ -84,22 +85,25 @@ func loadStandings(live bool, snapDir string) (fbs, fcs string, err error) {
 		if err != nil {
 			return "", "", fmt.Errorf("fetching FCS: %w", err)
 		}
-		if err := os.MkdirAll(snapDir, 0o755); err != nil {
+		// G301/G306: local developer-tool snapshot data; owner-only access.
+		if err := os.MkdirAll(snapDir, 0o750); err != nil {
 			return "", "", err
 		}
-		if err := os.WriteFile(filepath.Join(snapDir, "fbs.html"), []byte(fbs), 0o644); err != nil {
+		if err := os.WriteFile(filepath.Join(snapDir, "fbs.html"), []byte(fbs), 0o600); err != nil {
 			return "", "", err
 		}
-		if err := os.WriteFile(filepath.Join(snapDir, "fcs.html"), []byte(fcs), 0o644); err != nil {
+		if err := os.WriteFile(filepath.Join(snapDir, "fcs.html"), []byte(fcs), 0o600); err != nil {
 			return "", "", err
 		}
 		return fbs, fcs, nil
 	}
-	fbsB, err := os.ReadFile(filepath.Join(snapDir, "fbs.html"))
+	// G304: developer tool reading a local snapshot directory supplied by
+	// the operator, not network input.
+	fbsB, err := os.ReadFile(filepath.Join(snapDir, "fbs.html")) // #nosec G304
 	if err != nil {
 		return "", "", fmt.Errorf("reading FBS snapshot (run with -live to create it): %w", err)
 	}
-	fcsB, err := os.ReadFile(filepath.Join(snapDir, "fcs.html"))
+	fcsB, err := os.ReadFile(filepath.Join(snapDir, "fcs.html")) // #nosec G304
 	if err != nil {
 		return "", "", fmt.Errorf("reading FCS snapshot (run with -live to create it): %w", err)
 	}
@@ -118,13 +122,19 @@ func fetch(url string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
+		if err := resp.Body.Close(); err != nil {
+			return "", fmt.Errorf("closing %s: %w", url, err)
+		}
 		return "", fmt.Errorf("%s returned HTTP %d", url, resp.StatusCode)
 	}
 	b, err := io.ReadAll(resp.Body)
+	closeErr := resp.Body.Close()
 	if err != nil {
 		return "", err
+	}
+	if closeErr != nil {
+		return "", fmt.Errorf("closing %s: %w", url, closeErr)
 	}
 	if len(b) < 10000 {
 		return "", fmt.Errorf("%s returned suspiciously small body (%d bytes)", url, len(b))

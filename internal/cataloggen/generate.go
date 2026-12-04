@@ -60,7 +60,7 @@ func BuildNAATeam(label, conference, division string) (domain.Team, error) {
 		add(a)
 	}
 	// The full name is always indexed; drop any alias that duplicates it.
-	aliases = removeFirst(aliases, func(s string) bool { return strings.ToLower(s) == strings.ToLower(name) })
+	aliases = removeFirst(aliases, func(s string) bool { return strings.EqualFold(s, name) })
 	// Abbreviations must not duplicate the name or any alias (validation
 	// rejects same-team duplicates); acronym schools (SMU, UCLA, Navy, ...)
 	// always hit this.

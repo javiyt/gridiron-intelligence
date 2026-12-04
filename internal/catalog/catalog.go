@@ -148,7 +148,7 @@ func validateTeam(spec fileSpec, t domain.Team, idx int) error {
 		return fmt.Errorf("%s.competition: %s does not match file competition %s", f, t.Competition, spec.competition)
 	}
 	if !strings.HasPrefix(t.ID, t.Competition.Prefix()+".") {
-		return fmt.Errorf("%s.id: must be qualified with the competition prefix %s.", f, t.Competition.Prefix())
+		return fmt.Errorf("%s.id: must be qualified with the competition prefix %s", f, t.Competition.Prefix())
 	}
 	if strings.TrimSpace(t.City) == "" {
 		return fmt.Errorf("%s.city: is required and must not be empty", f)

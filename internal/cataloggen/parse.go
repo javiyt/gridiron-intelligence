@@ -24,9 +24,8 @@ type ConferenceBlock struct {
 }
 
 var (
-	figureRE  = regexp.MustCompile(`(?s)<figure class="standings-conference">(.*?)</figure>`)
-	logoSRCRE = regexp.MustCompile(`<img[^>]+src="[^"]*/conferences/([^/"]+)\.(?:png|svg)"`)
-	teamRE    = regexp.MustCompile(`(?s)<td class="standings-team"><img[^>]*>([^<]+)</td>`)
+	figureRE = regexp.MustCompile(`(?s)<figure class="standings-conference">(.*?)</figure>`)
+	teamRE   = regexp.MustCompile(`(?s)<td class="standings-team"><img[^>]*>([^<]+)</td>`)
 )
 
 // ParseStandingsHTML parses one official NCAA standings page (FBS or FCS)
