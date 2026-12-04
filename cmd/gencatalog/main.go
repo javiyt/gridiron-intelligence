@@ -10,6 +10,9 @@
 //	gencatalog                 # regenerate from snapshots
 //	gencatalog -live           # fetch live standings, refresh snapshots, regenerate
 //	gencatalog -out DIR        # write team files to DIR (default: internal/catalog)
+//	gencatalog -validate       # offline: validate all catalogue documents
+//	                           # against the schemas (internal/catalogcheck)
+//	gencatalog -root DIR -validate  # validate the tree at DIR (default ".")
 //
 // With identical inputs (snapshot HTML + metadata table) the tool writes
 // byte-identical files.
@@ -24,6 +27,7 @@ import (
 	"path/filepath"
 	"time"
 
+	"github.com/javiyt/gridiron-intelligence/internal/catalogcheck"
 	"github.com/javiyt/gridiron-intelligence/internal/cataloggen"
 )
 
@@ -34,11 +38,21 @@ var (
 
 func main() {
 	var (
-		live    = flag.Bool("live", false, "fetch live standings from ncaa.com and refresh the snapshots")
-		out     = flag.String("out", "internal/catalog", "output directory for the team JSON files")
-		snapDir = flag.String("snap", "internal/catalog/snapshots", "directory holding the standings HTML snapshots")
+		live     = flag.Bool("live", false, "fetch live standings from ncaa.com and refresh the snapshots")
+		out      = flag.String("out", "internal/catalog", "output directory for the team JSON files")
+		snapDir  = flag.String("snap", "internal/catalog/snapshots", "directory holding the standings HTML snapshots")
+		validate = flag.Bool("validate", false, "offline: validate every catalogue document (team, rules, roles, provenance, taxonomy) against the schemas via internal/catalogcheck and exit")
+		root     = flag.String("root", ".", "repository root for -validate (must contain internal/catalog and internal/taxonomy)")
 	)
 	flag.Parse()
+
+	if *validate {
+		if err := catalogcheck.Validate(*root); err != nil {
+			fatal("%v", err)
+		}
+		fmt.Println("catalogue documents valid (schemas v1: strict JSON, canonical form, ordering, cross-file contracts)")
+		return
+	}
 
 	fbsHTML, fcsHTML, err := loadStandings(*live, *snapDir)
 	if err != nil {

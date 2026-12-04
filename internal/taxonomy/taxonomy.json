@@ -8,9 +8,29 @@
   ],
   "families": [
     {
-      "id": "roster_transaction",
-      "name": "Roster transactions",
-      "description": "Roster moves: signing, releasing, waiving, claiming, elevating and cutting players."
+      "id": "coaching",
+      "name": "Coaching",
+      "description": "Coaching and staff transactions: hires, firings, resignations and promotions."
+    },
+    {
+      "id": "contract",
+      "name": "Contracts",
+      "description": "Contract transactions: extensions, tenders and reported terms."
+    },
+    {
+      "id": "discipline",
+      "name": "Discipline",
+      "description": "Disciplinary actions: suspensions, fines and bans."
+    },
+    {
+      "id": "draft",
+      "name": "Draft",
+      "description": "Draft declarations, selections and undrafted free-agent signings."
+    },
+    {
+      "id": "game",
+      "name": "Games",
+      "description": "Game results between two teams."
     },
     {
       "id": "injury",
@@ -23,34 +43,9 @@
       "description": "Injury roster designations: placement on and activation from injured reserve or PUP lists."
     },
     {
-      "id": "contract",
-      "name": "Contracts",
-      "description": "Contract transactions: extensions, tenders and reported terms."
-    },
-    {
-      "id": "trade",
-      "name": "Trades",
-      "description": "Player trades between teams, including cross-league moves."
-    },
-    {
-      "id": "coaching",
-      "name": "Coaching",
-      "description": "Coaching and staff transactions: hires, firings, resignations and promotions."
-    },
-    {
-      "id": "game",
-      "name": "Games",
-      "description": "Game results between two teams."
-    },
-    {
-      "id": "draft",
-      "name": "Draft",
-      "description": "Draft declarations, selections and undrafted free-agent signings."
-    },
-    {
-      "id": "tryout",
-      "name": "Tryouts",
-      "description": "Player tryout and workout sessions."
+      "id": "league_transaction",
+      "name": "League transactions",
+      "description": "League-specific administrative transactions such as negotiation lists and roster exemptions."
     },
     {
       "id": "practice",
@@ -58,19 +53,9 @@
       "description": "Practice participation and return to practice."
     },
     {
-      "id": "discipline",
-      "name": "Discipline",
-      "description": "Disciplinary actions: suspensions, fines and bans."
-    },
-    {
       "id": "recruiting",
       "name": "Recruiting",
       "description": "NCAA recruiting commitments and de-commitments."
-    },
-    {
-      "id": "transfer_portal",
-      "name": "Transfer portal",
-      "description": "NCAA transfer portal entries and exits."
     },
     {
       "id": "retirement",
@@ -78,25 +63,99 @@
       "description": "Player retirement announcements."
     },
     {
-      "id": "league_transaction",
-      "name": "League transactions",
-      "description": "League-specific administrative transactions such as negotiation lists and roster exemptions."
+      "id": "roster_transaction",
+      "name": "Roster transactions",
+      "description": "Roster moves: signing, releasing, waiving, claiming, elevating and cutting players."
+    },
+    {
+      "id": "trade",
+      "name": "Trades",
+      "description": "Player trades between teams, including cross-league moves."
+    },
+    {
+      "id": "transfer_portal",
+      "name": "Transfer portal",
+      "description": "NCAA transfer portal entries and exits."
+    },
+    {
+      "id": "tryout",
+      "name": "Tryouts",
+      "description": "Player tryout and workout sessions."
     }
   ],
   "roles": [
     {
-      "id": "quarterback",
-      "name": "Quarterback",
+      "id": "center",
+      "name": "Center",
       "aliases": [
-        "QB",
-        "Q"
+        "C"
       ]
     },
     {
-      "id": "running_back",
-      "name": "Running back",
+      "id": "coach",
+      "name": "Coach"
+    },
+    {
+      "id": "cornerback",
+      "name": "Cornerback",
       "aliases": [
-        "RB"
+        "CB"
+      ]
+    },
+    {
+      "id": "defensive_back",
+      "name": "Defensive back",
+      "aliases": [
+        "DB"
+      ]
+    },
+    {
+      "id": "defensive_coordinator",
+      "name": "Defensive coordinator",
+      "aliases": [
+        "DC"
+      ]
+    },
+    {
+      "id": "defensive_end",
+      "name": "Defensive end",
+      "aliases": [
+        "DE"
+      ]
+    },
+    {
+      "id": "defensive_lineman",
+      "name": "Defensive lineman",
+      "aliases": [
+        "DL"
+      ]
+    },
+    {
+      "id": "defensive_tackle",
+      "name": "Defensive tackle",
+      "aliases": [
+        "DT"
+      ]
+    },
+    {
+      "id": "designated_player",
+      "name": "Designated player",
+      "aliases": [
+        "DP"
+      ]
+    },
+    {
+      "id": "edge_rusher",
+      "name": "Edge rusher",
+      "aliases": [
+        "EDGE"
+      ]
+    },
+    {
+      "id": "free_safety",
+      "name": "Free safety",
+      "aliases": [
+        "FS"
       ]
     },
     {
@@ -107,17 +166,61 @@
       ]
     },
     {
-      "id": "wide_receiver",
-      "name": "Wide receiver",
+      "id": "general_manager",
+      "name": "General manager",
       "aliases": [
-        "WR"
+        "GM"
       ]
     },
     {
-      "id": "tight_end",
-      "name": "Tight end",
+      "id": "head_coach",
+      "name": "Head coach",
       "aliases": [
-        "TE"
+        "HC"
+      ]
+    },
+    {
+      "id": "inside_linebacker",
+      "name": "Inside linebacker",
+      "aliases": [
+        "ILB"
+      ]
+    },
+    {
+      "id": "kicker",
+      "name": "Kicker",
+      "aliases": [
+        "K"
+      ]
+    },
+    {
+      "id": "linebacker",
+      "name": "Linebacker",
+      "aliases": [
+        "LB"
+      ]
+    },
+    {
+      "id": "long_snapper",
+      "name": "Long snapper",
+      "aliases": [
+        "LS"
+      ]
+    },
+    {
+      "id": "offensive_coordinator",
+      "name": "Offensive coordinator",
+      "aliases": [
+        "OC"
+      ]
+    },
+    {
+      "id": "offensive_guard",
+      "name": "Offensive guard",
+      "aliases": [
+        "G",
+        "OG",
+        "guard"
       ]
     },
     {
@@ -136,64 +239,6 @@
       ]
     },
     {
-      "id": "offensive_guard",
-      "name": "Offensive guard",
-      "aliases": [
-        "G",
-        "OG",
-        "guard"
-      ]
-    },
-    {
-      "id": "center",
-      "name": "Center",
-      "aliases": [
-        "C"
-      ]
-    },
-    {
-      "id": "defensive_lineman",
-      "name": "Defensive lineman",
-      "aliases": [
-        "DL"
-      ]
-    },
-    {
-      "id": "defensive_tackle",
-      "name": "Defensive tackle",
-      "aliases": [
-        "DT"
-      ]
-    },
-    {
-      "id": "defensive_end",
-      "name": "Defensive end",
-      "aliases": [
-        "DE"
-      ]
-    },
-    {
-      "id": "edge_rusher",
-      "name": "Edge rusher",
-      "aliases": [
-        "EDGE"
-      ]
-    },
-    {
-      "id": "linebacker",
-      "name": "Linebacker",
-      "aliases": [
-        "LB"
-      ]
-    },
-    {
-      "id": "inside_linebacker",
-      "name": "Inside linebacker",
-      "aliases": [
-        "ILB"
-      ]
-    },
-    {
       "id": "outside_linebacker",
       "name": "Outside linebacker",
       "aliases": [
@@ -201,45 +246,14 @@
       ]
     },
     {
-      "id": "cornerback",
-      "name": "Cornerback",
-      "aliases": [
-        "CB"
-      ]
+      "id": "owner",
+      "name": "Owner"
     },
     {
-      "id": "defensive_back",
-      "name": "Defensive back",
+      "id": "practice_squad",
+      "name": "Practice squad",
       "aliases": [
-        "DB"
-      ]
-    },
-    {
-      "id": "safety",
-      "name": "Safety",
-      "aliases": [
-        "S"
-      ]
-    },
-    {
-      "id": "free_safety",
-      "name": "Free safety",
-      "aliases": [
-        "FS"
-      ]
-    },
-    {
-      "id": "strong_safety",
-      "name": "Strong safety",
-      "aliases": [
-        "SS"
-      ]
-    },
-    {
-      "id": "kicker",
-      "name": "Kicker",
-      "aliases": [
-        "K"
+        "PS"
       ]
     },
     {
@@ -250,31 +264,25 @@
       ]
     },
     {
-      "id": "long_snapper",
-      "name": "Long snapper",
+      "id": "quarterback",
+      "name": "Quarterback",
       "aliases": [
-        "LS"
+        "QB",
+        "Q"
       ]
     },
     {
-      "id": "head_coach",
-      "name": "Head coach",
+      "id": "running_back",
+      "name": "Running back",
       "aliases": [
-        "HC"
+        "RB"
       ]
     },
     {
-      "id": "offensive_coordinator",
-      "name": "Offensive coordinator",
+      "id": "safety",
+      "name": "Safety",
       "aliases": [
-        "OC"
-      ]
-    },
-    {
-      "id": "defensive_coordinator",
-      "name": "Defensive coordinator",
-      "aliases": [
-        "DC"
+        "S"
       ]
     },
     {
@@ -285,21 +293,11 @@
       ]
     },
     {
-      "id": "general_manager",
-      "name": "General manager",
+      "id": "strong_safety",
+      "name": "Strong safety",
       "aliases": [
-        "GM"
+        "SS"
       ]
-    },
-    {
-      "id": "coach",
-      "name": "Coach",
-      "aliases": []
-    },
-    {
-      "id": "owner",
-      "name": "Owner",
-      "aliases": []
     },
     {
       "id": "team_president",
@@ -309,24 +307,24 @@
       ]
     },
     {
-      "id": "practice_squad",
-      "name": "Practice squad",
+      "id": "tight_end",
+      "name": "Tight end",
       "aliases": [
-        "PS"
+        "TE"
       ]
     },
     {
-      "id": "designated_player",
-      "name": "Designated player",
+      "id": "wide_receiver",
+      "name": "Wide receiver",
       "aliases": [
-        "DP"
+        "WR"
       ]
     }
   ],
   "events": [
     {
-      "id": "signed",
-      "family": "roster_transaction",
+      "id": "activated_from_ir",
+      "family": "injury_transaction",
       "kind": "person",
       "roles": [
         "quarterback",
@@ -360,53 +358,12 @@
       ],
       "optional": [
         "origin",
-        "opponent",
-        "event_date"
-      ],
-      "competitions": [],
-      "cross_league": true
-    },
-    {
-      "id": "released",
-      "family": "roster_transaction",
-      "kind": "person",
-      "roles": [
-        "quarterback",
-        "running_back",
-        "fullback",
-        "wide_receiver",
-        "tight_end",
-        "offensive_lineman",
-        "offensive_tackle",
-        "offensive_guard",
-        "center",
-        "defensive_lineman",
-        "defensive_tackle",
-        "defensive_end",
-        "edge_rusher",
-        "linebacker",
-        "inside_linebacker",
-        "outside_linebacker",
-        "cornerback",
-        "defensive_back",
-        "safety",
-        "free_safety",
-        "strong_safety",
-        "kicker",
-        "punter",
-        "long_snapper"
-      ],
-      "required": [
-        "team",
-        "person"
-      ],
-      "optional": [
         "event_date"
       ]
     },
     {
-      "id": "waived",
-      "family": "roster_transaction",
+      "id": "banned",
+      "family": "discipline",
       "kind": "person",
       "roles": [
         "quarterback",
@@ -432,7 +389,13 @@
         "strong_safety",
         "kicker",
         "punter",
-        "long_snapper"
+        "long_snapper",
+        "head_coach",
+        "offensive_coordinator",
+        "defensive_coordinator",
+        "special_teams_coordinator",
+        "general_manager",
+        "coach"
       ],
       "required": [
         "team",
@@ -482,276 +445,8 @@
       ]
     },
     {
-      "id": "elevated",
-      "family": "roster_transaction",
-      "kind": "person",
-      "roles": [
-        "quarterback",
-        "running_back",
-        "fullback",
-        "wide_receiver",
-        "tight_end",
-        "offensive_lineman",
-        "offensive_tackle",
-        "offensive_guard",
-        "center",
-        "defensive_lineman",
-        "defensive_tackle",
-        "defensive_end",
-        "edge_rusher",
-        "linebacker",
-        "inside_linebacker",
-        "outside_linebacker",
-        "cornerback",
-        "defensive_back",
-        "safety",
-        "free_safety",
-        "strong_safety",
-        "kicker",
-        "punter",
-        "long_snapper"
-      ],
-      "required": [
-        "team",
-        "person"
-      ],
-      "optional": [
-        "origin",
-        "event_date"
-      ]
-    },
-    {
-      "id": "cut",
-      "family": "roster_transaction",
-      "kind": "person",
-      "roles": [
-        "quarterback",
-        "running_back",
-        "fullback",
-        "wide_receiver",
-        "tight_end",
-        "offensive_lineman",
-        "offensive_tackle",
-        "offensive_guard",
-        "center",
-        "defensive_lineman",
-        "defensive_tackle",
-        "defensive_end",
-        "edge_rusher",
-        "linebacker",
-        "inside_linebacker",
-        "outside_linebacker",
-        "cornerback",
-        "defensive_back",
-        "safety",
-        "free_safety",
-        "strong_safety",
-        "kicker",
-        "punter",
-        "long_snapper"
-      ],
-      "required": [
-        "team",
-        "person"
-      ],
-      "optional": [
-        "event_date"
-      ]
-    },
-    {
-      "id": "ruled_out",
-      "family": "injury",
-      "kind": "person",
-      "roles": [
-        "quarterback",
-        "running_back",
-        "fullback",
-        "wide_receiver",
-        "tight_end",
-        "offensive_lineman",
-        "offensive_tackle",
-        "offensive_guard",
-        "center",
-        "defensive_lineman",
-        "defensive_tackle",
-        "defensive_end",
-        "edge_rusher",
-        "linebacker",
-        "inside_linebacker",
-        "outside_linebacker",
-        "cornerback",
-        "defensive_back",
-        "safety",
-        "free_safety",
-        "strong_safety",
-        "kicker",
-        "punter",
-        "long_snapper"
-      ],
-      "required": [
-        "team",
-        "person"
-      ],
-      "optional": [
-        "event_date"
-      ]
-    },
-    {
-      "id": "ruled_in",
-      "family": "injury",
-      "kind": "person",
-      "roles": [
-        "quarterback",
-        "running_back",
-        "fullback",
-        "wide_receiver",
-        "tight_end",
-        "offensive_lineman",
-        "offensive_tackle",
-        "offensive_guard",
-        "center",
-        "defensive_lineman",
-        "defensive_tackle",
-        "defensive_end",
-        "edge_rusher",
-        "linebacker",
-        "inside_linebacker",
-        "outside_linebacker",
-        "cornerback",
-        "defensive_back",
-        "safety",
-        "free_safety",
-        "strong_safety",
-        "kicker",
-        "punter",
-        "long_snapper"
-      ],
-      "required": [
-        "team",
-        "person"
-      ],
-      "optional": [
-        "event_date"
-      ]
-    },
-    {
-      "id": "return_from_injury",
-      "family": "injury",
-      "kind": "person",
-      "roles": [
-        "quarterback",
-        "running_back",
-        "fullback",
-        "wide_receiver",
-        "tight_end",
-        "offensive_lineman",
-        "offensive_tackle",
-        "offensive_guard",
-        "center",
-        "defensive_lineman",
-        "defensive_tackle",
-        "defensive_end",
-        "edge_rusher",
-        "linebacker",
-        "inside_linebacker",
-        "outside_linebacker",
-        "cornerback",
-        "defensive_back",
-        "safety",
-        "free_safety",
-        "strong_safety",
-        "kicker",
-        "punter",
-        "long_snapper"
-      ],
-      "required": [
-        "team",
-        "person"
-      ],
-      "optional": [
-        "event_date"
-      ]
-    },
-    {
-      "id": "placed_on_ir",
-      "family": "injury_transaction",
-      "kind": "person",
-      "roles": [
-        "quarterback",
-        "running_back",
-        "fullback",
-        "wide_receiver",
-        "tight_end",
-        "offensive_lineman",
-        "offensive_tackle",
-        "offensive_guard",
-        "center",
-        "defensive_lineman",
-        "defensive_tackle",
-        "defensive_end",
-        "edge_rusher",
-        "linebacker",
-        "inside_linebacker",
-        "outside_linebacker",
-        "cornerback",
-        "defensive_back",
-        "safety",
-        "free_safety",
-        "strong_safety",
-        "kicker",
-        "punter",
-        "long_snapper"
-      ],
-      "required": [
-        "team",
-        "person"
-      ],
-      "optional": [
-        "event_date"
-      ]
-    },
-    {
-      "id": "activated_from_ir",
-      "family": "injury_transaction",
-      "kind": "person",
-      "roles": [
-        "quarterback",
-        "running_back",
-        "fullback",
-        "wide_receiver",
-        "tight_end",
-        "offensive_lineman",
-        "offensive_tackle",
-        "offensive_guard",
-        "center",
-        "defensive_lineman",
-        "defensive_tackle",
-        "defensive_end",
-        "edge_rusher",
-        "linebacker",
-        "inside_linebacker",
-        "outside_linebacker",
-        "cornerback",
-        "defensive_back",
-        "safety",
-        "free_safety",
-        "strong_safety",
-        "kicker",
-        "punter",
-        "long_snapper"
-      ],
-      "required": [
-        "team",
-        "person"
-      ],
-      "optional": [
-        "origin",
-        "event_date"
-      ]
-    },
-    {
-      "id": "placed_on_pup",
-      "family": "injury_transaction",
+      "id": "committed",
+      "family": "recruiting",
       "kind": "person",
       "roles": [
         "quarterback",
@@ -787,7 +482,7 @@
         "event_date"
       ],
       "competitions": [
-        "NFL"
+        "NCAA"
       ]
     },
     {
@@ -870,8 +565,8 @@
       ]
     },
     {
-      "id": "traded",
-      "family": "trade",
+      "id": "cut",
+      "family": "roster_transaction",
       "kind": "person",
       "roles": [
         "quarterback",
@@ -900,18 +595,16 @@
         "long_snapper"
       ],
       "required": [
-        "origin",
         "team",
         "person"
       ],
       "optional": [
         "event_date"
-      ],
-      "cross_league": true
+      ]
     },
     {
-      "id": "hired",
-      "family": "coaching",
+      "id": "decommitted",
+      "family": "recruiting",
       "kind": "person",
       "roles": [
         "quarterback",
@@ -937,39 +630,7 @@
         "strong_safety",
         "kicker",
         "punter",
-        "long_snapper",
-        "head_coach",
-        "offensive_coordinator",
-        "defensive_coordinator",
-        "special_teams_coordinator",
-        "general_manager",
-        "coach",
-        "owner",
-        "team_president"
-      ],
-      "required": [
-        "team",
-        "person"
-      ],
-      "optional": [
-        "origin",
-        "event_date"
-      ],
-      "cross_league": true
-    },
-    {
-      "id": "fired",
-      "family": "coaching",
-      "kind": "person",
-      "roles": [
-        "head_coach",
-        "offensive_coordinator",
-        "defensive_coordinator",
-        "special_teams_coordinator",
-        "general_manager",
-        "coach",
-        "owner",
-        "team_president"
+        "long_snapper"
       ],
       "required": [
         "team",
@@ -977,75 +638,9 @@
       ],
       "optional": [
         "event_date"
-      ]
-    },
-    {
-      "id": "resigned",
-      "family": "coaching",
-      "kind": "person",
-      "roles": [
-        "head_coach",
-        "offensive_coordinator",
-        "defensive_coordinator",
-        "special_teams_coordinator",
-        "general_manager",
-        "coach",
-        "owner",
-        "team_president"
       ],
-      "required": [
-        "team",
-        "person"
-      ],
-      "optional": [
-        "event_date"
-      ]
-    },
-    {
-      "id": "promoted",
-      "family": "coaching",
-      "kind": "person",
-      "roles": [
-        "head_coach",
-        "offensive_coordinator",
-        "defensive_coordinator",
-        "special_teams_coordinator",
-        "general_manager",
-        "coach",
-        "owner",
-        "team_president"
-      ],
-      "required": [
-        "team",
-        "person"
-      ],
-      "optional": [
-        "origin",
-        "event_date"
-      ]
-    },
-    {
-      "id": "game_win",
-      "family": "game",
-      "kind": "team_pair",
-      "required": [
-        "team",
-        "opponent"
-      ],
-      "optional": [
-        "event_date"
-      ]
-    },
-    {
-      "id": "game_loss",
-      "family": "game",
-      "kind": "team_pair",
-      "required": [
-        "team",
-        "opponent"
-      ],
-      "optional": [
-        "event_date"
+      "competitions": [
+        "NCAA"
       ]
     },
     {
@@ -1127,8 +722,8 @@
       "cross_league": true
     },
     {
-      "id": "undrafted_free_agent",
-      "family": "draft",
+      "id": "elevated",
+      "family": "roster_transaction",
       "kind": "person",
       "roles": [
         "quarterback",
@@ -1157,16 +752,155 @@
         "long_snapper"
       ],
       "required": [
+        "team",
         "person"
       ],
       "optional": [
-        "team",
+        "origin",
         "event_date"
       ]
     },
     {
-      "id": "tryout",
-      "family": "tryout",
+      "id": "fined",
+      "family": "discipline",
+      "kind": "person",
+      "roles": [
+        "quarterback",
+        "running_back",
+        "fullback",
+        "wide_receiver",
+        "tight_end",
+        "offensive_lineman",
+        "offensive_tackle",
+        "offensive_guard",
+        "center",
+        "defensive_lineman",
+        "defensive_tackle",
+        "defensive_end",
+        "edge_rusher",
+        "linebacker",
+        "inside_linebacker",
+        "outside_linebacker",
+        "cornerback",
+        "defensive_back",
+        "safety",
+        "free_safety",
+        "strong_safety",
+        "kicker",
+        "punter",
+        "long_snapper",
+        "head_coach",
+        "offensive_coordinator",
+        "defensive_coordinator",
+        "special_teams_coordinator",
+        "general_manager",
+        "coach"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "event_date"
+      ]
+    },
+    {
+      "id": "fired",
+      "family": "coaching",
+      "kind": "person",
+      "roles": [
+        "head_coach",
+        "offensive_coordinator",
+        "defensive_coordinator",
+        "special_teams_coordinator",
+        "general_manager",
+        "coach",
+        "owner",
+        "team_president"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "event_date"
+      ]
+    },
+    {
+      "id": "game_loss",
+      "family": "game",
+      "kind": "team_pair",
+      "required": [
+        "team",
+        "opponent"
+      ],
+      "optional": [
+        "event_date"
+      ]
+    },
+    {
+      "id": "game_win",
+      "family": "game",
+      "kind": "team_pair",
+      "required": [
+        "team",
+        "opponent"
+      ],
+      "optional": [
+        "event_date"
+      ]
+    },
+    {
+      "id": "hired",
+      "family": "coaching",
+      "kind": "person",
+      "roles": [
+        "quarterback",
+        "running_back",
+        "fullback",
+        "wide_receiver",
+        "tight_end",
+        "offensive_lineman",
+        "offensive_tackle",
+        "offensive_guard",
+        "center",
+        "defensive_lineman",
+        "defensive_tackle",
+        "defensive_end",
+        "edge_rusher",
+        "linebacker",
+        "inside_linebacker",
+        "outside_linebacker",
+        "cornerback",
+        "defensive_back",
+        "safety",
+        "free_safety",
+        "strong_safety",
+        "kicker",
+        "punter",
+        "long_snapper",
+        "head_coach",
+        "offensive_coordinator",
+        "defensive_coordinator",
+        "special_teams_coordinator",
+        "general_manager",
+        "coach",
+        "owner",
+        "team_president"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "origin",
+        "event_date"
+      ],
+      "cross_league": true
+    },
+    {
+      "id": "negotiation_list_added",
+      "family": "league_transaction",
       "kind": "person",
       "roles": [
         "quarterback",
@@ -1200,6 +934,88 @@
       ],
       "optional": [
         "event_date"
+      ],
+      "competitions": [
+        "CFL"
+      ]
+    },
+    {
+      "id": "placed_on_ir",
+      "family": "injury_transaction",
+      "kind": "person",
+      "roles": [
+        "quarterback",
+        "running_back",
+        "fullback",
+        "wide_receiver",
+        "tight_end",
+        "offensive_lineman",
+        "offensive_tackle",
+        "offensive_guard",
+        "center",
+        "defensive_lineman",
+        "defensive_tackle",
+        "defensive_end",
+        "edge_rusher",
+        "linebacker",
+        "inside_linebacker",
+        "outside_linebacker",
+        "cornerback",
+        "defensive_back",
+        "safety",
+        "free_safety",
+        "strong_safety",
+        "kicker",
+        "punter",
+        "long_snapper"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "event_date"
+      ]
+    },
+    {
+      "id": "placed_on_pup",
+      "family": "injury_transaction",
+      "kind": "person",
+      "roles": [
+        "quarterback",
+        "running_back",
+        "fullback",
+        "wide_receiver",
+        "tight_end",
+        "offensive_lineman",
+        "offensive_tackle",
+        "offensive_guard",
+        "center",
+        "defensive_lineman",
+        "defensive_tackle",
+        "defensive_end",
+        "edge_rusher",
+        "linebacker",
+        "inside_linebacker",
+        "outside_linebacker",
+        "cornerback",
+        "defensive_back",
+        "safety",
+        "free_safety",
+        "strong_safety",
+        "kicker",
+        "punter",
+        "long_snapper"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "event_date"
+      ],
+      "competitions": [
+        "NFL"
       ]
     },
     {
@@ -1279,6 +1095,323 @@
       ]
     },
     {
+      "id": "promoted",
+      "family": "coaching",
+      "kind": "person",
+      "roles": [
+        "head_coach",
+        "offensive_coordinator",
+        "defensive_coordinator",
+        "special_teams_coordinator",
+        "general_manager",
+        "coach",
+        "owner",
+        "team_president"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "origin",
+        "event_date"
+      ]
+    },
+    {
+      "id": "released",
+      "family": "roster_transaction",
+      "kind": "person",
+      "roles": [
+        "quarterback",
+        "running_back",
+        "fullback",
+        "wide_receiver",
+        "tight_end",
+        "offensive_lineman",
+        "offensive_tackle",
+        "offensive_guard",
+        "center",
+        "defensive_lineman",
+        "defensive_tackle",
+        "defensive_end",
+        "edge_rusher",
+        "linebacker",
+        "inside_linebacker",
+        "outside_linebacker",
+        "cornerback",
+        "defensive_back",
+        "safety",
+        "free_safety",
+        "strong_safety",
+        "kicker",
+        "punter",
+        "long_snapper"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "event_date"
+      ]
+    },
+    {
+      "id": "resigned",
+      "family": "coaching",
+      "kind": "person",
+      "roles": [
+        "head_coach",
+        "offensive_coordinator",
+        "defensive_coordinator",
+        "special_teams_coordinator",
+        "general_manager",
+        "coach",
+        "owner",
+        "team_president"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "event_date"
+      ]
+    },
+    {
+      "id": "retired",
+      "family": "retirement",
+      "kind": "person",
+      "roles": [
+        "quarterback",
+        "running_back",
+        "fullback",
+        "wide_receiver",
+        "tight_end",
+        "offensive_lineman",
+        "offensive_tackle",
+        "offensive_guard",
+        "center",
+        "defensive_lineman",
+        "defensive_tackle",
+        "defensive_end",
+        "edge_rusher",
+        "linebacker",
+        "inside_linebacker",
+        "outside_linebacker",
+        "cornerback",
+        "defensive_back",
+        "safety",
+        "free_safety",
+        "strong_safety",
+        "kicker",
+        "punter",
+        "long_snapper"
+      ],
+      "required": [
+        "person"
+      ],
+      "optional": [
+        "team",
+        "event_date"
+      ]
+    },
+    {
+      "id": "return_from_injury",
+      "family": "injury",
+      "kind": "person",
+      "roles": [
+        "quarterback",
+        "running_back",
+        "fullback",
+        "wide_receiver",
+        "tight_end",
+        "offensive_lineman",
+        "offensive_tackle",
+        "offensive_guard",
+        "center",
+        "defensive_lineman",
+        "defensive_tackle",
+        "defensive_end",
+        "edge_rusher",
+        "linebacker",
+        "inside_linebacker",
+        "outside_linebacker",
+        "cornerback",
+        "defensive_back",
+        "safety",
+        "free_safety",
+        "strong_safety",
+        "kicker",
+        "punter",
+        "long_snapper"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "event_date"
+      ]
+    },
+    {
+      "id": "roster_exempted",
+      "family": "league_transaction",
+      "kind": "person",
+      "roles": [
+        "quarterback",
+        "running_back",
+        "fullback",
+        "wide_receiver",
+        "tight_end",
+        "offensive_lineman",
+        "offensive_tackle",
+        "offensive_guard",
+        "center",
+        "defensive_lineman",
+        "defensive_tackle",
+        "defensive_end",
+        "edge_rusher",
+        "linebacker",
+        "inside_linebacker",
+        "outside_linebacker",
+        "cornerback",
+        "defensive_back",
+        "safety",
+        "free_safety",
+        "strong_safety",
+        "kicker",
+        "punter",
+        "long_snapper"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "event_date"
+      ],
+      "competitions": [
+        "NFL"
+      ]
+    },
+    {
+      "id": "ruled_in",
+      "family": "injury",
+      "kind": "person",
+      "roles": [
+        "quarterback",
+        "running_back",
+        "fullback",
+        "wide_receiver",
+        "tight_end",
+        "offensive_lineman",
+        "offensive_tackle",
+        "offensive_guard",
+        "center",
+        "defensive_lineman",
+        "defensive_tackle",
+        "defensive_end",
+        "edge_rusher",
+        "linebacker",
+        "inside_linebacker",
+        "outside_linebacker",
+        "cornerback",
+        "defensive_back",
+        "safety",
+        "free_safety",
+        "strong_safety",
+        "kicker",
+        "punter",
+        "long_snapper"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "event_date"
+      ]
+    },
+    {
+      "id": "ruled_out",
+      "family": "injury",
+      "kind": "person",
+      "roles": [
+        "quarterback",
+        "running_back",
+        "fullback",
+        "wide_receiver",
+        "tight_end",
+        "offensive_lineman",
+        "offensive_tackle",
+        "offensive_guard",
+        "center",
+        "defensive_lineman",
+        "defensive_tackle",
+        "defensive_end",
+        "edge_rusher",
+        "linebacker",
+        "inside_linebacker",
+        "outside_linebacker",
+        "cornerback",
+        "defensive_back",
+        "safety",
+        "free_safety",
+        "strong_safety",
+        "kicker",
+        "punter",
+        "long_snapper"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "event_date"
+      ]
+    },
+    {
+      "id": "signed",
+      "family": "roster_transaction",
+      "kind": "person",
+      "roles": [
+        "quarterback",
+        "running_back",
+        "fullback",
+        "wide_receiver",
+        "tight_end",
+        "offensive_lineman",
+        "offensive_tackle",
+        "offensive_guard",
+        "center",
+        "defensive_lineman",
+        "defensive_tackle",
+        "defensive_end",
+        "edge_rusher",
+        "linebacker",
+        "inside_linebacker",
+        "outside_linebacker",
+        "cornerback",
+        "defensive_back",
+        "safety",
+        "free_safety",
+        "strong_safety",
+        "kicker",
+        "punter",
+        "long_snapper"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "origin",
+        "opponent",
+        "event_date"
+      ],
+      "cross_league": true
+    },
+    {
       "id": "suspended",
       "family": "discipline",
       "kind": "person",
@@ -1317,96 +1450,8 @@
       ]
     },
     {
-      "id": "fined",
-      "family": "discipline",
-      "kind": "person",
-      "roles": [
-        "quarterback",
-        "running_back",
-        "fullback",
-        "wide_receiver",
-        "tight_end",
-        "offensive_lineman",
-        "offensive_tackle",
-        "offensive_guard",
-        "center",
-        "defensive_lineman",
-        "defensive_tackle",
-        "defensive_end",
-        "edge_rusher",
-        "linebacker",
-        "inside_linebacker",
-        "outside_linebacker",
-        "cornerback",
-        "defensive_back",
-        "safety",
-        "free_safety",
-        "strong_safety",
-        "kicker",
-        "punter",
-        "long_snapper",
-        "head_coach",
-        "offensive_coordinator",
-        "defensive_coordinator",
-        "special_teams_coordinator",
-        "general_manager",
-        "coach"
-      ],
-      "required": [
-        "team",
-        "person"
-      ],
-      "optional": [
-        "event_date"
-      ]
-    },
-    {
-      "id": "banned",
-      "family": "discipline",
-      "kind": "person",
-      "roles": [
-        "quarterback",
-        "running_back",
-        "fullback",
-        "wide_receiver",
-        "tight_end",
-        "offensive_lineman",
-        "offensive_tackle",
-        "offensive_guard",
-        "center",
-        "defensive_lineman",
-        "defensive_tackle",
-        "defensive_end",
-        "edge_rusher",
-        "linebacker",
-        "inside_linebacker",
-        "outside_linebacker",
-        "cornerback",
-        "defensive_back",
-        "safety",
-        "free_safety",
-        "strong_safety",
-        "kicker",
-        "punter",
-        "long_snapper",
-        "head_coach",
-        "offensive_coordinator",
-        "defensive_coordinator",
-        "special_teams_coordinator",
-        "general_manager",
-        "coach"
-      ],
-      "required": [
-        "team",
-        "person"
-      ],
-      "optional": [
-        "event_date"
-      ]
-    },
-    {
-      "id": "committed",
-      "family": "recruiting",
+      "id": "traded",
+      "family": "trade",
       "kind": "person",
       "roles": [
         "quarterback",
@@ -1435,56 +1480,14 @@
         "long_snapper"
       ],
       "required": [
+        "origin",
         "team",
         "person"
       ],
       "optional": [
         "event_date"
       ],
-      "competitions": [
-        "NCAA"
-      ]
-    },
-    {
-      "id": "decommitted",
-      "family": "recruiting",
-      "kind": "person",
-      "roles": [
-        "quarterback",
-        "running_back",
-        "fullback",
-        "wide_receiver",
-        "tight_end",
-        "offensive_lineman",
-        "offensive_tackle",
-        "offensive_guard",
-        "center",
-        "defensive_lineman",
-        "defensive_tackle",
-        "defensive_end",
-        "edge_rusher",
-        "linebacker",
-        "inside_linebacker",
-        "outside_linebacker",
-        "cornerback",
-        "defensive_back",
-        "safety",
-        "free_safety",
-        "strong_safety",
-        "kicker",
-        "punter",
-        "long_snapper"
-      ],
-      "required": [
-        "team",
-        "person"
-      ],
-      "optional": [
-        "event_date"
-      ],
-      "competitions": [
-        "NCAA"
-      ]
+      "cross_league": true
     },
     {
       "id": "transfer_portal_entered",
@@ -1569,8 +1572,46 @@
       ]
     },
     {
-      "id": "retired",
-      "family": "retirement",
+      "id": "tryout",
+      "family": "tryout",
+      "kind": "person",
+      "roles": [
+        "quarterback",
+        "running_back",
+        "fullback",
+        "wide_receiver",
+        "tight_end",
+        "offensive_lineman",
+        "offensive_tackle",
+        "offensive_guard",
+        "center",
+        "defensive_lineman",
+        "defensive_tackle",
+        "defensive_end",
+        "edge_rusher",
+        "linebacker",
+        "inside_linebacker",
+        "outside_linebacker",
+        "cornerback",
+        "defensive_back",
+        "safety",
+        "free_safety",
+        "strong_safety",
+        "kicker",
+        "punter",
+        "long_snapper"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "event_date"
+      ]
+    },
+    {
+      "id": "undrafted_free_agent",
+      "family": "draft",
       "kind": "person",
       "roles": [
         "quarterback",
@@ -1607,8 +1648,8 @@
       ]
     },
     {
-      "id": "negotiation_list_added",
-      "family": "league_transaction",
+      "id": "waived",
+      "family": "roster_transaction",
       "kind": "person",
       "roles": [
         "quarterback",
@@ -1642,50 +1683,6 @@
       ],
       "optional": [
         "event_date"
-      ],
-      "competitions": [
-        "CFL"
-      ]
-    },
-    {
-      "id": "roster_exempted",
-      "family": "league_transaction",
-      "kind": "person",
-      "roles": [
-        "quarterback",
-        "running_back",
-        "fullback",
-        "wide_receiver",
-        "tight_end",
-        "offensive_lineman",
-        "offensive_tackle",
-        "offensive_guard",
-        "center",
-        "defensive_lineman",
-        "defensive_tackle",
-        "defensive_end",
-        "edge_rusher",
-        "linebacker",
-        "inside_linebacker",
-        "outside_linebacker",
-        "cornerback",
-        "defensive_back",
-        "safety",
-        "free_safety",
-        "strong_safety",
-        "kicker",
-        "punter",
-        "long_snapper"
-      ],
-      "required": [
-        "team",
-        "person"
-      ],
-      "optional": [
-        "event_date"
-      ],
-      "competitions": [
-        "NFL"
       ]
     }
   ]

@@ -160,6 +160,7 @@ func Generate(fbs, fcs []ConferenceBlock) (Files, error) {
 		if len(teams) != comp.want {
 			return nil, fmt.Errorf("roster count for %s is %d, want %d", comp.comp, len(teams), comp.want)
 		}
+		sortTeamsByID(teams)
 		b, err := marshalTeams(teams)
 		if err != nil {
 			return nil, err
@@ -200,6 +201,7 @@ func Generate(fbs, fcs []ConferenceBlock) (Files, error) {
 			}
 		}
 		for fileName, teams := range byFile {
+			sortTeamsByID(teams)
 			b, err := marshalTeams(teams)
 			if err != nil {
 				return nil, err
@@ -216,6 +218,12 @@ func Generate(fbs, fcs []ConferenceBlock) (Files, error) {
 		}
 	}
 	return files, nil
+}
+
+// sortTeamsByID applies the canonical ordering of team files: records
+// sorted by their canonical id (ticket #12, schemas/v1/team.schema.json).
+func sortTeamsByID(teams []domain.Team) {
+	sort.Slice(teams, func(i, j int) bool { return teams[i].ID < teams[j].ID })
 }
 
 // marshalTeams serializes a team list with the deterministic 2-space-indent

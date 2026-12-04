@@ -1,41 +1,5 @@
 [
   {
-    "id": "ncaa.georgia_southern_eagles",
-    "competition": "NCAA",
-    "school": "Georgia Southern",
-    "city": "Statesboro",
-    "nickname": "Eagles",
-    "name": "Georgia Southern Eagles",
-    "abbreviations": [
-      "GASO"
-    ],
-    "aliases": [
-      "Georgia Southern",
-      "Eagles"
-    ],
-    "conference": "Sun Belt",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.james_madison_dukes",
-    "competition": "NCAA",
-    "school": "James Madison",
-    "city": "Harrisonburg",
-    "nickname": "Dukes",
-    "name": "James Madison Dukes",
-    "abbreviations": [
-      "JMU"
-    ],
-    "aliases": [
-      "James Madison",
-      "Dukes"
-    ],
-    "conference": "Sun Belt",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
     "id": "ncaa.appalachian_state_mountaineers",
     "competition": "NCAA",
     "school": "Appalachian State",
@@ -54,18 +18,18 @@
     "season": "2026"
   },
   {
-    "id": "ncaa.marshall_thundering_herd",
+    "id": "ncaa.arkansas_state_red_wolves",
     "competition": "NCAA",
-    "school": "Marshall",
-    "city": "Huntsville",
-    "nickname": "Thundering Herd",
-    "name": "Marshall Thundering Herd",
+    "school": "Arkansas State",
+    "city": "Jonesboro",
+    "nickname": "Red Wolves",
+    "name": "Arkansas State Red Wolves",
     "abbreviations": [
-      "MRSH"
+      "ARST"
     ],
     "aliases": [
-      "Marshall",
-      "Thundering Herd"
+      "Arkansas State",
+      "Red Wolves"
     ],
     "conference": "Sun Belt",
     "division": "FBS",
@@ -90,6 +54,24 @@
     "season": "2026"
   },
   {
+    "id": "ncaa.georgia_southern_eagles",
+    "competition": "NCAA",
+    "school": "Georgia Southern",
+    "city": "Statesboro",
+    "nickname": "Eagles",
+    "name": "Georgia Southern Eagles",
+    "abbreviations": [
+      "GASO"
+    ],
+    "aliases": [
+      "Georgia Southern",
+      "Eagles"
+    ],
+    "conference": "Sun Belt",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
     "id": "ncaa.georgia_state_panthers",
     "competition": "NCAA",
     "school": "Georgia State",
@@ -108,36 +90,18 @@
     "season": "2026"
   },
   {
-    "id": "ncaa.old_dominion_monarchs",
+    "id": "ncaa.james_madison_dukes",
     "competition": "NCAA",
-    "school": "Old Dominion",
-    "city": "Norfolk",
-    "nickname": "Monarchs",
-    "name": "Old Dominion Monarchs",
+    "school": "James Madison",
+    "city": "Harrisonburg",
+    "nickname": "Dukes",
+    "name": "James Madison Dukes",
     "abbreviations": [
-      "ODU"
+      "JMU"
     ],
     "aliases": [
-      "Old Dominion",
-      "Monarchs"
-    ],
-    "conference": "Sun Belt",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.louisiana_tech_bulldogs",
-    "competition": "NCAA",
-    "school": "Louisiana Tech",
-    "city": "Ruston",
-    "nickname": "Bulldogs",
-    "name": "Louisiana Tech Bulldogs",
-    "abbreviations": [
-      "LT"
-    ],
-    "aliases": [
-      "Louisiana Tech",
-      "Bulldogs"
+      "James Madison",
+      "Dukes"
     ],
     "conference": "Sun Belt",
     "division": "FBS",
@@ -162,6 +126,60 @@
     "season": "2026"
   },
   {
+    "id": "ncaa.louisiana_tech_bulldogs",
+    "competition": "NCAA",
+    "school": "Louisiana Tech",
+    "city": "Ruston",
+    "nickname": "Bulldogs",
+    "name": "Louisiana Tech Bulldogs",
+    "abbreviations": [
+      "LT"
+    ],
+    "aliases": [
+      "Louisiana Tech",
+      "Bulldogs"
+    ],
+    "conference": "Sun Belt",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.marshall_thundering_herd",
+    "competition": "NCAA",
+    "school": "Marshall",
+    "city": "Huntsville",
+    "nickname": "Thundering Herd",
+    "name": "Marshall Thundering Herd",
+    "abbreviations": [
+      "MRSH"
+    ],
+    "aliases": [
+      "Marshall",
+      "Thundering Herd"
+    ],
+    "conference": "Sun Belt",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.old_dominion_monarchs",
+    "competition": "NCAA",
+    "school": "Old Dominion",
+    "city": "Norfolk",
+    "nickname": "Monarchs",
+    "name": "Old Dominion Monarchs",
+    "abbreviations": [
+      "ODU"
+    ],
+    "aliases": [
+      "Old Dominion",
+      "Monarchs"
+    ],
+    "conference": "Sun Belt",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
     "id": "ncaa.south_alabama_jaguars",
     "competition": "NCAA",
     "school": "South Alabama",
@@ -174,24 +192,6 @@
     "aliases": [
       "South Alabama",
       "Jaguars"
-    ],
-    "conference": "Sun Belt",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.arkansas_state_red_wolves",
-    "competition": "NCAA",
-    "school": "Arkansas State",
-    "city": "Jonesboro",
-    "nickname": "Red Wolves",
-    "name": "Arkansas State Red Wolves",
-    "abbreviations": [
-      "ARST"
-    ],
-    "aliases": [
-      "Arkansas State",
-      "Red Wolves"
     ],
     "conference": "Sun Belt",
     "division": "FBS",

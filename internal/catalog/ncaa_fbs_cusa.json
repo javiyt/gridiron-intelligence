@@ -1,77 +1,5 @@
 [
   {
-    "id": "ncaa.liberty_flames",
-    "competition": "NCAA",
-    "school": "Liberty",
-    "city": "Lakeland",
-    "nickname": "Flames",
-    "name": "Liberty Flames",
-    "abbreviations": [
-      "LIB"
-    ],
-    "aliases": [
-      "Liberty",
-      "Flames"
-    ],
-    "conference": "CUSA",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.jacksonville_state_gamecocks",
-    "competition": "NCAA",
-    "school": "Jacksonville State",
-    "city": "Jacksonville",
-    "nickname": "Gamecocks",
-    "name": "Jacksonville State Gamecocks",
-    "abbreviations": [
-      "JXST"
-    ],
-    "aliases": [
-      "Jacksonville State",
-      "Gamecocks"
-    ],
-    "conference": "CUSA",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.middle_tennessee_blue_raiders",
-    "competition": "NCAA",
-    "school": "Middle Tennessee",
-    "city": "Murfreesboro",
-    "nickname": "Blue Raiders",
-    "name": "Middle Tennessee Blue Raiders",
-    "abbreviations": [
-      "MTSU"
-    ],
-    "aliases": [
-      "Middle Tennessee",
-      "Blue Raiders"
-    ],
-    "conference": "CUSA",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.kennesaw_state_owls",
-    "competition": "NCAA",
-    "school": "Kennesaw State",
-    "city": "Kennesaw",
-    "nickname": "Owls",
-    "name": "Kennesaw State Owls",
-    "abbreviations": [
-      "KENN"
-    ],
-    "aliases": [
-      "Kennesaw State",
-      "Owls"
-    ],
-    "conference": "CUSA",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
     "id": "ncaa.delaware_blue_hens",
     "competition": "NCAA",
     "school": "Delaware",
@@ -105,6 +33,78 @@
     "season": "2026"
   },
   {
+    "id": "ncaa.jacksonville_state_gamecocks",
+    "competition": "NCAA",
+    "school": "Jacksonville State",
+    "city": "Jacksonville",
+    "nickname": "Gamecocks",
+    "name": "Jacksonville State Gamecocks",
+    "abbreviations": [
+      "JXST"
+    ],
+    "aliases": [
+      "Jacksonville State",
+      "Gamecocks"
+    ],
+    "conference": "CUSA",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.kennesaw_state_owls",
+    "competition": "NCAA",
+    "school": "Kennesaw State",
+    "city": "Kennesaw",
+    "nickname": "Owls",
+    "name": "Kennesaw State Owls",
+    "abbreviations": [
+      "KENN"
+    ],
+    "aliases": [
+      "Kennesaw State",
+      "Owls"
+    ],
+    "conference": "CUSA",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.liberty_flames",
+    "competition": "NCAA",
+    "school": "Liberty",
+    "city": "Lakeland",
+    "nickname": "Flames",
+    "name": "Liberty Flames",
+    "abbreviations": [
+      "LIB"
+    ],
+    "aliases": [
+      "Liberty",
+      "Flames"
+    ],
+    "conference": "CUSA",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.middle_tennessee_blue_raiders",
+    "competition": "NCAA",
+    "school": "Middle Tennessee",
+    "city": "Murfreesboro",
+    "nickname": "Blue Raiders",
+    "name": "Middle Tennessee Blue Raiders",
+    "abbreviations": [
+      "MTSU"
+    ],
+    "aliases": [
+      "Middle Tennessee",
+      "Blue Raiders"
+    ],
+    "conference": "CUSA",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
     "id": "ncaa.missouri_state_bears",
     "competition": "NCAA",
     "school": "Missouri State",
@@ -117,24 +117,6 @@
     "aliases": [
       "Missouri State",
       "Bears"
-    ],
-    "conference": "CUSA",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.western_kentucky_hilltoppers",
-    "competition": "NCAA",
-    "school": "Western Kentucky",
-    "city": "Bowling Green",
-    "nickname": "Hilltoppers",
-    "name": "Western Kentucky Hilltoppers",
-    "abbreviations": [
-      "WKU"
-    ],
-    "aliases": [
-      "Western Kentucky",
-      "Hilltoppers"
     ],
     "conference": "CUSA",
     "division": "FBS",
@@ -172,6 +154,24 @@
       "Sam Houston",
       "Bearkats",
       "Sam Houston State"
+    ],
+    "conference": "CUSA",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.western_kentucky_hilltoppers",
+    "competition": "NCAA",
+    "school": "Western Kentucky",
+    "city": "Bowling Green",
+    "nickname": "Hilltoppers",
+    "name": "Western Kentucky Hilltoppers",
+    "abbreviations": [
+      "WKU"
+    ],
+    "aliases": [
+      "Western Kentucky",
+      "Hilltoppers"
     ],
     "conference": "CUSA",
     "division": "FBS",

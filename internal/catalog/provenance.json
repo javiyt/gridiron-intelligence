@@ -1,10 +1,10 @@
 {
   "verified_on": "2026-12-03",
   "seasons": {
-    "NFL": "2026",
     "CFL": "2026",
-    "UFL": "2026",
-    "NCAA": "2026"
+    "NCAA": "2026",
+    "NFL": "2026",
+    "UFL": "2026"
   },
   "sources": [
     {
@@ -38,7 +38,7 @@
       "used_for": "CFL 2026 active team set (9 teams)"
     },
     {
-      "name": "Wikipedia — Texas A&M International University",
+      "name": "Wikipedia — Texas A\u0026M International University",
       "url": "https://en.wikipedia.org/wiki/Texas_A%26M_International_University",
       "used_for": "UIW Dustdevils metadata (program, city, nickname): the program is not listed in the ESPN college football teams endpoint"
     },
@@ -57,7 +57,7 @@
     "Documented season for all verified entries is 2026 (verified on 2026-12-03).",
     "TEAM FILES: internal/catalog embeds one JSON file per league (nfl.json, cfl.json, ufl.json) and one per NCAA conference per subdivision (ncaa_fbs_*.json, ncaa_fcs_*.json). The loader merges them in a deterministic order (pro leagues first, then FBS conferences sorted, then FCS conferences sorted).",
     "NCAA (ticket #8): complete 2026 coverage — 138 FBS programs (including Independents) and 127 FCS programs — taken from the official NCAA.com standings pages; team set and primary conference come from those pages, while school, city, nickname, abbreviation and alias metadata come from the verified table in internal/cataloggen (sourced from the ESPN college football teams endpoint plus the two Wikipedia fallbacks).",
-    "NCAA CONVENTION: school is the institution/program name (e.g. 'Texas A&M International'), city is the geographic city (e.g. 'Laredo') and name is school + ' ' + nickname. Professional teams have no school and name is city + ' ' + nickname.",
+    "NCAA CONVENTION: school is the institution/program name (e.g. 'Texas A\u0026M International'), city is the geographic city (e.g. 'Laredo') and name is school + ' ' + nickname. Professional teams have no school and name is city + ' ' + nickname.",
     "PROFESSIONAL LEAGUES: NFL entries carry no conference or FBS/FCS subdivision (those are NCAA-only concepts); every team carries a 2026 season marker.",
     "GENERATION: cmd/gencatalog is a deterministic generator — identical standings HTML snapshots and metadata table produce byte-identical team files. The committed internal/catalog/snapshots/*.html files are the exact standings HTML the shipped team files were generated from; internal/catalog's TestGeneratorDeterminism re-runs the generator against those snapshots and fails if the committed team files do not match the tool output.",
     "UIW and UTRGV are the only 2026 NCAA programs absent from the ESPN endpoint; their metadata was verified against Wikipedia (see sources).",

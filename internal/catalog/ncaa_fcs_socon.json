@@ -1,41 +1,5 @@
 [
   {
-    "id": "ncaa.mercer_bears",
-    "competition": "NCAA",
-    "school": "Mercer",
-    "city": "Macon",
-    "nickname": "Bears",
-    "name": "Mercer Bears",
-    "abbreviations": [
-      "MER"
-    ],
-    "aliases": [
-      "Mercer",
-      "Bears"
-    ],
-    "conference": "SoCon",
-    "division": "FCS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.tennessee_tech_golden_eagles",
-    "competition": "NCAA",
-    "school": "Tennessee Tech",
-    "city": "Cookeville",
-    "nickname": "Golden Eagles",
-    "name": "Tennessee Tech Golden Eagles",
-    "abbreviations": [
-      "TNTC"
-    ],
-    "aliases": [
-      "Tennessee Tech",
-      "Golden Eagles"
-    ],
-    "conference": "SoCon",
-    "division": "FCS",
-    "season": "2026"
-  },
-  {
     "id": "ncaa.chattanooga_mocs",
     "competition": "NCAA",
     "school": "Chattanooga",
@@ -72,18 +36,36 @@
     "season": "2026"
   },
   {
-    "id": "ncaa.western_carolina_catamounts",
+    "id": "ncaa.furman_paladins",
     "competition": "NCAA",
-    "school": "Western Carolina",
-    "city": "Cullman",
-    "nickname": "Catamounts",
-    "name": "Western Carolina Catamounts",
+    "school": "Furman",
+    "city": "Greenville",
+    "nickname": "Paladins",
+    "name": "Furman Paladins",
     "abbreviations": [
-      "WCU"
+      "FUR"
     ],
     "aliases": [
-      "Western Carolina",
-      "Catamounts"
+      "Furman",
+      "Paladins"
+    ],
+    "conference": "SoCon",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.mercer_bears",
+    "competition": "NCAA",
+    "school": "Mercer",
+    "city": "Macon",
+    "nickname": "Bears",
+    "name": "Mercer Bears",
+    "abbreviations": [
+      "MER"
+    ],
+    "aliases": [
+      "Mercer",
+      "Bears"
     ],
     "conference": "SoCon",
     "division": "FCS",
@@ -108,36 +90,18 @@
     "season": "2026"
   },
   {
-    "id": "ncaa.wofford_terriers",
+    "id": "ncaa.tennessee_tech_golden_eagles",
     "competition": "NCAA",
-    "school": "Wofford",
-    "city": "Spartanburg",
-    "nickname": "Terriers",
-    "name": "Wofford Terriers",
+    "school": "Tennessee Tech",
+    "city": "Cookeville",
+    "nickname": "Golden Eagles",
+    "name": "Tennessee Tech Golden Eagles",
     "abbreviations": [
-      "WOF"
+      "TNTC"
     ],
     "aliases": [
-      "Wofford",
-      "Terriers"
-    ],
-    "conference": "SoCon",
-    "division": "FCS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.furman_paladins",
-    "competition": "NCAA",
-    "school": "Furman",
-    "city": "Greenville",
-    "nickname": "Paladins",
-    "name": "Furman Paladins",
-    "abbreviations": [
-      "FUR"
-    ],
-    "aliases": [
-      "Furman",
-      "Paladins"
+      "Tennessee Tech",
+      "Golden Eagles"
     ],
     "conference": "SoCon",
     "division": "FCS",
@@ -172,6 +136,42 @@
       "VMI",
       "Keydets",
       "Virginia Military Institute"
+    ],
+    "conference": "SoCon",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.western_carolina_catamounts",
+    "competition": "NCAA",
+    "school": "Western Carolina",
+    "city": "Cullman",
+    "nickname": "Catamounts",
+    "name": "Western Carolina Catamounts",
+    "abbreviations": [
+      "WCU"
+    ],
+    "aliases": [
+      "Western Carolina",
+      "Catamounts"
+    ],
+    "conference": "SoCon",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.wofford_terriers",
+    "competition": "NCAA",
+    "school": "Wofford",
+    "city": "Spartanburg",
+    "nickname": "Terriers",
+    "name": "Wofford Terriers",
+    "abbreviations": [
+      "WOF"
+    ],
+    "aliases": [
+      "Wofford",
+      "Terriers"
     ],
     "conference": "SoCon",
     "division": "FCS",

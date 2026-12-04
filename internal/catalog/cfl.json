@@ -45,30 +45,6 @@
     "season": "2026"
   },
   {
-    "id": "cfl.saskatchewan_roughriders",
-    "competition": "CFL",
-    "city": "Saskatchewan",
-    "nickname": "Roughriders",
-    "name": "Saskatchewan Roughriders",
-    "aliases": [
-      "Roughriders",
-      "Saskatchewan"
-    ],
-    "season": "2026"
-  },
-  {
-    "id": "cfl.winnipeg_blue_bombers",
-    "competition": "CFL",
-    "city": "Winnipeg",
-    "nickname": "Blue Bombers",
-    "name": "Winnipeg Blue Bombers",
-    "aliases": [
-      "Blue Bombers",
-      "Winnipeg"
-    ],
-    "season": "2026"
-  },
-  {
     "id": "cfl.hamilton_tiger_cats",
     "competition": "CFL",
     "city": "Hamilton",
@@ -77,6 +53,44 @@
     "aliases": [
       "Tiger-Cats",
       "Hamilton"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "cfl.montreal_alouettes",
+    "competition": "CFL",
+    "city": "Montreal",
+    "nickname": "Alouettes",
+    "name": "Montreal Alouettes",
+    "aliases": [
+      "Alouettes",
+      "Montréal Alouettes",
+      "Montreal",
+      "Montréal"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "cfl.ottawa_redblacks",
+    "competition": "CFL",
+    "city": "Ottawa",
+    "nickname": "Redblacks",
+    "name": "Ottawa Redblacks",
+    "aliases": [
+      "Redblacks",
+      "Ottawa"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "cfl.saskatchewan_roughriders",
+    "competition": "CFL",
+    "city": "Saskatchewan",
+    "nickname": "Roughriders",
+    "name": "Saskatchewan Roughriders",
+    "aliases": [
+      "Roughriders",
+      "Saskatchewan"
     ],
     "season": "2026"
   },
@@ -94,28 +108,14 @@
     "season": "2026"
   },
   {
-    "id": "cfl.ottawa_redblacks",
+    "id": "cfl.winnipeg_blue_bombers",
     "competition": "CFL",
-    "city": "Ottawa",
-    "nickname": "Redblacks",
-    "name": "Ottawa Redblacks",
+    "city": "Winnipeg",
+    "nickname": "Blue Bombers",
+    "name": "Winnipeg Blue Bombers",
     "aliases": [
-      "Redblacks",
-      "Ottawa"
-    ],
-    "season": "2026"
-  },
-  {
-    "id": "cfl.montreal_alouettes",
-    "competition": "CFL",
-    "city": "Montreal",
-    "nickname": "Alouettes",
-    "name": "Montreal Alouettes",
-    "aliases": [
-      "Alouettes",
-      "Montréal Alouettes",
-      "Montreal",
-      "Montréal"
+      "Blue Bombers",
+      "Winnipeg"
     ],
     "season": "2026"
   }

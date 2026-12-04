@@ -1,32 +1,51 @@
 [
   {
-    "id": "ncaa.utsa_roadrunners",
+    "id": "ncaa.army_black_knights",
     "competition": "NCAA",
-    "school": "UTSA",
-    "city": "San Antonio",
-    "nickname": "Roadrunners",
-    "name": "UTSA Roadrunners",
+    "school": "Army",
+    "city": "West Point",
+    "nickname": "Black Knights",
+    "name": "Army Black Knights",
     "aliases": [
-      "UTSA",
-      "Roadrunners"
+      "Army",
+      "Black Knights",
+      "Army West Point"
     ],
     "conference": "American",
     "division": "FBS",
     "season": "2026"
   },
   {
-    "id": "ncaa.north_texas_mean_green",
+    "id": "ncaa.charlotte_49ers",
     "competition": "NCAA",
-    "school": "North Texas",
-    "city": "Denton",
-    "nickname": "Mean Green",
-    "name": "North Texas Mean Green",
+    "school": "Charlotte",
+    "city": "Charlotte",
+    "nickname": "49ers",
+    "name": "Charlotte 49ers",
     "abbreviations": [
-      "UNT"
+      "CLT"
     ],
     "aliases": [
-      "North Texas",
-      "Mean Green"
+      "Charlotte",
+      "49ers"
+    ],
+    "conference": "American",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.east_carolina_pirates",
+    "competition": "NCAA",
+    "school": "East Carolina",
+    "city": "Greenville",
+    "nickname": "Pirates",
+    "name": "East Carolina Pirates",
+    "abbreviations": [
+      "ECU"
+    ],
+    "aliases": [
+      "East Carolina",
+      "Pirates"
     ],
     "conference": "American",
     "division": "FBS",
@@ -69,91 +88,6 @@
     "season": "2026"
   },
   {
-    "id": "ncaa.east_carolina_pirates",
-    "competition": "NCAA",
-    "school": "East Carolina",
-    "city": "Greenville",
-    "nickname": "Pirates",
-    "name": "East Carolina Pirates",
-    "abbreviations": [
-      "ECU"
-    ],
-    "aliases": [
-      "East Carolina",
-      "Pirates"
-    ],
-    "conference": "American",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.army_black_knights",
-    "competition": "NCAA",
-    "school": "Army",
-    "city": "West Point",
-    "nickname": "Black Knights",
-    "name": "Army Black Knights",
-    "aliases": [
-      "Army",
-      "Black Knights",
-      "Army West Point"
-    ],
-    "conference": "American",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.tulsa_golden_hurricane",
-    "competition": "NCAA",
-    "school": "Tulsa",
-    "city": "Tulsa",
-    "nickname": "Golden Hurricane",
-    "name": "Tulsa Golden Hurricane",
-    "abbreviations": [
-      "TLSA"
-    ],
-    "aliases": [
-      "Tulsa",
-      "Golden Hurricane"
-    ],
-    "conference": "American",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.tulane_green_wave",
-    "competition": "NCAA",
-    "school": "Tulane",
-    "city": "New Orleans",
-    "nickname": "Green Wave",
-    "name": "Tulane Green Wave",
-    "abbreviations": [
-      "TULN"
-    ],
-    "aliases": [
-      "Tulane",
-      "Green Wave"
-    ],
-    "conference": "American",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.uab_blazers",
-    "competition": "NCAA",
-    "school": "UAB",
-    "city": "Birmingham",
-    "nickname": "Blazers",
-    "name": "UAB Blazers",
-    "aliases": [
-      "UAB",
-      "Blazers"
-    ],
-    "conference": "American",
-    "division": "FBS",
-    "season": "2026"
-  },
-  {
     "id": "ncaa.navy_midshipmen",
     "competition": "NCAA",
     "school": "Navy",
@@ -163,6 +97,39 @@
     "aliases": [
       "Navy",
       "Midshipmen"
+    ],
+    "conference": "American",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.north_texas_mean_green",
+    "competition": "NCAA",
+    "school": "North Texas",
+    "city": "Denton",
+    "nickname": "Mean Green",
+    "name": "North Texas Mean Green",
+    "abbreviations": [
+      "UNT"
+    ],
+    "aliases": [
+      "North Texas",
+      "Mean Green"
+    ],
+    "conference": "American",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.rice_owls",
+    "competition": "NCAA",
+    "school": "Rice",
+    "city": "Houston",
+    "nickname": "Owls",
+    "name": "Rice Owls",
+    "aliases": [
+      "Rice",
+      "Owls"
     ],
     "conference": "American",
     "division": "FBS",
@@ -205,33 +172,66 @@
     "season": "2026"
   },
   {
-    "id": "ncaa.rice_owls",
+    "id": "ncaa.tulane_green_wave",
     "competition": "NCAA",
-    "school": "Rice",
-    "city": "Houston",
-    "nickname": "Owls",
-    "name": "Rice Owls",
+    "school": "Tulane",
+    "city": "New Orleans",
+    "nickname": "Green Wave",
+    "name": "Tulane Green Wave",
+    "abbreviations": [
+      "TULN"
+    ],
     "aliases": [
-      "Rice",
-      "Owls"
+      "Tulane",
+      "Green Wave"
     ],
     "conference": "American",
     "division": "FBS",
     "season": "2026"
   },
   {
-    "id": "ncaa.charlotte_49ers",
+    "id": "ncaa.tulsa_golden_hurricane",
     "competition": "NCAA",
-    "school": "Charlotte",
-    "city": "Charlotte",
-    "nickname": "49ers",
-    "name": "Charlotte 49ers",
+    "school": "Tulsa",
+    "city": "Tulsa",
+    "nickname": "Golden Hurricane",
+    "name": "Tulsa Golden Hurricane",
     "abbreviations": [
-      "CLT"
+      "TLSA"
     ],
     "aliases": [
-      "Charlotte",
-      "49ers"
+      "Tulsa",
+      "Golden Hurricane"
+    ],
+    "conference": "American",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.uab_blazers",
+    "competition": "NCAA",
+    "school": "UAB",
+    "city": "Birmingham",
+    "nickname": "Blazers",
+    "name": "UAB Blazers",
+    "aliases": [
+      "UAB",
+      "Blazers"
+    ],
+    "conference": "American",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.utsa_roadrunners",
+    "competition": "NCAA",
+    "school": "UTSA",
+    "city": "San Antonio",
+    "nickname": "Roadrunners",
+    "name": "UTSA Roadrunners",
+    "aliases": [
+      "UTSA",
+      "Roadrunners"
     ],
     "conference": "American",
     "division": "FBS",

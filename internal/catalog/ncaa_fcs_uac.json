@@ -1,23 +1,5 @@
 [
   {
-    "id": "ncaa.tarleton_state_texans",
-    "competition": "NCAA",
-    "school": "Tarleton State",
-    "city": "Stephenville",
-    "nickname": "Texans",
-    "name": "Tarleton State Texans",
-    "abbreviations": [
-      "TAR"
-    ],
-    "aliases": [
-      "Tarleton State",
-      "Texans"
-    ],
-    "conference": "UAC",
-    "division": "FCS",
-    "season": "2026"
-  },
-  {
     "id": "ncaa.abilene_christian_wildcats",
     "competition": "NCAA",
     "school": "Abilene Christian",
@@ -54,24 +36,6 @@
     "season": "2026"
   },
   {
-    "id": "ncaa.north_alabama_lions",
-    "competition": "NCAA",
-    "school": "North Alabama",
-    "city": "Florence",
-    "nickname": "Lions",
-    "name": "North Alabama Lions",
-    "abbreviations": [
-      "UNA"
-    ],
-    "aliases": [
-      "North Alabama",
-      "Lions"
-    ],
-    "conference": "UAC",
-    "division": "FCS",
-    "season": "2026"
-  },
-  {
     "id": "ncaa.central_arkansas_bears",
     "competition": "NCAA",
     "school": "Central Arkansas",
@@ -102,6 +66,42 @@
     "aliases": [
       "Eastern Kentucky",
       "Colonels"
+    ],
+    "conference": "UAC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.north_alabama_lions",
+    "competition": "NCAA",
+    "school": "North Alabama",
+    "city": "Florence",
+    "nickname": "Lions",
+    "name": "North Alabama Lions",
+    "abbreviations": [
+      "UNA"
+    ],
+    "aliases": [
+      "North Alabama",
+      "Lions"
+    ],
+    "conference": "UAC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.tarleton_state_texans",
+    "competition": "NCAA",
+    "school": "Tarleton State",
+    "city": "Stephenville",
+    "nickname": "Texans",
+    "name": "Tarleton State Texans",
+    "abbreviations": [
+      "TAR"
+    ],
+    "aliases": [
+      "Tarleton State",
+      "Texans"
     ],
     "conference": "UAC",
     "division": "FCS",

@@ -58,9 +58,26 @@ CI runs on every pull request and push to `main`:
   - Intentional exclusion: `cmd/gridiron-intelligence` is a thin CLI wrapper (flag parsing and stdin/stdout JSON plumbing) and is not subject to the coverage gate; all behavior is tested through the core library.
 - **Lint job**: pinned `golangci-lint` with `errcheck` on top of the standard linters (see `.golangci.yaml`).
 - **Security job**: pinned `gosec` static analysis and `go mod verify`. The project has no external Go dependencies today; `go mod verify` guards against dependency tampering if modules are added later.
+- **Catalogue job**: offline schema/contract validation of every catalogue document (`go run ./cmd/gencatalog -validate`: strict JSON, canonical byte form, canonical ordering, cross-file contracts — see `schemas/README.md` and ARCHITECTURE.md A6) plus a deterministic-regeneration check that re-runs `cmd/gencatalog` from the embedded standings snapshots and requires byte-identical output against the committed team files. No network access.
 - **Build matrix**: Linux (`ubuntu-latest`, amd64) and macOS (`macos-latest`, ARM64) native builds with tests, plus cross-compilation checks for `linux/arm64`, `linux/amd64`, `darwin/arm64`, and `darwin/amd64`.
 
 All third-party actions are pinned to commit SHAs (the version tag is kept in a trailing comment), workflows run with least-privilege permissions (`contents: read`), and Dependabot is configured for the `gomod` and `github-actions` ecosystems.
+
+### Catalogue maintenance (teams, rules, roles, taxonomy, provenance)
+
+Catalogue documents follow the machine-readable schemas in `schemas/` (conventions: `schemas/README.md`). After editing or regenerating any of them:
+
+```sh
+# 1. Regenerate the team files deterministically from the reviewed sources
+#    (standings snapshots + verified metadata; -live fetches fresh snapshots)
+go run ./cmd/gencatalog
+
+# 2. Offline validation: canonical byte form, ordering, cross-file contracts;
+#    every offending path and field is reported
+go run ./cmd/gencatalog -validate
+```
+
+The committed team files must stay byte-identical to the `cmd/gencatalog` output (CI enforces this). `rules.json`, `roles.json`, `taxonomy.json` and `provenance.json` are reviewed data edited by hand; keep them in canonical form (2-space indent, struct field order, trailing newline, arrays sorted per `schemas/README.md`) and bump their `version` per the schema conventions.
 - Write clear, concise comments
 - Add tests for new functionality
 - Keep functions focused and small
