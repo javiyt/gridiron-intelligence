@@ -1,0 +1,146 @@
+[
+  {
+    "id": "ncaa.western_illinois_leathernecks",
+    "competition": "NCAA",
+    "school": "Western Illinois",
+    "city": "Macomb",
+    "nickname": "Leathernecks",
+    "name": "Western Illinois Leathernecks",
+    "abbreviations": [
+      "WIU"
+    ],
+    "aliases": [
+      "Western Illinois",
+      "Leathernecks"
+    ],
+    "conference": "OVC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.southeast_missouri_state_redhawks",
+    "competition": "NCAA",
+    "school": "Southeast Missouri State",
+    "city": "Cape Girardeau",
+    "nickname": "Redhawks",
+    "name": "Southeast Missouri State Redhawks",
+    "abbreviations": [
+      "SEMO"
+    ],
+    "aliases": [
+      "Southeast Missouri State",
+      "Redhawks"
+    ],
+    "conference": "OVC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.ut_martin_skyhawks",
+    "competition": "NCAA",
+    "school": "UT Martin",
+    "city": "Martin",
+    "nickname": "Skyhawks",
+    "name": "UT Martin Skyhawks",
+    "abbreviations": [
+      "UTM"
+    ],
+    "aliases": [
+      "UT Martin",
+      "Skyhawks"
+    ],
+    "conference": "OVC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.lindenwood_lions",
+    "competition": "NCAA",
+    "school": "Lindenwood",
+    "city": "St. Charles",
+    "nickname": "Lions",
+    "name": "Lindenwood Lions",
+    "abbreviations": [
+      "LIN"
+    ],
+    "aliases": [
+      "Lindenwood",
+      "Lions"
+    ],
+    "conference": "OVC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.eastern_illinois_panthers",
+    "competition": "NCAA",
+    "school": "Eastern Illinois",
+    "city": "Charleston",
+    "nickname": "Panthers",
+    "name": "Eastern Illinois Panthers",
+    "abbreviations": [
+      "EIU"
+    ],
+    "aliases": [
+      "Eastern Illinois",
+      "Panthers"
+    ],
+    "conference": "OVC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.tennessee_state_tigers",
+    "competition": "NCAA",
+    "school": "Tennessee State",
+    "city": "Nashville",
+    "nickname": "Tigers",
+    "name": "Tennessee State Tigers",
+    "abbreviations": [
+      "TNST"
+    ],
+    "aliases": [
+      "Tennessee State",
+      "Tigers"
+    ],
+    "conference": "OVC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.gardner_webb_runnin_bulldogs",
+    "competition": "NCAA",
+    "school": "Gardner-Webb",
+    "city": "Boone",
+    "nickname": "Runnin' Bulldogs",
+    "name": "Gardner-Webb Runnin' Bulldogs",
+    "abbreviations": [
+      "GWEB"
+    ],
+    "aliases": [
+      "Gardner-Webb",
+      "Runnin' Bulldogs"
+    ],
+    "conference": "OVC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.charleston_southern_buccaneers",
+    "competition": "NCAA",
+    "school": "Charleston Southern",
+    "city": "Charleston",
+    "nickname": "Buccaneers",
+    "name": "Charleston Southern Buccaneers",
+    "abbreviations": [
+      "CHSO"
+    ],
+    "aliases": [
+      "Charleston Southern",
+      "Buccaneers"
+    ],
+    "conference": "OVC",
+    "division": "FCS",
+    "season": "2026"
+  }
+]

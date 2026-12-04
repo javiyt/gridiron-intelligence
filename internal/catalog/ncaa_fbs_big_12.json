@@ -1,0 +1,278 @@
+[
+  {
+    "id": "ncaa.utah_utes",
+    "competition": "NCAA",
+    "school": "Utah",
+    "city": "Salt Lake City",
+    "nickname": "Utes",
+    "name": "Utah Utes",
+    "aliases": [
+      "Utah",
+      "Utes"
+    ],
+    "conference": "Big 12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.texas_tech_red_raiders",
+    "competition": "NCAA",
+    "school": "Texas Tech",
+    "city": "Lubbock",
+    "nickname": "Red Raiders",
+    "name": "Texas Tech Red Raiders",
+    "abbreviations": [
+      "TTU"
+    ],
+    "aliases": [
+      "Texas Tech",
+      "Red Raiders"
+    ],
+    "conference": "Big 12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.byu_cougars",
+    "competition": "NCAA",
+    "school": "BYU",
+    "city": "Provo",
+    "nickname": "Cougars",
+    "name": "BYU Cougars",
+    "aliases": [
+      "BYU",
+      "Cougars"
+    ],
+    "conference": "Big 12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.arizona_wildcats",
+    "competition": "NCAA",
+    "school": "Arizona",
+    "city": "Tucson",
+    "nickname": "Wildcats",
+    "name": "Arizona Wildcats",
+    "abbreviations": [
+      "ARIZ"
+    ],
+    "aliases": [
+      "Arizona",
+      "Wildcats"
+    ],
+    "conference": "Big 12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.houston_cougars",
+    "competition": "NCAA",
+    "school": "Houston",
+    "city": "Houston",
+    "nickname": "Cougars",
+    "name": "Houston Cougars",
+    "abbreviations": [
+      "HOU"
+    ],
+    "aliases": [
+      "Houston",
+      "Cougars"
+    ],
+    "conference": "Big 12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.oklahoma_state_cowboys",
+    "competition": "NCAA",
+    "school": "Oklahoma State",
+    "city": "Stillwater",
+    "nickname": "Cowboys",
+    "name": "Oklahoma State Cowboys",
+    "abbreviations": [
+      "OKST"
+    ],
+    "aliases": [
+      "Oklahoma State",
+      "Cowboys"
+    ],
+    "conference": "Big 12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.ucf_knights",
+    "competition": "NCAA",
+    "school": "UCF",
+    "city": "Orlando",
+    "nickname": "Knights",
+    "name": "UCF Knights",
+    "aliases": [
+      "UCF",
+      "Knights"
+    ],
+    "conference": "Big 12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.iowa_state_cyclones",
+    "competition": "NCAA",
+    "school": "Iowa State",
+    "city": "Ames",
+    "nickname": "Cyclones",
+    "name": "Iowa State Cyclones",
+    "abbreviations": [
+      "ISU"
+    ],
+    "aliases": [
+      "Iowa State",
+      "Cyclones"
+    ],
+    "conference": "Big 12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.baylor_bears",
+    "competition": "NCAA",
+    "school": "Baylor",
+    "city": "Waco",
+    "nickname": "Bears",
+    "name": "Baylor Bears",
+    "abbreviations": [
+      "BAY"
+    ],
+    "aliases": [
+      "Baylor",
+      "Bears"
+    ],
+    "conference": "Big 12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.arizona_state_sun_devils",
+    "competition": "NCAA",
+    "school": "Arizona State",
+    "city": "Tempe",
+    "nickname": "Sun Devils",
+    "name": "Arizona State Sun Devils",
+    "abbreviations": [
+      "ASU"
+    ],
+    "aliases": [
+      "Arizona State",
+      "Sun Devils"
+    ],
+    "conference": "Big 12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.cincinnati_bearcats",
+    "competition": "NCAA",
+    "school": "Cincinnati",
+    "city": "Cincinnati",
+    "nickname": "Bearcats",
+    "name": "Cincinnati Bearcats",
+    "abbreviations": [
+      "CIN"
+    ],
+    "aliases": [
+      "Cincinnati",
+      "Bearcats"
+    ],
+    "conference": "Big 12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.colorado_buffaloes",
+    "competition": "NCAA",
+    "school": "Colorado",
+    "city": "Boulder",
+    "nickname": "Buffaloes",
+    "name": "Colorado Buffaloes",
+    "abbreviations": [
+      "COLO"
+    ],
+    "aliases": [
+      "Colorado",
+      "Buffaloes"
+    ],
+    "conference": "Big 12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.tcu_horned_frogs",
+    "competition": "NCAA",
+    "school": "TCU",
+    "city": "Fort Worth",
+    "nickname": "Horned Frogs",
+    "name": "TCU Horned Frogs",
+    "aliases": [
+      "TCU",
+      "Horned Frogs"
+    ],
+    "conference": "Big 12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.west_virginia_mountaineers",
+    "competition": "NCAA",
+    "school": "West Virginia",
+    "city": "Morgantown",
+    "nickname": "Mountaineers",
+    "name": "West Virginia Mountaineers",
+    "abbreviations": [
+      "WVU"
+    ],
+    "aliases": [
+      "West Virginia",
+      "Mountaineers"
+    ],
+    "conference": "Big 12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.kansas_jayhawks",
+    "competition": "NCAA",
+    "school": "Kansas",
+    "city": "Lawrence",
+    "nickname": "Jayhawks",
+    "name": "Kansas Jayhawks",
+    "abbreviations": [
+      "KU"
+    ],
+    "aliases": [
+      "Kansas",
+      "Jayhawks"
+    ],
+    "conference": "Big 12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.kansas_state_wildcats",
+    "competition": "NCAA",
+    "school": "Kansas State",
+    "city": "Manhattan",
+    "nickname": "Wildcats",
+    "name": "Kansas State Wildcats",
+    "abbreviations": [
+      "KSU"
+    ],
+    "aliases": [
+      "Kansas State",
+      "Wildcats"
+    ],
+    "conference": "Big 12",
+    "division": "FBS",
+    "season": "2026"
+  }
+]

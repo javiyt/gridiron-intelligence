@@ -1,0 +1,290 @@
+[
+  {
+    "id": "ncaa.georgia_bulldogs",
+    "competition": "NCAA",
+    "school": "Georgia",
+    "city": "Athens",
+    "nickname": "Bulldogs",
+    "name": "Georgia Bulldogs",
+    "abbreviations": [
+      "UGA"
+    ],
+    "aliases": [
+      "Georgia",
+      "Bulldogs"
+    ],
+    "conference": "SEC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.tennessee_volunteers",
+    "competition": "NCAA",
+    "school": "Tennessee",
+    "city": "Knoxville",
+    "nickname": "Volunteers",
+    "name": "Tennessee Volunteers",
+    "abbreviations": [
+      "TENN"
+    ],
+    "aliases": [
+      "Tennessee",
+      "Volunteers",
+      "Vols"
+    ],
+    "conference": "SEC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.texas_longhorns",
+    "competition": "NCAA",
+    "school": "Texas",
+    "city": "Austin",
+    "nickname": "Longhorns",
+    "name": "Texas Longhorns",
+    "abbreviations": [
+      "TEX"
+    ],
+    "aliases": [
+      "Texas",
+      "Longhorns"
+    ],
+    "conference": "SEC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.alabama_crimson_tide",
+    "competition": "NCAA",
+    "school": "Alabama",
+    "city": "Tuscaloosa",
+    "nickname": "Crimson Tide",
+    "name": "Alabama Crimson Tide",
+    "abbreviations": [
+      "ALA"
+    ],
+    "aliases": [
+      "Alabama",
+      "Crimson Tide"
+    ],
+    "conference": "SEC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.oklahoma_sooners",
+    "competition": "NCAA",
+    "school": "Oklahoma",
+    "city": "Norman",
+    "nickname": "Sooners",
+    "name": "Oklahoma Sooners",
+    "abbreviations": [
+      "OU"
+    ],
+    "aliases": [
+      "Oklahoma",
+      "Sooners"
+    ],
+    "conference": "SEC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.ole_miss_rebels",
+    "competition": "NCAA",
+    "school": "Ole Miss",
+    "city": "Oxford",
+    "nickname": "Rebels",
+    "name": "Ole Miss Rebels",
+    "abbreviations": [
+      "MISS"
+    ],
+    "aliases": [
+      "Ole Miss",
+      "Rebels"
+    ],
+    "conference": "SEC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.florida_gators",
+    "competition": "NCAA",
+    "school": "Florida",
+    "city": "Gainesville",
+    "nickname": "Gators",
+    "name": "Florida Gators",
+    "abbreviations": [
+      "FLA"
+    ],
+    "aliases": [
+      "Florida",
+      "Gators"
+    ],
+    "conference": "SEC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.auburn_tigers",
+    "competition": "NCAA",
+    "school": "Auburn",
+    "city": "Auburn",
+    "nickname": "Tigers",
+    "name": "Auburn Tigers",
+    "abbreviations": [
+      "AUB"
+    ],
+    "aliases": [
+      "Auburn",
+      "Tigers"
+    ],
+    "conference": "SEC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.kentucky_wildcats",
+    "competition": "NCAA",
+    "school": "Kentucky",
+    "city": "Lexington",
+    "nickname": "Wildcats",
+    "name": "Kentucky Wildcats",
+    "abbreviations": [
+      "UK"
+    ],
+    "aliases": [
+      "Kentucky",
+      "Wildcats"
+    ],
+    "conference": "SEC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.lsu_tigers",
+    "competition": "NCAA",
+    "school": "LSU",
+    "city": "Baton Rouge",
+    "nickname": "Tigers",
+    "name": "LSU Tigers",
+    "aliases": [
+      "LSU",
+      "Tigers"
+    ],
+    "conference": "SEC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.missouri_tigers",
+    "competition": "NCAA",
+    "school": "Missouri",
+    "city": "Columbia",
+    "nickname": "Tigers",
+    "name": "Missouri Tigers",
+    "abbreviations": [
+      "MIZ"
+    ],
+    "aliases": [
+      "Missouri",
+      "Tigers",
+      "Mizzou"
+    ],
+    "conference": "SEC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.south_carolina_gamecocks",
+    "competition": "NCAA",
+    "school": "South Carolina",
+    "city": "Columbia",
+    "nickname": "Gamecocks",
+    "name": "South Carolina Gamecocks",
+    "abbreviations": [
+      "SC"
+    ],
+    "aliases": [
+      "South Carolina",
+      "Gamecocks"
+    ],
+    "conference": "SEC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.mississippi_state_bulldogs",
+    "competition": "NCAA",
+    "school": "Mississippi State",
+    "city": "Starkville",
+    "nickname": "Bulldogs",
+    "name": "Mississippi State Bulldogs",
+    "abbreviations": [
+      "MSST"
+    ],
+    "aliases": [
+      "Mississippi State",
+      "Bulldogs"
+    ],
+    "conference": "SEC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.arkansas_razorbacks",
+    "competition": "NCAA",
+    "school": "Arkansas",
+    "city": "Fayetteville",
+    "nickname": "Razorbacks",
+    "name": "Arkansas Razorbacks",
+    "abbreviations": [
+      "ARK"
+    ],
+    "aliases": [
+      "Arkansas",
+      "Razorbacks"
+    ],
+    "conference": "SEC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.texas_a_m_aggies",
+    "competition": "NCAA",
+    "school": "Texas A\u0026M",
+    "city": "College Station",
+    "nickname": "Aggies",
+    "name": "Texas A\u0026M Aggies",
+    "abbreviations": [
+      "TA\u0026M"
+    ],
+    "aliases": [
+      "Texas A\u0026M",
+      "Aggies"
+    ],
+    "conference": "SEC",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.vanderbilt_commodores",
+    "competition": "NCAA",
+    "school": "Vanderbilt",
+    "city": "Nashville",
+    "nickname": "Commodores",
+    "name": "Vanderbilt Commodores",
+    "abbreviations": [
+      "VAN"
+    ],
+    "aliases": [
+      "Vanderbilt",
+      "Commodores",
+      "Vandy"
+    ],
+    "conference": "SEC",
+    "division": "FBS",
+    "season": "2026"
+  }
+]

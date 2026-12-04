@@ -64,8 +64,18 @@ var (
 type Engine = engine.Engine
 
 // DefaultConfig returns the default configuration with the embedded seed
-// team and rule catalogues and role dictionary.
-func DefaultConfig() Config { return catalog.DefaultConfig() }
+// team and rule catalogues and role dictionary. The embedded catalogue is
+// static, generated and validated at build time; a load failure here is an
+// internal invariant violation (corrupt embedded data) and panics with a
+// descriptive message. Callers needing the error path can use
+// ValidateConfig on a custom configuration.
+func DefaultConfig() Config {
+	c, err := catalog.DefaultConfig()
+	if err != nil {
+		panic("gridironintelligence: embedded catalogue failed to load: " + err.Error())
+	}
+	return c
+}
 
 // New validates the configuration and constructs the engine.
 func New(c Config) (*Engine, error) { return engine.New(c) }

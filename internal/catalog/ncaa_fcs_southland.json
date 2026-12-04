@@ -1,0 +1,181 @@
+[
+  {
+    "id": "ncaa.stephen_f_austin_lumberjacks",
+    "competition": "NCAA",
+    "school": "Stephen F. Austin",
+    "city": "Nacogdoches",
+    "nickname": "Lumberjacks",
+    "name": "Stephen F. Austin Lumberjacks",
+    "abbreviations": [
+      "SFA"
+    ],
+    "aliases": [
+      "Stephen F. Austin",
+      "Lumberjacks",
+      "Stephen F Austin"
+    ],
+    "conference": "Southland",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.lamar_cardinals",
+    "competition": "NCAA",
+    "school": "Lamar",
+    "city": "Beaumont",
+    "nickname": "Cardinals",
+    "name": "Lamar Cardinals",
+    "abbreviations": [
+      "LAM"
+    ],
+    "aliases": [
+      "Lamar",
+      "Cardinals"
+    ],
+    "conference": "Southland",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.texas_a_m_international_dustdevils",
+    "competition": "NCAA",
+    "school": "Texas A\u0026M International",
+    "city": "Laredo",
+    "nickname": "Dustdevils",
+    "name": "Texas A\u0026M International Dustdevils",
+    "aliases": [
+      "Texas A\u0026M International",
+      "Dustdevils",
+      "UIW"
+    ],
+    "conference": "Southland",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.southeastern_louisiana_fires",
+    "competition": "NCAA",
+    "school": "Southeastern Louisiana",
+    "city": "Hammond",
+    "nickname": "Fires",
+    "name": "Southeastern Louisiana Fires",
+    "abbreviations": [
+      "SEU"
+    ],
+    "aliases": [
+      "Southeastern Louisiana",
+      "Fires"
+    ],
+    "conference": "Southland",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.utrgv_vaqueros",
+    "competition": "NCAA",
+    "school": "UTRGV",
+    "city": "Edinburg",
+    "nickname": "Vaqueros",
+    "name": "UTRGV Vaqueros",
+    "aliases": [
+      "UTRGV",
+      "Vaqueros",
+      "University of Texas Rio Grande Valley"
+    ],
+    "conference": "Southland",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.houston_christian_huskies",
+    "competition": "NCAA",
+    "school": "Houston Christian",
+    "city": "Houston",
+    "nickname": "Huskies",
+    "name": "Houston Christian Huskies",
+    "abbreviations": [
+      "HCU"
+    ],
+    "aliases": [
+      "Houston Christian",
+      "Huskies"
+    ],
+    "conference": "Southland",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.mcneese_cowboys",
+    "competition": "NCAA",
+    "school": "McNeese",
+    "city": "Lake Charles",
+    "nickname": "Cowboys",
+    "name": "McNeese Cowboys",
+    "abbreviations": [
+      "MCN"
+    ],
+    "aliases": [
+      "McNeese",
+      "Cowboys",
+      "McNeese State"
+    ],
+    "conference": "Southland",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.nicholls_colonels",
+    "competition": "NCAA",
+    "school": "Nicholls",
+    "city": "Thibodaux",
+    "nickname": "Colonels",
+    "name": "Nicholls Colonels",
+    "abbreviations": [
+      "NICH"
+    ],
+    "aliases": [
+      "Nicholls",
+      "Colonels",
+      "Nicholls State"
+    ],
+    "conference": "Southland",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.east_texas_a_m_lions",
+    "competition": "NCAA",
+    "school": "East Texas A\u0026M",
+    "city": "Commerce",
+    "nickname": "Lions",
+    "name": "East Texas A\u0026M Lions",
+    "abbreviations": [
+      "ETAM"
+    ],
+    "aliases": [
+      "East Texas A\u0026M",
+      "Lions"
+    ],
+    "conference": "Southland",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.northwestern_state_demons",
+    "competition": "NCAA",
+    "school": "Northwestern State",
+    "city": "Natchitoches",
+    "nickname": "Demons",
+    "name": "Northwestern State Demons",
+    "abbreviations": [
+      "NWST"
+    ],
+    "aliases": [
+      "Northwestern State",
+      "Demons"
+    ],
+    "conference": "Southland",
+    "division": "FCS",
+    "season": "2026"
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "ncaa.south_carolina_state_bulldogs",
+    "competition": "NCAA",
+    "school": "South Carolina State",
+    "city": "Orangeburg",
+    "nickname": "Bulldogs",
+    "name": "South Carolina State Bulldogs",
+    "abbreviations": [
+      "SCST"
+    ],
+    "aliases": [
+      "South Carolina State",
+      "Bulldogs"
+    ],
+    "conference": "MEAC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.nc_central_eagles",
+    "competition": "NCAA",
+    "school": "NC Central",
+    "city": "Durham",
+    "nickname": "Eagles",
+    "name": "NC Central Eagles",
+    "abbreviations": [
+      "NCCU"
+    ],
+    "aliases": [
+      "NC Central",
+      "Eagles",
+      "North Carolina Central",
+      "N.C. Central"
+    ],
+    "conference": "MEAC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.delaware_state_hornets",
+    "competition": "NCAA",
+    "school": "Delaware State",
+    "city": "Dover",
+    "nickname": "Hornets",
+    "name": "Delaware State Hornets",
+    "abbreviations": [
+      "DSU"
+    ],
+    "aliases": [
+      "Delaware State",
+      "Hornets"
+    ],
+    "conference": "MEAC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.howard_bison",
+    "competition": "NCAA",
+    "school": "Howard",
+    "city": "Washington DC",
+    "nickname": "Bison",
+    "name": "Howard Bison",
+    "abbreviations": [
+      "HOW"
+    ],
+    "aliases": [
+      "Howard",
+      "Bison"
+    ],
+    "conference": "MEAC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.morgan_state_bears",
+    "competition": "NCAA",
+    "school": "Morgan State",
+    "city": "Baltimore",
+    "nickname": "Bears",
+    "name": "Morgan State Bears",
+    "abbreviations": [
+      "MORG"
+    ],
+    "aliases": [
+      "Morgan State",
+      "Bears"
+    ],
+    "conference": "MEAC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.norfolk_state_spartans",
+    "competition": "NCAA",
+    "school": "Norfolk State",
+    "city": "Norfolk",
+    "nickname": "Spartans",
+    "name": "Norfolk State Spartans",
+    "abbreviations": [
+      "NORF"
+    ],
+    "aliases": [
+      "Norfolk State",
+      "Spartans"
+    ],
+    "conference": "MEAC",
+    "division": "FCS",
+    "season": "2026"
+  }
+]

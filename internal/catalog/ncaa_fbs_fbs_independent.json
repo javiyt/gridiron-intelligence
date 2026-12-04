@@ -1,0 +1,39 @@
+[
+  {
+    "id": "ncaa.notre_dame_fighting_irish",
+    "competition": "NCAA",
+    "school": "Notre Dame",
+    "city": "South Bend",
+    "nickname": "Fighting Irish",
+    "name": "Notre Dame Fighting Irish",
+    "abbreviations": [
+      "ND"
+    ],
+    "aliases": [
+      "Notre Dame",
+      "Fighting Irish"
+    ],
+    "conference": "FBS Independent",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.uconn_huskies",
+    "competition": "NCAA",
+    "school": "UConn",
+    "city": "Storrs",
+    "nickname": "Huskies",
+    "name": "UConn Huskies",
+    "abbreviations": [
+      "CONN"
+    ],
+    "aliases": [
+      "UConn",
+      "Huskies",
+      "Connecticut"
+    ],
+    "conference": "FBS Independent",
+    "division": "FBS",
+    "season": "2026"
+  }
+]

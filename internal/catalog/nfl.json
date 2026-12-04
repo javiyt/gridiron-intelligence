@@ -1,0 +1,559 @@
+[
+  {
+    "id": "nfl.arizona_cardinals",
+    "competition": "NFL",
+    "city": "Arizona",
+    "nickname": "Cardinals",
+    "name": "Arizona Cardinals",
+    "abbreviations": [
+      "ARI"
+    ],
+    "aliases": [
+      "Cardinals",
+      "Arizona"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.atlanta_falcons",
+    "competition": "NFL",
+    "city": "Atlanta",
+    "nickname": "Falcons",
+    "name": "Atlanta Falcons",
+    "abbreviations": [
+      "ATL"
+    ],
+    "aliases": [
+      "Falcons",
+      "Atlanta"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.baltimore_ravens",
+    "competition": "NFL",
+    "city": "Baltimore",
+    "nickname": "Ravens",
+    "name": "Baltimore Ravens",
+    "abbreviations": [
+      "BAL"
+    ],
+    "aliases": [
+      "Ravens",
+      "Baltimore"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.buffalo_bills",
+    "competition": "NFL",
+    "city": "Buffalo",
+    "nickname": "Bills",
+    "name": "Buffalo Bills",
+    "abbreviations": [
+      "BUF"
+    ],
+    "aliases": [
+      "Bills",
+      "Buffalo"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.carolina_panthers",
+    "competition": "NFL",
+    "city": "Carolina",
+    "nickname": "Panthers",
+    "name": "Carolina Panthers",
+    "abbreviations": [
+      "CAR"
+    ],
+    "aliases": [
+      "Panthers",
+      "Carolina"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.chicago_bears",
+    "competition": "NFL",
+    "city": "Chicago",
+    "nickname": "Bears",
+    "name": "Chicago Bears",
+    "abbreviations": [
+      "CHI"
+    ],
+    "aliases": [
+      "Bears",
+      "Chicago"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.cincinnati_bengals",
+    "competition": "NFL",
+    "city": "Cincinnati",
+    "nickname": "Bengals",
+    "name": "Cincinnati Bengals",
+    "abbreviations": [
+      "CIN"
+    ],
+    "aliases": [
+      "Bengals",
+      "Cincinnati"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.cleveland_browns",
+    "competition": "NFL",
+    "city": "Cleveland",
+    "nickname": "Browns",
+    "name": "Cleveland Browns",
+    "abbreviations": [
+      "CLE"
+    ],
+    "aliases": [
+      "Browns",
+      "Cleveland"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.dallas_cowboys",
+    "competition": "NFL",
+    "city": "Dallas",
+    "nickname": "Cowboys",
+    "name": "Dallas Cowboys",
+    "abbreviations": [
+      "DAL"
+    ],
+    "aliases": [
+      "Cowboys",
+      "Dallas"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.denver_broncos",
+    "competition": "NFL",
+    "city": "Denver",
+    "nickname": "Broncos",
+    "name": "Denver Broncos",
+    "abbreviations": [
+      "DEN"
+    ],
+    "aliases": [
+      "Broncos",
+      "Denver"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.detroit_lions",
+    "competition": "NFL",
+    "city": "Detroit",
+    "nickname": "Lions",
+    "name": "Detroit Lions",
+    "abbreviations": [
+      "DET"
+    ],
+    "aliases": [
+      "Lions",
+      "Detroit"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.green_bay_packers",
+    "competition": "NFL",
+    "city": "Green Bay",
+    "nickname": "Packers",
+    "name": "Green Bay Packers",
+    "abbreviations": [
+      "GB"
+    ],
+    "aliases": [
+      "Packers",
+      "Green Bay"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.houston_texans",
+    "competition": "NFL",
+    "city": "Houston",
+    "nickname": "Texans",
+    "name": "Houston Texans",
+    "abbreviations": [
+      "HOU"
+    ],
+    "aliases": [
+      "Texans",
+      "Houston"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.indianapolis_colts",
+    "competition": "NFL",
+    "city": "Indianapolis",
+    "nickname": "Colts",
+    "name": "Indianapolis Colts",
+    "abbreviations": [
+      "IND"
+    ],
+    "aliases": [
+      "Colts",
+      "Indianapolis"
+    ],
+    "historical_names": [
+      {
+        "name": "Baltimore Colts",
+        "from": "1953",
+        "to": "1983",
+        "note": "franchise relocated from Baltimore to Indianapolis after the 1983 season"
+      }
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.jacksonville_jaguars",
+    "competition": "NFL",
+    "city": "Jacksonville",
+    "nickname": "Jaguars",
+    "name": "Jacksonville Jaguars",
+    "abbreviations": [
+      "JAX"
+    ],
+    "aliases": [
+      "Jaguars",
+      "Jacksonville"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.kansas_city_chiefs",
+    "competition": "NFL",
+    "city": "Kansas City",
+    "nickname": "Chiefs",
+    "name": "Kansas City Chiefs",
+    "abbreviations": [
+      "KC"
+    ],
+    "aliases": [
+      "Chiefs",
+      "Kansas City"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.las_vegas_raiders",
+    "competition": "NFL",
+    "city": "Las Vegas",
+    "nickname": "Raiders",
+    "name": "Las Vegas Raiders",
+    "abbreviations": [
+      "LV"
+    ],
+    "aliases": [
+      "Raiders",
+      "Las Vegas"
+    ],
+    "historical_names": [
+      {
+        "name": "Oakland Raiders",
+        "from": "1960",
+        "to": "1981"
+      },
+      {
+        "name": "Los Angeles Raiders",
+        "from": "1982",
+        "to": "1994"
+      },
+      {
+        "name": "Oakland Raiders",
+        "from": "1995",
+        "to": "1999",
+        "note": "franchise returned to the Bay Area in 1995 before moving to Las Vegas"
+      }
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.los_angeles_chargers",
+    "competition": "NFL",
+    "city": "Los Angeles",
+    "nickname": "Chargers",
+    "name": "Los Angeles Chargers",
+    "abbreviations": [
+      "LAC"
+    ],
+    "aliases": [
+      "Chargers",
+      "Los Angeles"
+    ],
+    "historical_names": [
+      {
+        "name": "San Diego Chargers",
+        "from": "1961",
+        "to": "2016",
+        "note": "franchise relocated to Los Angeles for the 2017 season"
+      }
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.los_angeles_rams",
+    "competition": "NFL",
+    "city": "Los Angeles",
+    "nickname": "Rams",
+    "name": "Los Angeles Rams",
+    "abbreviations": [
+      "LAR"
+    ],
+    "aliases": [
+      "Rams",
+      "Los Angeles"
+    ],
+    "historical_names": [
+      {
+        "name": "St. Louis Rams",
+        "from": "1995",
+        "to": "2015",
+        "note": "franchise returned to Los Angeles for the 2016 season"
+      }
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.miami_dolphins",
+    "competition": "NFL",
+    "city": "Miami",
+    "nickname": "Dolphins",
+    "name": "Miami Dolphins",
+    "abbreviations": [
+      "MIA"
+    ],
+    "aliases": [
+      "Dolphins",
+      "Miami"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.minnesota_vikings",
+    "competition": "NFL",
+    "city": "Minnesota",
+    "nickname": "Vikings",
+    "name": "Minnesota Vikings",
+    "abbreviations": [
+      "MIN"
+    ],
+    "aliases": [
+      "Vikings",
+      "Minnesota"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.new_england_patriots",
+    "competition": "NFL",
+    "city": "New England",
+    "nickname": "Patriots",
+    "name": "New England Patriots",
+    "abbreviations": [
+      "NE"
+    ],
+    "aliases": [
+      "Patriots",
+      "New England"
+    ],
+    "historical_names": [
+      {
+        "name": "Boston Patriots",
+        "from": "1960",
+        "to": "1969",
+        "note": "rebranded New England Patriots in 1971 after moving to Foxborough, Massachusetts"
+      }
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.new_orleans_saints",
+    "competition": "NFL",
+    "city": "New Orleans",
+    "nickname": "Saints",
+    "name": "New Orleans Saints",
+    "abbreviations": [
+      "NO"
+    ],
+    "aliases": [
+      "Saints",
+      "New Orleans"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.new_york_giants",
+    "competition": "NFL",
+    "city": "New York",
+    "nickname": "Giants",
+    "name": "New York Giants",
+    "abbreviations": [
+      "NYG"
+    ],
+    "aliases": [
+      "Giants",
+      "New York"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.new_york_jets",
+    "competition": "NFL",
+    "city": "New York",
+    "nickname": "Jets",
+    "name": "New York Jets",
+    "abbreviations": [
+      "NYJ"
+    ],
+    "aliases": [
+      "Jets",
+      "New York"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.philadelphia_eagles",
+    "competition": "NFL",
+    "city": "Philadelphia",
+    "nickname": "Eagles",
+    "name": "Philadelphia Eagles",
+    "abbreviations": [
+      "PHI"
+    ],
+    "aliases": [
+      "Eagles",
+      "Philadelphia"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.pittsburgh_steelers",
+    "competition": "NFL",
+    "city": "Pittsburgh",
+    "nickname": "Steelers",
+    "name": "Pittsburgh Steelers",
+    "abbreviations": [
+      "PIT"
+    ],
+    "aliases": [
+      "Steelers",
+      "Pittsburgh"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.san_francisco_49ers",
+    "competition": "NFL",
+    "city": "San Francisco",
+    "nickname": "49ers",
+    "name": "San Francisco 49ers",
+    "abbreviations": [
+      "SF"
+    ],
+    "aliases": [
+      "49ers",
+      "San Francisco"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.seattle_seahawks",
+    "competition": "NFL",
+    "city": "Seattle",
+    "nickname": "Seahawks",
+    "name": "Seattle Seahawks",
+    "abbreviations": [
+      "SEA"
+    ],
+    "aliases": [
+      "Seahawks",
+      "Seattle"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.tampa_bay_buccaneers",
+    "competition": "NFL",
+    "city": "Tampa Bay",
+    "nickname": "Buccaneers",
+    "name": "Tampa Bay Buccaneers",
+    "abbreviations": [
+      "TB"
+    ],
+    "aliases": [
+      "Buccaneers",
+      "Tampa Bay"
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.tennessee_titans",
+    "competition": "NFL",
+    "city": "Tennessee",
+    "nickname": "Titans",
+    "name": "Tennessee Titans",
+    "abbreviations": [
+      "TEN"
+    ],
+    "aliases": [
+      "Titans",
+      "Tennessee"
+    ],
+    "historical_names": [
+      {
+        "name": "Houston Oilers",
+        "from": "1960",
+        "to": "1997",
+        "note": "successor franchise of the Houston Oilers; renamed before the 1999 season"
+      },
+      {
+        "name": "Tennessee Oilers",
+        "from": "1998",
+        "to": "1998"
+      }
+    ],
+    "season": "2026"
+  },
+  {
+    "id": "nfl.washington_commanders",
+    "competition": "NFL",
+    "city": "Washington",
+    "nickname": "Commanders",
+    "name": "Washington Commanders",
+    "abbreviations": [
+      "WSH"
+    ],
+    "aliases": [
+      "Commanders",
+      "Washington"
+    ],
+    "historical_names": [
+      {
+        "name": "Washington Redskins",
+        "from": "1933",
+        "to": "2020",
+        "note": "renamed Washington Commanders in 2022"
+      },
+      {
+        "name": "Washington",
+        "from": "1961",
+        "to": "2021",
+        "note": "common short form used across the franchise's history"
+      }
+    ],
+    "season": "2026"
+  }
+]

@@ -1,45 +1,114 @@
 package catalog
 
 import (
+	"reflect"
 	"testing"
 
+	"github.com/javiyt/gridiron-intelligence/internal/cataloggen"
 	"github.com/javiyt/gridiron-intelligence/internal/domain"
 )
 
-// TestDefaultConfig loads teams.json with conference and division fields
+// TestDefaultConfig verifies the merged catalogue loads with the expected
+// per-league coverage: NFL 32, CFL 9, UFL 8 and NCAA 265 (138 FBS + 127
+// FCS) for the documented 2026 season.
 func TestDefaultConfig(t *testing.T) {
-	c := DefaultConfig()
-	if len(c.Teams) == 0 {
-		t.Fatal("teams.json must contain team entries")
+	c, err := DefaultConfig()
+	if err != nil {
+		t.Fatal(err)
 	}
+	count := map[domain.Competition]int{}
+	division := map[string]int{}
 	for _, team := range c.Teams {
+		count[team.Competition]++
+		if team.Competition == domain.NCAA {
+			division[team.Division]++
+		}
 		if team.City == "" || team.Nickname == "" {
 			t.Fatalf("%s: city and nickname are required", team.ID)
 		}
 	}
+	if count[domain.NFL] != 32 {
+		t.Fatalf("NFL must have 32 teams, got %d", count[domain.NFL])
+	}
+	if count[domain.CFL] != 9 {
+		t.Fatalf("CFL must have 9 teams, got %d", count[domain.CFL])
+	}
+	if count[domain.UFL] != 8 {
+		t.Fatalf("UFL must have 8 teams, got %d", count[domain.UFL])
+	}
+	if count[domain.NCAA] != 265 {
+		t.Fatalf("NCAA must have 265 teams, got %d", count[domain.NCAA])
+	}
+	if division["FBS"] != 138 || division["FCS"] != 127 {
+		t.Fatalf("NCAA subdivision counts wrong: FBS=%d FCS=%d", division["FBS"], division["FCS"])
+	}
 }
 
-// TestConferenceField verifies all teams have conference data
-func TestConferenceField(t *testing.T) {
-	c := DefaultConfig()
+// TestNCAAStructure verifies the NCAA team convention: school is the
+// program name, division is the subdivision, conference is the primary
+// conference, season matches provenance and the name composes school and
+// nickname.
+func TestNCAAStructure(t *testing.T) {
+	c, err := DefaultConfig()
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := Provenance()
+	if err != nil {
+		t.Fatal(err)
+	}
+	conferences := map[string]int{}
 	for _, team := range c.Teams {
+		if team.Competition != domain.NCAA {
+			continue
+		}
+		if team.School == "" {
+			t.Errorf("%s: school is required for NCAA teams", team.ID)
+		}
+		if team.Division != "FBS" && team.Division != "FCS" {
+			t.Errorf("%s: division must be FBS or FCS, got %q", team.ID, team.Division)
+		}
 		if team.Conference == "" {
-			t.Errorf("%s: conference is required", team.ID)
+			t.Errorf("%s: conference is required for NCAA teams", team.ID)
 		}
+		if team.Season != p.Seasons[domain.NCAA] {
+			t.Errorf("%s: season %q does not match provenance %q", team.ID, team.Season, p.Seasons[domain.NCAA])
+		}
+		if want := team.School + " " + team.Nickname; team.Name != want {
+			t.Errorf("%s: name %q must be %q", team.ID, team.Name, want)
+		}
+		conferences[team.Division+"/"+team.Conference]++
+	}
+	if len(conferences) < 20 {
+		t.Fatalf("expected at least 20 distinct conference/subdivision groups, got %d", len(conferences))
 	}
 }
 
-// TestDivisionField verifies all teams have division data
-func TestDivisionField(t *testing.T) {
-	c := DefaultConfig()
+// TestProStructure verifies professional teams carry no school and no
+// FBS/FCS subdivision (those are NCAA-only concepts).
+func TestProStructure(t *testing.T) {
+	c, err := DefaultConfig()
+	if err != nil {
+		t.Fatal(err)
+	}
 	for _, team := range c.Teams {
-		if team.Division == "" {
-			t.Errorf("%s: division is required", team.ID)
+		if team.Competition == domain.NCAA {
+			continue
+		}
+		if team.School != "" {
+			t.Errorf("%s: school must be empty for %s teams", team.ID, team.Competition)
+		}
+		if team.Division != "" {
+			t.Errorf("%s: division must be empty for %s teams (got %q)", team.ID, team.Competition, team.Division)
+		}
+		if want := team.City + " " + team.Nickname; team.Name != want {
+			t.Errorf("%s: name %q must be %q", team.ID, team.Name, want)
 		}
 	}
 }
 
-// TestProvenance verifies provenance records documented season
+// TestProvenanceStructure verifies the provenance record: documented
+// season, verified date and at least five URL-cited sources.
 func TestProvenanceStructure(t *testing.T) {
 	p, err := Provenance()
 	if err != nil {
@@ -48,72 +117,64 @@ func TestProvenanceStructure(t *testing.T) {
 	if p.VerifiedOn == "" {
 		t.Fatal("verified_on is required")
 	}
-	for _, c := range []domain.Competition{domain.NFL, domain.NCAA, domain.CFL, domain.UFL} {
-		if p.Seasons[c] == "" {
-			t.Errorf("season for %s is required", c)
+	for _, comp := range []domain.Competition{domain.NFL, domain.NCAA, domain.CFL, domain.UFL} {
+		if p.Seasons[comp] == "" {
+			t.Errorf("season for %s is required", comp)
 		}
 	}
-	if len(p.Sources) == 0 {
-		t.Fatal("at least one provenance source is required")
+	urled := 0
+	for _, s := range p.Sources {
+		if s.URL != "" {
+			urled++
+		}
+		if s.Name == "" || s.UsedFor == "" {
+			t.Fatal("every source needs a name and usage note")
+		}
+	}
+	if urled < 5 {
+		t.Fatalf("expected at least 5 URL-cited sources, got %d", urled)
 	}
 }
 
-// TestNFLTeams verifies NFL coverage
-func TestNFLTeams(t *testing.T) {
-	c := DefaultConfig()
-	nflTeams := 0
-	for _, team := range c.Teams {
-		if team.Competition == domain.NFL {
-			nflTeams++
+// TestGeneratorDeterminism re-runs the catalogue generator against the
+// embedded standings snapshots and asserts the tool output is
+// byte-identical across runs and matches the embedded team files exactly:
+// the committed catalogue must be the reproducible output of the tool.
+func TestGeneratorDeterminism(t *testing.T) {
+	fbsHTML, err := snapshots.ReadFile("snapshots/fbs.html")
+	if err != nil {
+		t.Fatalf("embedded FBS snapshot: %v", err)
+	}
+	fcsHTML, err := snapshots.ReadFile("snapshots/fcs.html")
+	if err != nil {
+		t.Fatalf("embedded FCS snapshot: %v", err)
+	}
+	fbsBlocks, err := cataloggen.ParseStandingsHTML(string(fbsHTML))
+	if err != nil {
+		t.Fatalf("parse FBS snapshot: %v", err)
+	}
+	fcsBlocks, err := cataloggen.ParseStandingsHTML(string(fcsHTML))
+	if err != nil {
+		t.Fatalf("parse FCS snapshot: %v", err)
+	}
+	first, err := cataloggen.Generate(fbsBlocks, fcsBlocks)
+	if err != nil {
+		t.Fatalf("generate: %v", err)
+	}
+	second, err := cataloggen.Generate(fbsBlocks, fcsBlocks)
+	if err != nil {
+		t.Fatalf("generate (second run): %v", err)
+	}
+	for name, b := range first {
+		if !reflect.DeepEqual(b, second[name]) {
+			t.Fatalf("generator output for %s is not deterministic", name)
 		}
-	}
-	if nflTeams != 32 {
-		t.Fatalf("NFL must have 32 teams, got %d", nflTeams)
-	}
-}
-
-// TestCFLTeams verifies CFL coverage
-func TestCFLTeams(t *testing.T) {
-	c := DefaultConfig()
-	cflTeams := 0
-	for _, team := range c.Teams {
-		if team.Competition == domain.CFL {
-			cflTeams++
+		embedded, err := data.ReadFile(name)
+		if err != nil {
+			t.Fatalf("embedded %s: %v", name, err)
 		}
-	}
-	if cflTeams != 9 {
-		t.Fatalf("CFL must have 9 teams, got %d", cflTeams)
-	}
-}
-
-// TestUFTeams verifies UFL coverage
-func TestUFLTeams(t *testing.T) {
-	c := DefaultConfig()
-	uflTeams := 0
-	for _, team := range c.Teams {
-		if team.Competition == domain.UFL {
-			uflTeams++
+		if !reflect.DeepEqual(b, embedded) {
+			t.Fatalf("embedded %s does not match generator output (regenerate with cmd/gencatalog)", name)
 		}
-	}
-	if uflTeams != 8 {
-		t.Fatalf("UFL must have 8 teams, got %d", uflTeams)
-	}
-}
-
-// TestNCAAConferences verifies NCAA teams have conference data
-func TestNCAAConferences(t *testing.T) {
-	c := DefaultConfig()
-	conferences := map[string]int{}
-	for _, team := range c.Teams {
-		if team.Competition == domain.NCAA {
-			conferences[team.Conference]++
-		}
-	}
-	// Verify NCAA teams are distributed across major conferences
-	if len(conferences) == 0 {
-		t.Fatal("NCAA teams must have conference affiliations")
-	}
-	for conf, count := range conferences {
-		t.Logf("  %s: %d teams", conf, count)
 	}
 }

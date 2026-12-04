@@ -1,0 +1,236 @@
+[
+  {
+    "id": "ncaa.montana_state_bobcats",
+    "competition": "NCAA",
+    "school": "Montana State",
+    "city": "Bozeman",
+    "nickname": "Bobcats",
+    "name": "Montana State Bobcats",
+    "abbreviations": [
+      "MTST"
+    ],
+    "aliases": [
+      "Montana State",
+      "Bobcats"
+    ],
+    "conference": "Big Sky",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.northern_arizona_lumberjacks",
+    "competition": "NCAA",
+    "school": "Northern Arizona",
+    "city": "Flagstaff",
+    "nickname": "Lumberjacks",
+    "name": "Northern Arizona Lumberjacks",
+    "abbreviations": [
+      "NAU"
+    ],
+    "aliases": [
+      "Northern Arizona",
+      "Lumberjacks"
+    ],
+    "conference": "Big Sky",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.weber_state_wildcats",
+    "competition": "NCAA",
+    "school": "Weber State",
+    "city": "Ogden",
+    "nickname": "Wildcats",
+    "name": "Weber State Wildcats",
+    "abbreviations": [
+      "WEB"
+    ],
+    "aliases": [
+      "Weber State",
+      "Wildcats"
+    ],
+    "conference": "Big Sky",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.montana_grizzlies",
+    "competition": "NCAA",
+    "school": "Montana",
+    "city": "Missoula",
+    "nickname": "Grizzlies",
+    "name": "Montana Grizzlies",
+    "abbreviations": [
+      "MONT"
+    ],
+    "aliases": [
+      "Montana",
+      "Grizzlies"
+    ],
+    "conference": "Big Sky",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.uc_davis_aggies",
+    "competition": "NCAA",
+    "school": "UC Davis",
+    "city": "Davis",
+    "nickname": "Aggies",
+    "name": "UC Davis Aggies",
+    "abbreviations": [
+      "UCD"
+    ],
+    "aliases": [
+      "UC Davis",
+      "Aggies"
+    ],
+    "conference": "Big Sky",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.idaho_vandals",
+    "competition": "NCAA",
+    "school": "Idaho",
+    "city": "Moscow",
+    "nickname": "Vandals",
+    "name": "Idaho Vandals",
+    "abbreviations": [
+      "IDHO"
+    ],
+    "aliases": [
+      "Idaho",
+      "Vandals"
+    ],
+    "conference": "Big Sky",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.southern_utah_thunderbirds",
+    "competition": "NCAA",
+    "school": "Southern Utah",
+    "city": "Cedar City",
+    "nickname": "Thunderbirds",
+    "name": "Southern Utah Thunderbirds",
+    "abbreviations": [
+      "SUU"
+    ],
+    "aliases": [
+      "Southern Utah",
+      "Thunderbirds"
+    ],
+    "conference": "Big Sky",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.idaho_state_bengals",
+    "competition": "NCAA",
+    "school": "Idaho State",
+    "city": "Pocatello",
+    "nickname": "Bengals",
+    "name": "Idaho State Bengals",
+    "abbreviations": [
+      "IDST"
+    ],
+    "aliases": [
+      "Idaho State",
+      "Bengals"
+    ],
+    "conference": "Big Sky",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.cal_poly_mustangs",
+    "competition": "NCAA",
+    "school": "Cal Poly",
+    "city": "San Luis Obispo",
+    "nickname": "Mustangs",
+    "name": "Cal Poly Mustangs",
+    "abbreviations": [
+      "CP"
+    ],
+    "aliases": [
+      "Cal Poly",
+      "Mustangs"
+    ],
+    "conference": "Big Sky",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.portland_state_vikings",
+    "competition": "NCAA",
+    "school": "Portland State",
+    "city": "Portland",
+    "nickname": "Vikings",
+    "name": "Portland State Vikings",
+    "abbreviations": [
+      "PRST"
+    ],
+    "aliases": [
+      "Portland State",
+      "Vikings"
+    ],
+    "conference": "Big Sky",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.eastern_washington_eagles",
+    "competition": "NCAA",
+    "school": "Eastern Washington",
+    "city": "Cheney",
+    "nickname": "Eagles",
+    "name": "Eastern Washington Eagles",
+    "abbreviations": [
+      "EWU"
+    ],
+    "aliases": [
+      "Eastern Washington",
+      "Eagles"
+    ],
+    "conference": "Big Sky",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.northern_colorado_bears",
+    "competition": "NCAA",
+    "school": "Northern Colorado",
+    "city": "Greeley",
+    "nickname": "Bears",
+    "name": "Northern Colorado Bears",
+    "abbreviations": [
+      "UNCO"
+    ],
+    "aliases": [
+      "Northern Colorado",
+      "Bears"
+    ],
+    "conference": "Big Sky",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.utah_tech_trailblazers",
+    "competition": "NCAA",
+    "school": "Utah Tech",
+    "city": "St. George",
+    "nickname": "Trailblazers",
+    "name": "Utah Tech Trailblazers",
+    "abbreviations": [
+      "UTU"
+    ],
+    "aliases": [
+      "Utah Tech",
+      "Trailblazers"
+    ],
+    "conference": "Big Sky",
+    "division": "FCS",
+    "season": "2026"
+  }
+]

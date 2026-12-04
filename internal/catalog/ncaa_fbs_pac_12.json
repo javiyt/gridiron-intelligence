@@ -1,0 +1,146 @@
+[
+  {
+    "id": "ncaa.boise_state_broncos",
+    "competition": "NCAA",
+    "school": "Boise State",
+    "city": "Boise",
+    "nickname": "Broncos",
+    "name": "Boise State Broncos",
+    "abbreviations": [
+      "BOIS"
+    ],
+    "aliases": [
+      "Boise State",
+      "Broncos"
+    ],
+    "conference": "Pac-12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.texas_state_bobcats",
+    "competition": "NCAA",
+    "school": "Texas State",
+    "city": "San Marcos",
+    "nickname": "Bobcats",
+    "name": "Texas State Bobcats",
+    "abbreviations": [
+      "TXST"
+    ],
+    "aliases": [
+      "Texas State",
+      "Bobcats"
+    ],
+    "conference": "Pac-12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.san_diego_state_aztecs",
+    "competition": "NCAA",
+    "school": "San Diego State",
+    "city": "San Diego",
+    "nickname": "Aztecs",
+    "name": "San Diego State Aztecs",
+    "abbreviations": [
+      "SDSU"
+    ],
+    "aliases": [
+      "San Diego State",
+      "Aztecs"
+    ],
+    "conference": "Pac-12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.oregon_state_beavers",
+    "competition": "NCAA",
+    "school": "Oregon State",
+    "city": "Corvallis",
+    "nickname": "Beavers",
+    "name": "Oregon State Beavers",
+    "abbreviations": [
+      "ORST"
+    ],
+    "aliases": [
+      "Oregon State",
+      "Beavers"
+    ],
+    "conference": "Pac-12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.fresno_state_bulldogs",
+    "competition": "NCAA",
+    "school": "Fresno State",
+    "city": "Fresno",
+    "nickname": "Bulldogs",
+    "name": "Fresno State Bulldogs",
+    "abbreviations": [
+      "FRES"
+    ],
+    "aliases": [
+      "Fresno State",
+      "Bulldogs"
+    ],
+    "conference": "Pac-12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.utah_state_aggies",
+    "competition": "NCAA",
+    "school": "Utah State",
+    "city": "Logan",
+    "nickname": "Aggies",
+    "name": "Utah State Aggies",
+    "abbreviations": [
+      "USU"
+    ],
+    "aliases": [
+      "Utah State",
+      "Aggies"
+    ],
+    "conference": "Pac-12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.colorado_state_rams",
+    "competition": "NCAA",
+    "school": "Colorado State",
+    "city": "Greeley",
+    "nickname": "Rams",
+    "name": "Colorado State Rams",
+    "abbreviations": [
+      "CSU"
+    ],
+    "aliases": [
+      "Colorado State",
+      "Rams"
+    ],
+    "conference": "Pac-12",
+    "division": "FBS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.washington_state_cougars",
+    "competition": "NCAA",
+    "school": "Washington State",
+    "city": "Pullman",
+    "nickname": "Cougars",
+    "name": "Washington State Cougars",
+    "abbreviations": [
+      "WSU"
+    ],
+    "aliases": [
+      "Washington State",
+      "Cougars"
+    ],
+    "conference": "Pac-12",
+    "division": "FBS",
+    "season": "2026"
+  }
+]

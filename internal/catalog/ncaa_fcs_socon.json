@@ -1,0 +1,180 @@
+[
+  {
+    "id": "ncaa.mercer_bears",
+    "competition": "NCAA",
+    "school": "Mercer",
+    "city": "Macon",
+    "nickname": "Bears",
+    "name": "Mercer Bears",
+    "abbreviations": [
+      "MER"
+    ],
+    "aliases": [
+      "Mercer",
+      "Bears"
+    ],
+    "conference": "SoCon",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.tennessee_tech_golden_eagles",
+    "competition": "NCAA",
+    "school": "Tennessee Tech",
+    "city": "Cookeville",
+    "nickname": "Golden Eagles",
+    "name": "Tennessee Tech Golden Eagles",
+    "abbreviations": [
+      "TNTC"
+    ],
+    "aliases": [
+      "Tennessee Tech",
+      "Golden Eagles"
+    ],
+    "conference": "SoCon",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.chattanooga_mocs",
+    "competition": "NCAA",
+    "school": "Chattanooga",
+    "city": "Chattanooga",
+    "nickname": "Mocs",
+    "name": "Chattanooga Mocs",
+    "abbreviations": [
+      "UTC"
+    ],
+    "aliases": [
+      "Chattanooga",
+      "Mocs"
+    ],
+    "conference": "SoCon",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.east_tennessee_state_buccaneers",
+    "competition": "NCAA",
+    "school": "East Tennessee State",
+    "city": "Johnson City",
+    "nickname": "Buccaneers",
+    "name": "East Tennessee State Buccaneers",
+    "abbreviations": [
+      "ETSU"
+    ],
+    "aliases": [
+      "East Tennessee State",
+      "Buccaneers"
+    ],
+    "conference": "SoCon",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.western_carolina_catamounts",
+    "competition": "NCAA",
+    "school": "Western Carolina",
+    "city": "Cullman",
+    "nickname": "Catamounts",
+    "name": "Western Carolina Catamounts",
+    "abbreviations": [
+      "WCU"
+    ],
+    "aliases": [
+      "Western Carolina",
+      "Catamounts"
+    ],
+    "conference": "SoCon",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.samford_bulldogs",
+    "competition": "NCAA",
+    "school": "Samford",
+    "city": "Birmingham",
+    "nickname": "Bulldogs",
+    "name": "Samford Bulldogs",
+    "abbreviations": [
+      "SAM"
+    ],
+    "aliases": [
+      "Samford",
+      "Bulldogs"
+    ],
+    "conference": "SoCon",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.wofford_terriers",
+    "competition": "NCAA",
+    "school": "Wofford",
+    "city": "Spartanburg",
+    "nickname": "Terriers",
+    "name": "Wofford Terriers",
+    "abbreviations": [
+      "WOF"
+    ],
+    "aliases": [
+      "Wofford",
+      "Terriers"
+    ],
+    "conference": "SoCon",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.furman_paladins",
+    "competition": "NCAA",
+    "school": "Furman",
+    "city": "Greenville",
+    "nickname": "Paladins",
+    "name": "Furman Paladins",
+    "abbreviations": [
+      "FUR"
+    ],
+    "aliases": [
+      "Furman",
+      "Paladins"
+    ],
+    "conference": "SoCon",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.the_citadel_bulldogs",
+    "competition": "NCAA",
+    "school": "The Citadel",
+    "city": "Charleston",
+    "nickname": "Bulldogs",
+    "name": "The Citadel Bulldogs",
+    "abbreviations": [
+      "CIT"
+    ],
+    "aliases": [
+      "The Citadel",
+      "Bulldogs"
+    ],
+    "conference": "SoCon",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.vmi_keydets",
+    "competition": "NCAA",
+    "school": "VMI",
+    "city": "Lexington",
+    "nickname": "Keydets",
+    "name": "VMI Keydets",
+    "aliases": [
+      "VMI",
+      "Keydets",
+      "Virginia Military Institute"
+    ],
+    "conference": "SoCon",
+    "division": "FCS",
+    "season": "2026"
+  }
+]

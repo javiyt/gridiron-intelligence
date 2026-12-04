@@ -15,11 +15,17 @@ type HistoricalName struct {
 }
 
 // Team is one entry of the static team catalogue. Each entry carries the
-// canonical competition-qualified id, the city and nickname that compose
-// the full name, common abbreviations, aliases and applicable historical
-// names with validity metadata. The entry's Season records the documented
-// season it was verified against (internal/catalog/PROVENANCE.md). There
-// is deliberately no player or coach catalogue (decisions A2/A3).
+// canonical competition-qualified id, the school (program) name, the city
+// and the nickname, common abbreviations, aliases and applicable
+// historical names with validity metadata. The entry's Season records the
+// documented season it was verified against (internal/catalog/PROVENANCE.md).
+// There is deliberately no player or coach catalogue (decisions A2/A3).
+//
+// Name composition: Name is School + " " + Nickname when School is set
+// (the NCAA convention, e.g. "Alabama Crimson Tide"), otherwise
+// City + " " + Nickname (the professional convention, e.g. "Arizona
+// Cardinals"). City is the geographic city of the team's home; School is
+// the program or institution name for collegiate teams.
 //
 // Abbreviations are catalogued for disambiguation and consumer use; they
 // are not indexed as live team-resolution aliases, because short codes
@@ -31,13 +37,14 @@ type HistoricalName struct {
 type Team struct {
 	ID              string           `json:"id"`
 	Competition     Competition      `json:"competition"`
+	School          string           `json:"school,omitempty"` // Program or institution name (NCAA); empty for professional teams
 	City            string           `json:"city"`
 	Nickname        string           `json:"nickname"`
-	Name            string           `json:"name"` // City + " " + Nickname
+	Name            string           `json:"name"` // (School or City) + " " + Nickname
 	Abbreviations   []string         `json:"abbreviations,omitempty"`
 	Aliases         []string         `json:"aliases,omitempty"`
 	Conference      string           `json:"conference,omitempty"` // Primary conference for the documented season
-	Division        string           `json:"division,omitempty"`   // FBS or FCS for NCAA teams
+	Division        string           `json:"division,omitempty"`   // FBS or FCS for NCAA teams; empty for professional teams
 	HistoricalNames []HistoricalName `json:"historical_names,omitempty"`
 	Season          string           `json:"season"` // documented season the entry was verified for
 }

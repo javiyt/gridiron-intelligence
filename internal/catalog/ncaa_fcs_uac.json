@@ -1,0 +1,128 @@
+[
+  {
+    "id": "ncaa.tarleton_state_texans",
+    "competition": "NCAA",
+    "school": "Tarleton State",
+    "city": "Stephenville",
+    "nickname": "Texans",
+    "name": "Tarleton State Texans",
+    "abbreviations": [
+      "TAR"
+    ],
+    "aliases": [
+      "Tarleton State",
+      "Texans"
+    ],
+    "conference": "UAC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.abilene_christian_wildcats",
+    "competition": "NCAA",
+    "school": "Abilene Christian",
+    "city": "Abilene",
+    "nickname": "Wildcats",
+    "name": "Abilene Christian Wildcats",
+    "abbreviations": [
+      "ACU"
+    ],
+    "aliases": [
+      "Abilene Christian",
+      "Wildcats"
+    ],
+    "conference": "UAC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.austin_peay_governors",
+    "competition": "NCAA",
+    "school": "Austin Peay",
+    "city": "Clarksville",
+    "nickname": "Governors",
+    "name": "Austin Peay Governors",
+    "abbreviations": [
+      "APSU"
+    ],
+    "aliases": [
+      "Austin Peay",
+      "Governors"
+    ],
+    "conference": "UAC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.north_alabama_lions",
+    "competition": "NCAA",
+    "school": "North Alabama",
+    "city": "Florence",
+    "nickname": "Lions",
+    "name": "North Alabama Lions",
+    "abbreviations": [
+      "UNA"
+    ],
+    "aliases": [
+      "North Alabama",
+      "Lions"
+    ],
+    "conference": "UAC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.central_arkansas_bears",
+    "competition": "NCAA",
+    "school": "Central Arkansas",
+    "city": "Conway",
+    "nickname": "Bears",
+    "name": "Central Arkansas Bears",
+    "abbreviations": [
+      "CARK"
+    ],
+    "aliases": [
+      "Central Arkansas",
+      "Bears"
+    ],
+    "conference": "UAC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.eastern_kentucky_colonels",
+    "competition": "NCAA",
+    "school": "Eastern Kentucky",
+    "city": "Hazard",
+    "nickname": "Colonels",
+    "name": "Eastern Kentucky Colonels",
+    "abbreviations": [
+      "EKU"
+    ],
+    "aliases": [
+      "Eastern Kentucky",
+      "Colonels"
+    ],
+    "conference": "UAC",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
+    "id": "ncaa.west_georgia_wolves",
+    "competition": "NCAA",
+    "school": "West Georgia",
+    "city": "Carrollton",
+    "nickname": "Wolves",
+    "name": "West Georgia Wolves",
+    "abbreviations": [
+      "WGA"
+    ],
+    "aliases": [
+      "West Georgia",
+      "Wolves"
+    ],
+    "conference": "UAC",
+    "division": "FCS",
+    "season": "2026"
+  }
+]
