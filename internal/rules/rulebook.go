@@ -28,6 +28,7 @@ type Rulebook struct {
 	Rules      []CompiledRule
 	Aliases    map[string][]domain.Team // normalized name/alias -> candidate teams
 	Names      map[string]domain.Team   // team id -> team
+	RoleSet    map[string]bool          // normalized role text -> true (ticket #14 person validation)
 	RoleRE     *regexp.Regexp           // ^(role prefix)+: one or more chained role prefixes
 	RoleTailRE *regexp.Regexp           // trailing role of a person span ("John Smith QB")
 }
@@ -49,7 +50,16 @@ func alternatives(v []string) string {
 // expanding {{team}}, {{origin}}, {{opponent}} and {{person}} into named
 // capture groups. A malformed RE2 is rejected with ErrInvalidConfig.
 func NewBook(c domain.Config) (*Rulebook, error) {
-	b := &Rulebook{Aliases: map[string][]domain.Team{}, Names: map[string]domain.Team{}}
+	b := &Rulebook{Aliases: map[string][]domain.Team{}, Names: map[string]domain.Team{}, RoleSet: map[string]bool{}}
+	for _, r := range c.Roles {
+		ws := strings.Fields(r)
+		for i := range ws {
+			ws[i] = strings.Trim(ws[i], ".")
+		}
+		if k := strings.ToLower(strings.Join(ws, " ")); k != "" {
+			b.RoleSet[k] = true
+		}
+	}
 	all := []string{}
 	seen := map[string]bool{}
 	for _, t := range c.Teams {

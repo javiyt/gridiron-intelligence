@@ -34,18 +34,36 @@ type Evidence struct {
 	Rule  string `json:"rule"`
 }
 
+// Uncertainty grades how confidently a discovered person span is a name
+// rather than a role phrase, location or title-case boilerplate (ticket
+// #14). Low is a plain name captured by an action pattern; medium adds a
+// recognized role prefix or suffix; high marks spans where descriptive
+// lead-in words ("Rookie", "Veteran") had to be stripped from the capture.
+type Uncertainty string
+
+const (
+	UncertaintyLow    Uncertainty = "low"
+	UncertaintyMedium Uncertainty = "medium"
+	UncertaintyHigh   Uncertainty = "high"
+)
+
 // Person is a discovered person mention: a name found in text, not a
 // roster lookup. Name is the original display text as found; Key is the
 // normalized form used for event keying and matching. Start and End are
 // byte offsets (start-inclusive, end-exclusive) of Name in the clause text
 // the extraction rule matched, so clause[Start:End] reproduces Name
 // exactly; both are zero when the span is untracked (synthesized persons).
+// Uncertainty is always set for discovered persons (UncertaintyLow for a
+// plain name capture, UncertaintyMedium with a role, UncertaintyHigh when
+// descriptors were stripped); it is the empty string on synthesized
+// persons.
 type Person struct {
-	Name  string `json:"name"`
-	Key   string `json:"key"`
-	Role  string `json:"role,omitempty"`
-	Start int    `json:"start"`
-	End   int    `json:"end"`
+	Name        string      `json:"name"`
+	Key         string      `json:"key"`
+	Role        string      `json:"role,omitempty"`
+	Uncertainty Uncertainty `json:"uncertainty,omitempty"`
+	Start       int         `json:"start"`
+	End         int         `json:"end"`
 }
 
 // Event is one atomic structured news event extracted from an article.
