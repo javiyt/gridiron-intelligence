@@ -14,12 +14,12 @@ func TestNormTable(t *testing.T) {
 	cases := []struct{ in, want string }{
 		{"John Smith", "john smith"},
 		{"  J.J.   McCarthy ", "j.j. mccarthy"},
-		{"De’Von Achane", "de'von achane"},  // U+2019 curly apostrophe
-		{"De‘Von Achane", "de'von achane"},  // U+2018 left quote
-		{"DeʼVon Achane", "de'von achane"},  // U+02BC modifier letter
-		{"DeʻVon Achane", "de'von achane"},  // U+02BB modifier letter
-		{"De′Von Achane", "de'von achane"},  // U+2032 prime
-		{"De'Von Achane", "de'von achane"},  // straight apostrophe
+		{"De’Von Achane", "de'von achane"}, // U+2019 curly apostrophe
+		{"De‘Von Achane", "de'von achane"}, // U+2018 left quote
+		{"DeʼVon Achane", "de'von achane"}, // U+02BC modifier letter
+		{"DeʻVon Achane", "de'von achane"}, // U+02BB modifier letter
+		{"De′Von Achane", "de'von achane"}, // U+2032 prime
+		{"De'Von Achane", "de'von achane"}, // straight apostrophe
 		{"Amon-Ra St. Brown", "amon-ra st. brown"},
 		{"José García", "josé garcía"},
 		{"Müller-Frey", "müller-frey"},
@@ -90,9 +90,9 @@ func TestPersonNameSpanTable(t *testing.T) {
 		return PersonToken{Display: display, Key: key, Start: start, End: end}
 	}
 	cases := []struct {
-		name   string
-		src    string
-		want   PersonName
+		name string
+		src  string
+		want PersonName
 	}{
 		{"initials", "J.J. McCarthy", PersonName{Display: "J.J. McCarthy", Key: "jj mccarthy", Start: 0, End: 13, Tokens: []PersonToken{
 			tok("J.J.", "jj", 0, 4), tok("McCarthy", "mccarthy", 5, 13)}}},
