@@ -83,12 +83,12 @@ func Validate(root string) error {
 			ck.add("internal/catalog/%s: unreadable: %v", name, err)
 			continue
 		}
-		switch {
-		case name == "rules.json":
+		switch name {
+		case "rules.json":
 			haveRules = ck.checkRules(name, b, &rulesDoc)
-		case name == "roles.json":
+		case "roles.json":
 			haveRoles = ck.checkRoles(name, b, &rolesDoc)
-		case name == "provenance.json":
+		case "provenance.json":
 			ck.checkProvenance(name, b, &provenance)
 		default:
 			spec, ok := catalog.TeamFileSpecFor(name)
@@ -177,9 +177,7 @@ func (ck *checker) checkTeamFile(spec catalog.TeamFileSpec, b []byte, globalIDs 
 		ck.add("%s: file is empty", name)
 		return teamDoc{spec: spec}
 	}
-	ids := make([]string, 0, len(teams))
 	for i, t := range teams {
-		ids = append(ids, t.ID)
 		if i > 0 && teams[i-1].ID >= t.ID {
 			ck.add("%s: teams[%d].id %q must be greater than the previous id %q (teams are sorted by id)", name, i, t.ID, teams[i-1].ID)
 		}
