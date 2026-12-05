@@ -1,19 +1,35 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "rules": [
     {
       "id": "activated_from_ir",
       "category": "injury_transaction",
       "patterns": [
         "{{team}}\\s+(?i:activates?|activated)\\s+{{person}}\\s+(?i:from|off)\\s+(?i:(?:the )?(?:injured reserve|IR))",
-        "{{person}}\\s+(?i:(?:was |is )?activated (?:from|off))\\s+(?i:(?:the )?(?:injured reserve|IR))"
+        "{{person}}\\s+(?i:(?:was |is )?activated (?:from|off))\\s+(?i:(?:the )?(?:injured reserve|IR))",
+        "(?i:activates?|activated)\\s+{{person}}\\s+(?i:from|off)\\s+(?i:(?:the )?(?:injured reserve(?: list)?|IR))"
+      ]
+    },
+    {
+      "id": "activated_from_pup",
+      "category": "injury_transaction",
+      "competitions": [
+        "NFL"
+      ],
+      "patterns": [
+        "{{team}}\\s+(?i:activates?|activated)\\s+{{person}}\\s+(?i:from|off)\\s+(?i:(?:the )?(?:PUP(?: list)?|physically unable to perform(?: list)?))",
+        "{{person}}\\s+(?i:(?:has been |was |is |were )?(?:activated|returned))\\s+(?i:from|off)\\s+(?i:(?:the )?(?:PUP(?: list)?|physically unable to perform(?: list)?))",
+        "(?i:activates?|activated)\\s+{{person}}\\s+(?i:from|off)\\s+(?i:(?:the )?(?:PUP(?: list)?|physically unable to perform(?: list)?))"
       ]
     },
     {
       "id": "claimed",
       "category": "roster_transaction",
       "patterns": [
-        "{{team}}\\s+(?i:claims?|claimed)\\s+{{person}}"
+        "{{team}}\\s+(?i:claims?|claimed)\\s+{{person}}",
+        "{{person}}\\s+(?i:(?:has been |was |is |were )?claimed)\\s+(?i:by)\\s+(?i:(?:the )?){{team}}",
+        "{{person}}\\s+(?i:(?:has been |was |is |were )?claimed)\\s+(?i:(?:off|from)\\s+(?i:(?:the )?(?:practice squad|reserves)))",
+        "(?i:claims?|claimed)\\s+{{person}}"
       ]
     },
     {
@@ -47,7 +63,11 @@
       "id": "elevated",
       "category": "roster_transaction",
       "patterns": [
-        "{{team}}\\s+(?i:elevates?|elevated)\\s+{{person}}"
+        "{{team}}\\s+(?i:elevates?|elevated)\\s+{{person}}",
+        "{{team}}\\s+(?i:elevates?|elevated)\\s+{{person}}\\s+(?i:from|off)\\s+(?i:(?:a |the )?(?:practice squad|reserves))",
+        "{{person}}\\s+(?i:(?:has been |was |is |were )?elevated)\\s+(?i:by)\\s+(?i:(?:the )?){{team}}",
+        "{{person}}\\s+(?i:(?:has been |was |is |were )?elevated)\\s+(?i:from|off)\\s+(?i:(?:a |the )?(?:practice squad|reserves))",
+        "(?i:elevates?|elevated)\\s+{{person}}"
       ]
     },
     {
@@ -91,7 +111,18 @@
       "patterns": [
         "{{team}}\\s+(?i:places?|placed|puts?|put|moves?|moved|sends?|sent)\\s+{{person}}\\s+(?i:on|to)\\s+(?i:(?:the )?(?:injured reserve(?: list)?|IR))",
         "{{person}}\\s+(?i:(?:has been |was |is |were )?(?:placed|put|moved|sent) (?:on|to)|lands? on)\\s+(?i:(?:the )?(?:injured reserve(?: list)?|IR))",
-        "^(?i:(?:[-•]\\s*)?(?:places?|placed|puts?|put|moves?|moved))\\s+{{person}}\\s+(?i:on|to)\\s+(?i:(?:the )?(?:injured reserve(?: list)?|IR))"
+        "^(?i:(?:[-•]\\s*)?(?:places?|placed|puts?|put|moves?|moved))\\s+{{person}}\\s+(?i:on|to)\\s+(?i:(?:the )?(?:injured reserve(?: list)?|IR))",
+        "(?i:places?|placed|puts?|put|moves?|moved|sends?|sent)\\s+{{person}}\\s+(?i:on|to)\\s+(?i:(?:the )?(?:injured reserve(?: list)?|IR))"
+      ]
+    },
+    {
+      "id": "placed_on_practice_squad",
+      "category": "roster_transaction",
+      "patterns": [
+        "{{team}}\\s+(?i:signs?|signed|adds?|added)\\s+{{person}}\\s+(?i:to)\\s+(?i:(?:a |the )?(?:practice squad|reserves))(?:\\s+(?i:(?:deal|contract|agreement)))?",
+        "{{team}}\\s+(?i:puts?|put|places?|placed|moves?|moved|sends?|sent)\\s+{{person}}\\s+(?i:to)\\s+(?i:(?:a |the )?(?:practice squad|reserves))",
+        "{{person}}\\s+(?i:(?:has been |was |is |were )?(?:signed|added|placed|put|moved|sent))\\s+(?i:to)\\s+(?i:(?:a |the )?(?:practice squad|reserves))",
+        "(?i:signs?|signed|adds?|added)\\s+{{person}}\\s+(?i:to)\\s+(?i:(?:a |the )?(?:practice squad|reserves))"
       ]
     },
     {
@@ -101,7 +132,9 @@
         "NFL"
       ],
       "patterns": [
-        "{{team}}\\s+(?i:places?|placed|puts?|put)\\s+{{person}}\\s+(?i:on (?:the )?(?:PUP|physically unable to perform(?: list)?))"
+        "{{team}}\\s+(?i:places?|placed|puts?|put)\\s+{{person}}\\s+(?i:on (?:the )?(?:PUP|physically unable to perform(?: list)?))",
+        "{{person}}\\s+(?i:(?:has been |was |is |were )?(?:placed|put))\\s+(?i:on)\\s+(?i:(?:the )?(?:PUP(?: list)?|physically unable to perform(?: list)?))",
+        "(?i:places?|placed|puts?|put)\\s+{{person}}\\s+(?i:on)\\s+(?i:(?:the )?(?:PUP(?: list)?|physically unable to perform(?: list)?))"
       ]
     },
     {
@@ -124,7 +157,9 @@
       "patterns": [
         "{{team}}\\s+(?i:releases?|released|parts? ways with|parted ways with)\\s+{{person}}",
         "{{person}}\\s+(?i:(?:was |is )?released by)\\s+{{team}}",
-        "^(?i:(?:[-•]\\s*)?(?:releases?|released))\\s+{{person}}"
+        "^(?i:(?:[-•]\\s*)?(?:releases?|released))\\s+{{person}}",
+        "{{person}}\\s+(?i:(?:has been |was |is |were |had been ))released\\b",
+        "(?i:releases?|released)\\s+{{person}}"
       ]
     },
     {
@@ -132,6 +167,15 @@
       "category": "retirement",
       "patterns": [
         "{{person}}\\s+(?i:retires?|retired|announces? retirement|announced retirement)"
+      ]
+    },
+    {
+      "id": "returned_to_practice_squad",
+      "category": "roster_transaction",
+      "patterns": [
+        "{{team}}\\s+(?i:demotes?|demoted|returns?|returned)\\s+{{person}}\\s+(?i:(?:back )?to)\\s+(?i:(?:a |the )?(?:practice squad|reserves))",
+        "{{team}}\\s+(?i:sends?|sent|moves?|moved)\\s+{{person}}\\s+(?i:back to)\\s+(?i:(?:a |the )?(?:practice squad|reserves))",
+        "{{person}}\\s+(?i:(?:has been |was |is |were )?(?:demoted|returned))\\s+(?i:(?:back )?to)\\s+(?i:(?:a |the )?(?:practice squad|reserves))"
       ]
     },
     {
@@ -149,7 +193,8 @@
         "{{team}}\\s+(?i:signs?|signed|has signed|will sign|plans? to sign|may sign|could sign|did not sign|is expected to sign|is reportedly signing)\\s+{{person}}",
         "{{person}}\\s+(?i:signs?|signed|has signed|will sign|may sign|agrees? to terms)\\s+(?i:with)\\s+{{team}}",
         "^(?i:(?:[-•]\\s*)?(?:signs?|signed))\\s+{{person}}",
-        "{{person}}\\s+(?i:(?:was |is |were )?signed)\\s+(?i:by)\\s+(?i:(?:the )?){{team}}"
+        "{{person}}\\s+(?i:(?:was |is |were )?signed)\\s+(?i:by)\\s+(?i:(?:the )?){{team}}",
+        "(?i:signs?|signed)\\s+{{person}}"
       ],
       "cross_league": true
     },
@@ -193,7 +238,11 @@
       "category": "roster_transaction",
       "patterns": [
         "{{team}}\\s+(?i:waives?|waived)\\s+{{person}}",
-        "{{person}}\\s+(?i:(?:was |is |were )?waived)\\s+(?i:by)\\s+(?i:(?:the )?){{team}}"
+        "{{person}}\\s+(?i:(?:was |is |were )?waived)\\s+(?i:by)\\s+(?i:(?:the )?){{team}}",
+        "{{person}}\\s+(?i:(?:has been |was |is |were |had been ))waived\\b",
+        "(?i:waives?|waived)\\s+{{person}}",
+        "{{team}}\\s+(?i:places?|placed|puts?|put)\\s+{{person}}\\s+(?i:on|to)\\s+(?i:waivers)",
+        "{{person}}\\s+(?i:(?:has been |was |is |were )?(?:placed|put))\\s+(?i:on|to)\\s+(?i:waivers)"
       ]
     }
   ]

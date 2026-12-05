@@ -171,11 +171,6 @@
             "rule": "transfer_portal_entered"
           },
           {
-            "field": "title",
-            "text": "Michigan QB John Smith enters the transfer portal",
-            "rule": "transfer_portal_entered"
-          },
-          {
             "field": "content",
             "text": "John Smith enters the transfer portal",
             "rule": "transfer_portal_entered"

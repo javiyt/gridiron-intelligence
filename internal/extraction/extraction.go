@@ -36,7 +36,131 @@ var (
 	// past-tense auxiliary: "X was waived" and headline-passive "X waived"
 	// both make X an affected participant, not an actor.
 	passiveAfterRE = regexp.MustCompile(`(?i)^\s*(?:(?:was|is|are|were|has|have|had|been)\s+)?(?:placed|put|moved|sent|waived|signed|released|fired|hired|dismissed|claimed|elevated|traded|suspended|drafted|selected|ruled|named|activated|added|parted)\b`)
+	// coordBoundaryRE marks one coordinated action boundary (ticket #18):
+	// a conjunction ("and", "then" or a bare comma), an optional run of
+	// lowercase auxiliaries and a lowercase transaction verb. The verb group
+	// is the explicit verb list so a conjunction token can never be captured
+	// as the verb; the Go-side check additionally requires the verb to be
+	// lowercase in the source so a proper-name token never triggers a split.
+	coordBoundaryRE = regexp.MustCompile(`(?:,|(?i:\band\b)|(?i:\bthen\b))(?:[ \t]+(?i:` + auxAlt + `)\b){0,3}[ \t]+((?:` + verbAlt + `))\b`)
+	actionVerbRE    = regexp.MustCompile(`(?i)\b(?:` + verbAlt + `)\b`)
 )
+
+// verbAlt is the transaction-verb alternation shared by coordBoundaryRE and
+// actionVerbRE (ticket #18).
+const verbAlt = "signed|signs?|waived|waives?|waive|released|releases?|release|claimed|claims?|claim|placed|places?|place|puts?|put|moves?|moved|move|sends?|sent|send|elevated|elevates?|elevate|activated|activates?|activate|traded|trades?|trade|fired|fires?|fire|hired|hires?|hire|suspended|suspends?|suspend|drafted|drafts?|draft|selected|selects?|select|added|adds?|add|parted|retired|ruled"
+
+// auxAlt is the auxiliary/qualifier alternation a coordination boundary may
+// carry between the conjunction and the verb (ticket #18).
+const auxAlt = "was|is|are|were|has|have|had|been|will|would|may|might|could|should|also|just|recently|formally|officially|plans?|planning|expected|reportedly"
+
+// actionVerbs is the lowercase transaction-verb set a coordination boundary
+// must name (ticket #18): it must match actionVerbRE exactly, so the split
+// can never fire on a name token.
+var actionVerbs = map[string]bool{
+	"signed": true, "signs": true, "sign": true,
+	"waived": true, "waives": true, "waive": true,
+	"released": true, "releases": true, "release": true,
+	"claimed": true, "claims": true, "claim": true,
+	"placed": true, "places": true, "place": true,
+	"puts": true, "put": true,
+	"moves": true, "moved": true, "move": true,
+	"sends": true, "sent": true, "send": true,
+	"elevated": true, "elevates": true, "elevate": true,
+	"activated": true, "activates": true, "activate": true,
+	"traded": true, "trades": true, "trade": true,
+	"fired": true, "fires": true, "fire": true,
+	"hired": true, "hires": true, "hire": true,
+	"suspended": true, "suspends": true, "suspend": true,
+	"drafted": true, "drafts": true, "draft": true,
+	"selected": true, "selects": true, "select": true,
+	"added": true, "adds": true, "add": true,
+	"parted": true, "retired": true, "ruled": true,
+}
+
+// specificOverGeneric maps one specific atomic action to the generic
+// actions the same text can also trigger for the same participant
+// (ticket #18): "signed John Smith to the practice squad" matches both the
+// plain signed rule and the placed_on_practice_squad rule. When a specific
+// event exists, the generic event with the same person and team is a
+// byproduct of the same text and is dropped so each action yields exactly
+// one atomic event.
+var specificOverGeneric = map[string][]string{
+	"placed_on_practice_squad": {"signed"},
+}
+
+// splitCoordinated splits one clause at coordinated action boundaries
+// (ticket #18): "The Dolphins signed John Smith and waived Jane Doe" becomes
+// two segments, so every coordinated action is matched with its own
+// status, history and team context. A boundary only counts when an action
+// verb already occurs earlier in the clause; segments are trimmed and empty
+// fragments dropped. Deterministic; the clause comes back as a single
+// segment when no boundary qualifies.
+func splitCoordinated(cl string) []string {
+	var parts []string
+	start := 0
+	for _, m := range coordBoundaryRE.FindAllStringSubmatchIndex(cl, -1) {
+		verb := cl[m[2]:m[3]]
+		if !actionVerbs[verb] || !actionVerbRE.MatchString(cl[:m[0]]) {
+			continue
+		}
+		parts = append(parts, cl[start:m[0]])
+		// The second segment starts at the conjunction itself: the auxiliary
+		// run ("may sign", "then released") travels with the new action so its
+		// status is kept per segment.
+		start = m[0]
+	}
+	if len(parts) == 0 {
+		return []string{cl}
+	}
+	parts = append(parts, cl[start:])
+	out := parts[:0]
+	for _, p := range parts {
+		if t := strings.TrimSpace(p); t != "" {
+			out = append(out, t)
+		}
+	}
+	return out
+}
+
+// suppressGenericEvents drops the generic byproduct events named by
+// specificOverGeneric when the specific action exists for the same person
+// and team (ticket #18). Deterministic: the output is the same subset in
+// the same order.
+func suppressGenericEvents(events []domain.Event) []domain.Event {
+	specific := map[string]bool{} // person key + team
+	for _, ev := range events {
+		if ev.Person == nil || ev.Person.Key == "" {
+			continue
+		}
+		for s := range specificOverGeneric {
+			if ev.Action == s {
+				specific[ev.Person.Key+"|"+ev.Team] = true
+			}
+		}
+	}
+	if len(specific) == 0 {
+		return events
+	}
+	out := make([]domain.Event, 0, len(events))
+	for _, ev := range events {
+		if ev.Person != nil && ev.Person.Key != "" && specific[ev.Person.Key+"|"+ev.Team] {
+			drop := false
+			for _, list := range specificOverGeneric {
+				for _, g := range list {
+					if ev.Action == g {
+						drop = true
+					}
+				}
+			}
+			if drop {
+				continue
+			}
+		}
+		out = append(out, ev)
+	}
+	return out
+}
 
 // descriptorWords are title-case lead-in adjectives that are not person-name
 // tokens (ticket #14): "Rookie John Smith" yields John Smith with raised
@@ -413,117 +537,146 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 			if cl == "" {
 				continue
 			}
-			primary := field.name != "content" || ci < 3
-			if historyRE.MatchString(cl) {
-				primary = false
-			}
-			for _, cr := range book.Rules {
-				r := cr.Rule
-				allowed := len(r.Competitions) == 0
-				for _, l := range r.Competitions {
-					if l == a.Competition {
-						allowed = true
-					}
-				}
-				if !allowed {
+			// Coordinated action clauses are split into segments (ticket #18)
+			// so each action keeps its own status, history and team context.
+			for _, cl = range splitCoordinated(cl) {
+				if cl == "" {
 					continue
 				}
-				for _, re := range cr.Patterns {
-					for _, m := range re.FindAllStringSubmatchIndex(cl, -1) {
-						full := cl[m[0]:m[1]]
-						cap := map[string]string{}
-						capIdx := map[string][2]int{}
-						// personFirst is true when the {{person}} group opens the
-						// match: the person is the grammatical subject of the clause
-						// ("X retired", "X declares for the NFL draft") rather than the
-						// object of a team action (ticket #16 actor/participant split).
-						personFirst := false
-						for i, n := range re.SubexpNames() {
-							if i > 0 && n != "" && m[2*i] >= 0 {
-								cap[n] = cl[m[2*i]:m[2*i+1]]
-								capIdx[n] = [2]int{m[2*i], m[2*i+1]}
+				primary := field.name != "content" || ci < 3
+				if historyRE.MatchString(cl) {
+					primary = false
+				}
+				// teamFired marks rules that have a team-carrying match anywhere in
+				// this segment (ticket #18): a teamless match of the same rule in
+				// the same segment is then a byproduct of the same sentence and is
+				// dropped, while teamless rules that legitimately resolve their team
+				// from clause context (transfer portal, retirements) keep working.
+				teamFired := map[string]bool{}
+				for _, cr := range book.Rules {
+					for pi, re := range cr.Patterns {
+						if cr.HasTeam[pi] && re.MatchString(cl) {
+							teamFired[cr.Rule.ID] = true
+							break
+						}
+					}
+				}
+				for _, cr := range book.Rules {
+					r := cr.Rule
+					allowed := len(r.Competitions) == 0
+					for _, l := range r.Competitions {
+						if l == a.Competition {
+							allowed = true
+						}
+					}
+					if !allowed {
+						continue
+					}
+					for pi, re := range cr.Patterns {
+						hasTeam := cr.HasTeam[pi]
+						for _, m := range re.FindAllStringSubmatchIndex(cl, -1) {
+							full := cl[m[0]:m[1]]
+							cap := map[string]string{}
+							capIdx := map[string][2]int{}
+							// personFirst is true when the {{person}} group opens the
+							// match: the person is the grammatical subject of the clause
+							// ("X retired", "X declares for the NFL draft") rather than the
+							// object of a team action (ticket #16 actor/participant split).
+							personFirst := false
+							for i, n := range re.SubexpNames() {
+								if i > 0 && n != "" && m[2*i] >= 0 {
+									cap[n] = cl[m[2*i]:m[2*i+1]]
+									capIdx[n] = [2]int{m[2*i], m[2*i+1]}
+								}
+								if n == "person" && m[2*i] == m[0] {
+									personFirst = true
+								}
 							}
-							if n == "person" && m[2*i] == m[0] {
-								personFirst = true
-							}
-						}
-						span := capIdx["person"]
-						ps := people(book, cl, span[0], span[1])
-						if r.Kind == "person" && len(ps) == 0 {
-							continue
-						}
-						team := resolve(book, cap["team"], a.Competition, r.CrossLeague)
-						origin := resolve(book, cap["origin"], a.Competition, r.CrossLeague)
-						opponent := resolve(book, cap["opponent"], a.Competition, false)
-						if cap["team"] != "" && team == "" {
-							continue
-						}
-						if cap["origin"] != "" && origin == "" {
-							continue
-						}
-						if team == "" && r.Kind != "league" && r.ID != "draft_declared" { // Remove person spans before resolving context (Washington is not a team in Malik Washington).
-							context := strings.ReplaceAll(cl, cap["person"], " ")
-							ts := mentions(book, context, a.Competition)
-							if len(ts) == 1 {
-								team = ts[0]
-							} else if len(ts) == 0 && primary {
-								team = defaultTeam
-							}
-							if team == "" {
+							span := capIdx["person"]
+							ps := people(book, cl, span[0], span[1])
+							if r.Kind == "person" && len(ps) == 0 {
 								continue
 							}
-						}
-						if r.Kind == "team_pair" && (opponent == "" || team == opponent) {
-							continue
-						}
-						league := a.Competition
-						if team != "" {
-							league = book.Names[team].Competition
-						}
-						if r.ID == "draft_declared" {
-							league = domain.NFL
-						}
-						st := statusOf(cl)
-						if r.ID == "practice_absence" && strings.Contains(strings.ToLower(full), "did not participate in") {
-							st = statusOf(strings.ReplaceAll(strings.ToLower(cl), "did not participate in", "missed"))
-						}
-						v := domain.Event{Competition: league, ArticleCompetition: a.Competition, Category: r.Category, Action: r.ID, Team: team, Origin: origin, Opponent: opponent, Status: st, EventDate: a.EventDate, PublishedAt: a.PublishedAt, Evidence: []domain.Evidence{{Field: field.name, Text: full, Rule: r.ID}}, CrossLeague: r.CrossLeague, Kind: r.Kind, Primary: primary}
-						if historyRE.MatchString(cl) {
-							v.EventDate = ""
-						}
-						if len(ps) == 0 {
-							ps = []domain.Person{{}}
-						}
-						for _, p := range ps {
-							x := v
-							if p.Key != "" {
-								// Grammatical default role (ticket #16): a person-first span
-								// opening the match is the actor of an active clause unless a
-								// passive transaction verb ("was waived", headline-passive
-								// "waived") follows the span; anything else is the affected
-								// participant. A contextual role set in people() always wins.
-								if p.MentionRole == "" {
-									p.MentionRole = domain.MentionRoleParticipant
-									if personFirst && p.Start == m[0] {
-										if tail := cl[p.End:]; tail != "" && !passiveAfterRE.MatchString(tail) {
-											p.MentionRole = domain.MentionRoleActor
+							team := resolve(book, cap["team"], a.Competition, r.CrossLeague)
+							origin := resolve(book, cap["origin"], a.Competition, r.CrossLeague)
+							opponent := resolve(book, cap["opponent"], a.Competition, false)
+							if cap["team"] != "" && team == "" {
+								continue
+							}
+							if cap["origin"] != "" && origin == "" {
+								continue
+							}
+							if team == "" && r.Kind != "league" && r.ID != "draft_declared" { // Remove person spans before resolving context (Washington is not a team in Malik Washington).
+								context := strings.ReplaceAll(cl, cap["person"], " ")
+								ts := mentions(book, context, a.Competition)
+								if !hasTeam && teamFired[r.ID] {
+									// Byproduct gate (ticket #18): the same rule already matched
+									// this segment with an explicit team, so this teamless match
+									// duplicates it and is dropped instead of re-resolving team
+									// from clause context.
+									continue
+								}
+								if len(ts) == 1 {
+									team = ts[0]
+								} else if len(ts) == 0 && primary {
+									team = defaultTeam
+								}
+								if team == "" {
+									continue
+								}
+							}
+							if r.Kind == "team_pair" && (opponent == "" || team == opponent) {
+								continue
+							}
+							league := a.Competition
+							if team != "" {
+								league = book.Names[team].Competition
+							}
+							if r.ID == "draft_declared" {
+								league = domain.NFL
+							}
+							st := statusOf(cl)
+							if r.ID == "practice_absence" && strings.Contains(strings.ToLower(full), "did not participate in") {
+								st = statusOf(strings.ReplaceAll(strings.ToLower(cl), "did not participate in", "missed"))
+							}
+							v := domain.Event{Competition: league, ArticleCompetition: a.Competition, Category: r.Category, Action: r.ID, Team: team, Origin: origin, Opponent: opponent, Status: st, EventDate: a.EventDate, PublishedAt: a.PublishedAt, Evidence: []domain.Evidence{{Field: field.name, Text: full, Rule: r.ID}}, CrossLeague: r.CrossLeague, Kind: r.Kind, Primary: primary}
+							if historyRE.MatchString(cl) {
+								v.EventDate = ""
+							}
+							if len(ps) == 0 {
+								ps = []domain.Person{{}}
+							}
+							for _, p := range ps {
+								x := v
+								if p.Key != "" {
+									// Grammatical default role (ticket #16): a person-first span
+									// opening the match is the actor of an active clause unless a
+									// passive transaction verb ("was waived", headline-passive
+									// "waived") follows the span; anything else is the affected
+									// participant. A contextual role set in people() always wins.
+									if p.MentionRole == "" {
+										p.MentionRole = domain.MentionRoleParticipant
+										if personFirst && p.Start == m[0] {
+											if tail := cl[p.End:]; tail != "" && !passiveAfterRE.MatchString(tail) {
+												p.MentionRole = domain.MentionRoleActor
+											}
 										}
 									}
+									copyP := p
+									x.Person = &copyP
 								}
-								copyP := p
-								x.Person = &copyP
-							}
-							k := domain.EventKey(x)
-							if i, ok := seen[k]; ok {
-								f.Events[i].Evidence = append(f.Events[i].Evidence, x.Evidence...)
-								f.Events[i].Primary = f.Events[i].Primary || x.Primary
-								continue
-							}
-							seen[k] = len(f.Events)
-							f.Events = append(f.Events, x)
-							for _, t := range []string{team, origin, opponent} {
-								if t != "" {
-									teamSet[t] = true
+								k := domain.EventKey(x)
+								if i, ok := seen[k]; ok {
+									f.Events[i].Evidence = append(f.Events[i].Evidence, x.Evidence...)
+									f.Events[i].Primary = f.Events[i].Primary || x.Primary
+									continue
+								}
+								seen[k] = len(f.Events)
+								f.Events = append(f.Events, x)
+								for _, t := range []string{team, origin, opponent} {
+									if t != "" {
+										teamSet[t] = true
+									}
 								}
 							}
 						}
@@ -538,6 +691,7 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 			teamSet[t] = true
 		}
 	}
+	f.Events = suppressGenericEvents(f.Events)
 	f.Teams = keys(teamSet)
 	if len(f.Events) == 0 {
 		f.Warnings = append(f.Warnings, "no structured event extracted")
