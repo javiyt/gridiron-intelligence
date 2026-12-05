@@ -111,7 +111,12 @@ func NewBook(c domain.Config) (*Rulebook, error) {
 	// U+2019/U+2018 curly quotes, U+02BC/U+02BB modifier letters, U+2032 prime.
 	word := `(?:\p{Lu}[\p{L}\p{M}'’‘ʼʻ′.-]*|[A-Z]{2,})`
 	name := word + `(?:[ \t]+(?:` + word + `|(?:de|van|von|da|del|la|st\.))){1,5}`
-	person := `(?:(?:` + rolePrefix + `)+)?` + name + `(?:[ \t]*(?:,\s*|\s+)` + roleTail + `)?`
+	// Ticket #15: a single word is also a person-span alternative so that
+	// short references (surname-only "Harrison", initials-only "J.J.") are
+	// detected; leftmost-first order keeps multi-token full names preferred.
+	shortRef := word
+	nameAlt := name + `|` + shortRef
+	person := `(?:(?:` + rolePrefix + `)+)?` + `(?:` + nameAlt + `)` + `(?:[ \t]*(?:,\s*|\s+)` + roleTail + `)?`
 	list := person + `(?:\s*(?:,\s*(?:(?i:and)\s+)?|\s+(?i:and)\s+)` + person + `)*`
 	for i := range c.Rules {
 		r := c.Rules[i]

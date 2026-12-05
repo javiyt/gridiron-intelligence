@@ -52,6 +52,7 @@ var locationPhrases = map[string]bool{
 var nonNameWords = map[string]bool{
 	"line": true, "leader": true, "star": true, "option": true, "choice": true,
 	"addition": true, "acquisition": true, "candidate": true, "target": true, "factor": true,
+	"second": true, "third": true, "fourth": true, "fifth": true,
 }
 
 // normToken lowercases a name token and drops dots so initials and
@@ -172,6 +173,7 @@ func people(book *rules.Rulebook, cl string, ps, pe int) []domain.Person {
 		// Strip title-case descriptor lead-ins ("Rookie John Smith" ->
 		// "John Smith") and mark the span as high uncertainty. Re-anchor
 		// s/e to the surviving name words so the span stays exact.
+		rawName := p // pre-stripping capture for deny-list checks (ticket #15)
 		stripped := false
 		for {
 			ws := wordRE.FindAllStringIndex(p, -1)
@@ -189,7 +191,8 @@ func people(book *rules.Rulebook, cl string, ps, pe int) []domain.Person {
 			s += ws[0][0]
 			p = p[ws[0][0]:ws[len(ws)-1][1]]
 		}
-		cand := personCandidate{name: p, role: role, start: s, end: e, stripped: stripped}
+		cand := personCandidate{name: p, role: role, start: s, end: e, stripped: stripped, raw: rawName,
+			short: analyzeNameTokens(strings.Fields(p)).kind == personShortRef}
 		if person, ok := validatePerson(book, cand); ok {
 			person.Start += ps
 			person.End += ps
@@ -207,25 +210,46 @@ type personCandidate struct {
 	role     string
 	start    int
 	end      int
-	stripped bool // a title-case descriptor was stripped from the front
+	stripped bool   // a title-case descriptor was stripped from the front
+	raw      string // capture before descriptor stripping (deny-list input)
+	short    bool   // short reference: surname-only, initials-only or surname+suffix (ticket #15)
 }
 
 // validatePerson applies the deterministic hard negatives (ticket #14) to
-// one cleaned person candidate: at least two name tokens, not a known team
+// one cleaned person candidate: at least one name token, not a known team
 // alias, not a location phrase, and no role boilerplate inside the capture.
+// Single-token short references (surname-only, initials-only or
+// surname+suffix; ticket #15) are accepted with the same deny lists and
+// high uncertainty; a lone single-letter role token is never a name.
 // Rejected candidates return ok == false. Accepted ones carry the
 // uncertainty grade: low for a plain capture, medium when a role prefix or
-// suffix is present, high when descriptors had to be stripped.
+// suffix is present, high when descriptors had to be stripped or for
+// short references.
 func validatePerson(book *rules.Rulebook, c personCandidate) (domain.Person, bool) {
 	toks := []string{}
 	for _, w := range strings.Fields(c.name) {
 		toks = append(toks, normToken(w))
 	}
-	if len(toks) < 2 {
+	if len(toks) == 0 {
 		return domain.Person{}, false
+	}
+	if len(toks) == 1 && book.RoleSet[toks[0]] {
+		return domain.Person{}, false // a lone role token is not a person
 	}
 	if _, ok := book.Aliases[normalization.Norm(c.name)]; ok {
 		return domain.Person{}, false // a person is not a team
+	}
+	// Location phrases are checked on the pre-stripping capture: the
+	// descriptor strip turns "New Orleans" into "Orleans", which no longer
+	// matches the two-word deny list (ticket #15).
+	if c.raw != "" {
+		rt := []string{}
+		for _, w := range strings.Fields(c.raw) {
+			rt = append(rt, normToken(w))
+		}
+		if locationPhrases[strings.Join(rt, " ")] {
+			return domain.Person{}, false // a person is not a place
+		}
 	}
 	if locationPhrases[strings.Join(toks, " ")] {
 		return domain.Person{}, false // a person is not a place
@@ -242,7 +266,7 @@ func validatePerson(book *rules.Rulebook, c personCandidate) (domain.Person, boo
 	if c.role != "" {
 		u = domain.UncertaintyMedium
 	}
-	if c.stripped {
+	if c.stripped || c.short {
 		u = domain.UncertaintyHigh
 	}
 	return domain.Person{Name: c.name, Key: normalization.PersonKey(c.name), Role: c.role, Uncertainty: u, Start: c.start, End: c.end}, true
@@ -438,5 +462,6 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 		f.Warnings = append(f.Warnings, "no structured event extracted")
 	}
 	sort.Slice(f.Events, func(i, j int) bool { return domain.EventKey(f.Events[i]) < domain.EventKey(f.Events[j]) })
+	resolveReferences(&f) // document-local short-reference resolution (ticket #15)
 	return f, nil
 }
