@@ -47,6 +47,36 @@ const (
 	UncertaintyHigh   Uncertainty = "high"
 )
 
+// MentionRole is the grammatical/event role of one person mention within
+// its clause (ticket #16): it links people to individual actions rather
+// than to document-level mention frequency. Participant and actor mentions
+// are event participants (they carry event identity). Source, speaker and
+// author mentions are the journalists and reporters who attribute, quote
+// or byline the article: they are recognized separately and never become
+// affected players or coaches. Contextual mentions are historical or
+// background references: they keep their evidence but are excluded from
+// primary event identity (their events are never primary).
+type MentionRole string
+
+const (
+	MentionRoleParticipant MentionRole = "participant" // Affected participant of the extracted action (object of a team action or passive subject).
+	MentionRoleActor       MentionRole = "actor"       // Grammatical subject of an active action ("X retired", "X declared for the NFL draft").
+	MentionRoleSource      MentionRole = "source"      // Attributed source: "... Adam Schefter reports", "according to Adam Schefter", "Reporter Adam Schefter ...".
+	MentionRoleSpeaker     MentionRole = "speaker"     // Quoted speaker: "Jane Doe said ...".
+	MentionRoleAuthor      MentionRole = "author"      // Byline: "By John Smith".
+	MentionRoleContextual  MentionRole = "contextual"  // Historical or background reference, not the subject of the current action.
+)
+
+// Valid reports whether the mention role is one of the canonical roles
+// (ticket #16); the empty role is valid only for synthesized persons.
+func (r MentionRole) Valid() bool {
+	switch r {
+	case "", MentionRoleParticipant, MentionRoleActor, MentionRoleSource, MentionRoleSpeaker, MentionRoleAuthor, MentionRoleContextual:
+		return true
+	}
+	return false
+}
+
 // Resolution is the document-local outcome of resolving one short person
 // reference (surname-only, initials-only or surname+generation-suffix
 // mention) against the full-name candidates of the same article (ticket
@@ -80,12 +110,18 @@ const (
 // descriptors were stripped or for short references); it is the empty
 // string on synthesized persons. Resolution records the document-local
 // resolution outcome for short references (ticket #15); it is nil on
-// full-name mentions and synthesized persons.
+// full-name mentions and synthesized persons. MentionRole carries the
+// per-clause grammatical/event role (ticket #16): participant or actor on
+// event participants, contextual on historical/background references; it is
+// the empty string on synthesized persons. Mentions classified as source,
+// speaker or author never produce event variants (they are excluded from
+// extraction, not emitted with a non-participant role).
 type Person struct {
 	Name        string      `json:"name"`
 	Key         string      `json:"key"`
 	Role        string      `json:"role,omitempty"`
 	Uncertainty Uncertainty `json:"uncertainty,omitempty"`
+	MentionRole MentionRole `json:"mention_role,omitempty"`
 	Start       int         `json:"start"`
 	End         int         `json:"end"`
 	Resolution  *Resolution `json:"resolution,omitempty"`

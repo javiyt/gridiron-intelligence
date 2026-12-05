@@ -8,14 +8,20 @@ about wide receiver Malik Washington and safety Ronnie Harrison Jr. being
 placed on injured reserve, using reconstructed text that is **not** a copy
 or a live scrape of the original articles. Fields such as `source` and
 `published_at` are representative values chosen so the two articles fall
-inside the default 48-hour matching window.
+inside the default 48-hour matching window. Article `a` additionally carries
+three unrelated person mentions (ticket #16): planned starter Malik Willis,
+attributed source Adam Schefter ("Reporter Adam Schefter reports ...") and
+background mention JuJu Brents — none of them may be extracted as affected
+players or yield any event.
 
 Expected regression output:
 
 - `extract`: article `a` yields two primary events (IR placement for
   Malik Washington, IR placement for Ronnie Harrison Jr.); article `b`
-  yields the same two events. Article `a` also mentions a game expectation
-  that no rule extracts as a structured event.
+  yields the same two events. The unrelated mentions in article `a`
+  (Malik Willis, JuJu Brents, Adam Schefter; game expectation and
+  attribution/background sentences) are extracted as no events — the
+  regression asserts the exact participant set.
 - `match`: `same_story` with two matching event pairs, `overlap` = 1 and
   `jaccard` = 1. The golden output is `dolphins-ir-result.json`.
 - `cluster`: both articles form a single cluster `[a, b]`.
