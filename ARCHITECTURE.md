@@ -145,6 +145,18 @@ Greedy **complete-link** over sorted (time, id, url, title) input: an article jo
 
 The *only* "index" concept, and it is **not an index in the library**: `Candidates(f, pool)` scans a consumer-supplied feature pool restricted to recent same-league articles plus explicit cross-league compatible events. Any persistent, incremental or corpus-scale indexing (e.g. a deterministic TF-IDF snapshot index) is a consumer responsibility built on top of `Match`/`Fingerprint`. Bounded batches only.
 
+### B8. Optional observed-person context index (`internal/observed`, ticket #17)
+
+The optional observed-person context index is a **consumer-owned** value of caller-supplied, time-bounded **observations** about people seen in a competitive context (which team, which role, at which as-of time). It exists to let a consumer disambiguate short person mentions (surname, initials, surname+suffix) using contextual evidence gathered across documents — the cross-document case the document-local resolution (ticket #15, B3) deliberately does not perform.
+
+Boundary rules:
+
+- **Optional and consumer-owned.** The index is created, owned and handed around explicitly by the consumer (`NewBoundedObservedPersonIndex`, or `NoopObservedPersonIndex` to disable it). It is not a package-level global and is **never consulted by the runtime extraction core** (`Engine.Extract`): core extraction behaves identically with the index disabled and without external storage, and a consumer that never creates an index is unaffected.
+- **Hints only, never identity.** Observations are hints. The index returns compatible candidate observations and resolves to a single hint only when exactly one compatible, live observation remains (the ticket #15 `Resolution*` abstention model, lifted to hint level as `Resolve*` reasons). It never fabricates or merges identities, never promotes an observation to a verified identity record, and holds no roster, entity store or learned model (A2/A3/N7). Same-name collisions stay unresolved: a surname observed with two teams or two people returns every compatible hint (`ResolveMultipleHints`) and never picks one; a player changing teams re-records the same person key, so the person is not made ambiguous by their own move; a generation suffix (`Jr.`/`Sr.`) is identity-bearing and never collapses.
+- **Bounded and time-bounded.** The bounded reference implementation holds a fixed `Capacity` across all competitions and applies an explicit `TTL` per observation relative to its caller-supplied `AsOf`. An observation is live strictly before `AsOf+TTL` (it expires at exactly the boundary). Over-capacity insertion and `Prune` evict deterministically: oldest `AsOf` first, ties broken by competition then person key. `TTL <= 0` means no time-based expiry; `Capacity <= 0` stores nothing (disabled).
+- **Deterministic, explicit time, no clocks.** Every query takes an explicit `now`; the index never reads the wall clock, so results are deterministic for a fixed operation sequence and fixed times (no hidden time source, no randomness).
+- **Concurrency and state ownership.** The consumer owns the index's lifecycle. The bounded reference implementation is safe for concurrent use by the owning consumer (guarded by a mutex); the library never spawns goroutines and the index holds no global mutable state. No I/O: it is a bounded in-memory value only (N2/N9).
+
 ## Explicit non-goals (out of scope for the core library)
 
 The following are excluded from the core library **by design**; consumers implement them outside:
@@ -155,7 +167,7 @@ The following are excluded from the core library **by design**; consumers implem
 - **N4. Content classification, HTML processing, and source handling.** Competition declaration is mandatory (A1); consumers supply clean text and correct metadata.
 - **N5. Hugo integration.** No content generation, templating, site build hooks or publication pipeline. Consumers consume `Match`/`Cluster`/`Fingerprint` results however they like; the library is agnostic to downstream publishing.
 - **N6. Machine learning / LLMs.** No learned models of any kind (see A4); determinism is a core guarantee.
-- **N7. Person or coach catalogues, and general NER.** People are discovered mentions only (A3); there is no roster lookup, no entity store, no cross-document contextual surname resolution and no pronoun resolution (document-local short-reference resolution is in scope, ticket #15).
+- **N7. Person or coach catalogues, and general NER.** People are discovered mentions only (A3); there is no roster lookup, no entity store, no cross-document contextual surname resolution and no pronoun resolution (document-local short-reference resolution is in scope, ticket #15). The optional observed-person context index (B8, ticket #17) does not change this: it is a consumer-owned store of caller-supplied *hints*, not a catalogue or entity store, and the core still performs no roster lookup and no autonomous cross-document resolution — it only lets a consumer *ask the index* for hints.
 - **N8. Non-English input.** All processing assumes English.
 - **N9. High-volume indexed operation.** The library processes bounded batches in memory; it is not a streaming or indexed engine (B6/B7).
 
@@ -175,9 +187,10 @@ gridiron-intelligence/
     taxonomy/                versioned event taxonomy: taxonomy.json catalogue + load/validate/lookup (A5)
     extraction/              clause extraction, person discovery, team resolution, status classification
     matching/                Fingerprint, compatibility, Match, Cluster, Candidates, text similarity
+    observed/                optional caller-managed observed-person context index (hints only, B8)
     engine/                  application service: owns rulebook + config, delegates pipeline steps
   cmd/gridiron-intelligence/ CLI adapter: extract | match | cluster over stdin JSON, optional -config
   testdata/                  fixtures + provenance (see testdata/PROVENANCE.md)
 ```
 
-Cross-cutting guarantees: no goroutines, no I/O beyond the embedded catalog, no global mutable state, `go vet`/`golangci-lint` clean, and behavior pinned by the regression baseline in `BASELINE.md`.
+Cross-cutting guarantees: no goroutines, no I/O beyond the embedded catalog, no global mutable state, `go vet`/`golangci-lint` clean, and behavior pinned by the regression baseline in `BASELINE.md`. The one piece of consumer-owned state is the optional observed-person context index (B8): an explicit value the consumer creates and shares (the mutex-guarded reference implementation), never a library global, never required by the core, and never a source of identity.
