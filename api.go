@@ -5,6 +5,7 @@ import (
 	"github.com/javiyt/gridiron-intelligence/internal/domain"
 	"github.com/javiyt/gridiron-intelligence/internal/engine"
 	"github.com/javiyt/gridiron-intelligence/internal/matching"
+	"github.com/javiyt/gridiron-intelligence/internal/observed"
 	"github.com/javiyt/gridiron-intelligence/internal/taxonomy"
 	"github.com/javiyt/gridiron-intelligence/internal/validation"
 )
@@ -36,6 +37,14 @@ type (
 	TaxonomyFamily   = taxonomy.Family
 	TaxonomyEvent    = taxonomy.Event
 	TaxonomyRole     = taxonomy.Role
+
+	// Optional observed-person context index (ticket #17, boundary B8). The
+	// index is a consumer-owned value of caller-supplied, time-bounded
+	// observations used as hints only; it is not consulted by the runtime
+	// extraction core, so extraction behaves identically with it disabled.
+	Observation          = domain.Observation
+	ObservedPersonIndex  = observed.Index
+	ObservedPersonConfig = observed.Config
 )
 
 const (
@@ -48,6 +57,11 @@ const (
 	ResolutionNoFullNameCandidate   = domain.ResolutionNoFullNameCandidate
 	ResolutionNoCompatibleCandidate = domain.ResolutionNoCompatibleCandidate
 	ResolutionMultipleCandidates    = domain.ResolutionMultipleCandidates
+
+	ObservationUniqueHint    = observed.ResolveUniqueHint
+	ObservationNoObservation = observed.ResolveNoObservations
+	ObservationNoCompatible  = observed.ResolveNoCompatible
+	ObservationMultipleHints = observed.ResolveMultipleHints
 
 	MentionParticipant = domain.MentionRoleParticipant
 	MentionActor       = domain.MentionRoleActor
@@ -100,6 +114,23 @@ func DefaultConfig() Config {
 
 // New validates the configuration and constructs the engine.
 func New(c Config) (*Engine, error) { return engine.New(c) }
+
+// NewBoundedObservedPersonIndex returns the bounded, in-memory reference
+// implementation of the optional observed-person context index (ticket #17).
+// It stores caller-supplied observations as hints only, keyed by normalized
+// person key within a competition, with explicit as-of timestamps, a TTL
+// lifetime and a capacity bound with deterministic eviction. It is safe for
+// concurrent use by the owning consumer and never performs I/O or holds
+// global state. Observations are hints, never verified identity.
+func NewBoundedObservedPersonIndex(c ObservedPersonConfig) ObservedPersonIndex {
+	return observed.NewBounded(c)
+}
+
+// NoopObservedPersonIndex returns a disabled observed-person context index
+// that stores nothing and always reports no observations. Core extraction is
+// unaffected by which index a consumer uses (or by using no index at all):
+// the index is a separate, optional, consumer-owned component (boundary B8).
+func NoopObservedPersonIndex() ObservedPersonIndex { return observed.Noop() }
 
 // ValidateArticle checks the public article contract.
 func ValidateArticle(a Article) error { return validation.ValidateArticle(a) }

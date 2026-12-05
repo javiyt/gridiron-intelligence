@@ -150,6 +150,28 @@ func main() {
 }
 ```
 
+### Optional observed-person context index
+
+A consumer may keep a bounded, in-memory index of *caller-supplied* observations to disambiguate short person mentions (surname, initials, surname+suffix) using contextual team/role evidence gathered across documents. Observations are **hints only** — never verified identity — and the index is **optional**: core extraction is identical with it disabled (`NoopObservedPersonIndex`), and the extraction core never consults it (ARCHITECTURE.md B8, ticket #17). All queries take an explicit `now`, so the core never reads the wall clock.
+
+```go
+idx := gridironintelligence.NewBoundedObservedPersonIndex(gridironintelligence.ObservedPersonConfig{
+    TTL: 72 * time.Hour, Capacity: 1000,
+})
+idx.Record(gridironintelligence.Observation{
+    Competition: gridironintelligence.NFL, Team: "nfl.dolphins", Role: "QB",
+    Name: "J.J. McCarthy", Key: "jj mccarthy",
+    AsOf: now, // explicit as-of timestamp asserted by the consumer
+})
+if o, ok, reason := idx.Resolve(now, gridironintelligence.NFL, "", "", "McCarthy"); ok {
+    _ = o // hint: exactly one compatible, live observation
+} else {
+    _ = reason // no_observation | no_compatible_observation | multiple_observation_hints
+}
+```
+
+A surname observed with two teams or two people stays unresolved (`multiple_observation_hints`); a player changing teams re-records the same person key; a stale observation expires at its documented TTL boundary. The bounded implementation is safe for concurrent use by the owning consumer and holds no global state.
+
 ## Processing contract
 
 Competition, publication timestamp and text are required. The consumer supplies a clean English title, description and article body (not HTML). Classification, scraping and persistence are outside the library.
