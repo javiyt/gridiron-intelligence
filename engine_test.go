@@ -41,6 +41,34 @@ func TestDolphinsRegression(t *testing.T) {
 	if len(x.Events) != 2 || len(y.Events) != 2 {
 		t.Fatalf("events: %+v %+v", x.Events, y.Events)
 	}
+	// Ticket #16: the exact participant set is the two IR-placed players.
+	// Unrelated mentions in article a — planned starter Malik Willis,
+	// background mention JuJu Brents and attributed source Adam Schefter —
+	// must never appear as affected players.
+	for name, f := range map[string]Features{"a": x, "b": y} {
+		want := map[string]bool{"Malik Washington": true, "Ronnie Harrison Jr.": true}
+		if name == "b" {
+			want = map[string]bool{"Ronnie Harrison Jr.": true, "Malik Washington": true}
+		}
+		got := map[string]bool{}
+		for _, ev := range f.Events {
+			if ev.Person == nil {
+				t.Fatalf("article %s event without person: %+v", name, ev)
+			}
+			got[ev.Person.Name] = true
+			if ev.Person.MentionRole != MentionParticipant && ev.Person.MentionRole != MentionActor {
+				t.Fatalf("article %s person %q has non-participant mention role %q", name, ev.Person.Name, ev.Person.MentionRole)
+			}
+			for _, excluded := range []string{"Malik Willis", "JuJu Brents", "Adam Schefter"} {
+				if ev.Person.Name == excluded {
+					t.Fatalf("article %s treats %q as an affected player: %+v", name, excluded, ev)
+				}
+			}
+		}
+		if len(got) != len(want) || !subset(got, want) {
+			t.Fatalf("article %s participant set %v, want %v", name, got, want)
+		}
+	}
 	if !reflect.DeepEqual(x.Teams, []string{"nfl.miami_dolphins"}) {
 		t.Fatal(x.Teams)
 	}
@@ -51,6 +79,15 @@ func TestDolphinsRegression(t *testing.T) {
 	if _, ok := Fingerprint(x.Events[0]); ok {
 		t.Fatal("unknown actual date must not get strict fingerprint")
 	}
+}
+
+func subset(a, b map[string]bool) bool {
+	for k := range a {
+		if !b[k] {
+			return false
+		}
+	}
+	return true
 }
 
 // TestRoleGrammar pins the role-dictionary extraction behavior (ticket #11):

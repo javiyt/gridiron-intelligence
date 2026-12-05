@@ -23,6 +23,19 @@ var (
 	planRE     = regexp.MustCompile(`(?i)\b(will|plans? to|expected to|set to|intends? to)\b`)
 	negativeRE = regexp.MustCompile(`(?i)\b(not|never|denies|denied|false|won't|didn't|hasn't)\b`)
 	historyRE  = regexp.MustCompile(`(?i)\b(last (?:year|season|week)|previously|years? ago|in (?:19|20)\d{2})\b`)
+	// Mention-role markers (ticket #16): a person span is an attributed
+	// source, a quoted speaker or a byline author when one of these static
+	// patterns sits directly against the span in its clause.
+	bylineRE          = regexp.MustCompile(`(?i)^\s*(?:[-•]\s*)?by\s*$`)
+	attributionRE     = regexp.MustCompile(`(?i)(?:,?\s*)?(?:according to|per|via)\s*$`)
+	journalistTitleRE = regexp.MustCompile(`(?i)\b(?:reporter|journalist|columnist|correspondent)\s*$`)
+	speechTailRE      = regexp.MustCompile(`(?i)^\s*(?:said|says|stated|noted|told|added|claimed|explained|emphasized)\b`)
+	reportTailRE      = regexp.MustCompile(`(?i)^\s*(?:reports?|reportedly)\b`)
+	// passiveAfterRE marks the transaction verbs of the rule catalogue as
+	// passive when they follow a person-first span, with or without a
+	// past-tense auxiliary: "X was waived" and headline-passive "X waived"
+	// both make X an affected participant, not an actor.
+	passiveAfterRE = regexp.MustCompile(`(?i)^\s*(?:(?:was|is|are|were|has|have|had|been)\s+)?(?:placed|put|moved|sent|waived|signed|released|fired|hired|dismissed|claimed|elevated|traded|suspended|drafted|selected|ruled|named|activated|added|parted)\b`)
 )
 
 // descriptorWords are title-case lead-in adjectives that are not person-name
@@ -53,6 +66,40 @@ var nonNameWords = map[string]bool{
 	"line": true, "leader": true, "star": true, "option": true, "choice": true,
 	"addition": true, "acquisition": true, "candidate": true, "target": true, "factor": true,
 	"second": true, "third": true, "fourth": true, "fifth": true,
+	"per": true, "via": true,
+}
+
+// journalistTitles are title-case lead-in words identifying the speaker or
+// source of the report rather than a person name (ticket #16): a candidate
+// whose first token is one of these is an attributed source, not a player.
+var journalistTitles = map[string]bool{
+	"reporter": true, "journalist": true, "columnist": true, "correspondent": true,
+	"writer": true, "author": true,
+}
+
+// nonParticipantRole classifies one person candidate in its clause against
+// the static attribution markers of ticket #16. It returns the mention role
+// (source, speaker or author) when the span sits in a journalist position,
+// and the empty role when it is a plain name. The checks are word-boundary
+// regexes anchored to the span edges; no other clause context is consulted,
+// so the classification is deterministic for fixed input.
+func nonParticipantRole(cl string, absStart, absEnd int, nameWords []string) domain.MentionRole {
+	if len(nameWords) > 0 && journalistTitles[normToken(nameWords[0])] {
+		return domain.MentionRoleSource // "Reporter Adam Schefter ..."
+	}
+	if bylineRE.MatchString(cl[:absStart]) {
+		return domain.MentionRoleAuthor // "By John Smith" byline
+	}
+	if attributionRE.MatchString(cl[:absStart]) || journalistTitleRE.MatchString(cl[:absStart]) {
+		return domain.MentionRoleSource // "according to X", "per X", "..., Reporter X"
+	}
+	if speechTailRE.MatchString(cl[absEnd:]) {
+		return domain.MentionRoleSpeaker // "John Smith said ..."
+	}
+	if reportTailRE.MatchString(cl[absEnd:]) {
+		return domain.MentionRoleSource // "Adam Schefter reports ..."
+	}
+	return ""
 }
 
 // normToken lowercases a name token and drops dots so initials and
@@ -193,9 +240,22 @@ func people(book *rules.Rulebook, cl string, ps, pe int) []domain.Person {
 		}
 		cand := personCandidate{name: p, role: role, start: s, end: e, stripped: stripped, raw: rawName,
 			short: analyzeNameTokens(strings.Fields(p)).kind == personShortRef}
+		// Mention-role classification before validation (ticket #16): a name
+		// in an attribution, quotation or byline position is a journalist or
+		// reporter, not a participant of the extracted action — it never
+		// yields an event variant and no false event fingerprint.
+		if r := nonParticipantRole(cl, ps+cand.start, ps+cand.end, strings.Fields(cand.name)); r != "" {
+			continue
+		}
 		if person, ok := validatePerson(book, cand); ok {
 			person.Start += ps
 			person.End += ps
+			if historyRE.MatchString(cl) {
+				// Historical/background clause: keep the mention and its
+				// evidence, exclude it from primary event identity (the
+				// clause's events are already demoted to non-primary).
+				person.MentionRole = domain.MentionRoleContextual
+			}
 			out = append(out, person)
 		}
 	}
@@ -373,10 +433,18 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 						full := cl[m[0]:m[1]]
 						cap := map[string]string{}
 						capIdx := map[string][2]int{}
+						// personFirst is true when the {{person}} group opens the
+						// match: the person is the grammatical subject of the clause
+						// ("X retired", "X declares for the NFL draft") rather than the
+						// object of a team action (ticket #16 actor/participant split).
+						personFirst := false
 						for i, n := range re.SubexpNames() {
 							if i > 0 && n != "" && m[2*i] >= 0 {
 								cap[n] = cl[m[2*i]:m[2*i+1]]
 								capIdx[n] = [2]int{m[2*i], m[2*i+1]}
+							}
+							if n == "person" && m[2*i] == m[0] {
+								personFirst = true
 							}
 						}
 						span := capIdx["person"]
@@ -429,6 +497,19 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 						for _, p := range ps {
 							x := v
 							if p.Key != "" {
+								// Grammatical default role (ticket #16): a person-first span
+								// opening the match is the actor of an active clause unless a
+								// passive transaction verb ("was waived", headline-passive
+								// "waived") follows the span; anything else is the affected
+								// participant. A contextual role set in people() always wins.
+								if p.MentionRole == "" {
+									p.MentionRole = domain.MentionRoleParticipant
+									if personFirst && p.Start == m[0] {
+										if tail := cl[p.End:]; tail != "" && !passiveAfterRE.MatchString(tail) {
+											p.MentionRole = domain.MentionRoleActor
+										}
+									}
+								}
 								copyP := p
 								x.Person = &copyP
 							}

@@ -22,6 +22,7 @@ type (
 	Evidence         = domain.Evidence
 	Person           = domain.Person
 	Resolution       = domain.Resolution
+	MentionRole      = domain.MentionRole
 	Event            = domain.Event
 	Features         = domain.Features
 	Decision         = domain.Decision
@@ -47,6 +48,13 @@ const (
 	ResolutionNoFullNameCandidate   = domain.ResolutionNoFullNameCandidate
 	ResolutionNoCompatibleCandidate = domain.ResolutionNoCompatibleCandidate
 	ResolutionMultipleCandidates    = domain.ResolutionMultipleCandidates
+
+	MentionParticipant = domain.MentionRoleParticipant
+	MentionActor       = domain.MentionRoleActor
+	MentionSource      = domain.MentionRoleSource
+	MentionSpeaker     = domain.MentionRoleSpeaker
+	MentionAuthor      = domain.MentionRoleAuthor
+	MentionContextual  = domain.MentionRoleContextual
 
 	Asserted = domain.Asserted
 	Planned  = domain.Planned

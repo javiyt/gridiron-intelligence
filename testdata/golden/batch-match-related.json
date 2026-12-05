@@ -9,7 +9,7 @@
   ],
   "overlap": 1,
   "jaccard": 0.5,
-  "text_similarity": 0.4824506406770077,
+  "text_similarity": 0.4008918628686366,
   "reasons": [
     "shared event; distinct or additional primary events prevent story merge"
   ]
