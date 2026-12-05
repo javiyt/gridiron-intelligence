@@ -21,6 +21,7 @@ type (
 	Status           = domain.Status
 	Evidence         = domain.Evidence
 	Person           = domain.Person
+	Resolution       = domain.Resolution
 	Event            = domain.Event
 	Features         = domain.Features
 	Decision         = domain.Decision
@@ -41,6 +42,11 @@ const (
 	NCAA = domain.NCAA
 	CFL  = domain.CFL
 	UFL  = domain.UFL
+
+	ResolutionUniqueCandidate       = domain.ResolutionUniqueCandidate
+	ResolutionNoFullNameCandidate   = domain.ResolutionNoFullNameCandidate
+	ResolutionNoCompatibleCandidate = domain.ResolutionNoCompatibleCandidate
+	ResolutionMultipleCandidates    = domain.ResolutionMultipleCandidates
 
 	Asserted = domain.Asserted
 	Planned  = domain.Planned

@@ -47,6 +47,28 @@ const (
 	UncertaintyHigh   Uncertainty = "high"
 )
 
+// Resolution is the document-local outcome of resolving one short person
+// reference (surname-only, initials-only or surname+generation-suffix
+// mention) against the full-name candidates of the same article (ticket
+// #15). It is attached only to short references; full-name mentions carry
+// no resolution. The source mention (Name/Key/Start/End) is never modified:
+// Key and Name hold the resolved candidate and stay empty when the
+// reference abstained, so no full name is ever fabricated.
+type Resolution struct {
+	Resolved bool   `json:"resolved"`
+	Key      string `json:"key,omitempty"`  // normalized key of the resolved full-name candidate
+	Name     string `json:"name,omitempty"` // display name of the resolved full-name candidate
+	Reason   string `json:"reason"`         // explicit outcome code (Resolution* constants)
+}
+
+// Resolution reason codes (ticket #15).
+const (
+	ResolutionUniqueCandidate       = "unique_full_name_candidate"
+	ResolutionNoFullNameCandidate   = "no_full_name_candidate"
+	ResolutionNoCompatibleCandidate = "no_compatible_candidate"
+	ResolutionMultipleCandidates    = "multiple_compatible_candidates"
+)
+
 // Person is a discovered person mention: a name found in text, not a
 // roster lookup. Name is the original display text as found; Key is the
 // normalized form used for event keying and matching. Start and End are
@@ -55,8 +77,10 @@ const (
 // exactly; both are zero when the span is untracked (synthesized persons).
 // Uncertainty is always set for discovered persons (UncertaintyLow for a
 // plain name capture, UncertaintyMedium with a role, UncertaintyHigh when
-// descriptors were stripped); it is the empty string on synthesized
-// persons.
+// descriptors were stripped or for short references); it is the empty
+// string on synthesized persons. Resolution records the document-local
+// resolution outcome for short references (ticket #15); it is nil on
+// full-name mentions and synthesized persons.
 type Person struct {
 	Name        string      `json:"name"`
 	Key         string      `json:"key"`
@@ -64,6 +88,7 @@ type Person struct {
 	Uncertainty Uncertainty `json:"uncertainty,omitempty"`
 	Start       int         `json:"start"`
 	End         int         `json:"end"`
+	Resolution  *Resolution `json:"resolution,omitempty"`
 }
 
 // Event is one atomic structured news event extracted from an article.
