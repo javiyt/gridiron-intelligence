@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "statuses": [
     "asserted",
     "planned",
@@ -40,7 +40,7 @@
     {
       "id": "injury_transaction",
       "name": "Injury designations",
-      "description": "Injury roster designations: placement on and activation from injured reserve or PUP lists."
+      "description": "Injury roster designations: placement on and activation from injured reserve, PUP lists and reserve lists."
     },
     {
       "id": "league_transaction",
@@ -65,7 +65,7 @@
     {
       "id": "roster_transaction",
       "name": "Roster transactions",
-      "description": "Roster moves: signing, releasing, waiving, claiming, elevating and cutting players."
+      "description": "Roster moves: signing, releasing, waiving, claiming, elevating, cutting and practice-squad placements."
     },
     {
       "id": "trade",
@@ -359,6 +359,48 @@
       "optional": [
         "origin",
         "event_date"
+      ]
+    },
+    {
+      "id": "activated_from_pup",
+      "family": "injury_transaction",
+      "kind": "person",
+      "roles": [
+        "quarterback",
+        "running_back",
+        "fullback",
+        "wide_receiver",
+        "tight_end",
+        "offensive_lineman",
+        "offensive_tackle",
+        "offensive_guard",
+        "center",
+        "defensive_lineman",
+        "defensive_tackle",
+        "defensive_end",
+        "edge_rusher",
+        "linebacker",
+        "inside_linebacker",
+        "outside_linebacker",
+        "cornerback",
+        "defensive_back",
+        "safety",
+        "free_safety",
+        "strong_safety",
+        "kicker",
+        "punter",
+        "long_snapper"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "origin",
+        "event_date"
+      ],
+      "competitions": [
+        "NFL"
       ]
     },
     {
@@ -978,6 +1020,45 @@
       ]
     },
     {
+      "id": "placed_on_practice_squad",
+      "family": "roster_transaction",
+      "kind": "person",
+      "roles": [
+        "quarterback",
+        "running_back",
+        "fullback",
+        "wide_receiver",
+        "tight_end",
+        "offensive_lineman",
+        "offensive_tackle",
+        "offensive_guard",
+        "center",
+        "defensive_lineman",
+        "defensive_tackle",
+        "defensive_end",
+        "edge_rusher",
+        "linebacker",
+        "inside_linebacker",
+        "outside_linebacker",
+        "cornerback",
+        "defensive_back",
+        "safety",
+        "free_safety",
+        "strong_safety",
+        "kicker",
+        "punter",
+        "long_snapper"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "origin",
+        "event_date"
+      ]
+    },
+    {
       "id": "placed_on_pup",
       "family": "injury_transaction",
       "kind": "person",
@@ -1250,6 +1331,45 @@
         "person"
       ],
       "optional": [
+        "event_date"
+      ]
+    },
+    {
+      "id": "returned_to_practice_squad",
+      "family": "roster_transaction",
+      "kind": "person",
+      "roles": [
+        "quarterback",
+        "running_back",
+        "fullback",
+        "wide_receiver",
+        "tight_end",
+        "offensive_lineman",
+        "offensive_tackle",
+        "offensive_guard",
+        "center",
+        "defensive_lineman",
+        "defensive_tackle",
+        "defensive_end",
+        "edge_rusher",
+        "linebacker",
+        "inside_linebacker",
+        "outside_linebacker",
+        "cornerback",
+        "defensive_back",
+        "safety",
+        "free_safety",
+        "strong_safety",
+        "kicker",
+        "punter",
+        "long_snapper"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "origin",
         "event_date"
       ]
     },

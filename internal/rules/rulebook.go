@@ -19,6 +19,10 @@ import (
 type CompiledRule struct {
 	Rule     domain.Rule
 	Patterns []*regexp.Regexp
+	// HasTeam parallels Patterns: true when the pattern carries a {{team}}
+	// capture. Teamless patterns only drive the clause-team fallback when the
+	// clause itself names no team (ticket #18 fallback gate).
+	HasTeam []bool
 }
 
 // Rulebook is the compiled, immutable form of a configuration: the rule
@@ -125,12 +129,14 @@ func NewBook(c domain.Config) (*Rulebook, error) {
 		}
 		cr := CompiledRule{Rule: r}
 		for j, p := range r.Patterns {
+			hasTeam := strings.Contains(p, "{{team}}")
 			p = strings.NewReplacer("{{team}}", `(?P<team>`+team+`)`, "{{origin}}", `(?P<origin>`+team+`)`, "{{opponent}}", `(?P<opponent>`+team+`)`, "{{person}}", `(?P<person>`+list+`)`).Replace(p)
 			re, err := regexp.Compile(`\b(?:` + p + `)\b`)
 			if err != nil {
 				return nil, &validation.ValidationError{Field: fmt.Sprintf("rules[%d].patterns[%d]", i, j), Message: "invalid RE2: " + err.Error(), Cause: validation.ErrInvalidConfig}
 			}
 			cr.Patterns = append(cr.Patterns, re)
+			cr.HasTeam = append(cr.HasTeam, hasTeam)
 		}
 		b.Rules = append(b.Rules, cr)
 	}
