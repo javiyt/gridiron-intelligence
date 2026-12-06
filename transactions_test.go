@@ -102,7 +102,7 @@ func TestThreeWayCoordination(t *testing.T) {
 func TestCoordinationWithStatus(t *testing.T) {
 	e := newEngine(t)
 	evs := txEvents(t, e, NFL, "Dolphins make roster moves",
-		"The Miami Dolphins signed John Smith and may sign Robert Jones.")
+		"The Miami Dolphins signed John Smith and reportedly signed Robert Jones.")
 	if len(evs) != 2 {
 		t.Fatalf("events = %d, want 2: %+v", len(evs), evs)
 	}

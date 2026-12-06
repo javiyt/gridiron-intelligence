@@ -308,7 +308,7 @@ func ValidateEvent(v domain.Event) error {
 		return validationError("competition", "must be one of NFL, NCAA, CFL or UFL", ErrInvalidCompetition)
 	}
 	if !v.Status.Valid() {
-		return validationError("status", "must be one of asserted, planned, rumored or negated (got "+string(v.Status)+")", ErrUnknownTaxonomy)
+		return validationError("status", "must be one of asserted, planned, rumored, negated, denied, canceled or corrected (got "+string(v.Status)+")", ErrUnknownTaxonomy)
 	}
 	ev, ok := taxonomy.LookupEvent(v.Action)
 	if !ok {

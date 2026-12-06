@@ -70,10 +70,13 @@ const (
 	MentionAuthor      = domain.MentionRoleAuthor
 	MentionContextual  = domain.MentionRoleContextual
 
-	Asserted = domain.Asserted
-	Planned  = domain.Planned
-	Rumored  = domain.Rumored
-	Negated  = domain.Negated
+	Asserted  = domain.Asserted
+	Planned   = domain.Planned
+	Rumored   = domain.Rumored
+	Negated   = domain.Negated
+	Denied    = domain.Denied
+	Canceled  = domain.Canceled
+	Corrected = domain.Corrected
 
 	Duplicate = domain.Duplicate
 	SameStory = domain.SameStory

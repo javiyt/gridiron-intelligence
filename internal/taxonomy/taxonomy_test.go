@@ -15,7 +15,7 @@ func TestCurrentSnapshot(t *testing.T) {
 	if strings.Count(Version, ".") != 2 {
 		t.Fatal("version must be semver:", Version)
 	}
-	if len(tax.Families) == 0 || len(tax.Events) == 0 || len(tax.Roles) == 0 || len(tax.Statuses) != 4 {
+	if len(tax.Families) == 0 || len(tax.Events) == 0 || len(tax.Roles) == 0 || len(tax.Statuses) != 7 {
 		t.Fatalf("empty taxonomy: %+v", tax)
 	}
 	// Mutation isolation: the snapshot must not share backing arrays.
@@ -51,7 +51,7 @@ func TestLoadEmbeddedDocument(t *testing.T) {
 func goodDoc() string {
 	return `{
 		"version": "0.1.0",
-		"statuses": ["asserted", "planned", "rumored", "negated"],
+		"statuses": ["asserted", "planned", "rumored", "negated", "denied", "canceled", "corrected"],
 		"families": [{"id": "roster_transaction", "name": "Roster transactions", "description": "d"}],
 		"roles": [
 			{"id": "quarterback", "name": "Quarterback", "aliases": ["QB"]},
@@ -71,19 +71,19 @@ func TestLoadRejectsMalformed(t *testing.T) {
 		wantSub string
 	}{
 		{"malformed json", `{`, "malformed JSON"},
-		{"missing version", `{"statuses": ["asserted", "planned", "rumored", "negated"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": [{"id": "signed", "family": "a", "kind": "person", "required": ["team"]}]}`, "version"},
+		{"missing version", `{"statuses": ["asserted", "planned", "rumored", "negated", "denied", "canceled", "corrected"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": [{"id": "signed", "family": "a", "kind": "person", "required": ["team"]}]}`, "version"},
 		{"non-canonical status", `{"version": "1.0.0", "statuses": ["confirmed", "planned", "rumored", "negated"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": [{"id": "signed", "family": "a", "kind": "person", "required": ["team"]}]}`, "status"},
-		{"duplicate family id", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated"], "families": [{"id": "a", "name": "A"}, {"id": "a", "name": "A2"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": [{"id": "signed", "family": "a", "kind": "person", "required": ["team"]}]}`, "duplicate family"},
-		{"duplicate event id", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": [{"id": "signed", "family": "a", "kind": "person", "required": ["team"]}, {"id": "signed", "family": "a", "kind": "person", "required": ["team"]}]}`, "duplicate event"},
-		{"event unknown family", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": [{"id": "signed", "family": "b", "kind": "person", "required": ["team"]}]}`, "unknown family"},
-		{"event bad kind", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": [{"id": "signed", "family": "a", "kind": "player", "required": ["team"]}]}`, "kind"},
-		{"event unknown role", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": [{"id": "signed", "family": "a", "kind": "person", "roles": ["point_guard"], "required": ["team"]}]}`, "unknown role"},
-		{"event duplicate role", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": [{"id": "signed", "family": "a", "kind": "person", "roles": ["quarterback", "quarterback"], "required": ["team"]}]}`, "twice"},
-		{"event unknown attribute", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": [{"id": "signed", "family": "a", "kind": "person", "required": ["stadium"]}]}`, "unknown attribute"},
-		{"attribute in required and optional", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": [{"id": "signed", "family": "a", "kind": "person", "required": ["team"], "optional": ["team"]}]}`, "required and optional"},
-		{"event invalid competition", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": [{"id": "signed", "family": "a", "kind": "person", "required": ["team"], "competitions": ["NHL"]}]}`, "not a supported competition"},
-		{"role duplicate alias", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB", "aliases": ["QB", "qb"]}], "events": [{"id": "signed", "family": "a", "kind": "person", "required": ["team"]}]}`, "duplicate of the role id"},
-		{"empty events", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": []}`, "events is required"},
+		{"duplicate family id", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated", "denied", "canceled", "corrected"], "families": [{"id": "a", "name": "A"}, {"id": "a", "name": "A2"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": [{"id": "signed", "family": "a", "kind": "person", "required": ["team"]}]}`, "duplicate family"},
+		{"duplicate event id", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated", "denied", "canceled", "corrected"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": [{"id": "signed", "family": "a", "kind": "person", "required": ["team"]}, {"id": "signed", "family": "a", "kind": "person", "required": ["team"]}]}`, "duplicate event"},
+		{"event unknown family", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated", "denied", "canceled", "corrected"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": [{"id": "signed", "family": "b", "kind": "person", "required": ["team"]}]}`, "unknown family"},
+		{"event bad kind", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated", "denied", "canceled", "corrected"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": [{"id": "signed", "family": "a", "kind": "player", "required": ["team"]}]}`, "kind"},
+		{"event unknown role", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated", "denied", "canceled", "corrected"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": [{"id": "signed", "family": "a", "kind": "person", "roles": ["point_guard"], "required": ["team"]}]}`, "unknown role"},
+		{"event duplicate role", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated", "denied", "canceled", "corrected"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": [{"id": "signed", "family": "a", "kind": "person", "roles": ["quarterback", "quarterback"], "required": ["team"]}]}`, "twice"},
+		{"event unknown attribute", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated", "denied", "canceled", "corrected"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": [{"id": "signed", "family": "a", "kind": "person", "required": ["stadium"]}]}`, "unknown attribute"},
+		{"attribute in required and optional", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated", "denied", "canceled", "corrected"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": [{"id": "signed", "family": "a", "kind": "person", "required": ["team"], "optional": ["team"]}]}`, "required and optional"},
+		{"event invalid competition", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated", "denied", "canceled", "corrected"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": [{"id": "signed", "family": "a", "kind": "person", "required": ["team"], "competitions": ["NHL"]}]}`, "not a supported competition"},
+		{"role duplicate alias", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated", "denied", "canceled", "corrected"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB", "aliases": ["QB", "qb"]}], "events": [{"id": "signed", "family": "a", "kind": "person", "required": ["team"]}]}`, "duplicate of the role id"},
+		{"empty events", `{"version": "1.0.0", "statuses": ["asserted", "planned", "rumored", "negated", "denied", "canceled", "corrected"], "families": [{"id": "a", "name": "A"}], "roles": [{"id": "quarterback", "name": "QB"}], "events": []}`, "events is required"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

@@ -127,7 +127,7 @@ func Load(b []byte) (Taxonomy, error) {
 	if !strings.Contains(t.Version, ".") {
 		return Taxonomy{}, fmt.Errorf("version is required (semver)")
 	}
-	want := []domain.Status{domain.Asserted, domain.Planned, domain.Rumored, domain.Negated}
+	want := []domain.Status{domain.Asserted, domain.Planned, domain.Rumored, domain.Negated, domain.Denied, domain.Canceled, domain.Corrected}
 	if len(t.Statuses) != len(want) {
 		return Taxonomy{}, fmt.Errorf("statuses must be exactly %v", want)
 	}
@@ -318,7 +318,8 @@ func LookupRole(form string) (Role, bool) {
 }
 
 // Status reports whether the status is one of the canonical taxonomy
-// statuses (asserted, planned, rumored, negated).
+// statuses (asserted, planned, rumored, negated, denied, canceled,
+// corrected).
 func Status(s domain.Status) bool {
 	for _, v := range tax.Statuses {
 		if v == s {

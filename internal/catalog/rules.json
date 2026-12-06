@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "rules": [
     {
       "id": "activated_from_ir",
@@ -240,7 +240,8 @@
       "id": "practice_return",
       "category": "practice",
       "patterns": [
-        "{{person}}\\s+(?i:returns?|returned)\\s+(?i:to practice)"
+        "{{person}}\\s+(?i:returns?|returned)\\s+(?i:to practice)",
+        "{{person}}\\s+(?i:is|was|will|may|might|could|is expected to|is set to)\\s+(?i:return)\\s+(?i:to practice)"
       ]
     },
     {
@@ -318,7 +319,9 @@
         "{{person}}\\s+(?i:signs?|signed|has signed|will sign|may sign|agrees? to terms)\\s+(?i:with)\\s+{{team}}",
         "^(?i:(?:[-•]\\s*)?(?:signs?|signed))\\s+{{person}}",
         "{{person}}\\s+(?i:(?:was |is |were )?signed)\\s+(?i:by)\\s+(?i:(?:the )?){{team}}",
-        "(?i:signs?|signed)\\s+{{person}}"
+        "(?i:signs?|signed)\\s+{{person}}",
+        "{{team}}\\s+(?i:cancels?|canceled|cancelled|canceling|cancelling)\\s+(?i:(?:the|its)\\s+)?signing\\s+(?i:of\\s+)?{{person}}",
+        "(?i:confirms?|confirmed)\\s+(?i:(?:the|its)\\s+)?signing\\s+(?i:of\\s+)?{{person}}"
       ],
       "cross_league": true
     },
@@ -400,6 +403,8 @@
         "{{team}}\\s+(?i:waives?|waived)\\s+{{person}}",
         "{{person}}\\s+(?i:(?:was |is |were )?waived)\\s+(?i:by)\\s+(?i:(?:the )?){{team}}",
         "{{person}}\\s+(?i:(?:has been |was |is |were |had been ))waived\\b",
+        "{{person}}\\s+(?i:(?:has been |was |is |were |had been |been )?)not\\s+waived\\b",
+        "{{team}}\\s+(?i:did not|has not|hasn't|does not|doesn't)\\s+(?i:waive|waived)\\s+{{person}}",
         "(?i:waives?|waived)\\s+{{person}}",
         "{{team}}\\s+(?i:places?|placed|puts?|put)\\s+{{person}}\\s+(?i:on|to)\\s+(?i:waivers)",
         "{{person}}\\s+(?i:(?:has been |was |is |were )?(?:placed|put))\\s+(?i:on|to)\\s+(?i:waivers)"
