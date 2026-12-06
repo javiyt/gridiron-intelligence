@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "rules": [
     {
       "id": "activated_from_ir",
@@ -40,6 +40,25 @@
       ],
       "patterns": [
         "{{person}}\\s+(?i:commits?|committed)\\s+(?i:to)\\s+{{team}}"
+      ]
+    },
+    {
+      "id": "contract_extension",
+      "category": "contract",
+      "patterns": [
+        "{{team}}\\s+(?i:extends?|extended|renews?|renewed)\\s+{{person}}",
+        "{{person}}\\s+(?i:(?:has been |was |is |were )?(?:extended|renewed))\\s+(?i:by)\\s+(?i:(?:the )?){{team}}",
+        "{{person}}\\s+(?i:(?:signs?|signed|agrees? to terms))\\s+(?i:(?:[a-z0-9-]+[ \\t]+){0,3}(?:contract[ \\t]+)?extension)\\s+(?i:with)\\s+(?i:(?:the )?){{team}}",
+        "{{team}}\\s+(?i:signs?|signed)\\s+{{person}}\\s+(?i:to)\\s+(?i:(?:[a-z0-9-]+[ \\t]+){0,3}(?:contract[ \\t]+)?extension)"
+      ]
+    },
+    {
+      "id": "contract_restructure",
+      "category": "contract",
+      "patterns": [
+        "{{team}}\\s+(?i:restructures?|restructured)\\s+(?i:(?:a |an |the )?contract)\\s+(?i:for)\\s+{{person}}",
+        "{{person}}(?:'s|’s)\\s+(?i:contract)\\s+(?i:(?:was|is)\\s+)?(?i:restructured)",
+        "(?i:(?:a |an |the )?contract)\\s+(?i:for)\\s+{{person}}\\s+(?i:(?:was|is)\\s+)?(?i:restructured)(?:\\s+(?i:by)\\s+(?i:(?:the )?){{team}})?"
       ]
     },
     {
@@ -92,6 +111,17 @@
       "patterns": [
         "{{team}}\\s+(?i:hires?|hired|will hire|may hire|names?|named)\\s+{{person}}",
         "{{person}}\\s+(?i:(?:was |is )?hired by)\\s+{{team}}"
+      ],
+      "cross_league": true
+    },
+    {
+      "id": "interview",
+      "category": "coaching",
+      "patterns": [
+        "{{team}}\\s+(?i:interviews?|interviewed)\\s+{{person}}",
+        "{{team}}\\s+(?i:(?:is|are|was|were))\\s+(?i:interviewing)\\s+{{person}}",
+        "{{person}}\\s+(?i:(?:is|was)\\s+)?(?i:interviewed)\\s+(?i:with|by)\\s+(?i:(?:the )?){{team}}",
+        "{{person}}\\s+(?i:interviews?)\\s+(?i:with)\\s+(?i:(?:the )?){{team}}"
       ],
       "cross_league": true
     },
@@ -149,6 +179,15 @@
       "category": "practice",
       "patterns": [
         "{{person}}\\s+(?i:returns?|returned)\\s+(?i:to practice)"
+      ]
+    },
+    {
+      "id": "promoted",
+      "category": "coaching",
+      "patterns": [
+        "{{team}}\\s+(?i:promotes?|promoted)\\s+{{person}}",
+        "{{person}}\\s+(?i:(?:was|is)\\s+)?(?i:promoted)\\s+(?i:by)\\s+(?i:(?:the )?){{team}}",
+        "{{person}}\\s+(?i:(?:was|is)\\s+)?(?i:promoted)\\b"
       ]
     },
     {
@@ -210,8 +249,9 @@
       "id": "traded",
       "category": "trade",
       "patterns": [
-        "{{origin}}\\s+(?i:trades?|traded)\\s+{{person}}\\s+(?i:to)\\s+{{team}}",
-        "{{person}}\\s+(?i:(?:was |is |were )?traded)\\s+(?i:by)\\s+(?i:(?:the )?){{origin}}\\s+(?i:to)\\s+(?i:(?:the )?){{team}}"
+        "{{origin}}\\s+(?i:trades?|traded)\\s+{{person}}\\s+(?i:to)\\s+(?i:(?:the )?){{team}}",
+        "{{person}}\\s+(?i:(?:was |is |were )?traded)\\s+(?i:by)\\s+(?i:(?:the )?){{origin}}\\s+(?i:to)\\s+(?i:(?:the )?){{team}}",
+        "{{team}}\\s+(?i:acquires?|acquired|trades? for|deals? for)\\s+{{person}}\\s+(?i:from)\\s+(?i:(?:the )?){{origin}}"
       ],
       "cross_league": true
     },
