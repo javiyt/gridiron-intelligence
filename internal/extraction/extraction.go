@@ -35,7 +35,7 @@ var (
 	// passive when they follow a person-first span, with or without a
 	// past-tense auxiliary: "X was waived" and headline-passive "X waived"
 	// both make X an affected participant, not an actor.
-	passiveAfterRE = regexp.MustCompile(`(?i)^\s*(?:(?:was|is|are|were|has|have|had|been)\s+)?(?:placed|put|moved|sent|waived|signed|released|fired|hired|dismissed|claimed|elevated|traded|suspended|drafted|selected|ruled|named|activated|added|parted)\b`)
+	passiveAfterRE = regexp.MustCompile(`(?i)^\s*(?:(?:was|is|are|were|has|have|had|been)\s+)?(?:placed|put|moved|sent|waived|signed|released|fired|hired|dismissed|claimed|elevated|traded|suspended|drafted|selected|ruled|named|activated|added|parted|interviewed|promoted|extended|restructured|acquired)\b`)
 	// coordBoundaryRE marks one coordinated action boundary (ticket #18):
 	// a conjunction ("and", "then" or a bare comma), an optional run of
 	// lowercase auxiliaries and a lowercase transaction verb. The verb group
@@ -47,8 +47,9 @@ var (
 )
 
 // verbAlt is the transaction-verb alternation shared by coordBoundaryRE and
-// actionVerbRE (ticket #18).
-const verbAlt = "signed|signs?|waived|waives?|waive|released|releases?|release|claimed|claims?|claim|placed|places?|place|puts?|put|moves?|moved|move|sends?|sent|send|elevated|elevates?|elevate|activated|activates?|activate|traded|trades?|trade|fired|fires?|fire|hired|hires?|hire|suspended|suspends?|suspend|drafted|drafts?|draft|selected|selects?|select|added|adds?|add|parted|retired|ruled"
+// actionVerbRE (tickets #18/#19: roster and injury verbs plus the
+// coaching, contract and trade-movement verbs).
+const verbAlt = "signed|signs?|waived|waives?|waive|released|releases?|release|claimed|claims?|claim|placed|places?|place|puts?|put|moves?|moved|move|sends?|sent|send|elevated|elevates?|elevate|activated|activates?|activate|traded|trades?|trade|fired|fires?|fire|hired|hires?|hire|suspended|suspends?|suspend|drafted|drafts?|draft|selected|selects?|select|added|adds?|add|parted|retired|ruled|extended|extends|restructured|restructures|promoted|promotes|interviewed|interviews|interview|acquired|acquires"
 
 // auxAlt is the auxiliary/qualifier alternation a coordination boundary may
 // carry between the conjunction and the verb (ticket #18).
@@ -76,6 +77,11 @@ var actionVerbs = map[string]bool{
 	"selected": true, "selects": true, "select": true,
 	"added": true, "adds": true, "add": true,
 	"parted": true, "retired": true, "ruled": true,
+	"extended": true, "extends": true,
+	"restructured": true, "restructures": true,
+	"promoted": true, "promotes": true,
+	"interviewed": true, "interviews": true, "interview": true,
+	"acquired": true, "acquires": true,
 }
 
 // specificOverGeneric maps one specific atomic action to the generic
@@ -87,6 +93,10 @@ var actionVerbs = map[string]bool{
 // one atomic event.
 var specificOverGeneric = map[string][]string{
 	"placed_on_practice_squad": {"signed"},
+	// "signed John Smith to a four-year extension": the plain signed
+	// byproduct is dropped so the action yields one atomic event
+	// (ticket #19).
+	"contract_extension": {"signed"},
 }
 
 // splitCoordinated splits one clause at coordinated action boundaries

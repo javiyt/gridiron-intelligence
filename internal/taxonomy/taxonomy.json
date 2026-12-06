@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "statuses": [
     "asserted",
     "planned",
@@ -10,12 +10,12 @@
     {
       "id": "coaching",
       "name": "Coaching",
-      "description": "Coaching and staff transactions: hires, firings, resignations and promotions."
+      "description": "Coaching and staff transactions: hires, firings, resignations, promotions and interviews."
     },
     {
       "id": "contract",
       "name": "Contracts",
-      "description": "Contract transactions: extensions, tenders and reported terms."
+      "description": "Contract transactions: extensions, restructurings, tenders and reported terms."
     },
     {
       "id": "discipline",
@@ -566,6 +566,44 @@
       ]
     },
     {
+      "id": "contract_restructure",
+      "family": "contract",
+      "kind": "person",
+      "roles": [
+        "quarterback",
+        "running_back",
+        "fullback",
+        "wide_receiver",
+        "tight_end",
+        "offensive_lineman",
+        "offensive_tackle",
+        "offensive_guard",
+        "center",
+        "defensive_lineman",
+        "defensive_tackle",
+        "defensive_end",
+        "edge_rusher",
+        "linebacker",
+        "inside_linebacker",
+        "outside_linebacker",
+        "cornerback",
+        "defensive_back",
+        "safety",
+        "free_safety",
+        "strong_safety",
+        "kicker",
+        "punter",
+        "long_snapper"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "event_date"
+      ]
+    },
+    {
       "id": "contract_tender",
       "family": "contract",
       "kind": "person",
@@ -921,6 +959,30 @@
         "kicker",
         "punter",
         "long_snapper",
+        "head_coach",
+        "offensive_coordinator",
+        "defensive_coordinator",
+        "special_teams_coordinator",
+        "general_manager",
+        "coach",
+        "owner",
+        "team_president"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "origin",
+        "event_date"
+      ],
+      "cross_league": true
+    },
+    {
+      "id": "interview",
+      "family": "coaching",
+      "kind": "person",
+      "roles": [
         "head_coach",
         "offensive_coordinator",
         "defensive_coordinator",
