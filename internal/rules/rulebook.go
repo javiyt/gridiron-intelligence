@@ -130,7 +130,32 @@ func NewBook(c domain.Config) (*Rulebook, error) {
 		cr := CompiledRule{Rule: r}
 		for j, p := range r.Patterns {
 			hasTeam := strings.Contains(p, "{{team}}")
-			p = strings.NewReplacer("{{team}}", `(?P<team>`+team+`)`, "{{origin}}", `(?P<origin>`+team+`)`, "{{opponent}}", `(?P<opponent>`+team+`)`, "{{person}}", `(?P<person>`+list+`)`).Replace(p)
+			// Placeholders (ticket #21 adds the family identity captures):
+			// {{team}}, {{origin}}, {{opponent}}, {{person}}, {{season}},
+			// {{draft_year}}, {{draft_round}}, {{draft_pick}}, {{award}},
+			// {{sanction}}, {{rule_id}}.
+			repl := strings.NewReplacer(
+				"{{team}}", `(?P<team>`+team+`)`,
+				"{{origin}}", `(?P<origin>`+team+`)`,
+				"{{opponent}}", `(?P<opponent>`+team+`)`,
+				"{{person}}", `(?P<person>`+list+`)`,
+				"{{season}}", `(?P<season>19[0-9]{2}|20[0-9]{2})`,
+				"{{draft_year}}", `(?P<draft_year>19[0-9]{2}|20[0-9]{2})`,
+				"{{draft_round}}", `(?P<draft_round>(?i:first|second|third|fourth|fifth|sixth|seventh|eighth|[0-9]{1,2}))`,
+				"{{draft_pick}}", `(?P<draft_pick>[0-9]{1,3})`,
+				// {{award}}: up to three leading capitalized qualifiers followed
+				// by a canonical award noun ("AP MVP", "Super Bowl MVP", "Heisman
+				// Trophy", "Most Valuable Player Award"); the captured text is
+				// the award name/edition identifier.
+				"{{award}}", `(?P<award>(?:[A-Z][A-Za-z'\x{2019}\-]*(?:[ \t]+[A-Z][A-Za-z'\x{2019}\-]*){0,3}[ \t]+)?(?:MVP|Super Bowl MVP|Offensive Player of the Year|Defensive Player of the Year|Offensive Rookie of the Year|Defensive Rookie of the Year|Coach of the Year|Player of the Week|Player of the Month|Coach of the Month|Heisman Trophy|Award))`,
+				// {{sanction}}: up to four lowercase words ending in a policy noun
+				// ("personal conduct policy", "anti-collision rule").
+				"{{sanction}}", `(?P<sanction>(?i:[a-z][a-z'\-]*(?:[ \t]+[a-z][a-z'\-]*){0,3}[ \t]+(?:policy|rule|code|standard|agreement)))`,
+				// {{rule_id}}: a "Rule N.N" identifier or a named rule ending in
+				// the word "rule" ("no-huddle rule", "two-minute clock rule").
+				"{{rule_id}}", `(?P<rule_id>(?:Rule[ \t]?[0-9]+(?:\.[0-9]+)*|(?:[A-Za-z][A-Za-z0-9\-]*[ \t]+){0,4}[A-Za-z][A-Za-z0-9\-]*[ \t]+rule))`,
+			)
+			p = repl.Replace(p)
 			re, err := regexp.Compile(`\b(?:` + p + `)\b`)
 			if err != nil {
 				return nil, &validation.ValidationError{Field: fmt.Sprintf("rules[%d].patterns[%d]", i, j), Message: "invalid RE2: " + err.Error(), Cause: validation.ErrInvalidConfig}

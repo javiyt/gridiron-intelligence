@@ -217,10 +217,53 @@ func TestValidateEvent(t *testing.T) {
 		e.Action = "game_win"
 		e.Kind = "team_pair"
 		e.Person = nil
+		e.EventDate = "2026-11-20"
 		if err := ValidateEvent(e); !errors.Is(err, ErrInvalidConfig) {
 			t.Fatal("game without opponent must fail:", err)
 		}
 		e.Opponent = "nfl.b_lions"
+		if err := ValidateEvent(e); err != nil {
+			t.Fatal(err)
+		}
+	})
+	t.Run("game result requires event date (ticket #21)", func(t *testing.T) {
+		e := base()
+		e.Category = "game"
+		e.Action = "game_win"
+		e.Kind = "team_pair"
+		e.Person = nil
+		e.Opponent = "nfl.b_lions"
+		if err := ValidateEvent(e); !errors.Is(err, ErrInvalidConfig) {
+			t.Fatal("game result without event_date must fail:", err)
+		}
+		e.EventDate = "2026-11-20"
+		if err := ValidateEvent(e); err != nil {
+			t.Fatal(err)
+		}
+	})
+	t.Run("rule change requires rule identifier (ticket #21)", func(t *testing.T) {
+		e := base()
+		e.Category = "rule_change"
+		e.Action = "rule_change"
+		e.Kind = "league"
+		e.Person = nil
+		if err := ValidateEvent(e); !errors.Is(err, ErrInvalidConfig) {
+			t.Fatal("rule change without rule_id must fail:", err)
+		}
+		e.RuleID = "no-huddle rule"
+		if err := ValidateEvent(e); err != nil {
+			t.Fatal(err)
+		}
+	})
+	t.Run("award requires award identifier (ticket #21)", func(t *testing.T) {
+		e := base()
+		e.Category = "award"
+		e.Action = "award_won"
+		e.Person = &domain.Person{Name: "John Smith", Key: "john smith"}
+		if err := ValidateEvent(e); !errors.Is(err, ErrInvalidConfig) {
+			t.Fatal("award event without award identifier must fail:", err)
+		}
+		e.Award = "AP MVP"
 		if err := ValidateEvent(e); err != nil {
 			t.Fatal(err)
 		}

@@ -353,6 +353,42 @@ func ValidateEvent(v domain.Event) error {
 			if v.Person == nil || v.Person.Key == "" {
 				return validationError("person", "is required for event "+v.Action, ErrInvalidConfig)
 			}
+		case taxonomy.AttrEventDate:
+			if v.EventDate == "" {
+				return validationError("event_date", "is required for event "+v.Action, ErrInvalidConfig)
+			}
+		case taxonomy.AttrSeason:
+			if v.Season == "" {
+				return validationError("season", "is required for event "+v.Action, ErrInvalidConfig)
+			}
+		case taxonomy.AttrGameID:
+			if v.GameID == "" {
+				return validationError("game_id", "is required for event "+v.Action, ErrInvalidConfig)
+			}
+		case taxonomy.AttrDraftYear:
+			if v.DraftYear == "" {
+				return validationError("draft_year", "is required for event "+v.Action, ErrInvalidConfig)
+			}
+		case taxonomy.AttrDraftRound:
+			if v.DraftRound == 0 {
+				return validationError("draft_round", "is required for event "+v.Action, ErrInvalidConfig)
+			}
+		case taxonomy.AttrDraftPick:
+			if v.DraftPick == 0 {
+				return validationError("draft_pick", "is required for event "+v.Action, ErrInvalidConfig)
+			}
+		case taxonomy.AttrAward:
+			if v.Award == "" {
+				return validationError("award", "is required for event "+v.Action, ErrInvalidConfig)
+			}
+		case taxonomy.AttrSanction:
+			if v.Sanction == "" {
+				return validationError("sanction", "is required for event "+v.Action, ErrInvalidConfig)
+			}
+		case taxonomy.AttrRuleID:
+			if v.RuleID == "" {
+				return validationError("rule_id", "is required for event "+v.Action, ErrInvalidConfig)
+			}
 		}
 	}
 	return nil

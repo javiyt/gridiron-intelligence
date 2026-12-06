@@ -60,7 +60,7 @@ Synthetic multi-article batch built from the same fact pattern as
 | --- | ----------------------------------------------------------------------- |
 | a, b| Reconstructed Dolphins IR pair; expected `same_story` and one cluster.   |
 | c   | NCAA transfer-portal story; must stay a separate cluster (different competition). |
-| d   | NFL game result without a verified event date; must stay separate (game events require dates). |
+| d   | NFL game result without a verified event date; abstains — no structured event is extracted (game results require a game date or a game id, ticket #21). |
 | e   | Partial overlap with `a` (subset of its IR events); expected `related`, never merged into the `a`/`b` cluster. |
 
 The golden outputs in `testdata/golden/` were generated from this engine on
