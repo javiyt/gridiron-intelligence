@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "statuses": [
     "asserted",
     "planned",
@@ -55,7 +55,7 @@
     {
       "id": "recruiting",
       "name": "Recruiting",
-      "description": "NCAA recruiting commitments and de-commitments."
+      "description": "NCAA recruiting commitments, de-commitments and scholarship offers."
     },
     {
       "id": "retirement",
@@ -521,6 +521,7 @@
         "person"
       ],
       "optional": [
+        "origin",
         "event_date"
       ],
       "competitions": [
@@ -717,6 +718,7 @@
         "person"
       ],
       "optional": [
+        "origin",
         "event_date"
       ],
       "competitions": [
@@ -1550,6 +1552,47 @@
       ],
       "optional": [
         "event_date"
+      ]
+    },
+    {
+      "id": "scholarship_offered",
+      "family": "recruiting",
+      "kind": "person",
+      "roles": [
+        "quarterback",
+        "running_back",
+        "fullback",
+        "wide_receiver",
+        "tight_end",
+        "offensive_lineman",
+        "offensive_tackle",
+        "offensive_guard",
+        "center",
+        "defensive_lineman",
+        "defensive_tackle",
+        "defensive_end",
+        "edge_rusher",
+        "linebacker",
+        "inside_linebacker",
+        "outside_linebacker",
+        "cornerback",
+        "defensive_back",
+        "safety",
+        "free_safety",
+        "strong_safety",
+        "kicker",
+        "punter",
+        "long_snapper"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "event_date"
+      ],
+      "competitions": [
+        "NCAA"
       ]
     },
     {

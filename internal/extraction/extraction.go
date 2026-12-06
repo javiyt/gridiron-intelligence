@@ -35,7 +35,7 @@ var (
 	// passive when they follow a person-first span, with or without a
 	// past-tense auxiliary: "X was waived" and headline-passive "X waived"
 	// both make X an affected participant, not an actor.
-	passiveAfterRE = regexp.MustCompile(`(?i)^\s*(?:(?:was|is|are|were|has|have|had|been)\s+)?(?:placed|put|moved|sent|waived|signed|released|fired|hired|dismissed|claimed|elevated|traded|suspended|drafted|selected|ruled|named|activated|added|parted|interviewed|promoted|extended|restructured|acquired)\b`)
+	passiveAfterRE = regexp.MustCompile(`(?i)^\s*(?:(?:was|is|are|were|has|have|had|been)\s+)?(?:placed|put|moved|sent|waived|signed|released|fired|hired|dismissed|claimed|elevated|traded|suspended|drafted|selected|ruled|named|activated|added|parted|interviewed|promoted|extended|restructured|acquired|offered)\b`)
 	// coordBoundaryRE marks one coordinated action boundary (ticket #18):
 	// a conjunction ("and", "then" or a bare comma), an optional run of
 	// lowercase auxiliaries and a lowercase transaction verb. The verb group
@@ -46,10 +46,12 @@ var (
 	actionVerbRE    = regexp.MustCompile(`(?i)\b(?:` + verbAlt + `)\b`)
 )
 
+const verbAlt = "signed|signs?|waived|waives?|waive|released|releases?|release|claimed|claims?|claim|placed|places?|place|puts?|put|moves?|moved|move|sends?|sent|send|elevated|elevates?|elevate|activated|activates?|activate|traded|trades?|trade|fired|fires?|fire|hired|hires?|hire|suspended|suspends?|suspend|drafted|drafts?|draft|selected|selects?|select|added|adds?|add|parted|retired|ruled|extended|extends|restructured|restructures|promoted|promotes|interviewed|interviews|interview|acquired|acquires|committed|commits|commit|decommitted|decommits|decommit|offered|offers|offer|withdrew|withdraws|withdraw"
+
 // verbAlt is the transaction-verb alternation shared by coordBoundaryRE and
 // actionVerbRE (tickets #18/#19: roster and injury verbs plus the
-// coaching, contract and trade-movement verbs).
-const verbAlt = "signed|signs?|waived|waives?|waive|released|releases?|release|claimed|claims?|claim|placed|places?|place|puts?|put|moves?|moved|move|sends?|sent|send|elevated|elevates?|elevate|activated|activates?|activate|traded|trades?|trade|fired|fires?|fire|hired|hires?|hire|suspended|suspends?|suspend|drafted|drafts?|draft|selected|selects?|select|added|adds?|add|parted|retired|ruled|extended|extends|restructured|restructures|promoted|promotes|interviewed|interviews|interview|acquired|acquires"
+// coaching, contract and trade-movement verbs; ticket #20: the NCAA
+// recruiting and transfer-portal verbs).
 
 // auxAlt is the auxiliary/qualifier alternation a coordination boundary may
 // carry between the conjunction and the verb (ticket #18).
@@ -82,6 +84,10 @@ var actionVerbs = map[string]bool{
 	"promoted": true, "promotes": true,
 	"interviewed": true, "interviews": true, "interview": true,
 	"acquired": true, "acquires": true,
+	"committed": true, "commits": true, "commit": true,
+	"decommitted": true, "decommits": true, "decommit": true,
+	"offered": true, "offers": true, "offer": true,
+	"withdrew": true, "withdraws": true, "withdraw": true,
 }
 
 // specificOverGeneric maps one specific atomic action to the generic
@@ -166,6 +172,35 @@ func suppressGenericEvents(events []domain.Event) []domain.Event {
 			if drop {
 				continue
 			}
+		}
+		out = append(out, ev)
+	}
+	return out
+}
+
+// suppressOriginlessByproducts drops an origin-less event when an event of
+// the same action, person and team exists with a resolved origin (ticket
+// #20): "Michigan QB John Smith committed to Ohio State" matches both the
+// plain committed pattern and the origin-carrying pattern; the origin-less
+// event is a byproduct of the same sentence and is dropped so each action
+// yields exactly one atomic event with origin and destination preserved.
+// Deterministic: the output is the same subset in the same order.
+func suppressOriginlessByproducts(events []domain.Event) []domain.Event {
+	specific := map[string]bool{} // action + person key + team
+	for _, ev := range events {
+		if ev.Person == nil || ev.Person.Key == "" || ev.Origin == "" {
+			continue
+		}
+		specific[ev.Action+"|"+ev.Person.Key+"|"+ev.Team] = true
+	}
+	if len(specific) == 0 {
+		return events
+	}
+	out := make([]domain.Event, 0, len(events))
+	for _, ev := range events {
+		if ev.Person != nil && ev.Person.Key != "" && ev.Origin == "" &&
+			specific[ev.Action+"|"+ev.Person.Key+"|"+ev.Team] {
+			continue
 		}
 		out = append(out, ev)
 	}
@@ -702,6 +737,7 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 		}
 	}
 	f.Events = suppressGenericEvents(f.Events)
+	f.Events = suppressOriginlessByproducts(f.Events)
 	f.Teams = keys(teamSet)
 	if len(f.Events) == 0 {
 		f.Warnings = append(f.Warnings, "no structured event extracted")
