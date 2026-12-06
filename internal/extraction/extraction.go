@@ -20,10 +20,31 @@ import (
 var (
 	separators = regexp.MustCompile(`\s*,\s*(?:(?i:and)\s+)?|\s+(?i:and)\s+`)
 	wordRE     = regexp.MustCompile(`\S+`)
-	rumorRE    = regexp.MustCompile(`(?i)\b(rumou?rs?|rumou?red|reportedly|could|may|might|considering|interest(?:ed)?)\b`)
-	planRE     = regexp.MustCompile(`(?i)\b(will|plans? to|expected to|set to|intends? to)\b`)
-	negativeRE = regexp.MustCompile(`(?i)\b(not|never|denies|denied|false|won't|didn't|hasn't)\b`)
-	historyRE  = regexp.MustCompile(`(?i)\b(last (?:year|season|week)|previously|years? ago|in (?:19|20)\d{2})\b`)
+	// Status markers (ticket #22): clause-scoped linguistic classification.
+	// Each marker set is checked only inside the clause segment the action
+	// matched in, so a marker in one clause never leaks status into another.
+	// negatorRE counts explicit negations: "not", "never", "false" and any
+	// n't contraction (won't, didn't, hasn't, can't, ...). The contraction
+	// branch is anchored at the word start because the boundary before "n"
+	// inside "won't" is not a rune boundary.
+	negatorRE = regexp.MustCompile(`(?i)\b(not|never|false)\b|\b\w*'t\b`)
+	// denyRE marks a subject denying a reported claim: "the team denies
+	// reports it signed X". A denial is not a negation of the action's own
+	// wording; it is classified as Denied (ticket #22).
+	denyRE = regexp.MustCompile(`(?i)\b(deny|denies|denied|denying)\b`)
+	// canceledRE marks a claimed transaction that is canceled or voided.
+	canceledRE = regexp.MustCompile(`(?i)\b(cancel(?:s|ed|ing|ling)|void(?:s|ed|ing)?)\b`)
+	// correctedRE marks an earlier report that is corrected or retracted.
+	correctedRE = regexp.MustCompile(`(?i)\b(correct(?:s|ed|ing)|correction|retract(?:s|ed|ing)|retraction)\b`)
+	// rumorRE marks attributed reporting without verification: an attributed
+	// rumor is never a completed event.
+	rumorRE = regexp.MustCompile(`(?i)\b(rumou?rs?|rumou?red|reportedly|allegedly|considering|interest(?:ed)?)\b|\bsources?\s+(?:say|says|report|reports|claim|claims)\b`)
+	// planRE marks conditionals and future intent: may/might/could moved here
+	// from rumor detection (ticket #22) — a conditional is a plan, and a
+	// clause with both attribution ("reportedly may") and conditionality is
+	// rumored because the attribution marker outranks it.
+	planRE    = regexp.MustCompile(`(?i)\b(will|plans? to|expected to|set to|intends? to|may|might|could|hopes? to|aims? to)\b`)
+	historyRE = regexp.MustCompile(`(?i)\b(last (?:year|season|week)|previously|years? ago|in (?:19|20)\d{2})\b`)
 	// Mention-role markers (ticket #16): a person span is an attributed
 	// source, a quoted speaker or a byline author when one of these static
 	// patterns sits directly against the span in its clause.
@@ -45,6 +66,12 @@ var (
 	// lowercase in the source so a proper-name token never triggers a split.
 	coordBoundaryRE = regexp.MustCompile(`(?:,|(?i:\band\b)|(?i:\bthen\b))(?:[ \t]+(?i:` + auxAlt + `)\b){0,3}[ \t]+((?:` + verbAlt + `))\b`)
 	actionVerbRE    = regexp.MustCompile(`(?i)\b(?:` + verbAlt + `)\b`)
+	// adversativeRE marks adversative conjunction boundaries (ticket #22):
+	// "but" and "however" separate clause segments when an action verb
+	// already occurred earlier in the clause, so a denial, cancellation or
+	// correction after the conjunction keeps its own status and does not
+	// leak into the preceding action.
+	adversativeRE = regexp.MustCompile(`\b(but|however)\b`)
 )
 
 const verbAlt = "signed|signs?|waived|waives?|waive|released|releases?|release|claimed|claims?|claim|placed|places?|place|puts?|put|moves?|moved|move|sends?|sent|send|elevated|elevates?|elevate|activated|activates?|activate|traded|trades?|trade|fired|fires?|fire|hired|hires?|hire|suspended|suspends?|suspend|drafted|drafts?|draft|selected|selects?|select|added|adds?|add|parted|retired|ruled|extended|extends|restructured|restructures|promoted|promotes|interviewed|interviews|interview|acquired|acquires|committed|commits|commit|decommitted|decommits|decommit|offered|offers|offer|withdrew|withdraws|withdraw"
@@ -128,28 +155,41 @@ var specificOverGeneric = map[string][]string{
 }
 
 // splitCoordinated splits one clause at coordinated action boundaries
-// (ticket #18): "The Dolphins signed John Smith and waived Jane Doe" becomes
-// two segments, so every coordinated action is matched with its own
-// status, history and team context. A boundary only counts when an action
-// verb already occurs earlier in the clause; segments are trimmed and empty
-// fragments dropped. Deterministic; the clause comes back as a single
-// segment when no boundary qualifies.
+// (ticket #18) and adversative conjunctions (ticket #22): "The Dolphins
+// signed John Smith and waived Jane Doe" becomes two segments, and "the
+// team denied reports it signed X, but confirmed the signing of Y" becomes
+// two as well, so every action keeps its own status, history and team
+// context. A coordinated boundary only counts when an action verb already
+// occurs earlier in the clause and a transaction verb directly follows the
+// conjunction; an adversative boundary counts when an action verb already
+// occurs earlier. Segments are trimmed and empty fragments dropped.
+// Deterministic; the clause comes back as a single segment when no
+// boundary qualifies.
 func splitCoordinated(cl string) []string {
-	var parts []string
-	start := 0
+	bounds := []int{}
 	for _, m := range coordBoundaryRE.FindAllStringSubmatchIndex(cl, -1) {
 		verb := cl[m[2]:m[3]]
 		if !actionVerbs[verb] || !actionVerbRE.MatchString(cl[:m[0]]) {
 			continue
 		}
-		parts = append(parts, cl[start:m[0]])
-		// The second segment starts at the conjunction itself: the auxiliary
-		// run ("may sign", "then released") travels with the new action so its
-		// status is kept per segment.
-		start = m[0]
+		bounds = append(bounds, m[0])
 	}
-	if len(parts) == 0 {
+	for _, m := range adversativeRE.FindAllStringIndex(cl, -1) {
+		if actionVerbRE.MatchString(cl[:m[0]]) {
+			bounds = append(bounds, m[0])
+		}
+	}
+	if len(bounds) == 0 {
 		return []string{cl}
+	}
+	sort.Ints(bounds)
+	var parts []string
+	start := 0
+	for _, b := range bounds {
+		// Duplicate boundaries (e.g. a comma immediately before "but")
+		// yield an empty fragment that is dropped below.
+		parts = append(parts, cl[start:b])
+		start = b
 	}
 	parts = append(parts, cl[start:])
 	out := parts[:0]
@@ -404,9 +444,37 @@ func containsRolePhrase(roleSet map[string]bool, toks []string) bool {
 	return false
 }
 
+// statusOf classifies the linguistic status of one clause segment
+// (ticket #22). Classification is clause-scoped: markers outside the
+// segment cannot affect it. Deterministic priority:
+//  1. Denial and explicit negation combine by parity: an odd total with no
+//     explicit negator is Denied ("the team denied reports it signed X");
+//     an odd total otherwise is Negated ("X was not waived"); an even
+//     total cancels (double negative: "the team did not deny reports it
+//     signed X" is neither denied nor negated).
+//  2. A corrected marker is Corrected ("the earlier report was
+//     corrected"); a canceled marker is Canceled ("the signing was
+//     canceled"). Negation outranks both ("was not canceled" is Negated).
+//  3. Attributed-report markers are Rumored: a media assertion or an
+//     attributed rumor is not independent verification and not a completed
+//     event.
+//  4. Conditional/future markers are Planned.
+//  5. Otherwise Asserted: the text reports the action as having occurred;
+//     this is a property of the reporting language, not verification.
 func statusOf(s string) domain.Status {
-	if negativeRE.MatchString(s) {
+	neg := len(negatorRE.FindAllString(s, -1))
+	deny := len(denyRE.FindAllString(s, -1))
+	if neg+deny > 0 && (neg+deny)%2 == 1 {
+		if deny > 0 && neg == 0 {
+			return domain.Denied
+		}
 		return domain.Negated
+	}
+	if correctedRE.MatchString(s) {
+		return domain.Corrected
+	}
+	if canceledRE.MatchString(s) {
+		return domain.Canceled
 	}
 	if rumorRE.MatchString(s) {
 		return domain.Rumored
