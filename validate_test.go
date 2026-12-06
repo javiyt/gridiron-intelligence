@@ -171,7 +171,7 @@ func TestValidateConfig(t *testing.T) {
 }
 func TestEventTaxonomyContract(t *testing.T) {
 	tax := EventTaxonomy()
-	if tax.Version == "" || len(tax.Families) == 0 || len(tax.Events) == 0 || len(tax.Roles) == 0 || len(tax.Statuses) != 4 {
+	if tax.Version == "" || len(tax.Families) == 0 || len(tax.Events) == 0 || len(tax.Roles) == 0 || len(tax.Statuses) != 7 {
 		t.Fatalf("bad taxonomy snapshot: %+v", tax)
 	}
 	// The default config references only canonical events, families, roles

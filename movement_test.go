@@ -126,9 +126,16 @@ func TestNegotiationIsNotCompletedTransaction(t *testing.T) {
 	if len(not) != 1 || not[0].Action != "signed" || not[0].Status != Negated {
 		t.Fatalf("negated signing = %+v, want one signed event with status negated", not)
 	}
-	// Rumored signing: the event is emitted but never asserted.
-	rumor := movEvents(t, e, NFL, "Dolphins free agency",
+	// Conditional signing (ticket #22): the event is emitted planned,
+	// never asserted.
+	plan := movEvents(t, e, NFL, "Dolphins free agency",
 		"The Miami Dolphins may sign John Smith.")
+	if len(plan) != 1 || plan[0].Action != "signed" || plan[0].Status != Planned {
+		t.Fatalf("planned signing = %+v, want one signed event with status planned", plan)
+	}
+	// Attributed signing: the event is emitted rumored, never asserted.
+	rumor := movEvents(t, e, NFL, "Dolphins free agency",
+		"Reportedly, the Miami Dolphins signed John Smith.")
 	if len(rumor) != 1 || rumor[0].Action != "signed" || rumor[0].Status != Rumored {
 		t.Fatalf("rumored signing = %+v, want one signed event with status rumored", rumor)
 	}

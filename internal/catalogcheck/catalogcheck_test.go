@@ -137,7 +137,7 @@ func (f *fixture) validTree() {
 	// Minimal valid taxonomy document (canonical byte form, sorted by id).
 	fax := taxonomy.Taxonomy{
 		Version:  "9.9.9",
-		Statuses: []domain.Status{domain.Asserted, domain.Planned, domain.Rumored, domain.Negated},
+		Statuses: []domain.Status{domain.Asserted, domain.Planned, domain.Rumored, domain.Negated, domain.Denied, domain.Canceled, domain.Corrected},
 		Families: []taxonomy.Family{{ID: "roster_transaction", Name: "Roster transactions", Description: "d"}},
 		Roles:    []taxonomy.Role{{ID: "quarterback", Name: "Quarterback", Aliases: []string{"QB"}}},
 		Events: []taxonomy.Event{
@@ -321,7 +321,7 @@ func TestValidateRejectsSpecifiedEdgeCases(t *testing.T) {
 			mutate: func(f *fixture) {
 				fax := taxonomy.Taxonomy{
 					Version:  "9.9.9",
-					Statuses: []domain.Status{domain.Asserted, domain.Planned, domain.Rumored, domain.Negated},
+					Statuses: []domain.Status{domain.Asserted, domain.Planned, domain.Rumored, domain.Negated, domain.Denied, domain.Canceled, domain.Corrected},
 					Families: []taxonomy.Family{{ID: "roster_transaction", Name: "Roster transactions"}},
 					Roles:    []taxonomy.Role{{ID: "quarterback", Name: "Quarterback"}},
 					Events: []taxonomy.Event{
@@ -338,7 +338,7 @@ func TestValidateRejectsSpecifiedEdgeCases(t *testing.T) {
 			mutate: func(f *fixture) {
 				fax := taxonomy.Taxonomy{
 					Version:  "9.9.9",
-					Statuses: []domain.Status{domain.Asserted, domain.Planned, domain.Rumored, domain.Negated},
+					Statuses: []domain.Status{domain.Asserted, domain.Planned, domain.Rumored, domain.Negated, domain.Denied, domain.Canceled, domain.Corrected},
 					Families: []taxonomy.Family{{ID: "roster_transaction", Name: "Roster transactions"}},
 					Roles:    []taxonomy.Role{{ID: "quarterback", Name: "Quarterback"}},
 					Events: []taxonomy.Event{

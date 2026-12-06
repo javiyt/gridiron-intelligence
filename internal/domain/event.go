@@ -6,23 +6,27 @@ import (
 	"time"
 )
 
-// Status is the linguistic status of a reported action. Asserted is a
-// property of the reporting language, not independent verification of the
-// fact.
+// Status is the linguistic status of a reported action within its clause
+// scope (ticket #22). Asserted is a property of the reporting language, not
+// independent verification of the fact.
 type Status string
 
 const (
-	Asserted Status = "asserted" // Text reports the action as having occurred; not independent verification.
-	Planned  Status = "planned"
-	Rumored  Status = "rumored"
-	Negated  Status = "negated"
+	Asserted  Status = "asserted"  // Text reports the action as having occurred; not independent verification.
+	Planned   Status = "planned"   // Conditional or future: will/may/might/could, expected to, plans to.
+	Rumored   Status = "rumored"   // Attributed report without verification: reportedly, allegedly, sources say, rumored.
+	Negated   Status = "negated"   // The action itself is negated: "was not waived", "did not sign".
+	Denied    Status = "denied"    // A subject denies the reported claim; the claim's own wording is not negated.
+	Canceled  Status = "canceled"  // A claimed transaction is canceled or voided.
+	Corrected Status = "corrected" // An earlier report of the claim is corrected or retracted.
 )
 
 // Valid reports whether the status is one of the canonical taxonomy
-// statuses (asserted, planned, rumored, negated; internal/taxonomy).
+// statuses (asserted, planned, rumored, negated, denied, canceled,
+// corrected; internal/taxonomy).
 func (s Status) Valid() bool {
 	switch s {
-	case Asserted, Planned, Rumored, Negated:
+	case Asserted, Planned, Rumored, Negated, Denied, Canceled, Corrected:
 		return true
 	}
 	return false
