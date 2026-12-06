@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "rules": [
     {
       "id": "activated_from_ir",
@@ -20,6 +20,22 @@
         "{{team}}\\s+(?i:activates?|activated)\\s+{{person}}\\s+(?i:from|off)\\s+(?i:(?:the )?(?:PUP(?: list)?|physically unable to perform(?: list)?))",
         "{{person}}\\s+(?i:(?:has been |was |is |were )?(?:activated|returned))\\s+(?i:from|off)\\s+(?i:(?:the )?(?:PUP(?: list)?|physically unable to perform(?: list)?))",
         "(?i:activates?|activated)\\s+{{person}}\\s+(?i:from|off)\\s+(?i:(?:the )?(?:PUP(?: list)?|physically unable to perform(?: list)?))"
+      ]
+    },
+    {
+      "id": "award_nomination",
+      "category": "award",
+      "patterns": [
+        "{{person}}\\s+(?i:(?:was |is |has been |were )?(?:nominated|shortlisted|listed))\\s+(?i:for|as)\\s+(?i:(?:the|as)[ \\t]+)?(?:{{season}}[ \\t]+)?{{award}}",
+        "{{person}}\\s+(?i:is |was |has been |are |were )?(?i:among|on)\\s+(?i:the )?(?i:finalists|nominees|list)\\s+(?i:for)\\s+(?i:the )?(?:{{season}}[ \\t]+)?{{award}}"
+      ]
+    },
+    {
+      "id": "award_won",
+      "category": "award",
+      "patterns": [
+        "{{person}}\\s+(?i:wins?|won|earned|earns|crowned|was named|is named|was awarded|is awarded|was voted|is voted)\\s+(?i:(?:the|as)[ \\t]+)?(?:{{season}}[ \\t]+)?{{award}}",
+        "{{team}}\\s+(?i:awards?|awarded|names?|named|votes?|voted|crowns?)\\s+{{person}}\\s+(?i:(?:the|as)[ \\t]+)?(?:{{season}}[ \\t]+)?{{award}}"
       ]
     },
     {
@@ -76,7 +92,7 @@
       "id": "draft_declared",
       "category": "draft",
       "patterns": [
-        "{{person}}\\s+(?i:declares?|declared|will declare)\\s+(?i:for the NFL draft)"
+        "{{person}}\\s+(?i:declares?|declared|will declare)\\s+(?i:for the(?:\\s+{{draft_year}})?\\s+NFL draft)"
       ],
       "cross_league": true
     },
@@ -85,7 +101,12 @@
       "category": "draft",
       "patterns": [
         "{{team}}\\s+(?i:drafts?|drafted|selects?|selected)\\s+{{person}}",
-        "{{person}}\\s+(?i:(?:was |is |were )?drafted)\\s+(?i:by)\\s+(?i:(?:the )?){{team}}"
+        "{{person}}\\s+(?i:(?:was |is |were )?drafted)\\s+(?i:by)\\s+(?i:(?:the )?){{team}}",
+        "{{team}}\\s+(?i:drafts?|drafted|selects?|selected)\\s+{{person}}\\s+(?i:with|at)\\s+(?i:the )?{{draft_pick}}(?i:st|nd|rd|th)?\\s+(?i:overall (?:pick|selection))",
+        "{{team}}\\s+(?i:drafts?|drafted|selects?|selected)\\s+{{person}}\\s+(?i:in)\\s+(?i:the )?{{draft_round}}[ \\t]+round\\s+(?i:of)\\s+(?i:the )?(?:{{draft_year}}[ \\t]+)?(?i:NFL[ \\t]+)?draft",
+        "{{person}}\\s+(?i:(?:was |is |were )?(?:drafted|selected))\\s+(?i:by)\\s+(?i:(?:the )?){{team}}\\s+(?i:in)\\s+(?i:the )?{{draft_round}}[ \\t]+round\\s+(?i:of)\\s+(?i:the )?(?:{{draft_year}}[ \\t]+)?(?i:NFL[ \\t]+)?draft",
+        "{{team}}\\s+(?i:drafts?|drafted|selects?|selected)\\s+{{person}}\\s+(?i:in)\\s+(?i:the )?(?:{{draft_year}}[ \\t]+)?(?i:NFL[ \\t]+)?draft",
+        "{{person}}\\s+(?i:(?:was |is |were )?(?:drafted|selected))\\s+(?i:by)\\s+(?i:(?:the )?){{team}}\\s+(?i:in)\\s+(?i:the )?(?:{{draft_year}}[ \\t]+)?(?i:NFL[ \\t]+)?draft"
       ],
       "cross_league": true
     },
@@ -109,10 +130,40 @@
       ]
     },
     {
+      "id": "game_loss",
+      "category": "game",
+      "patterns": [
+        "{{team}}\\s+(?i:loses?|lost)\\s+(?i:to)\\s+(?i:(?:the )?){{opponent}}",
+        "{{team}}\\s+(?i:was |were )?(?i:lost|defeated|topped)\\s+(?i:by)\\s+(?i:(?:the )?){{opponent}}",
+        "(?i:(?:the )?){{opponent}}\\s+(?i:beats?|beat|defeats?|defeated|tops?|topped)\\s+(?i:(?:the )?){{team}"
+      ],
+      "kind": "team_pair"
+    },
+    {
+      "id": "game_prediction",
+      "category": "game",
+      "patterns": [
+        "{{team}}\\s+(?i:is|are)\\s+(?i:(?:the )?(?:heavy )?(?:favorites?|picks?|projects?))?\\s*(?i:favored|picked|projected|expected|supposed|should)\\s+(?i:to)\\s+(?i:beat|top|defeat)\\s+(?i:(?:the )?){{opponent}}",
+        "{{team}}\\s+(?i:should|would|ought to)\\s+(?i:beat|top|defeat)\\s+(?i:(?:the )?){{opponent}}",
+        "{{team}}\\s+(?i:is|are)\\s+(?i:expected to|projected to|picked to|favored to)\\s+(?i:beat|top|defeat)\\s+(?i:(?:the )?){{opponent}"
+      ],
+      "kind": "team_pair"
+    },
+    {
+      "id": "game_preview",
+      "category": "game",
+      "patterns": [
+        "{{team}}\\s+(?i:(?:will |is expected to |is set to )?(?:plays?|play|faces?|face|hosts?|host|takes? on|take on|meets?|meet))\\s+(?i:(?:the )?){{opponent}}",
+        "{{opponent}}\\s+(?i:visits?|visit|comes? to|come to)\\s+(?i:(?:the )?){{team}}"
+      ],
+      "kind": "team_pair"
+    },
+    {
       "id": "game_win",
       "category": "game",
       "patterns": [
-        "{{team}}\\s+(?i:beats?|beat|defeats?|defeated|tops?|topped)\\s+{{opponent}}"
+        "(?:{{season}}[ \\t]+)?{{team}}\\s+(?i:beats?|beat|defeats?|defeated|tops?|topped)\\s+(?i:(?:the )?){{opponent}}",
+        "(?i:(?:the )?){{opponent}}\\s+(?i:(?:was|were)[ \\t]+)?(?i:lost|beaten|defeated|topped)\\s+(?i:by)\\s+(?i:(?:the )?){{team}}"
       ],
       "kind": "team_pair"
     },
@@ -229,6 +280,16 @@
       ]
     },
     {
+      "id": "rule_change",
+      "category": "rule_change",
+      "patterns": [
+        "(?i:league[ \\t]+officials?[ \\t]+)?(?i:approves?|approved|adopts?|adopted|passes?|passed|enacts?|enacted|implements?|implemented|proposes?|proposed)[ \\t]+(?i:(?:the|a|an)[ \\t]+)?(?:{{season}}[ \\t]+)?{{rule_id}}",
+        "{{rule_id}}[ \\t]+(?i:change)[ \\t]+(?i:was[ \\t]+|is[ \\t]+|has[ \\t]+been[ \\t]+)?(?i:approved|adopted|passed|enacted|implemented|proposed)",
+        "(?i:the[ \\t]+)?{{rule_id}}[ \\t]+(?i:was[ \\t]+|is[ \\t]+|has[ \\t]+been[ \\t]+)?(?i:approved|adopted|passed|enacted|implemented|repealed|revoked)"
+      ],
+      "kind": "league"
+    },
+    {
       "id": "ruled_out",
       "category": "injury",
       "patterns": [
@@ -265,8 +326,32 @@
       "id": "suspended",
       "category": "discipline",
       "patterns": [
+        "{{team}}\\s+(?i:suspends?|suspended)\\s+{{person}}\\s+(?i:for)\\s+(?i:[0-9]+|one|two|three|four|five|six|seven|eight|nine|ten)\\s+(?i:games?|weeks?)\\s+(?i:under|because of|after violating|for violating)\\s+(?i:(?:the )?){{sanction}}",
+        "{{person}}\\s+(?i:(?:was |is )?suspended)\\s+(?i:for)\\s+(?i:[0-9]+|one|two|three|four|five|six|seven|eight|nine|ten)\\s+(?i:games?|weeks?)\\s+(?i:under)\\s+(?i:(?:the )?){{sanction}}",
         "{{team}}\\s+(?i:suspends?|suspended)\\s+{{person}}",
         "{{person}}\\s+(?i:(?:was |is )?suspended)"
+      ]
+    },
+    {
+      "id": "suspended_list_added",
+      "category": "league_transaction",
+      "competitions": [
+        "CFL"
+      ],
+      "patterns": [
+        "{{team}}\\s+(?i:adds?|added|places?|placed)\\s+{{person}}\\s+(?i:to the suspended list)",
+        "{{person}}\\s+(?i:(?:was |is |has been |were )?(?:added|placed))\\s+(?i:to the suspended list)"
+      ]
+    },
+    {
+      "id": "team_option_exercised",
+      "category": "contract",
+      "competitions": [
+        "UFL"
+      ],
+      "patterns": [
+        "{{team}}\\s+(?i:exercises?|exercised)\\s+(?i:its|their|the|a)\\s+(?i:team option)s?\\s+(?i:for)\\s+{{person}}",
+        "{{team}}\\s+(?i:is|are|was|were)\\s+(?i:expected to |reportedly )?(?i:exercising|exercise|exercises)\\s+(?i:its|their|the)\\s+(?i:team option)s?\\s+(?i:for)\\s+{{person}}"
       ]
     },
     {

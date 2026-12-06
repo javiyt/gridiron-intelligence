@@ -30,13 +30,24 @@ const (
 )
 
 // Identity attribute names that an event can carry. Required and Optional
-// lists on Event reference these constants.
+// lists on Event reference these constants. The first five are the
+// participant/team attributes; the rest are the family-specific identity
+// fields of ticket #21 (games, draft picks, awards, discipline and rule
+// changes).
 const (
-	AttrTeam      = "team"
-	AttrOrigin    = "origin"
-	AttrOpponent  = "opponent"
-	AttrPerson    = "person"
-	AttrEventDate = "event_date"
+	AttrTeam       = "team"
+	AttrOrigin     = "origin"
+	AttrOpponent   = "opponent"
+	AttrPerson     = "person"
+	AttrEventDate  = "event_date"
+	AttrSeason     = "season"
+	AttrGameID     = "game_id"
+	AttrDraftYear  = "draft_year"
+	AttrDraftRound = "draft_round"
+	AttrDraftPick  = "draft_pick"
+	AttrAward      = "award"
+	AttrSanction   = "sanction"
+	AttrRuleID     = "rule_id"
 )
 
 // Family is one event family (category) of the taxonomy. A family groups
@@ -198,7 +209,9 @@ func Load(b []byte) (Taxonomy, error) {
 		seenAttr := map[string]bool{}
 		for _, a := range append(append([]string(nil), e.Required...), e.Optional...) {
 			switch a {
-			case AttrTeam, AttrOrigin, AttrOpponent, AttrPerson, AttrEventDate:
+			case AttrTeam, AttrOrigin, AttrOpponent, AttrPerson, AttrEventDate,
+				AttrSeason, AttrGameID, AttrDraftYear, AttrDraftRound, AttrDraftPick,
+				AttrAward, AttrSanction, AttrRuleID:
 			default:
 				return Taxonomy{}, fmt.Errorf("%s: unknown attribute %q", fld, a)
 			}

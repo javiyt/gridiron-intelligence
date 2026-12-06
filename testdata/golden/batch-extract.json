@@ -193,30 +193,13 @@
       "content": "The Miami Dolphins defeated the New York Jets.",
       "published_at": "2026-12-02T02:00:00Z"
     },
-    "events": [
-      {
-        "competition": "NFL",
-        "article_competition": "NFL",
-        "category": "game",
-        "action": "game_win",
-        "team": "nfl.miami_dolphins",
-        "opponent": "nfl.new_york_jets",
-        "status": "asserted",
-        "published_at": "2026-12-02T02:00:00Z",
-        "evidence": [
-          {
-            "field": "title",
-            "text": "Dolphins beat Jets",
-            "rule": "game_win"
-          }
-        ],
-        "kind": "team_pair",
-        "primary": true
-      }
-    ],
+    "events": [],
     "teams": [
       "nfl.miami_dolphins",
       "nfl.new_york_jets"
+    ],
+    "warnings": [
+      "no structured event extracted"
     ]
   },
   {

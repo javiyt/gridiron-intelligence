@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "statuses": [
     "asserted",
     "planned",
@@ -7,6 +7,11 @@
     "negated"
   ],
   "families": [
+    {
+      "id": "award",
+      "name": "Awards",
+      "description": "Award wins and nominations: winning or being nominated for a league, conference or media award."
+    },
     {
       "id": "coaching",
       "name": "Coaching",
@@ -66,6 +71,11 @@
       "id": "roster_transaction",
       "name": "Roster transactions",
       "description": "Roster moves: signing, releasing, waiving, claiming, elevating, cutting and practice-squad placements."
+    },
+    {
+      "id": "rule_change",
+      "name": "Rule changes",
+      "description": "League rule changes: approval, adoption, proposal or repeal of a named rule or rule identifier."
     },
     {
       "id": "trade",
@@ -401,6 +411,90 @@
       ],
       "competitions": [
         "NFL"
+      ]
+    },
+    {
+      "id": "award_nomination",
+      "family": "award",
+      "kind": "person",
+      "roles": [
+        "quarterback",
+        "running_back",
+        "fullback",
+        "wide_receiver",
+        "tight_end",
+        "offensive_lineman",
+        "offensive_tackle",
+        "offensive_guard",
+        "center",
+        "defensive_lineman",
+        "defensive_tackle",
+        "defensive_end",
+        "edge_rusher",
+        "linebacker",
+        "inside_linebacker",
+        "outside_linebacker",
+        "cornerback",
+        "defensive_back",
+        "safety",
+        "free_safety",
+        "strong_safety",
+        "kicker",
+        "punter",
+        "long_snapper",
+        "head_coach",
+        "coach"
+      ],
+      "required": [
+        "person",
+        "award"
+      ],
+      "optional": [
+        "team",
+        "season",
+        "event_date"
+      ]
+    },
+    {
+      "id": "award_won",
+      "family": "award",
+      "kind": "person",
+      "roles": [
+        "quarterback",
+        "running_back",
+        "fullback",
+        "wide_receiver",
+        "tight_end",
+        "offensive_lineman",
+        "offensive_tackle",
+        "offensive_guard",
+        "center",
+        "defensive_lineman",
+        "defensive_tackle",
+        "defensive_end",
+        "edge_rusher",
+        "linebacker",
+        "inside_linebacker",
+        "outside_linebacker",
+        "cornerback",
+        "defensive_back",
+        "safety",
+        "free_safety",
+        "strong_safety",
+        "kicker",
+        "punter",
+        "long_snapper",
+        "head_coach",
+        "coach"
+      ],
+      "required": [
+        "person",
+        "award"
+      ],
+      "optional": [
+        "team",
+        "season",
+        "event_date"
       ]
     },
     {
@@ -760,6 +854,7 @@
       ],
       "optional": [
         "team",
+        "draft_year",
         "event_date"
       ],
       "cross_league": true
@@ -799,6 +894,9 @@
         "person"
       ],
       "optional": [
+        "draft_year",
+        "draft_round",
+        "draft_pick",
         "event_date"
       ],
       "cross_league": true
@@ -914,9 +1012,39 @@
       "kind": "team_pair",
       "required": [
         "team",
+        "opponent",
+        "event_date"
+      ],
+      "optional": [
+        "season",
+        "game_id"
+      ]
+    },
+    {
+      "id": "game_prediction",
+      "family": "game",
+      "kind": "team_pair",
+      "required": [
+        "team",
         "opponent"
       ],
       "optional": [
+        "season",
+        "game_id",
+        "event_date"
+      ]
+    },
+    {
+      "id": "game_preview",
+      "family": "game",
+      "kind": "team_pair",
+      "required": [
+        "team",
+        "opponent"
+      ],
+      "optional": [
+        "season",
+        "game_id",
         "event_date"
       ]
     },
@@ -926,10 +1054,12 @@
       "kind": "team_pair",
       "required": [
         "team",
-        "opponent"
+        "opponent",
+        "event_date"
       ],
       "optional": [
-        "event_date"
+        "season",
+        "game_id"
       ]
     },
     {
@@ -1479,6 +1609,18 @@
       ]
     },
     {
+      "id": "rule_change",
+      "family": "rule_change",
+      "kind": "league",
+      "required": [
+        "rule_id"
+      ],
+      "optional": [
+        "season",
+        "event_date"
+      ]
+    },
+    {
       "id": "ruled_in",
       "family": "injury",
       "kind": "person",
@@ -1671,7 +1813,91 @@
         "person"
       ],
       "optional": [
+        "sanction",
         "event_date"
+      ]
+    },
+    {
+      "id": "suspended_list_added",
+      "family": "league_transaction",
+      "kind": "person",
+      "roles": [
+        "quarterback",
+        "running_back",
+        "fullback",
+        "wide_receiver",
+        "tight_end",
+        "offensive_lineman",
+        "offensive_tackle",
+        "offensive_guard",
+        "center",
+        "defensive_lineman",
+        "defensive_tackle",
+        "defensive_end",
+        "edge_rusher",
+        "linebacker",
+        "inside_linebacker",
+        "outside_linebacker",
+        "cornerback",
+        "defensive_back",
+        "safety",
+        "free_safety",
+        "strong_safety",
+        "kicker",
+        "punter",
+        "long_snapper"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "sanction",
+        "event_date"
+      ],
+      "competitions": [
+        "CFL"
+      ]
+    },
+    {
+      "id": "team_option_exercised",
+      "family": "contract",
+      "kind": "person",
+      "roles": [
+        "quarterback",
+        "running_back",
+        "fullback",
+        "wide_receiver",
+        "tight_end",
+        "offensive_lineman",
+        "offensive_tackle",
+        "offensive_guard",
+        "center",
+        "defensive_lineman",
+        "defensive_tackle",
+        "defensive_end",
+        "edge_rusher",
+        "linebacker",
+        "inside_linebacker",
+        "outside_linebacker",
+        "cornerback",
+        "defensive_back",
+        "safety",
+        "free_safety",
+        "strong_safety",
+        "kicker",
+        "punter",
+        "long_snapper"
+      ],
+      "required": [
+        "team",
+        "person"
+      ],
+      "optional": [
+        "event_date"
+      ],
+      "competitions": [
+        "UFL"
       ]
     },
     {

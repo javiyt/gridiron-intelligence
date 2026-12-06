@@ -1,6 +1,7 @@
 package domain
 
 import (
+	"strconv"
 	"strings"
 	"time"
 )
@@ -139,22 +140,46 @@ type Event struct {
 	Person             *Person     `json:"person,omitempty"`
 	Status             Status      `json:"status"`
 	EventDate          string      `json:"event_date,omitempty"`
-	PublishedAt        time.Time   `json:"published_at"`
-	Evidence           []Evidence  `json:"evidence"`
-	CrossLeague        bool        `json:"cross_league,omitempty"`
-	Kind               string      `json:"kind"`
-	Primary            bool        `json:"primary"`
+	// Family-specific identity attributes (ticket #21). Every field is empty
+	// when the text or consumer did not supply it: identity fields are never
+	// fabricated, and an event with a missing required identity field is
+	// abstained from extraction or rejected by ValidateEvent instead.
+	Season      string     `json:"season,omitempty"`      // Documented 4-digit season year identified in the text.
+	GameID      string     `json:"game_id,omitempty"`     // League-issued game identifier; alternative to EventDate for game results.
+	DraftYear   string     `json:"draft_year,omitempty"`  // 4-digit draft year.
+	DraftRound  int        `json:"draft_round,omitempty"` // Draft round (1-8), normalized from ordinal words.
+	DraftPick   int        `json:"draft_pick,omitempty"`  // Overall draft pick number.
+	Award       string     `json:"award,omitempty"`       // Award name/edition identifier (e.g. "AP MVP", "Heisman Trophy").
+	Sanction    string     `json:"sanction,omitempty"`    // Discipline rule/policy identifier (e.g. "personal conduct policy").
+	RuleID      string     `json:"rule_id,omitempty"`     // Rule-change identifier (e.g. "Rule 12.3.1", "no-huddle rule").
+	PublishedAt time.Time  `json:"published_at"`
+	Evidence    []Evidence `json:"evidence"`
+	CrossLeague bool       `json:"cross_league,omitempty"`
+	Kind        string     `json:"kind"`
+	Primary     bool       `json:"primary"`
+}
+
+// idNum renders one optional numeric identity attribute for the event key:
+// zero means "not present" and renders as the empty component.
+func idNum(n int) string {
+	if n == 0 {
+		return ""
+	}
+	return strconv.Itoa(n)
 }
 
 // EventKey is the stable deduplication and fingerprinting key of an event.
 // It depends only on the event's structured attributes, so identical events
-// extracted from different articles compare equal.
+// extracted from different articles compare equal. The family-specific
+// identity attributes (ticket #21) are part of the key: the same two
+// opponents on different dates are distinct games, and a draft selection
+// with and without round/pick identity are distinct (non-exact vs exact).
 func EventKey(v Event) string {
 	p := ""
 	if v.Person != nil {
 		p = v.Person.Key
 	}
-	return strings.Join([]string{string(v.Competition), v.Action, v.Team, v.Opponent, v.Origin, p, string(v.Status), v.EventDate}, "|")
+	return strings.Join([]string{string(v.Competition), v.Action, v.Team, v.Opponent, v.Origin, p, string(v.Status), v.EventDate, v.Season, v.GameID, v.DraftYear, idNum(v.DraftRound), idNum(v.DraftPick), v.Award, v.Sanction, v.RuleID}, "|")
 }
 
 // Features is the extraction output for one article.

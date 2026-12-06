@@ -68,13 +68,14 @@ type Provenance struct {
 }
 
 // Rule is one deterministic extraction rule. Patterns are Go RE2
-// expressions; {{team}}, {{origin}}, {{opponent}} and {{person}} expand to
-// named capture groups at rule compilation time.
+// expressions; {{team}}, {{origin}}, {{opponent}}, {{person}}, {{season}},
+// {{draft_year}}, {{draft_round}}, {{draft_pick}}, {{award}}, {{sanction}}
+// and {{rule_id}} expand to named capture groups at rule compilation time.
 type Rule struct {
 	ID           string        `json:"id"`
 	Category     string        `json:"category"`
 	Competitions []Competition `json:"competitions,omitempty"`
-	Patterns     []string      `json:"patterns"` // RE2; named captures team, person, opponent, origin, destination.
+	Patterns     []string      `json:"patterns"` // RE2; named captures team, origin, opponent, person, season, draft_year, draft_round, draft_pick, award, sanction, rule_id.
 	CrossLeague  bool          `json:"cross_league,omitempty"`
 	Kind         string        `json:"kind,omitempty"` // person, team_pair, league, team
 }

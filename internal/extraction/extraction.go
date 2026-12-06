@@ -7,6 +7,7 @@ package extraction
 import (
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"unicode"
 
@@ -56,6 +57,27 @@ const verbAlt = "signed|signs?|waived|waives?|waive|released|releases?|release|c
 // auxAlt is the auxiliary/qualifier alternation a coordination boundary may
 // carry between the conjunction and the verb (ticket #18).
 const auxAlt = "was|is|are|were|has|have|had|been|will|would|may|might|could|should|also|just|recently|formally|officially|plans?|planning|expected|reportedly"
+
+// ordRound maps draft round ordinal words to their numeric round (ticket
+// #21): draft identity fields are stored normalized so "second round" and
+// "round 2" key identically.
+var ordRound = map[string]int{
+	"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7, "eighth": 8,
+}
+
+// stripLeadArticle drops a leading a/an/the from one captured identifier
+// (ticket #21): "The no-huddle rule" captures its determiner but the rule
+// identifier is the phrase without it. Deterministic.
+func stripLeadArticle(s string) string {
+	w := strings.Fields(s)
+	if len(w) > 1 {
+		switch strings.ToLower(w[0]) {
+		case "the", "a", "an":
+			w = w[1:]
+		}
+	}
+	return strings.Join(w, " ")
+}
 
 // actionVerbs is the lowercase transaction-verb set a coordination boundary
 // must name (ticket #18): it must match actionVerbRE exactly, so the split
@@ -205,6 +227,88 @@ func suppressOriginlessByproducts(events []domain.Event) []domain.Event {
 		out = append(out, ev)
 	}
 	return out
+}
+
+// suppressIdentityByproducts drops the bare event when the same action,
+// person, teams, date and status also matched with more family identity
+// fields (ticket #21): "The Dolphins suspended John Smith for four games
+// under the personal conduct policy" matches both the sanctioned and the
+// bare suspended pattern; the sanctioned event wins so each action yields
+// one atomic event. An event is dropped only when a sibling subsumes it:
+// every identity field of the dropped event is equal or empty and the
+// sibling has at least one additional field. Deterministic: the output is
+// the same subset in the same order.
+func identityAttrs(v domain.Event) []string {
+	var r, p string
+	if v.DraftRound != 0 {
+		r = strconv.Itoa(v.DraftRound)
+	}
+	if v.DraftPick != 0 {
+		p = strconv.Itoa(v.DraftPick)
+	}
+	return []string{v.Season, v.GameID, v.DraftYear, r, p, v.Award, v.Sanction, v.RuleID}
+}
+
+func suppressIdentityByproducts(events []domain.Event) []domain.Event {
+	groups := map[string][]int{}
+	for i, ev := range events {
+		pk := ""
+		if ev.Person != nil {
+			pk = ev.Person.Key
+		}
+		k := strings.Join([]string{ev.Action, ev.Team, ev.Origin, ev.Opponent, pk, ev.EventDate, string(ev.Status)}, "|")
+		groups[k] = append(groups[k], i)
+	}
+	drop := map[int]bool{}
+	for _, idxs := range groups {
+		for _, a := range idxs {
+			fa := identityAttrs(events[a])
+			for _, b := range idxs {
+				if b == a {
+					continue
+				}
+				fb := identityAttrs(events[b])
+				subsumed, more := true, false
+				for i := range fa {
+					if fa[i] != "" && fa[i] != fb[i] {
+						subsumed = false
+						break
+					}
+					if fa[i] == "" && fb[i] != "" {
+						more = true
+					}
+				}
+				if subsumed && more {
+					drop[a] = true
+					break
+				}
+			}
+		}
+	}
+	if len(drop) == 0 {
+		return events
+	}
+	out := events[:0]
+	for i, ev := range events {
+		if !drop[i] {
+			out = append(out, ev)
+		}
+	}
+	return out
+}
+
+// isRuleIdentifier reports whether one captured rule identifier names an
+// actual rule (ticket #21): a "Rule N.N" number or a multi-word named
+// rule ("no-huddle rule"). The bare word "rule" is a generic noun, not an
+// identifier — an event with it must abstain.
+func isRuleIdentifier(s string) bool {
+	if s == "" {
+		return false
+	}
+	if strings.HasPrefix(s, "Rule ") || s == "Rule" {
+		return s != "Rule" && strings.Contains(s, " ")
+	}
+	return strings.Count(s, " ") >= 1
 }
 
 // descriptorWords are title-case lead-in adjectives that are not person-name
@@ -651,7 +755,7 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 							if cap["origin"] != "" && origin == "" {
 								continue
 							}
-							if team == "" && r.Kind != "league" && r.ID != "draft_declared" { // Remove person spans before resolving context (Washington is not a team in Malik Washington).
+							if team == "" && r.Kind != "league" && r.ID != "draft_declared" && r.ID != "award_won" && r.ID != "award_nomination" { // Remove person spans before resolving context (Washington is not a team in Malik Washington).
 								context := strings.ReplaceAll(cl, cap["person"], " ")
 								ts := mentions(book, context, a.Competition)
 								if !hasTeam && teamFired[r.ID] {
@@ -687,6 +791,39 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 							v := domain.Event{Competition: league, ArticleCompetition: a.Competition, Category: r.Category, Action: r.ID, Team: team, Origin: origin, Opponent: opponent, Status: st, EventDate: a.EventDate, PublishedAt: a.PublishedAt, Evidence: []domain.Evidence{{Field: field.name, Text: full, Rule: r.ID}}, CrossLeague: r.CrossLeague, Kind: r.Kind, Primary: primary}
 							if historyRE.MatchString(cl) {
 								v.EventDate = ""
+							}
+							// Family identity captures (ticket #21): season, draft
+							// year/round/pick, award, sanction and rule identifier.
+							// Captured text is cleaned deterministically; nothing is
+							// fabricated — an empty capture leaves the field empty.
+							v.Season = cap["season"]
+							v.DraftYear = cap["draft_year"]
+							if rd := strings.ToLower(strings.TrimSpace(cap["draft_round"])); rd != "" {
+								if n, ok := ordRound[rd]; ok {
+									v.DraftRound = n
+								} else if n, err := strconv.Atoi(rd); err == nil {
+									v.DraftRound = n
+								}
+							}
+							if pk := strings.TrimSpace(cap["draft_pick"]); pk != "" {
+								if n, err := strconv.Atoi(pk); err == nil {
+									v.DraftPick = n
+								}
+							}
+							v.Award = strings.TrimSpace(cap["award"])
+							v.Sanction = stripLeadArticle(cap["sanction"])
+							v.RuleID = stripLeadArticle(cap["rule_id"])
+							// Abstention (ticket #21): a game result without a game
+							// date (or consumer-supplied game id) is missing required
+							// identity and yields no event; historical recaps clear the
+							// date above and abstain the same way. Rule changes without a
+							// rule identifier abstain (the patterns require the capture;
+							// this is the fail-closed guard).
+							if r.ID == "rule_change" && !isRuleIdentifier(v.RuleID) {
+								continue
+							}
+							if (r.ID == "game_win" || r.ID == "game_loss") && v.EventDate == "" {
+								continue
 							}
 							if len(ps) == 0 {
 								ps = []domain.Person{{}}
@@ -738,6 +875,7 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 	}
 	f.Events = suppressGenericEvents(f.Events)
 	f.Events = suppressOriginlessByproducts(f.Events)
+	f.Events = suppressIdentityByproducts(f.Events)
 	f.Teams = keys(teamSet)
 	if len(f.Events) == 0 {
 		f.Warnings = append(f.Warnings, "no structured event extracted")
