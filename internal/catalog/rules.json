@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "rules": [
     {
       "id": "activated_from_ir",
@@ -39,7 +39,8 @@
         "NCAA"
       ],
       "patterns": [
-        "{{person}}\\s+(?i:commits?|committed)\\s+(?i:to)\\s+{{team}}"
+        "{{person}}\\s+(?i:commits?|committed|will commit|plans? to commit|intends? to commit)\\s+(?i:to)\\s+(?i:(?:the )?){{team}}",
+        "{{origin}}\\s+{{person}}\\s+(?i:commits?|committed|will commit|plans? to commit|intends? to commit)\\s+(?i:to)\\s+(?i:(?:the )?){{team}}"
       ]
     },
     {
@@ -59,6 +60,16 @@
         "{{team}}\\s+(?i:restructures?|restructured)\\s+(?i:(?:a |an |the )?contract)\\s+(?i:for)\\s+{{person}}",
         "{{person}}(?:'s|’s)\\s+(?i:contract)\\s+(?i:(?:was|is)\\s+)?(?i:restructured)",
         "(?i:(?:a |an |the )?contract)\\s+(?i:for)\\s+{{person}}\\s+(?i:(?:was|is)\\s+)?(?i:restructured)(?:\\s+(?i:by)\\s+(?i:(?:the )?){{team}})?"
+      ]
+    },
+    {
+      "id": "decommitted",
+      "category": "recruiting",
+      "competitions": [
+        "NCAA"
+      ],
+      "patterns": [
+        "{{person}}\\s+(?i:decommits?|decommitted|will decommit|plans? to decommit|intends? to decommit)\\s+(?i:from)\\s+(?i:(?:the )?){{origin}}"
       ]
     },
     {
@@ -226,6 +237,19 @@
       ]
     },
     {
+      "id": "scholarship_offered",
+      "category": "recruiting",
+      "competitions": [
+        "NCAA"
+      ],
+      "patterns": [
+        "{{team}}\\s+(?i:extends?|extended|offers?|offered|has offered|makes?|made)\\s+(?i:(?:a |an )?(?:scholarship offer|scholarship|offer))\\s+(?i:to)\\s+{{person}}",
+        "{{team}}\\s+(?i:offers?|offered|has offered)\\s+{{person}}\\s+(?i:(?:a |an )?(?:scholarship offer|scholarship|offer))",
+        "{{person}}\\s+(?i:receives?|received|has received)\\s+(?i:(?:a |an )?(?:scholarship offer|scholarship|offer))\\s+(?i:from)\\s+(?i:(?:the )?){{team}}",
+        "{{person}}\\s+(?i:(?:was |is )?offered)\\s+(?i:(?:a |an )?(?:scholarship offer|scholarship|offer))\\s+(?i:(?:by|from))\\s+(?i:(?:the )?){{team}}"
+      ]
+    },
+    {
       "id": "signed",
       "category": "roster_transaction",
       "patterns": [
@@ -264,6 +288,17 @@
       "patterns": [
         "{{person}}\\s+(?i:enters?|entered|will enter|plans? to enter|has entered)\\s+(?i:the transfer portal)",
         "{{team}}\\s+{{person}}\\s+(?i:enters?|entered|will enter|plans? to enter|has entered)\\s+(?i:the transfer portal)"
+      ]
+    },
+    {
+      "id": "transfer_portal_exited",
+      "category": "transfer_portal",
+      "competitions": [
+        "NCAA"
+      ],
+      "patterns": [
+        "{{person}}\\s+(?i:withdraw[s]?|withdrew|will withdraw|plans? to withdraw)\\s+(?i:from|out of)\\s+(?i:(?:the )?(?:transfer )?portal)",
+        "{{team}}\\s+{{person}}\\s+(?i:withdraw[s]?|withdrew|will withdraw|plans? to withdraw)\\s+(?i:from|out of)\\s+(?i:(?:the )?(?:transfer )?portal)"
       ]
     },
     {
