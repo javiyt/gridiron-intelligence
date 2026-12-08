@@ -30,7 +30,9 @@
           {
             "field": "content",
             "text": "Miami Dolphins placed wide receiver Malik Washington and safety Ronnie Harrison Jr. on injured reserve",
-            "rule": "placed_on_ir"
+            "rule": "placed_on_ir",
+            "start": 4,
+            "end": 106
           }
         ],
         "kind": "person",
@@ -57,7 +59,9 @@
           {
             "field": "content",
             "text": "Miami Dolphins placed wide receiver Malik Washington and safety Ronnie Harrison Jr. on injured reserve",
-            "rule": "placed_on_ir"
+            "rule": "placed_on_ir",
+            "start": 4,
+            "end": 106
           }
         ],
         "kind": "person",
@@ -66,6 +70,9 @@
     ],
     "teams": [
       "nfl.miami_dolphins"
+    ],
+    "warnings": [
+      "placed_on_ir event has no resolved date"
     ]
   },
   {
@@ -99,7 +106,9 @@
           {
             "field": "content",
             "text": "Miami Dolphins placed safety Ronnie Harrison Jr. and wide receiver Malik Washington on injured reserve",
-            "rule": "placed_on_ir"
+            "rule": "placed_on_ir",
+            "start": 4,
+            "end": 106
           }
         ],
         "kind": "person",
@@ -126,7 +135,9 @@
           {
             "field": "content",
             "text": "Miami Dolphins placed safety Ronnie Harrison Jr. and wide receiver Malik Washington on injured reserve",
-            "rule": "placed_on_ir"
+            "rule": "placed_on_ir",
+            "start": 4,
+            "end": 106
           }
         ],
         "kind": "person",
@@ -135,6 +146,9 @@
     ],
     "teams": [
       "nfl.miami_dolphins"
+    ],
+    "warnings": [
+      "placed_on_ir event has no resolved date"
     ]
   },
   {
@@ -168,12 +182,16 @@
           {
             "field": "title",
             "text": "Michigan QB John Smith enters the transfer portal",
-            "rule": "transfer_portal_entered"
+            "rule": "transfer_portal_entered",
+            "start": 0,
+            "end": 49
           },
           {
             "field": "content",
             "text": "John Smith enters the transfer portal",
-            "rule": "transfer_portal_entered"
+            "rule": "transfer_portal_entered",
+            "start": 0,
+            "end": 37
           }
         ],
         "kind": "person",
@@ -182,6 +200,9 @@
     ],
     "teams": [
       "ncaa.michigan_wolverines"
+    ],
+    "warnings": [
+      "transfer_portal_entered event has no resolved date"
     ]
   },
   {
@@ -232,12 +253,16 @@
           {
             "field": "title",
             "text": "Dolphins place Malik Washington on injured reserve",
-            "rule": "placed_on_ir"
+            "rule": "placed_on_ir",
+            "start": 0,
+            "end": 50
           },
           {
             "field": "content",
             "text": "Miami Dolphins placed wide receiver Malik Washington on injured reserve",
-            "rule": "placed_on_ir"
+            "rule": "placed_on_ir",
+            "start": 4,
+            "end": 75
           }
         ],
         "kind": "person",
@@ -246,6 +271,9 @@
     ],
     "teams": [
       "nfl.miami_dolphins"
+    ],
+    "warnings": [
+      "placed_on_ir event has no resolved date"
     ]
   }
 ]

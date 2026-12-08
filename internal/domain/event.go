@@ -32,11 +32,20 @@ func (s Status) Valid() bool {
 	return false
 }
 
-// Evidence records where an event was found: field, matched text, rule id.
+// Evidence records where an event was found: the article field
+// (title/description/content), the exact matched text, the rule id and
+// the byte span of the match within the field's clause text. Start and
+// End are byte offsets (start-inclusive, end-exclusive) such that
+// clause[Start:End] == Text, where clause is the clause of the field the
+// rule matched (segments of coordinated clauses are folded into their
+// clause offset); both are zero when the span is untracked — serialized
+// as explicit 0/0, exactly like Person.Start/End.
 type Evidence struct {
 	Field string `json:"field"`
 	Text  string `json:"text"`
 	Rule  string `json:"rule"`
+	Start int    `json:"start"`
+	End   int    `json:"end"`
 }
 
 // Uncertainty grades how confidently a discovered person span is a name
@@ -108,8 +117,10 @@ const (
 // roster lookup. Name is the original display text as found; Key is the
 // normalized form used for event keying and matching. Start and End are
 // byte offsets (start-inclusive, end-exclusive) of Name in the clause text
-// the extraction rule matched, so clause[Start:End] reproduces Name
-// exactly; both are zero when the span is untracked (synthesized persons).
+// of the field the extraction rule matched (segments of coordinated
+// clauses are folded into their clause offset), so clause[Start:End]
+// reproduces Name exactly; both are zero when the span is untracked
+// (synthesized persons).
 // Uncertainty is always set for discovered persons (UncertaintyLow for a
 // plain name capture, UncertaintyMedium with a role, UncertaintyHigh when
 // descriptors were stripped or for short references); it is the empty
