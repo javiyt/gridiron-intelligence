@@ -66,6 +66,20 @@ Expected resolution output is asserted in `ticket23_test.go`
 (`TestDateAC15FixtureDeterminismAndExpectedValues`); the fixture has no
 golden JSON file.
 
+## `ticket25.json`
+
+Synthetic single-action fixtures constructed for issue #25 (versioned event
+fingerprints): rephrased IR placements with the same and different verified
+dates, the opposite activation action, three game results (two dated, one
+undated abstention) between the same teams, cross-league perspectives of one
+NFL draft selection (NCAA vs NFL article), and same-text Lions signings with
+different canonical team ids (NFL vs CFL). Every name and date is synthetic.
+
+Expected fingerprint output is pinned in
+`testdata/golden/ticket25-fingerprints.json` (map of article id + action [+ person]
+→ versioned SHA-256 hex under `gpfp:1`, or `null` for the undated-game
+abstention) and asserted in `ticket25_test.go`.
+
 ## `batch.json`
 
 Synthetic multi-article batch built from the same fact pattern as

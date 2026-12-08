@@ -1,0 +1,13 @@
+{
+  "act|activated_from_ir|john smith": "6a6d695e01a4363374ea2f26b0bc07f2615c39523307a77e5003d41b59f55b50",
+  "cross-1|draft_selected|john smith": "23585a59a7e480c547ed6829bdf9ab19515f7f4a8504ac5012a9f1b4f89bce6c",
+  "cross-2|draft_selected|john smith": "23585a59a7e480c547ed6829bdf9ab19515f7f4a8504ac5012a9f1b4f89bce6c",
+  "cross-3|signed|john smith": "ca3d2a132fbe9f1b7c5d7d327e0689402e46c4fdea097e201cece79fa92ef518",
+  "cross-4|signed|john smith": "13a7d06583478b2262c29ac51ca192dc02adb2039179ea1869a64cd71e841eae",
+  "game-a|game_win": "5389cb58042405514f1468d7923b0bd1ffffa0ac64d8217bc09a5c9ea370ceac",
+  "game-b|game_win": "23c91b556593e0b46a1b23a854dcdac7c2085daa5990734ac9755f92fe1ea92c",
+  "game-c|game_win": null,
+  "ir-1|placed_on_ir|john smith": "1a8e870fd8af64ca627929d364a7de57fe30eff9058cc8e47a49c0c0e4faa171",
+  "ir-2|placed_on_ir|john smith": "1a8e870fd8af64ca627929d364a7de57fe30eff9058cc8e47a49c0c0e4faa171",
+  "ir-3|placed_on_ir|john smith": "ad6613bd0c77766fcaa7543d121b91b2b59dc76813d8026ffa07492e151b5a5f"
+}
