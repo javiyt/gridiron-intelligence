@@ -390,9 +390,11 @@ func TestDateAC17PublicAPIAndTimezoneValidation(t *testing.T) {
 	di.Precision = DatePrecisionDay
 	di.Uncertainty = DateUncertaintyVerified
 	di.Provenance = DateProvenanceArticleEventDate
-	var p DateProvenance = DateProvenanceExplicitText
-	var pr DatePrecision = DatePrecisionWeek
-	var u DateUncertainty = DateUncertaintyHigh
+	var (
+		p  = DateProvenanceExplicitText
+		pr = DatePrecisionWeek
+		u  = DateUncertaintyHigh
+	)
 	_ = p
 	_ = pr
 	_ = u
