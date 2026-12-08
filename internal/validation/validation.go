@@ -24,6 +24,7 @@ var (
 	ErrMissingText          = errors.New("title, description or content must contain text")
 	ErrMissingPublishedAt   = errors.New("published_at is required and must not be zero")
 	ErrInvalidEventDate     = errors.New("event_date must be a real date in YYYY-MM-DD format")
+	ErrInvalidTimezone      = errors.New("timezone must be a resolvable IANA time zone name")
 	ErrDuplicateID          = errors.New("duplicate article id in batch")
 	ErrInvalidConfig        = errors.New("invalid configuration")
 	ErrUnknownTaxonomy      = errors.New("unknown event taxonomy reference (event id, family, role or status)")
@@ -81,6 +82,11 @@ func ValidateArticle(a domain.Article) error {
 	if a.EventDate != "" {
 		if _, err := time.Parse("2006-01-02", a.EventDate); err != nil {
 			return &ValidationError{Field: "event_date", Message: "must be a real date in YYYY-MM-DD format (" + err.Error() + ")", Cause: ErrInvalidEventDate}
+		}
+	}
+	if a.Timezone != "" {
+		if _, err := time.LoadLocation(a.Timezone); err != nil {
+			return &ValidationError{Field: "timezone", Message: "must be a resolvable IANA time zone name (got " + a.Timezone + ")", Cause: ErrInvalidTimezone}
 		}
 	}
 	return nil

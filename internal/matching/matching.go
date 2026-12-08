@@ -17,10 +17,15 @@ import (
 )
 
 // Fingerprint returns a strict event ID only when the actual event date is
-// known: asserted, primary person events with sufficient structure. The
-// fingerprint is SHA-256 over the stable event key; it is content-derived
-// and never stored.
+// known and verified: an asserted, primary event whose resolved date is
+// day-precise, verified and not retrospective (ticket #23). A guessed,
+// week- or season-scoped or historical date must never produce a strict
+// identity. The fingerprint is SHA-256 over the stable event key; it is
+// content-derived and never stored.
 func Fingerprint(v domain.Event) (string, bool) {
+	if v.Date == nil || v.Date.Precision != domain.DatePrecisionDay || v.Date.Uncertainty != domain.DateUncertaintyVerified || v.Date.Retrospective {
+		return "", false
+	}
 	if v.EventDate == "" || v.Status != domain.Asserted || !v.Primary {
 		return "", false
 	}
@@ -53,6 +58,13 @@ func compatible(cfg domain.Config, a, b domain.Event) bool {
 	if a.EventDate != "" && b.EventDate != "" {
 		return a.EventDate == b.EventDate
 	} // Games need verified date to distinguish repeated opponents.
+	// One-sided day precision never auto-matches (ticket #23): an
+	// undated (or week/season-scoped) event cannot be placed against a
+	// dated one; the publication window must not stand in for a missing
+	// event date.
+	if (a.EventDate != "") != (b.EventDate != "") {
+		return false
+	}
 	if a.Kind == "team_pair" || a.Kind == "league" || a.Kind == "team" {
 		return false
 	}

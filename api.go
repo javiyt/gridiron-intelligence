@@ -14,18 +14,24 @@ import (
 // domain types, so external consumers see a single flat API surface while
 // the domain model stays inside the module boundary (internal/domain).
 type (
-	Competition      = domain.Competition
-	Article          = domain.Article
-	Team             = domain.Team
-	Rule             = domain.Rule
-	Config           = domain.Config
-	Status           = domain.Status
-	Evidence         = domain.Evidence
-	Person           = domain.Person
-	Resolution       = domain.Resolution
-	MentionRole      = domain.MentionRole
-	Event            = domain.Event
-	Features         = domain.Features
+	Competition = domain.Competition
+	Article     = domain.Article
+	Team        = domain.Team
+	Rule        = domain.Rule
+	Config      = domain.Config
+	Status      = domain.Status
+	Evidence    = domain.Evidence
+	Person      = domain.Person
+	Resolution  = domain.Resolution
+	MentionRole = domain.MentionRole
+	Event       = domain.Event
+	Features    = domain.Features
+	// Per-event date model (ticket #23): the resolved event date with its
+	// provenance, precision, uncertainty, zone and retrospective flag.
+	EventDateInfo    = domain.EventDateInfo
+	DateProvenance   = domain.DateProvenance
+	DatePrecision    = domain.DatePrecision
+	DateUncertainty  = domain.DateUncertainty
 	Decision         = domain.Decision
 	EventPair        = domain.EventPair
 	Match            = domain.Match
@@ -78,6 +84,23 @@ const (
 	Canceled  = domain.Canceled
 	Corrected = domain.Corrected
 
+	// Per-event date model (ticket #23).
+	DateProvenanceArticleEventDate = domain.DateProvenanceArticleEventDate
+	DateProvenanceExplicitText     = domain.DateProvenanceExplicitText
+	DateProvenanceRelativeText     = domain.DateProvenanceRelativeText
+	DateProvenanceSeasonScope      = domain.DateProvenanceSeasonScope
+	DateProvenanceNone             = domain.DateProvenanceNone
+	DatePrecisionDay               = domain.DatePrecisionDay
+	DatePrecisionWeek              = domain.DatePrecisionWeek
+	DatePrecisionMonth             = domain.DatePrecisionMonth
+	DatePrecisionSeason            = domain.DatePrecisionSeason
+	DatePrecisionNone              = domain.DatePrecisionNone
+	DateUncertaintyVerified        = domain.DateUncertaintyVerified
+	DateUncertaintyLow             = domain.DateUncertaintyLow
+	DateUncertaintyMedium          = domain.DateUncertaintyMedium
+	DateUncertaintyHigh            = domain.DateUncertaintyHigh
+	DateUncertaintyApprox          = domain.DateUncertaintyApprox
+
 	Duplicate = domain.Duplicate
 	SameStory = domain.SameStory
 	Related   = domain.Related
@@ -92,6 +115,7 @@ var (
 	ErrMissingText          = validation.ErrMissingText
 	ErrMissingPublishedAt   = validation.ErrMissingPublishedAt
 	ErrInvalidEventDate     = validation.ErrInvalidEventDate
+	ErrInvalidTimezone      = validation.ErrInvalidTimezone
 	ErrDuplicateID          = validation.ErrDuplicateID
 	ErrInvalidConfig        = validation.ErrInvalidConfig
 	ErrUnknownTaxonomy      = validation.ErrUnknownTaxonomy

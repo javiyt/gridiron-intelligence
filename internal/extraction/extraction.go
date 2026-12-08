@@ -740,6 +740,18 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 		return domain.Features{}, err
 	}
 	f := domain.Features{Article: a, Events: []domain.Event{}, Teams: []string{}}
+	// Per-event date context (ticket #23): the supplied IANA time zone
+	// (UTC fallback) and a deduplicating warning sink. The resolver reads
+	// no clock: only the article's published_at and supplied context.
+	zone := zoneForArticle(a)
+	warned := map[string]bool{}
+	addWarning := func(w string) {
+		if warned[w] {
+			return
+		}
+		warned[w] = true
+		f.Warnings = append(f.Warnings, w)
+	}
 	fields := []struct{ name, text string }{{"title", a.Title}, {"description", a.Description}, {"content", a.Content}}
 	// Article-wide fallback is conservative: title must name exactly one team and no second title team.
 	titleTeams := mentions(book, a.Title, a.Competition)
@@ -856,10 +868,7 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 							if r.ID == "practice_absence" && strings.Contains(strings.ToLower(full), "did not participate in") {
 								st = statusOf(strings.ReplaceAll(strings.ToLower(cl), "did not participate in", "missed"))
 							}
-							v := domain.Event{Competition: league, ArticleCompetition: a.Competition, Category: r.Category, Action: r.ID, Team: team, Origin: origin, Opponent: opponent, Status: st, EventDate: a.EventDate, PublishedAt: a.PublishedAt, Evidence: []domain.Evidence{{Field: field.name, Text: full, Rule: r.ID}}, CrossLeague: r.CrossLeague, Kind: r.Kind, Primary: primary}
-							if historyRE.MatchString(cl) {
-								v.EventDate = ""
-							}
+							v := domain.Event{Competition: league, ArticleCompetition: a.Competition, Category: r.Category, Action: r.ID, Team: team, Origin: origin, Opponent: opponent, Status: st, PublishedAt: a.PublishedAt, Evidence: []domain.Evidence{{Field: field.name, Text: full, Rule: r.ID}}, CrossLeague: r.CrossLeague, Kind: r.Kind, Primary: primary}
 							// Family identity captures (ticket #21): season, draft
 							// year/round/pick, award, sanction and rule identifier.
 							// Captured text is cleaned deterministically; nothing is
@@ -881,6 +890,41 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 							v.Award = strings.TrimSpace(cap["award"])
 							v.Sanction = stripLeadArticle(cap["sanction"])
 							v.RuleID = stripLeadArticle(cap["rule_id"])
+							// Per-event date resolution (ticket #23): the closed set
+							// of explicit and supported relative date forms resolves
+							// against the supplied publication context only. The
+							// season hint is the rule-captured season, else the
+							// documented season year of the resolved team; "last
+							// season" without a documented year abstains. The
+							// resolved date's day-level projection becomes the
+							// canonical EventDate (week/season scopes project to "").
+							seasonHint := v.Season
+							if seasonHint == "" {
+								seasonHint = book.Names[team].Season
+							}
+							di, dateWarnings := ResolveEventDate(a.PublishedAt, zone, cl, field.name, [2]int{m[0], m[1]}, a.EventDate, seasonHint)
+							if historyRE.MatchString(cl) {
+								// Retrospective clause: keep the resolved date and
+								// flag it instead of silently blanking it; game
+								// results still clear the date and abstain (ticket #21).
+								di.Retrospective = true
+								if r.ID == "game_win" || r.ID == "game_loss" {
+									di = domain.EventDateInfo{}
+								}
+							}
+							if di != (domain.EventDateInfo{}) {
+								v.Date = &di
+							}
+							// The canonical EventDate is the day-level projection: week
+							// scopes (ISO-week string) and season scopes never leak a
+							// non-YYYY-MM-DD value into the taxonomy attribute.
+							v.EventDate = ""
+							if di.Precision == domain.DatePrecisionDay {
+								v.EventDate = di.Date
+							}
+							for _, w := range dateWarnings {
+								addWarning(w)
+							}
 							// Abstention (ticket #21): a game result without a game
 							// date (or consumer-supplied game id) is missing required
 							// identity and yields no event; historical recaps clear the
@@ -946,7 +990,7 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 	f.Events = suppressIdentityByproducts(f.Events)
 	f.Teams = keys(teamSet)
 	if len(f.Events) == 0 {
-		f.Warnings = append(f.Warnings, "no structured event extracted")
+		addWarning("no structured event extracted")
 	}
 	sort.Slice(f.Events, func(i, j int) bool { return domain.EventKey(f.Events[i]) < domain.EventKey(f.Events[j]) })
 	resolveReferences(&f) // document-local short-reference resolution (ticket #15)
