@@ -21,6 +21,12 @@ document shipped by `gridiron-intelligence` (ticket #12, ARCHITECTURE.md A6):
   `version` semver strings (bump minor when entries are added, major when an
   id or pattern changes meaning); team records carry the documented `season`;
   the provenance record carries `verified_on`.
+- The event **identity schema** — the `EventKey` serialization hashed by
+  `Fingerprint` (ARCHITECTURE.md B5) — is code, not a catalogue document, and
+  is versioned separately by `FingerprintVersion` (`internal/matching`),
+  deliberately not by these document versions: a taxonomy or catalogue-only
+  release never churns fingerprints. A future split of the schema into a
+  document ships as `schemas/v2/`.
 
 ## Canonical form and ordering
 

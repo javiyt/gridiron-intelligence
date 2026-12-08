@@ -191,10 +191,17 @@ func idNum(n int) string {
 
 // EventKey is the stable deduplication and fingerprinting key of an event.
 // It depends only on the event's structured attributes, so identical events
-// extracted from different articles compare equal. The family-specific
-// identity attributes (ticket #21) are part of the key: the same two
-// opponents on different dates are distinct games, and a draft selection
-// with and without round/pick identity are distinct (non-exact vs exact).
+// extracted from different articles compare equal. The key is the fixed
+// 16-slot serialization of the identity components, joined with "|" in this
+// exact order: competition, action, team, opponent, origin, person key,
+// status, event_date, season, game_id, draft_year, draft_round, draft_pick,
+// award, sanction, rule_id (zero-valued optional components render as empty
+// slots; the layout, not the content, separates them). The key itself is
+// unversioned: the version rides the fingerprint preimage (FingerprintVersion
+// in internal/matching, ARCHITECTURE.md B5). The family-specific identity
+// attributes (ticket #21) are part of the key: the same two opponents on
+// different dates are distinct games, and a draft selection with and without
+// round/pick identity are distinct (non-exact vs exact).
 func EventKey(v Event) string {
 	p := ""
 	if v.Person != nil {

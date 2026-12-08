@@ -195,3 +195,10 @@ func EventKey(v Event) string { return domain.EventKey(v) }
 // Fingerprint returns a strict event ID only when the actual event date is
 // known and the event is asserted, primary and sufficiently structured.
 func Fingerprint(v Event) (string, bool) { return matching.Fingerprint(v) }
+
+// FingerprintVersion returns the version of the event fingerprint scheme:
+// the first element of the SHA-256 preimage (ARCHITECTURE.md B5, "Fingerprint
+// migration policy"). Consumers that store fingerprints must bind them to the
+// version that produced them; fingerprints from different versions never
+// compare equal by construction.
+func FingerprintVersion() string { return matching.FingerprintVersion }

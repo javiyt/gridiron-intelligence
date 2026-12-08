@@ -16,11 +16,23 @@ import (
 	"github.com/javiyt/gridiron-intelligence/internal/normalization"
 )
 
+// FingerprintVersion identifies the versioned SHA-256 event fingerprint
+// scheme (ARCHITECTURE.md B5, "Fingerprint migration policy"). It is the
+// first element of the hashed preimage, "gpfp:<version>|<event key>": the
+// "gpfp:" prefix keeps versioned digests distinguishable from any bare-key
+// digest. The identity schema it versions is the ordered set of EventKey
+// components plus the strict-fingerprint guards in Fingerprint; a change to
+// the event key composition, field order, separator or guards must land in
+// a new version, never by mutating a live version's output. Fingerprints
+// from different versions never compare equal by construction.
+const FingerprintVersion = "1"
+
 // Fingerprint returns a strict event ID only when the actual event date is
 // known and verified: an asserted, primary event whose resolved date is
 // day-precise, verified and not retrospective (ticket #23). A guessed,
 // week- or season-scoped or historical date must never produce a strict
-// identity. The fingerprint is SHA-256 over the stable event key; it is
+// identity. The fingerprint is SHA-256 over the versioned preimage
+// "gpfp:" + FingerprintVersion + "|" + EventKey (ARCHITECTURE.md B5); it is
 // content-derived and never stored.
 func Fingerprint(v domain.Event) (string, bool) {
 	if v.Date == nil || v.Date.Precision != domain.DatePrecisionDay || v.Date.Uncertainty != domain.DateUncertaintyVerified || v.Date.Retrospective {
@@ -35,7 +47,7 @@ func Fingerprint(v domain.Event) (string, bool) {
 	if v.Team == "" && v.Kind != "league" && v.Action != "draft_declared" {
 		return "", false
 	}
-	h := sha256.Sum256([]byte(domain.EventKey(v)))
+	h := sha256.Sum256([]byte("gpfp:" + FingerprintVersion + "|" + domain.EventKey(v)))
 	return hex.EncodeToString(h[:]), true
 }
 
