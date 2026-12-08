@@ -27,7 +27,7 @@ baselines, not guarantees.
 
 | Metric | Value |
 | --- | --- |
-| Core package statement coverage | 89.2% (CI gate: >= 85%) |
+| Core package statement coverage | 89.4% (CI gate: >= 85%; ticket #24 evidence-span tests added 0.2%) |
 | `BenchmarkExtract` (one medium article, default catalogue) | ~2.59 ms/op |
 | `BenchmarkMatch` (two extracted feature sets) | ~16.7 us/op |
 | `BenchmarkCluster` (8-article pool) | ~514 us/op |

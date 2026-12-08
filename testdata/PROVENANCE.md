@@ -80,3 +80,16 @@ Synthetic multi-article batch built from the same fact pattern as
 
 The golden outputs in `testdata/golden/` were generated from this engine on
 this fixture and guard the regression baseline; see `BASELINE.md`.
+
+## `golden/batch-extract.json` re-emitted for ticket #24
+
+`batch-extract.json` was re-emitted by the ticket #24 change (evidence spans
+and missing-essentials warnings). The re-emission is a faithful
+re-generation on the same fixture: every event's content (keys, persons,
+dates, statuses, teams, primaries) is byte-identical to the pre-ticket-#24
+golden; the only additions are the `start`/`end` byte offsets on evidence
+entries (byte offsets into the matched clause; explicit `0`/`0` for
+untracked spans, the same convention as `person.start`/`person.end`) and
+`warnings` entries reporting emitted events with no resolved date (the
+undated IR and transfer-portal events). No event content was edited by
+hand.

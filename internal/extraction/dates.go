@@ -113,11 +113,17 @@ func ResolveEventDate(pub time.Time, zone *time.Location, clause, field string, 
 		resolved  bool
 		anchorDay *time.Time // zone-local resolved (or anchored) day; nil for season scope
 	)
+	// evidence builds one date-source Evidence: byte offsets
+	// (start-inclusive, end-exclusive) of the text within the clause
+	// argument — the clause segment the date form matched in. The caller
+	// adds the segment's clause-absolute base so the emitted span obeys the
+	// same clause-scoped convention as rule-match and person spans
+	// (ticket #24).
 	evidence := func(s, e int, rule string) *domain.Evidence {
 		if s < 0 || e > len(clause) || s >= e {
 			return nil
 		}
-		return &domain.Evidence{Field: field, Text: clause[s:e], Rule: rule}
+		return &domain.Evidence{Field: field, Text: clause[s:e], Rule: rule, Start: s, End: e}
 	}
 	// midnightOf renders the zone-local midnight of a calendar day.
 	midnightOf := func(d time.Time) time.Time {

@@ -5,6 +5,7 @@
 package extraction
 
 import (
+	"fmt"
 	"regexp"
 	"sort"
 	"strconv"
@@ -154,6 +155,15 @@ var specificOverGeneric = map[string][]string{
 	"contract_extension": {"signed"},
 }
 
+// segment is one coordinated clause fragment: the trimmed text plus its
+// clause-absolute base offset (ticket #24): the fragment's text begins at
+// base within the clause it was split from, so fragment-relative span
+// offsets plus base are offsets into the clause text.
+type segment struct {
+	text string
+	base int
+}
+
 // splitCoordinated splits one clause at coordinated action boundaries
 // (ticket #18) and adversative conjunctions (ticket #22): "The Dolphins
 // signed John Smith and waived Jane Doe" becomes two segments, and "the
@@ -162,10 +172,12 @@ var specificOverGeneric = map[string][]string{
 // context. A coordinated boundary only counts when an action verb already
 // occurs earlier in the clause and a transaction verb directly follows the
 // conjunction; an adversative boundary counts when an action verb already
-// occurs earlier. Segments are trimmed and empty fragments dropped.
-// Deterministic; the clause comes back as a single segment when no
-// boundary qualifies.
-func splitCoordinated(cl string) []string {
+// occurs earlier. Segments are trimmed and empty fragments dropped; each
+// segment carries its clause-absolute base offset (ticket #24) so evidence
+// and person spans stay offsets into the clause text. Deterministic; the
+// clause comes back as a single segment with base 0 when no boundary
+// qualifies.
+func splitCoordinated(cl string) []segment {
 	bounds := []int{}
 	for _, m := range coordBoundaryRE.FindAllStringSubmatchIndex(cl, -1) {
 		verb := cl[m[2]:m[3]]
@@ -180,22 +192,23 @@ func splitCoordinated(cl string) []string {
 		}
 	}
 	if len(bounds) == 0 {
-		return []string{cl}
+		return []segment{{cl, 0}}
 	}
 	sort.Ints(bounds)
-	var parts []string
+	var parts []segment
 	start := 0
 	for _, b := range bounds {
-		// Duplicate boundaries (e.g. a comma immediately before "but")
-		// yield an empty fragment that is dropped below.
-		parts = append(parts, cl[start:b])
+		parts = append(parts, segment{cl[start:b], start})
 		start = b
 	}
-	parts = append(parts, cl[start:])
+	parts = append(parts, segment{cl[start:], start})
 	out := parts[:0]
 	for _, p := range parts {
-		if t := strings.TrimSpace(p); t != "" {
-			out = append(out, t)
+		if t := strings.TrimSpace(p.text); t != "" {
+			// Track the leading-trim delta so the trimmed fragment's base
+			// stays clause-absolute (the trailing trim does not shift it).
+			lead := len(p.text) - len(strings.TrimLeftFunc(p.text, unicode.IsSpace))
+			out = append(out, segment{t, p.base + lead})
 		}
 	}
 	return out
@@ -762,16 +775,39 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 	seen := map[string]int{}
 	teamSet := map[string]bool{}
 	for _, field := range fields {
-		for ci, cl := range normalization.Clauses(field.text) {
-			if cl == "" {
+		for ci, clause := range normalization.Clauses(field.text) {
+			if clause == "" {
 				continue
 			}
 			// Coordinated action clauses are split into segments (ticket #18)
 			// so each action keeps its own status, history and team context.
-			for _, cl = range splitCoordinated(cl) {
+			// Each segment keeps its clause-absolute base offset (ticket #24)
+			// so evidence and person spans stay offsets into the clause text.
+			for _, seg := range splitCoordinated(clause) {
+				cl, base := seg.text, seg.base
 				if cl == "" {
 					continue
 				}
+				// Primary/contextual relevance (ticket #24): deterministic
+				// factors, applied in order —
+				//  1. Field: headline (title) and lead (description) clauses
+				//     are always primary; only the first three content clauses
+				//     (ci < 3) are primary, later content clauses are contextual.
+				//  2. Historical markers: a clause segment carrying a history
+				//     marker ("last year/season/week", "previously", "N years
+				//     ago", "in 19xx/20xx") is never primary; its events keep
+				//     their evidence but are retained as non-primary, and their
+				//     dates are flagged retrospective (see dates.go).
+				//  3. Action role: person mentions are classified per clause —
+				//     participant/actor mentions carry event identity;
+				//     contextual mentions (historical background) are excluded
+				//     from primary identity; source/speaker/author mentions are
+				//     excluded from extraction entirely.
+				// Contextual events are retained in Features.Events with
+				// Primary == false and never used by Match/Fingerprint. A
+				// generic headline ("Dolphins Make Roster Moves") matches no
+				// action rule and cannot itself create events; events come
+				// from clauses only.
 				primary := field.name != "content" || ci < 3
 				if historyRE.MatchString(cl) {
 					primary = false
@@ -824,6 +860,10 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 							span := capIdx["person"]
 							ps := people(book, cl, span[0], span[1])
 							if r.Kind == "person" && len(ps) == 0 {
+								// Missing essential (ticket #24): the rule matched
+								// but no discovered span survived validation —
+								// report it, emit no event, fabricate nothing.
+								addWarning(fmt.Sprintf("%s rule matched without a validated person; no event emitted", r.ID))
 								continue
 							}
 							team := resolve(book, cap["team"], a.Competition, r.CrossLeague)
@@ -868,7 +908,12 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 							if r.ID == "practice_absence" && strings.Contains(strings.ToLower(full), "did not participate in") {
 								st = statusOf(strings.ReplaceAll(strings.ToLower(cl), "did not participate in", "missed"))
 							}
-							v := domain.Event{Competition: league, ArticleCompetition: a.Competition, Category: r.Category, Action: r.ID, Team: team, Origin: origin, Opponent: opponent, Status: st, PublishedAt: a.PublishedAt, Evidence: []domain.Evidence{{Field: field.name, Text: full, Rule: r.ID}}, CrossLeague: r.CrossLeague, Kind: r.Kind, Primary: primary}
+							// Evidence carries the exact match span: Start/End are
+							// byte offsets of full in the field's clause (the
+							// segment's clause-absolute base plus the match
+							// offset), so clause[Start:End] == full for the
+							// clause; the same convention as Person spans.
+							v := domain.Event{Competition: league, ArticleCompetition: a.Competition, Category: r.Category, Action: r.ID, Team: team, Origin: origin, Opponent: opponent, Status: st, PublishedAt: a.PublishedAt, Evidence: []domain.Evidence{{Field: field.name, Text: full, Rule: r.ID, Start: base + m[0], End: base + m[1]}}, CrossLeague: r.CrossLeague, Kind: r.Kind, Primary: primary}
 							// Family identity captures (ticket #21): season, draft
 							// year/round/pick, award, sanction and rule identifier.
 							// Captured text is cleaned deterministically; nothing is
@@ -913,6 +958,14 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 								}
 							}
 							if di != (domain.EventDateInfo{}) {
+								// Date-source evidence spans are relative to the
+								// clause segment the date form matched in; shift
+								// them to clause-absolute like every other span
+								// (ticket #24).
+								if di.Evidence != nil {
+									di.Evidence.Start += base
+									di.Evidence.End += base
+								}
 								v.Date = &di
 							}
 							// The canonical EventDate is the day-level projection: week
@@ -937,6 +990,17 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 							if (r.ID == "game_win" || r.ID == "game_loss") && v.EventDate == "" {
 								continue
 							}
+							// Missing-essentials warnings (ticket #24): an emitted
+							// event that lacks an essential attribute reports it
+							// deterministically; no value is ever fabricated to
+							// fill the gap. Undated game results abstain above and
+							// never reach these warnings.
+							if v.Team == "" {
+								addWarning(fmt.Sprintf("%s event has no resolved team", r.ID))
+							}
+							if v.Date == nil {
+								addWarning(fmt.Sprintf("%s event has no resolved date", r.ID))
+							}
 							if len(ps) == 0 {
 								ps = []domain.Person{{}}
 							}
@@ -957,6 +1021,11 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 										}
 									}
 									copyP := p
+									// Person spans are segment-relative from
+									// people(); shift to clause-absolute so
+									// clause[Start:End] == Name (ticket #24).
+									copyP.Start += base
+									copyP.End += base
 									x.Person = &copyP
 								}
 								k := domain.EventKey(x)
