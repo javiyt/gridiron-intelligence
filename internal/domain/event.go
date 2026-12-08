@@ -144,6 +144,12 @@ type Event struct {
 	Person             *Person     `json:"person,omitempty"`
 	Status             Status      `json:"status"`
 	EventDate          string      `json:"event_date,omitempty"`
+	// Date is the resolved per-event date model (ticket #23): provenance,
+	// precision, uncertainty, zone and the retrospective flag. Nil when no
+	// date could be resolved from the supplied publication context.
+	// EventDate is the day-level projection of Date for backward
+	// compatibility.
+	Date *EventDateInfo `json:"date,omitempty"`
 	// Family-specific identity attributes (ticket #21). Every field is empty
 	// when the text or consumer did not supply it: identity fields are never
 	// fabricated, and an event with a missing required identity field is

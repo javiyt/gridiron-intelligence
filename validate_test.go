@@ -36,6 +36,7 @@ func TestValidateArticle(t *testing.T) {
 		{"whitespace-only text", Article{ID: "a", Competition: NFL, Title: "  \t", Description: "\n", Content: " ", PublishedAt: now}, ErrMissingText},
 		{"bad event date format", Article{ID: "a", Competition: NFL, Title: "x", PublishedAt: now, EventDate: "2026-12-01T00:00:00Z"}, ErrInvalidEventDate},
 		{"impossible event date", Article{ID: "a", Competition: NFL, Title: "x", PublishedAt: now, EventDate: "2026-02-30"}, ErrInvalidEventDate},
+		{"invalid timezone", Article{ID: "a", Competition: NFL, Title: "x", PublishedAt: now, Timezone: "Not/AZone"}, ErrInvalidTimezone},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

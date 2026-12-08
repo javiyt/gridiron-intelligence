@@ -178,7 +178,7 @@ Competition, publication timestamp and text are required. The consumer supplies 
 
 ### Input and configuration validation
 
-`New(Config)`, `Extract(Article)` and `ValidateArticles([]Article)` enforce the public contracts and never panic. Failures are returned as `*ValidationError` with a dotted `Field` path (e.g. `teams[3].id`, `articles[1].id`, `event_date`) and a `Message` stating what is accepted. Errors wrap sentinel classes checkable via `errors.Is`: `ErrInvalidCompetition`, `ErrMissingText`, `ErrMissingPublishedAt`, `ErrInvalidEventDate`, `ErrDuplicateID`, `ErrInvalidConfig`, `ErrUnknownTaxonomy` and `ErrIncompatibleTaxonomy`.
+`New(Config)`, `Extract(Article)` and `ValidateArticles([]Article)` enforce the public contracts and never panic. Failures are returned as `*ValidationError` with a dotted `Field` path (e.g. `teams[3].id`, `articles[1].id`, `event_date`) and a `Message` stating what is accepted. Errors wrap sentinel classes checkable via `errors.Is`: `ErrInvalidCompetition`, `ErrMissingText`, `ErrMissingPublishedAt`, `ErrInvalidEventDate`, `ErrInvalidTimezone`, `ErrDuplicateID`, `ErrInvalidConfig`, `ErrUnknownTaxonomy` and `ErrIncompatibleTaxonomy`.
 
 Article contract, enforced by `ValidateArticle` / `Extract`:
 
@@ -186,6 +186,7 @@ Article contract, enforced by `ValidateArticle` / `Extract`:
 - `published_at` is required and must not be the zero time.
 - At least one of `title`, `description`, `content` must contain non-whitespace text.
 - `event_date`, when present, must be a real `YYYY-MM-DD` date (independently established event date; do not copy the publication date into it).
+- `timezone`, when non-empty, must be a resolvable IANA time zone name (`time.LoadLocation`); an unresolvable name is rejected with `ErrInvalidTimezone`. Empty means UTC.
 
 Batch contract, enforced by `ValidateArticles` (and by the CLI on its stdin input): duplicate non-empty article ids are rejected, because `Cluster` and the match/cluster modes require stable, unique ids. Articles without ids are accepted.
 
@@ -203,7 +204,17 @@ The library is a pure function of its inputs: no I/O, no clocks, no randomness, 
 
 A regression baseline (fixtures, golden outputs, coverage and benchmark figures) is recorded in [BASELINE.md](BASELINE.md); fixture provenance is in [`testdata/PROVENANCE.md`](testdata/PROVENANCE.md).
 
-`EventDate` is optional and means independently established event date in YYYY-MM-DD format; do not copy publication date into it. Currently article-wide; omit when the article covers multiple dates. Strict SHA-256 fingerprints require a known date and sufficient structured attributes.
+### Event dates, time zones and historical context (ticket #23)
+
+Every extracted event carries its own resolved date on `Event.Date` (`EventDateInfo`): a day- or scope-level `date`, an optional resolved instant `time`, the IANA `zone` used for relative arithmetic, `precision` (`day`/`week`/`month`/`season`), `uncertainty` (`verified`/`low`/`medium`/`high`/`approx`), `provenance` (`article_event_date`/`explicit_text`/`relative_text`/`season_scope`) and a `retrospective` flag, plus the source evidence span. `Event.EventDate` remains the day-level projection (non-empty exactly for day-precision dates), so existing keying, matching and fingerprinting behavior is unchanged.
+
+- **Publication context only.** Dates resolve against the article's `published_at` and, when supplied, `Article.Timezone` (IANA name; empty = UTC). The library never reads the wall clock, and `time.LoadLocation` is an in-process tzdata lookup. Relative day arithmetic is DST-correct in the supplied zone ("yesterday" on the fall-back day, an instant that is already the next day in a far-east zone).
+- **Supported, closed relative set.** `yesterday` and `today` (day, low uncertainty); day names and `last week` (week precision, medium, no fabricated day; "around midnight"/"noon"/"late at night" attach an approximated instant to the resolved anchor); explicit calendar dates (ISO `2026-01-02`, long `January 2, 2026`, abbreviated, with or without a year — a month-day without a year infers the publication year conservatively); and `last season` (season scope against a documented season year, low uncertainty).
+- **Fail-closed abstention.** Unsupported relative forms (`next week`, `last month`, `early next summer`, `N days ago`, ...) and unresolvable calendar values (`February 30`) resolve to no date, with a warning in `Features.Warnings` — the core never invents a date. A resolved day more than 30 days before publication is demoted to `approx`.
+- **Consumer `event_date` is authoritative.** The article `event_date` field confirms a matching in-text day (verified) and wins over a conflicting in-text day (medium, warning). A retrospective clause keeps its resolved date but is flagged `retrospective` and non-primary; historical game results abstain entirely (no event), as before.
+- **Strict fingerprints need verified days.** `Fingerprint` issues an identity only for asserted, primary events with a day-precise, verified, non-retrospective date; guessed, week/season-scoped and historical dates never fingerprint (AC-13).
+
+Known limits: the supported relative set is deliberately closed (no fuzzy "midseason", no cross-sentence date propagation); `time.LoadLocation` requires tzdata on the host (absent on some minimal containers — zones then fall back to UTC and the validation rejects non-empty unresolvable names); season resolution covers documented season years only; the timezone applies to relative-day arithmetic, not to parsing explicit dates.
 
 Rules use Go RE2 expressions. `{{team}}`, `{{origin}}`, `{{opponent}}` and `{{person}}` expand to named capture groups. Names are recognized through action patterns (active and passive clauses, e.g. `Jane Doe was waived by Miami`), capitalized tokens and role prefixes; no lookup of people is used. Candidate detection is separated from validation: a captured span is only a person after it survives the hard negatives — at least two name tokens, or a single-token short reference (surname-only `Harrison`, initials-only `J.J.`) that survives the same deny lists (not a team alias, not a location phrase, no role token, no title-case boilerplate noun) — and title-case descriptor lead-ins ("Rookie", "New", ...) are stripped from the capture. `Person.Uncertainty` grades the remaining signal: `low` (plain capture), `medium` (role prefix/suffix present), `high` (descriptors had to be stripped, or short reference); a headline such as "Miami Dolphins Make Roster Moves" yields no person.
 
@@ -261,6 +272,7 @@ This is a proof of concept, not a production-ready event coreference engine.
 - Primary status uses title/description and first three body clauses; this can miss events later in articles or include incidental early mentions. No general independent NER component is included.
 - Replace simple text similarity with an optional deterministic corpus-snapshot TF-IDF index; keep statistical-only matches non-merging by default.
 - Implement stable event identities with temporal and qualifier resolution, better one-to-one assignment, candidate indexing and incremental reconciliation.
+- Date resolution covers the closed supported set above (ticket #23): unsupported relative forms abstain, month-day years are inferred conservatively, and week/season scopes carry no day; fuzzy natural-language dates and cross-sentence date propagation remain out of scope.
 - Label a real multi-league corpus with positive and difficult negative pairs; measure precision, recall and F1, by league and action. Evaluate on Raspberry Pi and macOS ARM64. Current automated tests check behavior on synthetic fixtures; coverage is not extraction accuracy.
 - Run in shadow mode alongside HuddleScope before using automatic story merges.
 

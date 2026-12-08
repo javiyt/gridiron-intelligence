@@ -2,7 +2,7 @@
 
 This file records the regression baseline for the supplied deterministic
 event engine (ticket #5). It is measured against the committed fixtures
-(`testdata/dolphins-ir.json`, `testdata/batch.json` and the golden files in
+(`testdata/dolphins-ir.json`, `testdata/batch.json`, `testdata/dates-ticket23.json` and the golden files in
 `testdata/golden/`); fixture provenance is documented in
 `testdata/PROVENANCE.md`.
 
@@ -27,7 +27,7 @@ baselines, not guarantees.
 
 | Metric | Value |
 | --- | --- |
-| Core package statement coverage | 88.7% (CI gate: >= 85%) |
+| Core package statement coverage | 89.2% (CI gate: >= 85%) |
 | `BenchmarkExtract` (one medium article, default catalogue) | ~2.59 ms/op |
 | `BenchmarkMatch` (two extracted feature sets) | ~16.7 us/op |
 | `BenchmarkCluster` (8-article pool) | ~514 us/op |

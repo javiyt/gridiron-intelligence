@@ -51,6 +51,21 @@ Commanders/Malik Washington person-vs-team case.
 
 The expected resolution output is asserted in `ambiguity_test.go`.
 
+## `dates-ticket23.json`
+
+Synthetic single-action NFL fixtures pinning the per-event date model
+(ticket #23): every article names the Miami Dolphins with one dated or
+date-bearing roster move; all names and dates are synthetic. The fixture
+picks publication instants that exercise the DST fall-back day, a UTC
+instant that is already the next day in the supplied zone, a year-boundary
+week scope, a conflicting consumer `event_date` against the in-text date,
+two dated coordinated actions in one article, a `last season` scope and the
+UTC fallback when no `timezone` is supplied.
+
+Expected resolution output is asserted in `ticket23_test.go`
+(`TestDateAC15FixtureDeterminismAndExpectedValues`); the fixture has no
+golden JSON file.
+
 ## `batch.json`
 
 Synthetic multi-article batch built from the same fact pattern as

@@ -41,4 +41,8 @@ type Article struct {
 	Content     string      `json:"content,omitempty"`
 	PublishedAt time.Time   `json:"published_at"`
 	EventDate   string      `json:"event_date,omitempty"` // Optional verified YYYY-MM-DD, not publication date.
+	// Timezone is the optional IANA time zone name (e.g. "America/New_York")
+	// governing relative-day resolution for this article (ticket #23);
+	// empty means UTC. It must be a resolvable IANA zone name.
+	Timezone string `json:"timezone,omitempty"`
 }

@@ -1,0 +1,9 @@
+[
+  {"id":"dst","competition":"NFL","source":"Fixture","title":"Dolphins roster move","content":"The Miami Dolphins signed John Smith yesterday.","published_at":"2026-11-01T05:00:00Z","timezone":"America/New_York"},
+  {"id":"auckland","competition":"NFL","source":"Fixture","title":"Dolphins roster move","content":"The Miami Dolphins signed Jane Doe yesterday.","published_at":"2026-12-01T21:00:00Z","timezone":"Pacific/Auckland"},
+  {"id":"year-boundary","competition":"NFL","source":"Fixture","title":"Dolphins roster move","content":"The Miami Dolphins signed Jane Doe last week.","published_at":"2027-01-02T00:30:00Z"},
+  {"id":"conflict","competition":"NFL","source":"Fixture","title":"Dolphins roster move","content":"The Miami Dolphins signed John Smith on November 30, 2026.","published_at":"2026-12-01T21:00:00Z","event_date":"2026-12-01"},
+  {"id":"two-days","competition":"NFL","source":"Fixture","title":"Dolphins roster move","content":"The Miami Dolphins signed John Smith on Friday, November 27 and waived Jane Doe on Saturday, November 28.","published_at":"2026-12-01T21:00:00Z"},
+  {"id":"last-season","competition":"NFL","source":"Fixture","title":"Dolphins roster move","content":"The Miami Dolphins signed John Smith last season.","published_at":"2026-12-01T21:00:00Z"},
+  {"id":"no-tz","competition":"NFL","source":"Fixture","title":"Dolphins roster move","content":"The Miami Dolphins signed John Smith yesterday.","published_at":"2026-12-01T21:00:00Z"}
+]
