@@ -228,11 +228,16 @@ gridiron-intelligence/
     rules/                   rulebook compilation: RE2 patterns, alias/name indexes, role grammar
     taxonomy/                versioned event taxonomy: taxonomy.json catalogue + load/validate/lookup (A5)
     extraction/              clause extraction, person discovery, team resolution, status classification
-    matching/                Fingerprint, compatibility, Match, Cluster, Candidates, text similarity
+    matching/                Fingerprint, compatibility, Match, Cluster, Group, Candidates, text similarity
+    retrieval/               optional bounded TF-IDF candidate index (B7)
     observed/                optional caller-managed observed-person context index (hints only, B8)
+    reconcile/               caller-owned incremental story state and deterministic reconciliation (B9)
+    evalcorpus/              labeled evaluation-corpus schema, validation, coverage report, story-level splits (ticket #31)
     engine/                  application service: owns rulebook + config, delegates pipeline steps
   cmd/gridiron-intelligence/ CLI adapter: extract | match | cluster over stdin JSON, optional -config
+  internal/evalcorpus/       labeled evaluation-corpus schema, validation, coverage report, story-level splits (ticket #31)
   testdata/                  fixtures + provenance (see testdata/PROVENANCE.md)
+  testdata/corpus/           labeled multi-competition evaluation corpus (NFL/NCAA/CFL/UFL) + annotation guidelines
 ```
 
 Cross-cutting guarantees: no goroutines, no I/O beyond the embedded catalog, no global mutable state, `go vet`/`golangci-lint` clean, and behavior pinned by the regression baseline in `BASELINE.md`. The one piece of consumer-owned state is the optional observed-person context index (B8): an explicit value the consumer creates and shares (the mutex-guarded reference implementation), never a library global, never required by the core, and never a source of identity.
