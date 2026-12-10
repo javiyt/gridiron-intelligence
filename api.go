@@ -35,6 +35,7 @@ type (
 	DateUncertainty  = domain.DateUncertainty
 	Decision         = domain.Decision
 	EventPair        = domain.EventPair
+	UnmatchedEvent   = domain.UnmatchedEvent
 	Match            = domain.Match
 	ValidationError  = validation.ValidationError
 	AliasConflict    = validation.AliasConflict
