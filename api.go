@@ -6,6 +6,7 @@ import (
 	"github.com/javiyt/gridiron-intelligence/internal/engine"
 	"github.com/javiyt/gridiron-intelligence/internal/matching"
 	"github.com/javiyt/gridiron-intelligence/internal/observed"
+	"github.com/javiyt/gridiron-intelligence/internal/reconcile"
 	"github.com/javiyt/gridiron-intelligence/internal/retrieval"
 	"github.com/javiyt/gridiron-intelligence/internal/taxonomy"
 	"github.com/javiyt/gridiron-intelligence/internal/validation"
@@ -39,18 +40,26 @@ type (
 	Match           = domain.Match
 
 	// Conservative story grouping output (ticket #29, boundary B6).
-	StoryGroup       = domain.GroupResult
-	StoryCluster     = domain.StoryCluster
-	StoryMember      = domain.StoryMember
-	StoryPartial     = domain.StoryPartial
-	ValidationError  = validation.ValidationError
-	AliasConflict    = validation.AliasConflict
-	Provenance       = domain.Provenance
-	ProvenanceSource = domain.ProvenanceSource
-	Taxonomy         = taxonomy.Taxonomy
-	TaxonomyFamily   = taxonomy.Family
-	TaxonomyEvent    = taxonomy.Event
-	TaxonomyRole     = taxonomy.Role
+	StoryGroup   = domain.GroupResult
+	StoryCluster = domain.StoryCluster
+	StoryMember  = domain.StoryMember
+	StoryPartial = domain.StoryPartial
+
+	// Caller-owned incremental story state and reconciliation (ticket #30,
+	// boundary B9).
+	StoryState          = reconcile.State
+	StoryDelta          = reconcile.StoryDelta
+	StoryMerge          = reconcile.StoryMerge
+	StorySplit          = reconcile.StorySplit
+	StoryRelationChange = reconcile.StoryRelationChange
+	ValidationError     = validation.ValidationError
+	AliasConflict       = validation.AliasConflict
+	Provenance          = domain.Provenance
+	ProvenanceSource    = domain.ProvenanceSource
+	Taxonomy            = taxonomy.Taxonomy
+	TaxonomyFamily      = taxonomy.Family
+	TaxonomyEvent       = taxonomy.Event
+	TaxonomyRole        = taxonomy.Role
 
 	// Optional observed-person context index (ticket #17, boundary B8). The
 	// index is a consumer-owned value of caller-supplied, time-bounded
@@ -143,6 +152,10 @@ var (
 
 	// Retrieval sentinel (ticket #27).
 	ErrDuplicateCorpusID = retrieval.ErrDuplicateCorpusID
+
+	// Incremental story reconciliation sentinels (ticket #30).
+	ErrEmptyArticleID = reconcile.ErrEmptyArticleID
+	ErrUnknownArticle = reconcile.ErrUnknownArticle
 )
 
 // Engine is the deterministic processing engine (internal/engine).
@@ -199,6 +212,40 @@ func NewBoundedCandidateIndex(c CandidateIndexConfig) CandidateIndex {
 // idf(t) = ln(1 + N/df(t)); unseen terms carry zero weight.
 func NewRetrievalCorpus(docs []RetrievalCorpusDocument) (RetrievalCorpus, error) {
 	return retrieval.NewCorpus(docs)
+}
+
+// StoryAdd introduces or reprocesses articles into the caller-owned
+// incremental story state (ticket #30). Reprocessing identical features is
+// an idempotent no-op; a differing re-add of the same id is a correction
+// (last write wins). It never mutates the receiver.
+func StoryAdd(s StoryState, features ...Features) (StoryState, error) {
+	return reconcile.Add(s, features...)
+}
+
+// StoryCorrect replaces one article's features in the story state;
+// correcting an absent article returns ErrUnknownArticle.
+func StoryCorrect(s StoryState, corrected Features) (StoryState, error) {
+	return reconcile.Correct(s, corrected)
+}
+
+// StoryRemove drops one article; removing an absent id is an idempotent
+// no-op.
+func StoryRemove(s StoryState, articleID string) (StoryState, error) {
+	return reconcile.Remove(s, articleID)
+}
+
+// StoryClusters derives the story structure of a story state with the
+// conservative complete-link grouping; for the same article set it equals
+// the batch Group result.
+func StoryClusters(c Config, s StoryState) StoryGroup {
+	return reconcile.Clusters(c, s)
+}
+
+// StoryReconcile compares the derived story structure of two states and
+// reports merges, splits and related-story changes as a deterministic,
+// non-destructive delta.
+func StoryReconcile(c Config, prev, next StoryState) StoryDelta {
+	return reconcile.Reconcile(c, prev, next)
 }
 
 // ValidateArticle checks the public article contract.

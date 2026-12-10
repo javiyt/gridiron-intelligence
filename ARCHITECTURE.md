@@ -187,6 +187,18 @@ Boundary rules:
 - **Deterministic, explicit time, no clocks.** Every query takes an explicit `now`; the index never reads the wall clock, so results are deterministic for a fixed operation sequence and fixed times (no hidden time source, no randomness).
 - **Concurrency and state ownership.** The consumer owns the index's lifecycle. The bounded reference implementation is safe for concurrent use by the owning consumer (guarded by a mutex); the library never spawns goroutines and the index holds no global mutable state. No I/O: it is a bounded in-memory value only (N2/N9).
 
+### B9. Incremental story state and reconciliation (`internal/reconcile`, ticket #30)
+
+Incremental clustering is **caller-owned state plus pure operations** (B8 model): `StoryState` is a value the consumer stores and versions; `StoryAdd` / `StoryCorrect` / `StoryRemove` / `StoryReconcile` are pure functions returning new states and deltas and never mutate their receivers or perform I/O. Story structure is always *derived* from the article set via the conservative complete-link grouping (B6), so incremental results agree with batch `Group` results for the same article set.
+
+Contract rules:
+
+- **Stable references, preserved links.** The article id is the caller-owned stable reference across operations; features are stored whole, so article/event links survive every operation. Deltas (`StoryMerge`, `StorySplit`, `StoryMembershipChange`, `StoryRelationChange`) report structural change between two derived groupings — merges, splits, per-article membership moves and related-story (partial-relationship) changes — without destructive side effects.
+- **Idempotency and replay.** Reprocessing an article with identical features is a no-op: the state (including `Version`) is returned unchanged, so replaying an operation sequence is always safe and reproducible. `Version` counts state-changing operations only.
+- **Ordering.** The stored set is kept in the canonical order (PublishedAt, id, url, title): states built from the same article set in different insertion orders are equal values, and all derived output is order-independent.
+- **Conflicts.** Last operation wins per article id; there is no CRDT or merge semantics. A sequence of conflicting corrections resolves deterministically to the correction applied last. Removing an absent id is an idempotent no-op; correcting an absent id is rejected (`ErrUnknownArticle`).
+- **No persistence in core (N2).** The core ships no database, no Turso, no reconciliation history storage: the consumer owns storage, versioning and compatibility of the state values it keeps.
+
 ## Explicit non-goals (out of scope for the core library)
 
 The following are excluded from the core library **by design**; consumers implement them outside:
