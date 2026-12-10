@@ -161,6 +161,54 @@ func section(goldArticles, predArticles []articleEvents) SectionMetrics {
 	}
 }
 
+// enumerateErrors lists every extraction false positive and false negative
+// under exact matching, with its analysis context (ticket #33: systematic
+// errors analyzed by league, event type and source format). Gold events
+// are paired one-to-one with predicted events in deterministic order;
+// unmatched gold events are false negatives and unmatched predicted events
+// are false positives.
+func enumerateErrors(in Input, arts []evalcorpus.Article) ([]ErrorRef, map[string]ActionMetrics) {
+	var errs []ErrorRef
+	byAction := map[string]ActionMetrics{}
+	for _, a := range arts {
+		gold, pred := goldEvents(a), predEvents(in, a.ID)
+		ctx := func(category string, e EventRef) ErrorRef {
+			return ErrorRef{Article: a.ID, League: a.Competition, Family: a.Annotation.Family, SourceKind: a.Source.Kind, Action: e.Action, Person: e.Person, Team: e.Team, Category: category}
+		}
+		used := make([]bool, len(pred))
+		matchedGold := make([]bool, len(gold))
+		for gi, g := range gold {
+			for j, p := range pred {
+				if !used[j] && exact(g, p) {
+					used[j] = true
+					matchedGold[gi] = true
+					am := byAction[g.Action]
+					am.TP++
+					byAction[g.Action] = am
+					break
+				}
+			}
+		}
+		for gi, g := range gold {
+			if !matchedGold[gi] {
+				errs = append(errs, ctx("false_negative", g))
+				am := byAction[g.Action]
+				am.FN++
+				byAction[g.Action] = am
+			}
+		}
+		for j, p := range pred {
+			if !used[j] {
+				errs = append(errs, ctx("false_positive", p))
+				am := byAction[p.Action]
+				am.FP++
+				byAction[p.Action] = am
+			}
+		}
+	}
+	return errs, byAction
+}
+
 type articleEvents struct {
 	ID     string
 	Events []EventRef
@@ -172,12 +220,36 @@ type SectionMetrics struct {
 	Partial Metrics `json:"partial"`
 }
 
+// ErrorRef is one enumerated pipeline error with its analysis context
+// (ticket #33): article, league, annotation family, source format (the
+// corpus Source.Kind), event action and the error category.
+type ErrorRef struct {
+	Article    string `json:"article"`
+	League     string `json:"league"`
+	Family     string `json:"family"`
+	SourceKind string `json:"source_kind"`
+	Action     string `json:"action,omitempty"`
+	Person     string `json:"person,omitempty"`
+	Team       string `json:"team,omitempty"`
+	Category   string `json:"category"` // "false_positive" or "false_negative"
+}
+
+// ActionMetrics is the exact-match confusion block of one event type.
+type ActionMetrics struct {
+	TP int `json:"tp"`
+	FP int `json:"fp"`
+	FN int `json:"fn"`
+}
+
 // ExtractionReport is the extraction quality section: overall plus
-// per-league and per-family breakdowns.
+// per-league and per-family breakdowns, the per-event-type (action)
+// breakdown and the enumerated extraction errors (ticket #33).
 type ExtractionReport struct {
 	Overall  SectionMetrics            `json:"overall"`
 	ByLeague map[string]SectionMetrics `json:"by_league"`
 	ByFamily map[string]SectionMetrics `json:"by_family"`
+	ByAction map[string]ActionMetrics  `json:"by_action,omitempty"`
+	Errors   []ErrorRef                `json:"errors,omitempty"`
 }
 
 // PairSection is the pairwise quality of one scope (overall or a group).
@@ -358,6 +430,7 @@ func Evaluate(in Input) Report {
 	for _, k := range sortedKeys2(byFamily) {
 		rep.Extraction.ByFamily[k] = section(byFamily[k][0], byFamily[k][1])
 	}
+	rep.Extraction.Errors, rep.Extraction.ByAction = enumerateErrors(in, arts)
 
 	// Pairwise: gold same-story = positive label only; predicted same =
 	// duplicate/same_story. Partial pairs are never same-story.
@@ -483,6 +556,21 @@ func (r Report) Summary() string {
 	out += "Extraction (exact | partial annotation matching)\n"
 	out += line("overall exact", r.Extraction.Overall.Exact)
 	out += line("overall partial", r.Extraction.Overall.Partial)
+	actions := mapKeys(r.Extraction.ByAction)
+	if len(actions) > 0 {
+		sort.Strings(actions)
+		out += "  by event type (exact):\n"
+		for _, act := range actions {
+			am := r.Extraction.ByAction[act]
+			out += fmt.Sprintf("    %-24s tp=%-3d fp=%-3d fn=%-3d\n", act, am.TP, am.FP, am.FN)
+		}
+	}
+	if len(r.Extraction.Errors) > 0 {
+		out += fmt.Sprintf("  enumerated extraction errors: %d\n", len(r.Extraction.Errors))
+		for _, e := range r.Extraction.Errors {
+			out += fmt.Sprintf("    %s article=%s league=%s family=%s source=%s action=%s person=%q team=%q\n", e.Category, e.Article, e.League, e.Family, e.SourceKind, e.Action, e.Person, e.Team)
+		}
+	}
 	for _, k := range sortedSectionKeys(r.Extraction.ByLeague) {
 		out += line("league "+k+" exact", r.Extraction.ByLeague[k].Exact)
 	}
