@@ -7,6 +7,15 @@
       "reason": "compatible asserted event, participants and time"
     }
   ],
+  "unmatched": [
+    {
+      "article": "a",
+      "index": 1,
+      "reasons": [
+        "person"
+      ]
+    }
+  ],
   "overlap": 1,
   "jaccard": 0.5,
   "text_similarity": 0.4008918628686366,
