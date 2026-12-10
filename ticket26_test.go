@@ -18,8 +18,6 @@ import (
 // structured events are constructed directly (matching never consults
 // catalogues, player/coach records or learned models).
 
-const t26Base = "2026-12-01"
-
 // t26Time is the fixed publication instant shared by all synthetic events.
 func t26Time(d time.Duration) time.Time {
 	return time.Date(2026, 12, 1, 21, 0, 0, 0, time.UTC).Add(d)
