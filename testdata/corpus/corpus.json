@@ -1,0 +1,367 @@
+{
+  "version": "1",
+  "license": {
+    "policy": "reconstructed-fixtures",
+    "notes": "Every article in this corpus is reconstructed synthetic text that reproduces the facts of common football-news report shapes without copying, redistributing or scraping any copyrighted article. Names of players and coaches are synthetic; source URLs use the reserved example.invalid domain and never resolve. See README.md for the full annotation guidelines."
+  },
+  "articles": [
+    {
+      "id": "nfl-ir-a",
+      "competition": "NFL",
+      "story_id": "nfl-ir-dolphins",
+      "title": "Dolphins place two players on IR",
+      "content": "The Miami Dolphins placed wide receiver Malik Washington and safety Ronnie Harrison Jr. on injured reserve.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/nfl-ir-a",
+        "license": "reconstructed-fixture-facts",
+        "reconstructed": true,
+        "published_at": "2026-09-01T14:00:00Z"
+      },
+      "annotation": {
+        "family": "injury",
+        "events": [
+          {"action": "placed_on_ir", "person": "Malik Washington", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"},
+          {"action": "placed_on_ir", "person": "Ronnie Harrison Jr.", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
+        ]
+      }
+    },
+    {
+      "id": "nfl-ir-b",
+      "competition": "NFL",
+      "story_id": "nfl-ir-dolphins",
+      "title": "Miami makes IR moves",
+      "content": "The Miami Dolphins placed safety Ronnie Harrison Jr. and wide receiver Malik Washington on injured reserve.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/nfl-ir-b",
+        "license": "reconstructed-fixture-facts",
+        "reconstructed": true,
+        "published_at": "2026-09-01T17:00:00Z"
+      },
+      "annotation": {
+        "family": "injury",
+        "events": [
+          {"action": "placed_on_ir", "person": "Malik Washington", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"},
+          {"action": "placed_on_ir", "person": "Ronnie Harrison Jr.", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
+        ]
+      }
+    },
+    {
+      "id": "nfl-ir-c",
+      "competition": "NFL",
+      "story_id": "nfl-ir-dolphins",
+      "title": "Dolphins place one player on IR",
+      "content": "The Miami Dolphins placed safety Ronnie Harrison Jr. on injured reserve.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/nfl-ir-c",
+        "license": "reconstructed-fixture-facts",
+        "reconstructed": true,
+        "published_at": "2026-09-01T19:00:00Z"
+      },
+      "annotation": {
+        "family": "injury",
+        "events": [
+          {"action": "placed_on_ir", "person": "Ronnie Harrison Jr.", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
+        ]
+      }
+    },
+    {
+      "id": "nfl-sign-a",
+      "competition": "NFL",
+      "story_id": "nfl-sign-dolphins-washington",
+      "title": "Dolphins sign Malik Washington",
+      "content": "The Miami Dolphins signed Malik Washington to a three-year contract.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/nfl-sign-a",
+        "license": "reconstructed-fixture-facts",
+        "reconstructed": true,
+        "published_at": "2026-09-02T15:00:00Z"
+      },
+      "annotation": {
+        "family": "transaction",
+        "events": [
+          {"action": "signed", "person": "Malik Washington", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
+        ]
+      }
+    },
+    {
+      "id": "nfl-sign-b",
+      "competition": "NFL",
+      "story_id": "nfl-sign-dolphins-washington",
+      "title": "Malik Washington agrees to deal with Miami",
+      "content": "The Miami Dolphins signed Malik Washington to a three-year contract. The team announced the deal on Wednesday.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/nfl-sign-b",
+        "license": "reconstructed-fixture-facts",
+        "reconstructed": true,
+        "published_at": "2026-09-02T17:00:00Z"
+      },
+      "annotation": {
+        "family": "transaction",
+        "events": [
+          {"action": "signed", "person": "Malik Washington", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
+        ]
+      }
+    },
+    {
+      "id": "nfl-waive-washington",
+      "competition": "NFL",
+      "story_id": "nfl-waive-washington",
+      "title": "Dolphins waive Malik Washington",
+      "content": "The Miami Dolphins waived Malik Washington.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/nfl-waive-washington",
+        "license": "reconstructed-fixture-facts",
+        "reconstructed": true,
+        "published_at": "2026-09-02T20:00:00Z"
+      },
+      "annotation": {
+        "family": "transaction",
+        "events": [
+          {"action": "waived", "person": "Malik Washington", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
+        ]
+      }
+    },
+    {
+      "id": "nfl-sign-jones",
+      "competition": "NFL",
+      "story_id": "nfl-sign-jones",
+      "title": "Dolphins sign Robert Jones",
+      "content": "The Miami Dolphins signed Robert Jones to a reserve contract.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/nfl-sign-jones",
+        "license": "reconstructed-fixture-facts",
+        "reconstructed": true,
+        "published_at": "2026-09-03T10:00:00Z"
+      },
+      "annotation": {
+        "family": "transaction",
+        "events": [
+          {"action": "signed", "person": "Robert Jones", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
+        ]
+      }
+    },
+    {
+      "id": "ncaa-portal-a",
+      "competition": "NCAA",
+      "story_id": "ncaa-portal-smith",
+      "title": "John Smith enters the transfer portal",
+      "content": "Michigan quarterback John Smith entered the transfer portal on Monday.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ncaa-portal-a",
+        "license": "reconstructed-fixture-facts",
+        "reconstructed": true,
+        "published_at": "2026-09-05T18:00:00Z"
+      },
+      "annotation": {
+        "family": "portal",
+        "events": [
+          {"action": "transfer_portal_entered", "person": "John Smith", "team": "ncaa.michigan_wolverines", "competition": "NCAA", "status": "asserted"}
+        ]
+      }
+    },
+    {
+      "id": "ncaa-portal-b",
+      "competition": "NCAA",
+      "story_id": "ncaa-portal-smith",
+      "title": "John Smith entered the transfer portal",
+      "content": "Michigan quarterback John Smith entered the transfer portal. His representative confirmed the move on Friday.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ncaa-portal-b",
+        "license": "reconstructed-fixture-facts",
+        "reconstructed": true,
+        "published_at": "2026-09-05T19:00:00Z"
+      },
+      "annotation": {
+        "family": "portal",
+        "events": [
+          {"action": "transfer_portal_entered", "person": "John Smith", "team": "ncaa.michigan_wolverines", "competition": "NCAA", "status": "asserted"}
+        ]
+      }
+    },
+    {
+      "id": "ncaa-portal-hardneg",
+      "competition": "NCAA",
+      "story_id": "ncaa-portal-jones",
+      "title": "Robert Jones enters the transfer portal",
+      "content": "Ohio State quarterback Robert Jones entered the transfer portal on Tuesday.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ncaa-portal-hardneg",
+        "license": "reconstructed-fixture-facts",
+        "reconstructed": true,
+        "published_at": "2026-09-06T12:00:00Z"
+      },
+      "annotation": {
+        "family": "portal",
+        "events": [
+          {"action": "transfer_portal_entered", "person": "Robert Jones", "team": "ncaa.ohio_state_buckeyes", "competition": "NCAA", "status": "asserted"}
+        ]
+      }
+    },
+    {
+      "id": "ncaa-hire-a",
+      "competition": "NCAA",
+      "story_id": "ncaa-hire-oregon",
+      "title": "Oregon Ducks hire Tom Baker",
+      "content": "The Oregon Ducks hired Tom Baker as defensive coordinator.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ncaa-hire-a",
+        "license": "reconstructed-fixture-facts",
+        "reconstructed": true,
+        "published_at": "2026-09-08T20:00:00Z"
+      },
+      "annotation": {
+        "family": "coaching",
+        "events": [
+          {"action": "hired", "person": "Tom Baker", "team": "ncaa.oregon_ducks", "competition": "NCAA", "status": "asserted"}
+        ]
+      }
+    },
+    {
+      "id": "ncaa-hire-b",
+      "competition": "NCAA",
+      "story_id": "ncaa-hire-oregon",
+      "title": "Oregon Ducks add two assistants",
+      "content": "The Oregon Ducks hired Tom Baker as defensive coordinator. The Oregon Ducks hired Ray Cole as special teams coordinator.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ncaa-hire-b",
+        "license": "reconstructed-fixture-facts",
+        "reconstructed": true,
+        "published_at": "2026-09-09T00:00:00Z"
+      },
+      "annotation": {
+        "family": "coaching",
+        "events": [
+          {"action": "hired", "person": "Tom Baker", "team": "ncaa.oregon_ducks", "competition": "NCAA", "status": "asserted"},
+          {"action": "hired", "person": "Ray Cole", "team": "ncaa.oregon_ducks", "competition": "NCAA", "status": "asserted"}
+        ]
+      }
+    },
+    {
+      "id": "cfl-sign-a",
+      "competition": "CFL",
+      "story_id": "cfl-lions-sign-boyd",
+      "title": "BC Lions sign Tyler Boyd",
+      "content": "The BC Lions signed Tyler Boyd to a one-year contract.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/cfl-sign-a",
+        "license": "reconstructed-fixture-facts",
+        "reconstructed": true,
+        "published_at": "2026-09-10T16:00:00Z"
+      },
+      "annotation": {
+        "family": "transaction",
+        "events": [
+          {"action": "signed", "person": "Tyler Boyd", "team": "cfl.bc_lions", "competition": "CFL", "status": "asserted"}
+        ]
+      }
+    },
+    {
+      "id": "cfl-sign-b",
+      "competition": "CFL",
+      "story_id": "cfl-lions-sign-boyd",
+      "title": "Tyler Boyd joins the BC Lions",
+      "content": "The BC Lions signed Tyler Boyd to a one-year contract. The club confirmed the signing on Thursday.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/cfl-sign-b",
+        "license": "reconstructed-fixture-facts",
+        "reconstructed": true,
+        "published_at": "2026-09-10T18:00:00Z"
+      },
+      "annotation": {
+        "family": "transaction",
+        "events": [
+          {"action": "signed", "person": "Tyler Boyd", "team": "cfl.bc_lions", "competition": "CFL", "status": "asserted"}
+        ]
+      }
+    },
+    {
+      "id": "cfl-hardneg-lions",
+      "competition": "NFL",
+      "story_id": "nfl-lions-sign-boyd",
+      "title": "Detroit Lions sign Tyler Boyd",
+      "content": "The Detroit Lions signed Tyler Boyd to a one-year contract.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/cfl-hardneg-lions",
+        "license": "reconstructed-fixture-facts",
+        "reconstructed": true,
+        "published_at": "2026-09-10T17:00:00Z"
+      },
+      "annotation": {
+        "family": "transaction",
+        "events": [
+          {"action": "signed", "person": "Tyler Boyd", "team": "nfl.detroit_lions", "competition": "NFL", "status": "asserted"}
+        ]
+      }
+    },
+    {
+      "id": "ufl-sign-a",
+      "competition": "UFL",
+      "story_id": "ufl-defenders-sign-boyd",
+      "title": "DC Defenders sign Tyler Boyd",
+      "content": "The DC Defenders signed Tyler Boyd to a one-year contract.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ufl-sign-a",
+        "license": "reconstructed-fixture-facts",
+        "reconstructed": true,
+        "published_at": "2026-09-11T19:00:00Z"
+      },
+      "annotation": {
+        "family": "transaction",
+        "events": [
+          {"action": "signed", "person": "Tyler Boyd", "team": "ufl.dc_defenders", "competition": "UFL", "status": "asserted"}
+        ]
+      }
+    },
+    {
+      "id": "ufl-sign-b",
+      "competition": "UFL",
+      "story_id": "ufl-defenders-sign-boyd",
+      "title": "Tyler Boyd agrees to terms with the Defenders",
+      "content": "The DC Defenders signed Tyler Boyd to a one-year contract. The league office confirmed the deal.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ufl-sign-b",
+        "license": "reconstructed-fixture-facts",
+        "reconstructed": true,
+        "published_at": "2026-09-11T22:00:00Z"
+      },
+      "annotation": {
+        "family": "transaction",
+        "events": [
+          {"action": "signed", "person": "Tyler Boyd", "team": "ufl.dc_defenders", "competition": "UFL", "status": "asserted"}
+        ]
+      }
+    }
+  ],
+  "pairs": [
+    {"a": "nfl-ir-a", "b": "nfl-ir-b", "label": "positive", "story_id": "nfl-ir-dolphins", "note": "same IR placement reported twice"},
+    {"a": "nfl-ir-a", "b": "nfl-ir-c", "label": "partial", "story_id": "nfl-ir-dolphins", "note": "single-player report covers one of the two IR events"},
+    {"a": "nfl-sign-a", "b": "nfl-sign-b", "label": "positive", "story_id": "nfl-sign-dolphins-washington", "note": "report and team announcement of the same signing"},
+    {"a": "nfl-sign-a", "b": "nfl-waive-washington", "label": "negative", "story_id": "nfl-waive-washington", "hard_negative": true, "note": "same person, opposite action (signed vs waived), same team, hours apart"},
+    {"a": "nfl-sign-a", "b": "nfl-sign-jones", "label": "negative", "story_id": "nfl-sign-jones", "hard_negative": true, "note": "same team, same action, different person"},
+    {"a": "nfl-waive-washington", "b": "nfl-sign-jones", "label": "negative", "story_id": "nfl-sign-jones", "note": "plain negative: different person and action"},
+    {"a": "ncaa-portal-a", "b": "ncaa-portal-b", "label": "positive", "story_id": "ncaa-portal-smith", "note": "transfer portal entry reported twice"},
+    {"a": "ncaa-portal-a", "b": "ncaa-portal-hardneg", "label": "negative", "story_id": "ncaa-portal-jones", "hard_negative": true, "note": "same portal action, different person and school"},
+    {"a": "ncaa-hire-a", "b": "ncaa-hire-b", "label": "partial", "story_id": "ncaa-hire-oregon", "note": "second hire covered only by the follow-up article"},
+    {"a": "cfl-sign-a", "b": "cfl-sign-b", "label": "positive", "story_id": "cfl-lions-sign-boyd", "note": "CFL signing reported twice"},
+    {"a": "cfl-sign-a", "b": "cfl-hardneg-lions", "label": "negative", "story_id": "nfl-lions-sign-boyd", "hard_negative": true, "note": "same Lions nickname, different leagues (CFL BC Lions vs NFL Detroit Lions)"},
+    {"a": "cfl-sign-a", "b": "ufl-sign-a", "label": "negative", "story_id": "ufl-defenders-sign-boyd", "hard_negative": true, "note": "identical person name signed in two leagues (CFL vs UFL)"},
+    {"a": "ufl-sign-a", "b": "ufl-sign-b", "label": "positive", "story_id": "ufl-defenders-sign-boyd", "note": "UFL signing reported twice"}
+  ]
+}
