@@ -357,15 +357,3 @@ func BenchmarkIndexRetrieve(b *testing.B) {
 		})
 	}
 }
-
-func itob(n int) string {
-	if n == 0 {
-		return "0"
-	}
-	var out []byte
-	for n > 0 {
-		out = append([]byte{byte('0' + n%10)}, out...)
-		n /= 10
-	}
-	return string(out)
-}
