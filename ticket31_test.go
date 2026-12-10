@@ -3,6 +3,7 @@ package gridironintelligence
 import (
 	"encoding/json"
 	"os"
+	"sync"
 	"testing"
 
 	"github.com/javiyt/gridiron-intelligence/internal/evalcorpus"
@@ -16,19 +17,6 @@ import (
 // actually decides. Everything is offline: no network, no fixtures from
 // copyrighted sources, deterministic counts.
 
-func t31Load(t *testing.T) evalcorpus.Corpus {
-	t.Helper()
-	b, err := os.ReadFile("testdata/corpus/corpus.json")
-	if err != nil {
-		t.Fatal(err)
-	}
-	var c evalcorpus.Corpus
-	if err := json.Unmarshal(b, &c); err != nil {
-		t.Fatal(err)
-	}
-	return c
-}
-
 func t31Article(a evalcorpus.Article) Article {
 	return Article{
 		ID:          a.ID,
@@ -40,10 +28,56 @@ func t31Article(a evalcorpus.Article) Article {
 	}
 }
 
+// t31Setup runs the pipeline over the corpus exactly once for the whole
+// test binary: under -race on constrained CI runners, re-extracting 17
+// articles per test would blow the package time budget. The corpus and
+// features are read-only after this point.
+var (
+	t31Once     sync.Once
+	t31Eng      *Engine
+	t31Corp     evalcorpus.Corpus
+	t31Feat     map[string]Features
+	t31SetupErr error
+)
+
+func t31Setup(t *testing.T) (evalcorpus.Corpus, map[string]Features) {
+	t.Helper()
+	t31Once.Do(func() {
+		b, err := os.ReadFile("testdata/corpus/corpus.json")
+		if err != nil {
+			t31SetupErr = err
+			return
+		}
+		if err := json.Unmarshal(b, &t31Corp); err != nil {
+			t31SetupErr = err
+			return
+		}
+		e, err := New(DefaultConfig())
+		if err != nil {
+			t31SetupErr = err
+			return
+		}
+		t31Eng = e
+		t31Feat = make(map[string]Features, len(t31Corp.Articles))
+		for _, a := range t31Corp.Articles {
+			f, err := e.Extract(t31Article(a))
+			if err != nil {
+				t31SetupErr = err
+				return
+			}
+			t31Feat[a.ID] = f
+		}
+	})
+	if t31SetupErr != nil {
+		t.Fatal(t31SetupErr)
+	}
+	return t31Corp, t31Feat
+}
+
 // AC-1/AC-2: the shipped corpus validates, covers all four leagues with
 // all three labels and records its reconstruction licensing.
 func TestT31CorpusValidatesAndCovers(t *testing.T) {
-	c := t31Load(t)
+	c, _ := t31Setup(t)
 	if err := evalcorpus.Validate(c); err != nil {
 		t.Fatalf("shipped corpus must validate: %v", err)
 	}
@@ -80,7 +114,7 @@ func TestT31CorpusValidatesAndCovers(t *testing.T) {
 // AC-3/splits: story-level splitting keeps positive/partial pairs inside
 // one split and uses every split.
 func TestT31SplitStrategyNoLeakage(t *testing.T) {
-	c := t31Load(t)
+	c, _ := t31Setup(t)
 	byID := map[string]evalcorpus.Article{}
 	for _, a := range c.Articles {
 		byID[a.ID] = a
@@ -108,10 +142,9 @@ func TestT31SplitStrategyNoLeakage(t *testing.T) {
 // The annotations are ground truth the extractor must honor: every
 // annotated event is actually extracted from its article.
 func TestT31AnnotationsExtracted(t *testing.T) {
-	c := t31Load(t)
-	e := newEngine(t)
+	c, feats := t31Setup(t)
 	for _, a := range c.Articles {
-		f := extract(t, e, t31Article(a))
+		f := feats[a.ID]
 		got := map[string]bool{}
 		for _, ev := range f.Events {
 			if ev.Person != nil {
@@ -131,14 +164,9 @@ func TestT31AnnotationsExtracted(t *testing.T) {
 // (never a full match, never separate), negative pairs never match as a
 // story, and hard negatives stay fully separate.
 func TestT31PairLabelsAgreeWithPipeline(t *testing.T) {
-	c := t31Load(t)
-	e := newEngine(t)
-	feats := map[string]Features{}
-	for _, a := range c.Articles {
-		feats[a.ID] = extract(t, e, t31Article(a))
-	}
+	c, feats := t31Setup(t)
 	for _, p := range c.Pairs {
-		m := e.Match(feats[p.A], feats[p.B])
+		m := t31Eng.Match(feats[p.A], feats[p.B])
 		switch p.Label {
 		case "positive":
 			if m.Decision != Duplicate && m.Decision != SameStory {
@@ -163,13 +191,16 @@ func TestT31PairLabelsAgreeWithPipeline(t *testing.T) {
 // articles of one story cluster together, distinct stories never merge —
 // the end-to-end check that the corpus is a usable evaluation set.
 func TestT31CorpusGroupingMatchesStories(t *testing.T) {
-	c := t31Load(t)
-	e := newEngine(t)
-	feats := make([]Features, 0, len(c.Articles))
+	c, feats := t31Setup(t)
+	byID := map[string]Features{}
 	for _, a := range c.Articles {
-		feats = append(feats, extract(t, e, t31Article(a)))
+		byID[a.ID] = feats[a.ID]
 	}
-	g := e.Group(feats)
+	order := make([]Features, 0, len(c.Articles))
+	for _, a := range c.Articles {
+		order = append(order, byID[a.ID])
+	}
+	g := t31Eng.Group(order)
 	clusterOf := map[string]string{}
 	for _, cl := range g.Clusters {
 		for _, m := range cl.Members {
