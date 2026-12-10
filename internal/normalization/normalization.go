@@ -86,6 +86,45 @@ func Tokens(s string) []string {
 	return strings.FieldsFunc(Norm(s), func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) && r != '\'' })
 }
 
+// stopwords is the closed stop-word set shared by the text-similarity and
+// TF-IDF layers (ticket #27): it is deliberately small and fixed, with no
+// locale tables and no learned components.
+var stopwords = map[string]bool{"the": true, "a": true, "an": true, "to": true, "in": true, "on": true, "of": true, "and": true, "for": true, "with": true, "is": true, "was": true, "has": true, "have": true}
+
+// Stopword reports whether a token is a member of the closed stop-word set.
+func Stopword(tok string) bool { return stopwords[tok] }
+
+// TextTermFreqs counts term frequencies over the documented text
+// tokenization: normalized Tokens (case-folded, letter/digit/apostrophe),
+// stop-worded unigrams plus every bigram and trigram of the raw token
+// sequence (space-joined). It is the single tokenization shared by the
+// pairwise similarity signal and the TF-IDF candidate retrieval layer
+// (ticket #27); it is deterministic and idempotent in content.
+func TextTermFreqs(text string) map[string]int {
+	v := Tokens(text)
+	m := map[string]int{}
+	for i, t := range v {
+		if !Stopword(t) {
+			m[t]++
+		}
+		for n := 2; n <= 3 && i+n <= len(v); n++ {
+			m[strings.Join(v[i:i+n], " ")]++
+		}
+	}
+	return m
+}
+
+// TextGrams returns the presence set of TextTermFreqs: the stop-worded
+// uni/bi/trigram token set used by the similarity signal.
+func TextGrams(text string) map[string]bool {
+	f := TextTermFreqs(text)
+	m := make(map[string]bool, len(f))
+	for k := range f {
+		m[k] = true
+	}
+	return m
+}
+
 // PersonToken is one word-like unit of a person name: "De'Von", "J.J.",
 // "Amon-Ra", "St.", "Jr." or "José". Display keeps the original text as
 // found; Key is its canonical form (case-folded, apostrophes canonicalized,

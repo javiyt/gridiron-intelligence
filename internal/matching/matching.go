@@ -174,20 +174,11 @@ func canonicalURL(s string) string {
 	return u.String()
 }
 
-var stop = map[string]bool{"the": true, "a": true, "an": true, "to": true, "in": true, "on": true, "of": true, "and": true, "for": true, "with": true, "is": true, "was": true, "has": true, "have": true}
-
+// grams is the stop-worded uni/bi/trigram token set of an article, shared
+// with the TF-IDF retrieval layer through internal/normalization
+// (ticket #27; the tokenization contract lives there).
 func grams(a domain.Article) map[string]bool {
-	v := normalization.Tokens(a.Title + " " + a.Description + " " + a.Content)
-	m := map[string]bool{}
-	for i, t := range v {
-		if !stop[t] {
-			m[t] = true
-		}
-		for n := 2; n <= 3 && i+n <= len(v); n++ {
-			m[strings.Join(v[i:i+n], " ")] = true
-		}
-	}
-	return m
+	return normalization.TextGrams(a.Title + " " + a.Description + " " + a.Content)
 }
 
 // similarity is cosine similarity of binary uni/bi/trigram sets: a
