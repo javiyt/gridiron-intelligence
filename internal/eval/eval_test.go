@@ -209,6 +209,48 @@ func TestSplitSeparation(t *testing.T) {
 	}
 }
 
+// Extraction errors are enumerated with their analysis context (league,
+// family, source format, event type) so systematic false positives and
+// false negatives can be categorized (ticket #33).
+func TestErrorEnumeration(t *testing.T) {
+	c := corpus1()
+	c.Articles[0].Annotation.Events = append(c.Articles[0].Annotation.Events, evalcorpus.Event{
+		Action: "waived", Person: "Missed Person", Team: "nfl.miami_dolphins", Competition: "NFL", Status: "asserted",
+	})
+	in := Input{
+		Corpus: c,
+		Extracted: map[string][]domain.Event{
+			"a1": {ev("signed", "John Smith", "nfl.miami_dolphins"), ev("signed", "Phantom Person", "nfl.miami_dolphins")},
+			"a2": {ev("signed", "John Smith", "nfl.miami_dolphins")},
+		},
+		Decisions: map[string]domain.Decision{},
+		Clusters:  map[string]string{},
+		Split:     "all",
+	}
+	rep := Evaluate(in)
+	got := map[string]ErrorRef{}
+	for _, e := range rep.Extraction.Errors {
+		got[e.Category+":"+e.Person+e.Action] = e
+	}
+	fp, ok := got["false_positive:Phantom Personsigned"]
+	if !ok {
+		t.Fatalf("phantom FP not enumerated: %+v", rep.Extraction.Errors)
+	}
+	if fp.Article != "a1" || fp.League != "NFL" || fp.Family != "transaction" || fp.SourceKind != "reconstructed" || fp.Action != "signed" {
+		t.Fatalf("FP context incomplete: %+v", fp)
+	}
+	if _, ok := got["false_negative:Missed Personwaived"]; !ok {
+		t.Fatalf("missed gold event not enumerated: %+v", rep.Extraction.Errors)
+	}
+	am := rep.Extraction.ByAction["signed"]
+	if am.TP != 2 || am.FP != 1 {
+		t.Fatalf("by-action signed: %+v", am)
+	}
+	if am := rep.Extraction.ByAction["waived"]; am.FN != 2 || am.FP != 0 {
+		t.Fatalf("by-action waived: %+v", am)
+	}
+}
+
 // Reports are deterministic: identical inputs produce byte-identical JSON,
 // and the human summary is derived from the same numbers.
 func TestReportReproducibility(t *testing.T) {

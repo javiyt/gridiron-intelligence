@@ -172,6 +172,33 @@
           "f1": 1
         }
       }
+    },
+    "by_action": {
+      "hired": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "placed_on_ir": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0
+      },
+      "signed": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0
+      },
+      "transfer_portal_entered": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "waived": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      }
     }
   },
   "pairwise": {

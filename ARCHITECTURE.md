@@ -210,6 +210,7 @@ Contract rules:
 - **Held-out separation.** Splits are the story-level FNV-1a splits of the corpus (ticket #31): a `-split train` (tuning) report never contains `-split test` (held-out) stories, so tuning can never leak into evaluation numbers.
 - **Determinism and reproducibility.** Reports carry no timestamps or wall-clock data: identical corpus, configuration, split and pipeline outputs produce byte-identical JSON. The pinned baseline test regenerates the report from the shipped corpus and compares it byte-for-byte with `testdata/eval/baseline.json`.
 - **No fabricated thresholds (N6 boundary).** The report contains metrics only — no pass/fail, no thresholds, no learned models; establishing release thresholds from the recorded baseline is a future, explicitly documented decision.
+- **Error analysis and calibration (ticket #33).** The report enumerates every extraction false positive/negative with its league, family, source format and event type, and lists pairwise/cluster false merges explicitly. `internal/calibrate` sweeps an explicit configuration grid on the **development split only** under a conservative policy (any point producing a false automatic merge is rejected; ties keep the frozen default) and freezes the winner before held-out evaluation. The process, results and unresolved failures are recorded in `CALIBRATION.md`; accuracy is never overclaimed.
 
 ## Explicit non-goals (out of scope for the core library)
 
@@ -246,6 +247,7 @@ gridiron-intelligence/
     reconcile/               caller-owned incremental story state and deterministic reconciliation (B9)
     evalcorpus/              labeled evaluation-corpus schema, validation, coverage report, story-level splits (ticket #31)
     eval/                    offline quality metrics: extraction/pairwise/cluster P-R-F1, false merges, missed matches (B10)
+    calibrate/               conservative configuration sweeps on the dev split (B10, ticket #33)
     engine/                  application service: owns rulebook + config, delegates pipeline steps
   cmd/gridiron-intelligence/ CLI adapter: extract | match | cluster over stdin JSON, optional -config
   cmd/gireval/               offline evaluation CLI: metrics + baseline report over the labeled corpus (B10)

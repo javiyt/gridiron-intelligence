@@ -22,6 +22,7 @@ import (
 	"os"
 
 	gridironintelligence "github.com/javiyt/gridiron-intelligence"
+	"github.com/javiyt/gridiron-intelligence/internal/calibrate"
 	"github.com/javiyt/gridiron-intelligence/internal/eval"
 	"github.com/javiyt/gridiron-intelligence/internal/evalcorpus"
 	"github.com/javiyt/gridiron-intelligence/internal/taxonomy"
@@ -33,8 +34,21 @@ func main() {
 	asJSON := flag.Bool("json", false, "emit the machine-readable JSON report")
 	out := flag.String("out", "", "optional file to write the report to (stdout by default)")
 	configPath := flag.String("config", "", "optional full JSON configuration")
+	sweep := flag.Bool("calibrate", false, "run the conservative calibration sweep over the dev split instead of evaluating")
 	flag.Parse()
 	check(func() error {
+		if *sweep {
+			rep, err := sweepDev(*corpusPath, *configPath)
+			if err != nil {
+				return err
+			}
+			b, err := json.MarshalIndent(rep, "", "  ")
+			if err != nil {
+				return err
+			}
+			_, err = os.Stdout.Write(append(b, '\n'))
+			return err
+		}
 		rep, err := evaluate(*corpusPath, *split, *configPath)
 		if err != nil {
 			return err
@@ -43,35 +57,66 @@ func main() {
 	})
 }
 
-func evaluate(corpusPath, split, configPath string) (eval.Report, error) {
-	if corpusPath == "" {
-		return eval.Report{}, fmt.Errorf("-corpus is required")
+// sweepDev runs the conservative calibration sweep on the dev split:
+// matching configuration is tuned only on development data; the winner is
+// frozen before any held-out evaluation.
+func sweepDev(corpusPath, configPath string) (calibrate.SweepReport, error) {
+	corpus, cfg, err := load(corpusPath, configPath)
+	if err != nil {
+		return calibrate.SweepReport{}, err
 	}
-	switch split {
-	case "all", "train", "dev", "test":
-	default:
-		return eval.Report{}, fmt.Errorf("unknown split %q", split)
+	e, err := gridironintelligence.New(cfg)
+	if err != nil {
+		return calibrate.SweepReport{}, err
+	}
+	feats := map[string]gridironintelligence.Features{}
+	for _, a := range corpus.Articles {
+		f, err := e.Extract(toArticle(a))
+		if err != nil {
+			return calibrate.SweepReport{}, fmt.Errorf("article %s: %w", a.ID, err)
+		}
+		feats[a.ID] = f
+	}
+	return calibrate.Sweep(cfg, corpus, feats, calibrate.DefaultGrid(), "dev", taxonomy.Version)
+}
+
+func load(corpusPath, configPath string) (evalcorpus.Corpus, gridironintelligence.Config, error) {
+	if corpusPath == "" {
+		return evalcorpus.Corpus{}, gridironintelligence.Config{}, fmt.Errorf("-corpus is required")
 	}
 	b, err := os.ReadFile(corpusPath) // #nosec G304 -- CLI flag, operator-supplied corpus path
 	if err != nil {
-		return eval.Report{}, err
+		return evalcorpus.Corpus{}, gridironintelligence.Config{}, err
 	}
 	var corpus evalcorpus.Corpus
 	if err := json.Unmarshal(b, &corpus); err != nil {
-		return eval.Report{}, fmt.Errorf("corpus: %w", err)
+		return evalcorpus.Corpus{}, gridironintelligence.Config{}, fmt.Errorf("corpus: %w", err)
 	}
 	if err := evalcorpus.Validate(corpus); err != nil {
-		return eval.Report{}, err
+		return evalcorpus.Corpus{}, gridironintelligence.Config{}, err
 	}
 	cfg := gridironintelligence.DefaultConfig()
 	if configPath != "" {
 		cb, err := os.ReadFile(configPath) // #nosec G304 -- CLI flag, operator-supplied config path
 		if err != nil {
-			return eval.Report{}, err
+			return evalcorpus.Corpus{}, gridironintelligence.Config{}, err
 		}
 		if err := json.Unmarshal(cb, &cfg); err != nil {
-			return eval.Report{}, fmt.Errorf("config: %w", err)
+			return evalcorpus.Corpus{}, gridironintelligence.Config{}, fmt.Errorf("config: %w", err)
 		}
+	}
+	return corpus, cfg, nil
+}
+
+func evaluate(corpusPath, split, configPath string) (eval.Report, error) {
+	corpus, cfg, err := load(corpusPath, configPath)
+	if err != nil {
+		return eval.Report{}, err
+	}
+	switch split {
+	case "all", "train", "dev", "test":
+	default:
+		return eval.Report{}, fmt.Errorf("unknown split %q", split)
 	}
 	e, err := gridironintelligence.New(cfg)
 	if err != nil {
