@@ -51,36 +51,109 @@ func Fingerprint(v domain.Event) (string, bool) {
 	return hex.EncodeToString(h[:]), true
 }
 
-func compatible(cfg domain.Config, a, b domain.Event) bool {
-	if !a.Primary || !b.Primary || a.Status != domain.Asserted || b.Status != domain.Asserted || a.Action != b.Action || a.Competition != b.Competition || a.Team != b.Team || a.Opponent != b.Opponent || a.Kind != b.Kind {
-		return false
+// Conflict tags are the explicit hard-conflict rules of ticket #26: two
+// events are incompatible for pairing when any rule fires, and textual
+// similarity can never override or create a match across a conflict. Tags
+// are emitted in this fixed rule order (the order of the add calls in
+// conflicts), which makes reported reasons deterministic.
+func conflicts(cfg domain.Config, a, b domain.Event) []string {
+	var tags []string
+	seen := map[string]bool{}
+	add := func(cond bool, tag string) {
+		if cond && !seen[tag] {
+			seen[tag] = true
+			tags = append(tags, tag)
+		}
 	}
-	if a.ArticleCompetition != b.ArticleCompetition && (!a.CrossLeague || !b.CrossLeague) {
-		return false
-	}
-	if a.Origin != "" && b.Origin != "" && a.Origin != b.Origin {
-		return false
-	}
-	if (a.Person == nil) != (b.Person == nil) {
-		return false
-	}
-	if a.Person != nil && a.Person.Key != b.Person.Key {
-		return false
-	}
-	if a.EventDate != "" && b.EventDate != "" {
-		return a.EventDate == b.EventDate
-	} // Games need verified date to distinguish repeated opponents.
+	add(!a.Primary || !b.Primary, "not_primary")
+	add(a.Status != domain.Asserted || b.Status != domain.Asserted, "status")
+	add(a.Action != b.Action, "action")
+	add(a.Competition != b.Competition, "competition")
+	add(a.ArticleCompetition != b.ArticleCompetition && (!a.CrossLeague || !b.CrossLeague), "article_competition")
+	add(a.Team != b.Team, "team")
+	add(a.Opponent != b.Opponent, "opponent")
+	add(a.Kind != b.Kind, "kind")
+	// Origin: both sides present and disagreeing (one-sided origin never
+	// conflicts; the field is optional context, ARCHITECTURE.md B5).
+	add(a.Origin != "" && b.Origin != "" && a.Origin != b.Origin, "origin")
+	add((a.Person == nil) != (b.Person == nil), "person")
+	add(a.Person != nil && b.Person != nil && a.Person.Key != b.Person.Key, "person")
+	add(a.EventDate != "" && b.EventDate != "" && a.EventDate != b.EventDate, "event_date")
 	// One-sided day precision never auto-matches (ticket #23): an
 	// undated (or week/season-scoped) event cannot be placed against a
 	// dated one; the publication window must not stand in for a missing
 	// event date.
-	if (a.EventDate != "") != (b.EventDate != "") {
+	add((a.EventDate != "") != (b.EventDate != ""), "event_date_missing")
+	// Family-specific identity attributes (ticket #21) are hard identity
+	// conflicts when both sides carry the attribute and disagree: the same
+	// two opponents in different seasons, or a draft pick with and without
+	// round/pick identity, are distinct events. Missing attributes never
+	// fabricate a conflict (both-present rule, like Origin).
+	add(a.Season != "" && b.Season != "" && a.Season != b.Season, "identity")
+	add(a.GameID != "" && b.GameID != "" && a.GameID != b.GameID, "identity")
+	add(a.DraftYear != "" && b.DraftYear != "" && a.DraftYear != b.DraftYear, "identity")
+	add(a.DraftRound != 0 && b.DraftRound != 0 && a.DraftRound != b.DraftRound, "identity")
+	add(a.DraftPick != 0 && b.DraftPick != 0 && a.DraftPick != b.DraftPick, "identity")
+	add(a.Award != "" && b.Award != "" && a.Award != b.Award, "identity")
+	add(a.Sanction != "" && b.Sanction != "" && a.Sanction != b.Sanction, "identity")
+	add(a.RuleID != "" && b.RuleID != "" && a.RuleID != b.RuleID, "identity")
+	// Legacy short-circuit, preserved verbatim: two events whose verified
+	// event dates are both present and equal are placeable against each
+	// other even for the otherwise-never-auto-matching team-pair/league/team
+	// kinds (games are distinguished by their verified date), and the
+	// publication-window rule does not apply.
+	if a.EventDate != "" && b.EventDate != "" && a.EventDate == b.EventDate {
+		return tags
+	}
+	add(a.Kind == "team_pair" || a.Kind == "league" || a.Kind == "team", "kind_excluded")
+	add(math.Abs(a.PublishedAt.Sub(b.PublishedAt).Hours()) > float64(cfg.WindowHours), "time_window")
+	return tags
+}
+
+// compatible reports whether two events pass every hard-conflict rule.
+func compatible(cfg domain.Config, a, b domain.Event) bool {
+	return len(conflicts(cfg, a, b)) == 0
+}
+
+// pairEvents computes the one-to-one pairing of the primary events of two
+// feature sets (ticket #26). It maximizes the number of pairs (maximum
+// cardinality bipartite matching over the compatible edges, Kuhn
+// augmenting-path search) and then applies the documented tie-break order:
+// left events are processed in slice order and each augmentation explores
+// right events in ascending index order, so the result is deterministic
+// for fixed inputs and never depends on map iteration. Reassignment is
+// allowed: pairing may move an earlier left event to free a better pair.
+// ai/bi are the indices (into the Events slices) of the primary events.
+func pairEvents(cfg domain.Config, a, b []domain.Event, ai, bi []int) []domain.EventPair {
+	matchOf := map[int]int{} // right event index -> left event index
+	var augment func(x int, seen map[int]bool) bool
+	augment = func(x int, seen map[int]bool) bool {
+		for z := range bi {
+			if seen[bi[z]] || !compatible(cfg, a[ai[x]], b[bi[z]]) {
+				continue
+			}
+			seen[bi[z]] = true
+			if owner, taken := matchOf[bi[z]]; !taken || augment(owner, seen) {
+				matchOf[bi[z]] = ai[x]
+				return true
+			}
+		}
 		return false
 	}
-	if a.Kind == "team_pair" || a.Kind == "league" || a.Kind == "team" {
-		return false
+	for x := range ai {
+		augment(x, map[int]bool{})
 	}
-	return math.Abs(a.PublishedAt.Sub(b.PublishedAt).Hours()) <= float64(cfg.WindowHours)
+	byLeft := map[int]int{}
+	for right, left := range matchOf {
+		byLeft[left] = right
+	}
+	var pairs []domain.EventPair
+	for _, i := range ai {
+		if j, ok := byLeft[i]; ok {
+			pairs = append(pairs, domain.EventPair{A: i, B: j, Reason: "compatible asserted event, participants and time"})
+		}
+	}
+	return pairs
 }
 
 // canonicalURL drops fragments and utm_* parameters for duplicate detection.
@@ -159,16 +232,8 @@ func Match(cfg domain.Config, a, b domain.Features) domain.Match {
 		return m
 	}
 	ai, bi := primary(a.Events), primary(b.Events)
-	used := map[int]bool{}
-	for _, i := range ai {
-		for _, j := range bi {
-			if !used[j] && compatible(cfg, a.Events[i], b.Events[j]) {
-				used[j] = true
-				m.Pairs = append(m.Pairs, domain.EventPair{A: i, B: j, Reason: "compatible asserted event, participants and time"})
-				break
-			}
-		}
-	}
+	m.Pairs = pairEvents(cfg, a.Events, b.Events, ai, bi)
+	m.Unmatched = unmatched(cfg, a, b, ai, bi, m.Pairs)
 	n := len(m.Pairs)
 	if n > 0 {
 		m.Overlap = float64(n) / float64(min(len(ai), len(bi)))
@@ -193,6 +258,45 @@ func Match(cfg domain.Config, a, b domain.Features) domain.Match {
 	}
 	m.Reasons = []string{"insufficient evidence"}
 	return m
+}
+
+// unmatched reports every primary event without a one-to-one counterpart,
+// with the order-deduplicated union of the hard-conflict tags found
+// against every event on the other side (ticket #26).
+func unmatched(cfg domain.Config, a, b domain.Features, ai, bi []int, pairs []domain.EventPair) []domain.UnmatchedEvent {
+	matched := map[int]bool{}
+	for _, p := range pairs {
+		matched[p.A] = true
+		matched[p.B] = true
+	}
+	var out []domain.UnmatchedEvent
+	collect := func(article string, side []domain.Event, idx []int, other []domain.Event, self int) {
+		if matched[self] {
+			return
+		}
+		u := domain.UnmatchedEvent{Article: article, Index: self, Reasons: []string{"no_candidate_events"}}
+		if len(other) > 0 {
+			var tags []string
+			seen := map[string]bool{}
+			for _, o := range other {
+				for _, t := range conflicts(cfg, side[self], o) {
+					if !seen[t] {
+						seen[t] = true
+						tags = append(tags, t)
+					}
+				}
+			}
+			u.Reasons = tags
+		}
+		out = append(out, u)
+	}
+	for _, i := range ai {
+		collect("a", a.Events, ai, b.Events, i)
+	}
+	for _, j := range bi {
+		collect("b", b.Events, bi, a.Events, j)
+	}
+	return out
 }
 
 // Cluster uses complete-link matching: every pair must be compatible.
