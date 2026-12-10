@@ -6,6 +6,7 @@ import (
 	"github.com/javiyt/gridiron-intelligence/internal/engine"
 	"github.com/javiyt/gridiron-intelligence/internal/matching"
 	"github.com/javiyt/gridiron-intelligence/internal/observed"
+	"github.com/javiyt/gridiron-intelligence/internal/retrieval"
 	"github.com/javiyt/gridiron-intelligence/internal/taxonomy"
 	"github.com/javiyt/gridiron-intelligence/internal/validation"
 )
@@ -51,6 +52,18 @@ type (
 	Observation          = domain.Observation
 	ObservedPersonIndex  = observed.Index
 	ObservedPersonConfig = observed.Config
+
+	// Optional bounded statistical candidate retrieval (ticket #27,
+	// boundary B7). The corpus is an explicit immutable TF-IDF snapshot;
+	// the candidate index is a pluggable, caller-owned, in-memory
+	// component. Retrieved features are review candidates only: Match
+	// remains the sole decision authority and text similarity never
+	// produces an automatic event match.
+	RetrievalCorpus         = retrieval.Corpus
+	RetrievalCorpusDocument = retrieval.CorpusDocument
+	RetrievalTermWeight     = retrieval.TermWeight
+	CandidateIndex          = retrieval.CandidateIndex
+	CandidateIndexConfig    = retrieval.Config
 )
 
 const (
@@ -120,6 +133,9 @@ var (
 	ErrInvalidConfig        = validation.ErrInvalidConfig
 	ErrUnknownTaxonomy      = validation.ErrUnknownTaxonomy
 	ErrIncompatibleTaxonomy = validation.ErrIncompatibleTaxonomy
+
+	// Retrieval sentinel (ticket #27).
+	ErrDuplicateCorpusID = retrieval.ErrDuplicateCorpusID
 )
 
 // Engine is the deterministic processing engine (internal/engine).
@@ -158,6 +174,25 @@ func NewBoundedObservedPersonIndex(c ObservedPersonConfig) ObservedPersonIndex {
 // unaffected by which index a consumer uses (or by using no index at all):
 // the index is a separate, optional, consumer-owned component (boundary B8).
 func NoopObservedPersonIndex() ObservedPersonIndex { return observed.Noop() }
+
+// NewBoundedCandidateIndex returns the bounded reference implementation of
+// the optional pluggable candidate index (ticket #27). It is caller-owned
+// and in-memory (no database, no global state, no I/O), keyed on team,
+// person, event-action and time features with deterministic TF-IDF scoring
+// and a capped rare-phrase bonus. Retrieved features are review candidates
+// only; the consumer must still run Match, which stays the sole decision
+// authority. The runtime core is unaffected by which index a consumer uses
+// (or by using none).
+func NewBoundedCandidateIndex(c CandidateIndexConfig) CandidateIndex {
+	return retrieval.NewBounded(c)
+}
+
+// NewRetrievalCorpus builds an explicit immutable TF-IDF corpus snapshot
+// (ticket #27): deterministic uni/bi/trigram token weighting with
+// idf(t) = ln(1 + N/df(t)); unseen terms carry zero weight.
+func NewRetrievalCorpus(docs []RetrievalCorpusDocument) (RetrievalCorpus, error) {
+	return retrieval.NewCorpus(docs)
+}
 
 // ValidateArticle checks the public article contract.
 func ValidateArticle(a Article) error { return validation.ValidateArticle(a) }

@@ -156,9 +156,15 @@ Boundary rules:
 
 Greedy **complete-link** over sorted (time, id, url, title) input: an article joins a cluster only if it matches as `duplicate`/`same_story` with **every** member. No transitive merging — shared subsets stay separate stories. Input is bounded batches; `Cluster` is not an incremental engine.
 
-### B7. Optional candidate indexing (`internal/matching.Candidates`)
+### B7. Optional bounded candidate retrieval (`internal/retrieval`, ticket #27)
 
-The *only* "index" concept, and it is **not an index in the library**: `Candidates(f, pool)` scans a consumer-supplied feature pool restricted to recent same-league articles plus explicit cross-league compatible events. Any persistent, incremental or corpus-scale indexing (e.g. a deterministic TF-IDF snapshot index) is a consumer responsibility built on top of `Match`/`Fingerprint`. Bounded batches only.
+The library ships an **optional, pluggable, caller-owned** bounded candidate index — `CandidateIndex` (`NewBoundedCandidateIndex`) — plus an explicit immutable TF-IDF corpus snapshot (`Corpus`, `NewRetrievalCorpus`). The index is in-memory only (no database, no global state, no I/O), keyed on **team, person, event-action and publication-day** postings, restricted to the query's competition, bounded by `Capacity` with deterministic eviction (lowest publication time, then id, then insertion sequence) and a deterministic top-K ranking (TF-IDF cosine, then a capped rare-phrase bonus of 0.05/phrase up to 0.20, then shared structural keys, then article id). The corpus weights the documented uni/bi/trigram tokenization (shared with B4/B5 via `normalization.TextTermFreqs`/`TextGrams`) with tf = occurrence count and `idf(t) = ln(1 + N/df(t))`; unseen terms carry zero weight and zero vectors score 0. `RarePhrases(maxDocs)` reports low-document-frequency phrases as a bounded ranking signal. A re-`Add` of the same article id replaces the entry; a query with no structural keys and no time keys retrieves nothing (deterministic abstention).
+
+Boundary rules:
+
+- **Retrieval never decides.** Retrieved features are review candidates: the consumer must still run `Match`, and text similarity alone can only yield `candidate`, never an automatic event match (structured-first, B5).
+- **Optional and consumer-owned,** like the observed-person index (B8): the runtime extraction and matching cores behave identically with the index absent, and `matching.Candidates` (the pool-scan fallback) remains available.
+- **Bounded batches only.** It is still not a persistent, streaming or corpus-scale index; that remains a consumer responsibility built on top of `Match`/`Fingerprint`.
 
 ### B8. Optional observed-person context index (`internal/observed`, ticket #17)
 
@@ -184,7 +190,7 @@ The following are excluded from the core library **by design**; consumers implem
 - **N6. Machine learning / LLMs.** No learned models of any kind (see A4); determinism is a core guarantee.
 - **N7. Person or coach catalogues, and general NER.** People are discovered mentions only (A3); there is no roster lookup, no entity store, no cross-document contextual surname resolution and no pronoun resolution (document-local short-reference resolution is in scope, ticket #15). The optional observed-person context index (B8, ticket #17) does not change this: it is a consumer-owned store of caller-supplied *hints*, not a catalogue or entity store, and the core still performs no roster lookup and no autonomous cross-document resolution — it only lets a consumer *ask the index* for hints.
 - **N8. Non-English input.** All processing assumes English.
-- **N9. High-volume indexed operation.** The library processes bounded batches in memory; it is not a streaming or indexed engine (B6/B7).
+- **N9. High-volume indexed operation.** The library processes bounded batches in memory; it is not a streaming engine. It ships an optional bounded candidate index (B7), but persistent, incremental or corpus-scale indexing remains a consumer responsibility built on top of `Match`/`Fingerprint`.
 
 ## Repository layout
 
