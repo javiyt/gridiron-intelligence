@@ -52,7 +52,7 @@ func evaluate(corpusPath, split, configPath string) (eval.Report, error) {
 	default:
 		return eval.Report{}, fmt.Errorf("unknown split %q", split)
 	}
-	b, err := os.ReadFile(corpusPath)
+	b, err := os.ReadFile(corpusPath) // #nosec G304 -- CLI flag, operator-supplied corpus path
 	if err != nil {
 		return eval.Report{}, err
 	}
@@ -65,7 +65,7 @@ func evaluate(corpusPath, split, configPath string) (eval.Report, error) {
 	}
 	cfg := gridironintelligence.DefaultConfig()
 	if configPath != "" {
-		cb, err := os.ReadFile(configPath)
+		cb, err := os.ReadFile(configPath) // #nosec G304 -- CLI flag, operator-supplied config path
 		if err != nil {
 			return eval.Report{}, err
 		}
@@ -149,7 +149,7 @@ func write(out string, asJSON bool, rep eval.Report) error {
 		data = []byte(rep.Summary())
 	}
 	if out != "" {
-		return os.WriteFile(out, data, 0o644)
+		return os.WriteFile(out, data, 0o600)
 	}
 	_, err := os.Stdout.Write(data)
 	return err
