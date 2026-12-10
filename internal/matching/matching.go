@@ -307,19 +307,7 @@ func unmatched(cfg domain.Config, a, b domain.Features, ai, bi []int, pairs []do
 // depend on input ordering. Intended for bounded batches.
 func Cluster(cfg domain.Config, features []domain.Features) [][]domain.Features {
 	v := append([]domain.Features(nil), features...)
-	sort.SliceStable(v, func(i, j int) bool {
-		a, b := v[i].Article, v[j].Article
-		if !a.PublishedAt.Equal(b.PublishedAt) {
-			return a.PublishedAt.Before(b.PublishedAt)
-		}
-		if a.ID != b.ID {
-			return a.ID < b.ID
-		}
-		if a.URL != b.URL {
-			return a.URL < b.URL
-		}
-		return a.Title < b.Title
-	})
+	sortFeatures(v)
 	var clusters [][]domain.Features
 	for _, f := range v {
 		added := false
@@ -343,6 +331,26 @@ func Cluster(cfg domain.Config, features []domain.Features) [][]domain.Features 
 		}
 	}
 	return clusters
+}
+
+// sortFeatures is the canonical batch order shared by Cluster and Group
+// (ticket #29): (PublishedAt, id, url, title), a total order for distinct
+// articles that makes every downstream output a function of the input
+// set, never of the input order.
+func sortFeatures(v []domain.Features) {
+	sort.SliceStable(v, func(i, j int) bool {
+		a, b := v[i].Article, v[j].Article
+		if !a.PublishedAt.Equal(b.PublishedAt) {
+			return a.PublishedAt.Before(b.PublishedAt)
+		}
+		if a.ID != b.ID {
+			return a.ID < b.ID
+		}
+		if a.URL != b.URL {
+			return a.URL < b.URL
+		}
+		return a.Title < b.Title
+	})
 }
 
 // Candidates restricts matching to recent same-league articles and explicit
