@@ -149,3 +149,19 @@ Add articles and pairs to `corpus.json`, keep ids/stories unique, pick a
 `story_id` whose `SplitFor` value fills the split you want, then run
 `go test ./...` — `Validate`, the coverage report and the pipeline
 agreement tests must stay green.
+## Evaluating against the corpus
+
+The evaluation CLI (`cmd/gireval`, ticket #32 / ARCHITECTURE.md B10)
+runs the pipeline over this corpus and reports extraction, pairwise and
+cluster quality (P/R/F1, confusion counts, false merges and missed
+matches by league and family) for any split:
+
+```
+go run ./cmd/gireval -corpus testdata/corpus/corpus.json -split all -json
+```
+
+`testdata/eval/baseline.json` pins the byte-reproducible baseline report
+for `-split all`; a test regenerates it on every run, so any corpus or
+pipeline change that alters the metrics fails CI until the baseline is
+regenerated deliberately. No release thresholds are set yet: thresholds
+are only introduced once this recorded baseline has been reviewed.

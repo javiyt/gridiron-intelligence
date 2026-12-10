@@ -199,6 +199,18 @@ Contract rules:
 - **Conflicts.** Last operation wins per article id; there is no CRDT or merge semantics. A sequence of conflicting corrections resolves deterministically to the correction applied last. Removing an absent id is an idempotent no-op; correcting an absent id is rejected (`ErrUnknownArticle`).
 - **No persistence in core (N2).** The core ships no database, no Turso, no reconciliation history storage: the consumer owns storage, versioning and compatibility of the state values it keeps.
 
+### B10. Offline evaluation and quality metrics (`internal/eval`, `cmd/gireval`, ticket #32)
+
+Evaluation is a **pure metric computation over pipeline outputs the caller supplies**: `eval.Evaluate` receives the labeled corpus, the configuration and the extracted events / pairwise decisions / cluster assignments, and returns one `Report` — confusion counts, precision/recall/F1, false merges and missed matches by league and by annotation family, plus the recorded corpus / fingerprint / taxonomy / configuration versions. The CLI (`cmd/gireval`) wires the real pipeline to those metrics offline; it never touches the network and applies **no release thresholds**: thresholds are set only once a baseline exists, and the recorded baseline is the pinned, byte-reproducible report in `testdata/eval/baseline.json`.
+
+Contract rules:
+
+- **Exact metric definitions, hand-checkable.** Extraction matching is one-to-one per article with two documented notions of agreement — exact (action + person + team) and partial (action + person); pairwise counts a pair same-story only for `duplicate`/`same_story` decisions against `positive` gold labels, and `partial` gold pairs are never same-story (a partial relationship decided same-story is a false positive); cluster quality is co-membership (false merge = different gold stories in one cluster, missed match = one gold story split across clusters).
+- **Zero-denominator honesty.** Any ratio with a zero denominator is `null` in the JSON report and `n/a` in the summary — never a fabricated 0 or 1. An all-negative pair set has defined precision but undefined recall and F1.
+- **Held-out separation.** Splits are the story-level FNV-1a splits of the corpus (ticket #31): a `-split train` (tuning) report never contains `-split test` (held-out) stories, so tuning can never leak into evaluation numbers.
+- **Determinism and reproducibility.** Reports carry no timestamps or wall-clock data: identical corpus, configuration, split and pipeline outputs produce byte-identical JSON. The pinned baseline test regenerates the report from the shipped corpus and compares it byte-for-byte with `testdata/eval/baseline.json`.
+- **No fabricated thresholds (N6 boundary).** The report contains metrics only — no pass/fail, no thresholds, no learned models; establishing release thresholds from the recorded baseline is a future, explicitly documented decision.
+
 ## Explicit non-goals (out of scope for the core library)
 
 The following are excluded from the core library **by design**; consumers implement them outside:
@@ -233,11 +245,13 @@ gridiron-intelligence/
     observed/                optional caller-managed observed-person context index (hints only, B8)
     reconcile/               caller-owned incremental story state and deterministic reconciliation (B9)
     evalcorpus/              labeled evaluation-corpus schema, validation, coverage report, story-level splits (ticket #31)
+    eval/                    offline quality metrics: extraction/pairwise/cluster P-R-F1, false merges, missed matches (B10)
     engine/                  application service: owns rulebook + config, delegates pipeline steps
   cmd/gridiron-intelligence/ CLI adapter: extract | match | cluster over stdin JSON, optional -config
-  internal/evalcorpus/       labeled evaluation-corpus schema, validation, coverage report, story-level splits (ticket #31)
+  cmd/gireval/               offline evaluation CLI: metrics + baseline report over the labeled corpus (B10)
   testdata/                  fixtures + provenance (see testdata/PROVENANCE.md)
   testdata/corpus/           labeled multi-competition evaluation corpus (NFL/NCAA/CFL/UFL) + annotation guidelines
+  testdata/eval/             pinned reproducible baseline evaluation report (B10)
 ```
 
 Cross-cutting guarantees: no goroutines, no I/O beyond the embedded catalog, no global mutable state, `go vet`/`golangci-lint` clean, and behavior pinned by the regression baseline in `BASELINE.md`. The one piece of consumer-owned state is the optional observed-person context index (B8): an explicit value the consumer creates and shares (the mutex-guarded reference implementation), never a library global, never required by the core, and never a source of identity.
