@@ -108,4 +108,22 @@ type Config struct {
 	Roles         []string `json:"roles"`
 	WindowHours   int      `json:"window_hours"`
 	TextThreshold float64  `json:"text_threshold"`
+	// WindowHoursByKind optionally narrows the publication time window per
+	// event family (Rule.Kind: person, team_pair, league, team or ""). A
+	// positive entry overrides WindowHours for that family; a missing or
+	// non-positive entry falls back to the global WindowHours (documented
+	// fallback, ticket #28). Windows apply to publication time only where
+	// permitted: events carrying a verified EventDate are placeable by
+	// their date and the publication window does not apply to them.
+	WindowHoursByKind map[string]int `json:"window_hours_by_kind,omitempty"`
+}
+
+// WindowHoursFor returns the effective publication time window (hours)
+// for one event family: the positive per-family override when configured,
+// otherwise the global WindowHours (ticket #28).
+func (c Config) WindowHoursFor(kind string) int {
+	if w, ok := c.WindowHoursByKind[kind]; ok && w > 0 {
+		return w
+	}
+	return c.WindowHours
 }

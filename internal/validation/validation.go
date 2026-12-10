@@ -126,6 +126,13 @@ func ValidateConfig(c domain.Config) error {
 	if c.WindowHours <= 0 {
 		return validationError("window_hours", "must be greater than zero", ErrInvalidConfig)
 	}
+	// Per-family windows (ticket #28): 0 means "fall back to window_hours";
+	// negative overrides are configuration errors.
+	for kind, w := range c.WindowHoursByKind {
+		if w < 0 {
+			return validationError("window_hours_by_kind["+kind+"]", "must not be negative (0 falls back to window_hours)", ErrInvalidConfig)
+		}
+	}
 	if math.IsNaN(c.TextThreshold) || c.TextThreshold <= 0 || c.TextThreshold > 1 {
 		return validationError("text_threshold", "must be a number in the range (0, 1]", ErrInvalidConfig)
 	}

@@ -76,6 +76,13 @@ func conflicts(cfg domain.Config, a, b domain.Event) []string {
 	// Origin: both sides present and disagreeing (one-sided origin never
 	// conflicts; the field is optional context, ARCHITECTURE.md B5).
 	add(a.Origin != "" && b.Origin != "" && a.Origin != b.Origin, "origin")
+	// Cross-league perspective pairs (articles from different competitions)
+	// require consistent explicit origin/destination evidence (ticket #28):
+	// when either side records an origin, both must record it and they must
+	// agree, so a one-sided endpoint is missing evidence and conflicts.
+	// Both-empty stays compatible: the rule-level CrossLeague flag is the
+	// explicit-support gate (article_competition below).
+	add(a.ArticleCompetition != b.ArticleCompetition && ((a.Origin != "") != (b.Origin != "")), "origin_missing")
 	add((a.Person == nil) != (b.Person == nil), "person")
 	add(a.Person != nil && b.Person != nil && a.Person.Key != b.Person.Key, "person")
 	add(a.EventDate != "" && b.EventDate != "" && a.EventDate != b.EventDate, "event_date")
@@ -101,12 +108,17 @@ func conflicts(cfg domain.Config, a, b domain.Event) []string {
 	// event dates are both present and equal are placeable against each
 	// other even for the otherwise-never-auto-matching team-pair/league/team
 	// kinds (games are distinguished by their verified date), and the
-	// publication-window rule does not apply.
+	// publication window does not apply to them: a known event date always
+	// takes precedence over publication time (ticket #23/#28). Known
+	// conflicting dates (the event_date rule above) override proximity.
 	if a.EventDate != "" && b.EventDate != "" && a.EventDate == b.EventDate {
 		return tags
 	}
 	add(a.Kind == "team_pair" || a.Kind == "league" || a.Kind == "team", "kind_excluded")
-	add(math.Abs(a.PublishedAt.Sub(b.PublishedAt).Hours()) > float64(cfg.WindowHours), "time_window")
+	// Publication time window: per event family when configured,
+	// otherwise the global default (ticket #28). Both boundaries are
+	// inclusive: a separation of exactly the window passes.
+	add(math.Abs(a.PublishedAt.Sub(b.PublishedAt).Hours()) > float64(cfg.WindowHoursFor(a.Kind)), "time_window")
 	return tags
 }
 
