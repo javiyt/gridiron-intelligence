@@ -1,0 +1,406 @@
+{
+  "meta": {
+    "corpus_version": "1",
+    "fingerprint_version": "1",
+    "taxonomy_version": "1.6.0",
+    "config_sha256": "9c3e91bb33c810779b3b29fb2e4e8f47a1472b1ca3bfde3473aedb572404fdce",
+    "split": "all"
+  },
+  "extraction": {
+    "overall": {
+      "exact": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "partial": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      }
+    },
+    "by_league": {
+      "CFL": {
+        "exact": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "partial": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      },
+      "NCAA": {
+        "exact": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "partial": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      },
+      "NFL": {
+        "exact": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "partial": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      },
+      "UFL": {
+        "exact": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "partial": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      }
+    },
+    "by_family": {
+      "coaching": {
+        "exact": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "partial": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      },
+      "injury": {
+        "exact": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "partial": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      },
+      "portal": {
+        "exact": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "partial": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      },
+      "transaction": {
+        "exact": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "partial": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      }
+    }
+  },
+  "pairwise": {
+    "overall": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tn": 8
+    },
+    "by_league": {
+      "CFL": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "tn": 2
+      },
+      "NCAA": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "tn": 2
+      },
+      "NFL": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "tn": 4
+      },
+      "UFL": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "tn": 0
+      }
+    },
+    "by_family": {
+      "coaching": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "tn": 1
+      },
+      "injury": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "tn": 1
+      },
+      "portal": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "tn": 1
+      },
+      "transaction": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "tn": 5
+      }
+    }
+  },
+  "cluster": {
+    "overall": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1,
+      "recall": 0.625,
+      "f1": 0.7692307692307693,
+      "missed": [
+        {
+          "a": "ncaa-hire-a",
+          "b": "ncaa-hire-b",
+          "story_a": "ncaa-hire-oregon",
+          "story_b": "ncaa-hire-oregon"
+        },
+        {
+          "a": "nfl-ir-a",
+          "b": "nfl-ir-c",
+          "story_a": "nfl-ir-dolphins",
+          "story_b": "nfl-ir-dolphins"
+        },
+        {
+          "a": "nfl-ir-b",
+          "b": "nfl-ir-c",
+          "story_a": "nfl-ir-dolphins",
+          "story_b": "nfl-ir-dolphins"
+        }
+      ]
+    },
+    "by_league": {
+      "CFL": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "NCAA": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "missed": [
+          {
+            "a": "ncaa-hire-a",
+            "b": "ncaa-hire-b",
+            "story_a": "ncaa-hire-oregon",
+            "story_b": "ncaa-hire-oregon"
+          }
+        ]
+      },
+      "NFL": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "missed": [
+          {
+            "a": "nfl-ir-a",
+            "b": "nfl-ir-c",
+            "story_a": "nfl-ir-dolphins",
+            "story_b": "nfl-ir-dolphins"
+          },
+          {
+            "a": "nfl-ir-b",
+            "b": "nfl-ir-c",
+            "story_a": "nfl-ir-dolphins",
+            "story_b": "nfl-ir-dolphins"
+          }
+        ]
+      },
+      "UFL": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      }
+    },
+    "by_family": {
+      "coaching": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0,
+        "f1": null,
+        "missed": [
+          {
+            "a": "ncaa-hire-a",
+            "b": "ncaa-hire-b",
+            "story_a": "ncaa-hire-oregon",
+            "story_b": "ncaa-hire-oregon"
+          }
+        ]
+      },
+      "injury": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1,
+        "recall": 0.3333333333333333,
+        "f1": 0.5,
+        "missed": [
+          {
+            "a": "nfl-ir-a",
+            "b": "nfl-ir-c",
+            "story_a": "nfl-ir-dolphins",
+            "story_b": "nfl-ir-dolphins"
+          },
+          {
+            "a": "nfl-ir-b",
+            "b": "nfl-ir-c",
+            "story_a": "nfl-ir-dolphins",
+            "story_b": "nfl-ir-dolphins"
+          }
+        ]
+      },
+      "portal": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "transaction": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      }
+    }
+  }
+}
