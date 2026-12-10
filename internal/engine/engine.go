@@ -56,6 +56,13 @@ func (e *Engine) Cluster(features []domain.Features) [][]domain.Features {
 	return matching.Cluster(e.config, features)
 }
 
+// Group performs conservative story grouping with stable cluster ids,
+// deterministic per-article join/separate reasons and recorded partial
+// relationships (ticket #29). Pure function of the bounded batch.
+func (e *Engine) Group(features []domain.Features) domain.GroupResult {
+	return matching.Group(e.config, features)
+}
+
 // Candidates retrieves recent same-league and cross-league compatible
 // articles from a consumer-supplied pool.
 func (e *Engine) Candidates(f domain.Features, pool []domain.Features) []domain.Features {

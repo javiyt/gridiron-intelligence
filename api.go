@@ -29,14 +29,20 @@ type (
 	Features    = domain.Features
 	// Per-event date model (ticket #23): the resolved event date with its
 	// provenance, precision, uncertainty, zone and retrospective flag.
-	EventDateInfo    = domain.EventDateInfo
-	DateProvenance   = domain.DateProvenance
-	DatePrecision    = domain.DatePrecision
-	DateUncertainty  = domain.DateUncertainty
-	Decision         = domain.Decision
-	EventPair        = domain.EventPair
-	UnmatchedEvent   = domain.UnmatchedEvent
-	Match            = domain.Match
+	EventDateInfo   = domain.EventDateInfo
+	DateProvenance  = domain.DateProvenance
+	DatePrecision   = domain.DatePrecision
+	DateUncertainty = domain.DateUncertainty
+	Decision        = domain.Decision
+	EventPair       = domain.EventPair
+	UnmatchedEvent  = domain.UnmatchedEvent
+	Match           = domain.Match
+
+	// Conservative story grouping output (ticket #29, boundary B6).
+	StoryGroup       = domain.GroupResult
+	StoryCluster     = domain.StoryCluster
+	StoryMember      = domain.StoryMember
+	StoryPartial     = domain.StoryPartial
 	ValidationError  = validation.ValidationError
 	AliasConflict    = validation.AliasConflict
 	Provenance       = domain.Provenance
