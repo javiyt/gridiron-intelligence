@@ -147,8 +147,9 @@ The core is organized as a hexagonal architecture. The root package `gridironint
 - `internal/matching` — fingerprints, pairwise compatibility, `Match`, `Cluster`, `Candidates`, text similarity.
 - `internal/provenance` — deterministic configuration and catalogue fingerprints (A9); a pure function of `domain.Config`.
 - `internal/engine` — the application service that owns the rulebook and delegates the pipeline steps.
+- `internal/release` — the release contract: semantic versions, the supported build matrix, the manifest, checksums and offline verification (B12). Imports no network and spawns no process, which is what lets CI test it on the runner.
 
-The CLI (`cmd/gridiron-intelligence`) is the one adapter in the repository; consumers of the library use the root facade directly.
+The CLI (`cmd/gridiron-intelligence`) is the one adapter in the repository; consumers of the library use the root facade directly. `cmd/girelease` is a maintainer tool, not a consumer adapter: it packages and verifies release artifacts and never touches the runtime core.
 
 ### B1. Validation (`validate.go`)
 
@@ -292,6 +293,62 @@ Contract rules:
   incremental reconciliation, cross-league grouping, provenance, diagnostics),
   so the documented integration surface cannot silently rot.
 
+### B12. The release contract (`internal/release`, `cmd/girelease`, ticket #39)
+
+Ticket #39 made a release a **versioned document that can be verified offline**,
+rather than an event. `internal/release` owns the contract; `cmd/girelease` is
+the maintainer tool that applies it; `.github/workflows/release.yml` enforces it
+on a tag.
+
+Contract rules:
+
+- **A release is a document, not an action.** Packaging writes a directory: one
+  `.tar.gz` per supported platform, one `.sha256` per bundle, a combined
+  `SHA256SUMS` and a `manifest.json`. The manifest records the schema version,
+  the project, the version and tag, the module path, the Go toolchain and every
+  contract version the binaries were built against — configuration, taxonomy,
+  fingerprint, corpus and catalogue schema — so a consumer can check
+  compatibility **without running the binary**.
+- **The manifest cannot drift from the binaries.** Its contract versions are
+  read from the same packages the engine reads
+  (`SupportedConfigVersion`, `taxonomy.Version`, `matching.FingerprintVersion`,
+  `evalcorpus.CorpusVersion`), not from a hand-maintained list. A test asserts
+  the recorded module path equals the `module` line in `go.mod`.
+- **Bundles are byte-reproducible.** Entries are sorted, tar headers carry zero
+  modification time and fixed ownership, and the gzip header is zeroed. The
+  same inputs therefore produce the same digests, which is what makes a
+  published checksum worth checking. `girelease package` over an existing
+  distribution reports whether the bytes matched.
+- **Verification recomputes everything from bytes on disk.** `Verify` hashes
+  every bundle, checks each per-bundle checksum file, the combined sums file and
+  the recorded sizes. Nothing is trusted from the manifest alone, and nothing
+  requires the network — which is also why the package can be tested in CI.
+- **The supported matrix is stated once.** `release.Platforms()` is the single
+  source of truth for which OS/architecture pairs ship, and a policy test
+  asserts the workflow's cross-compile list and that function agree, so a
+  platform cannot be added to one and forgotten in the other. Every target is
+  built with `CGO_ENABLED=0` and `-trimpath`, which is what makes one bundle per
+  platform portable.
+- **Publication is a human decision.** `girelease` never publishes, never
+  creates or moves a tag, never shells out and never reaches the network; a test
+  asserts those imports are absent. The release workflow is triggered by a tag a
+  maintainer pushed, re-runs the required checks on that exact commit, proves
+  the commit is reachable from `main`, proves the tag resolves as a Go module
+  from a clean consumer, and then creates a **draft** release. No job but the
+  one that creates the draft holds write permission, and the workflow-level
+  default is no permissions at all.
+- **A version with no notes cannot be cut.** `girelease check` refuses a version
+  whose `CHANGELOG.md` section does not exist yet, and packages into a
+  throwaway directory so a failed pre-flight leaves no half-built release
+  behind.
+- **Exit codes are the contract.** `1` usage, `2` version, `3` stage, `4` dist,
+  `5` changelog, `6` output, with one mapping table so a tampered bundle is
+  classified the same way everywhere. A failing run writes nothing to stdout.
+
+The runtime core is untouched by any of this: the release path is packaging,
+hashing and document encoding. No I/O, no process spawning and no network enter
+the engine, and the analysis pipeline stays exactly as pure as before.
+
 ## Explicit non-goals (out of scope for the core library)
 
 The following are excluded from the core library **by design**; consumers implement them outside:
@@ -330,7 +387,9 @@ gridiron-intelligence/
     calibrate/               conservative configuration sweeps on the dev split (B10, ticket #33)
     engine/                  application service: owns rulebook + config, delegates pipeline steps
     pipeline/                offline batch adapter shared by both CLIs: extract -> match -> group -> evaluate (B11)
+    release/                 release contract: semantic versions, build matrix, manifest, checksums, offline verification (B12)
   cmd/gridiron-intelligence/ thin CLI adapter: extract | match | cluster | evaluate | version over stdin or -input (B11)
+  cmd/girelease/             maintainer release tooling: package | verify | check | notes | version (B12)
   cmd/gireval/               offline evaluation CLI: metrics + baseline report over the labeled corpus (B10, B11)
   testdata/                  fixtures + provenance (see testdata/PROVENANCE.md)
   testdata/corpus/           labeled multi-competition evaluation corpus (NFL/NCAA/CFL/UFL) + annotation guidelines

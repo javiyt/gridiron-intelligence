@@ -30,11 +30,13 @@ workflows, and operating across competitions, see **[INTEGRATION.md](INTEGRATION
 | Document | What it covers |
 | --- | --- |
 | [INTEGRATION.md](INTEGRATION.md) | Embedding in Go, batch and incremental workflows, cross-league policies |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Module boundaries (A1–A9, B1–B11), invariants and explicit non-goals |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Module boundaries (A1–A9, B1–B12), invariants and explicit non-goals |
 | [BASELINE.md](BASELINE.md) | Pinned behavioral baseline and how to regenerate it |
 | [BENCH.md](BENCH.md) | Measured throughput and memory, by platform |
 | [CALIBRATION.md](CALIBRATION.md) | Configuration sweep, frozen winner and unresolved failures |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Local verification commands and conventions |
+| [RELEASE.md](RELEASE.md) | Versioning, the release procedure, verification and rollback |
+| [CHANGELOG.md](CHANGELOG.md) | What changed in each version, and what is pending |
 | [schemas/README.md](schemas/README.md) | Machine-readable catalogue JSON Schemas |
 | [SECURITY.md](SECURITY.md) | Threat model and reporting |
 
@@ -204,6 +206,47 @@ article fails validation or extraction, the run exits before writing anything.
 The pre-ticket-#38 `-mode extract|match|cluster` form still works and is
 translated into the equivalent subcommand, so existing scripts keep running.
 `-mode evaluate` is refused: evaluation needs a corpus, not an article batch.
+
+### Maintainer release tooling
+
+`cmd/girelease` is the release tool. It packages staged build output into a
+versioned distribution, verifies it offline and extracts release notes from the
+changelog. It never publishes anything, never creates a tag and never touches
+the network: cutting a release is a human decision.
+
+```
+girelease <command> [flags]
+
+  package    Package staged build output into a distribution directory
+  verify     Verify a distribution directory against the release contract
+  check      Pre-flight a version before a tag is cut (writes nothing)
+  notes      Print the changelog section for a version
+  version    Print the contract versions and the supported build matrix
+  help       Show usage
+```
+
+```sh
+# Stage one directory per platform, then prove the release is cuttable.
+girelease check   -version v1.2.3 -stage stage -changelog CHANGELOG.md
+girelease package -version v1.2.3 -stage stage -dist dist
+girelease verify  -version v1.2.3 -dist dist
+```
+
+A distribution is a directory of byte-reproducible `.tar.gz` bundles (one per
+supported platform), one `.sha256` per bundle, a combined `SHA256SUMS` and a
+`manifest.json` recording the version, the module path, the Go toolchain and
+every contract version the binaries were built against. `verify` recomputes
+every digest from the bytes on disk, so a consumer can check a download without
+running the binary:
+
+```sh
+sha256sum -c SHA256SUMS
+```
+
+Its exit codes are its own contract: `1` usage, `2` version, `3` stage,
+`4` dist, `5` changelog, `6` output. A failing run writes nothing to stdout and
+one JSON document to stderr. The full procedure, the compatibility promise and
+rollback are in [RELEASE.md](RELEASE.md).
 
 ## Library API
 

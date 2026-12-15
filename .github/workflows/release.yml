@@ -1,0 +1,274 @@
+name: Release
+
+# A release is a human decision. This workflow is triggered by a tag a
+# maintainer pushed by hand; it never creates a tag, never pushes to main and
+# never publishes on its own. The GitHub release it creates is a DRAFT: a
+# maintainer reviews the notes and clicks Publish.
+#
+# Three guarantees, in the order they are enforced:
+#
+#   1. The tagged commit must be an ancestor of main, so only code that landed
+#      through a reviewed pull request can be released.
+#   2. Every required check is re-run on that exact commit. A red check stops
+#      the run before anything is built.
+#   3. The tag must resolve as a Go module from a clean consumer checkout
+#      before a release is created.
+#
+# Every action is pinned to a commit SHA with the version in a trailing
+# comment, matching ci.yml. No job here has write permission except the one
+# that creates the draft release, and the workflow-level default is no
+# permissions at all.
+on:
+  push:
+    tags:
+      - "v*"
+
+# Least privilege by default. Each job that needs something grants it
+# explicitly; nothing here can push to the repository.
+permissions: {}
+
+env:
+  # The tag is the only input. Everything downstream derives from it.
+  RELEASE_VERSION: ${{ github.ref_name }}
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Gate: the tagged commit must be releasable.
+  #
+  # This re-runs the required checks on the tagged commit and proves the commit
+  # is on main. Every job below depends on it, so a failure here means nothing
+  # is built and nothing is published.
+  # ---------------------------------------------------------------------------
+  gate:
+    name: Gate (required checks on the tagged commit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout the tagged commit
+        # Full history is required so the ancestry check below can reach main.
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: The tagged commit must be on main
+        # Branch protection requires every check to pass before a pull request
+        # merges, so a commit reachable from main has already been reviewed and
+        # verified. A tag pointing anywhere else is rejected here rather than
+        # turned into a release.
+        run: |
+          set -eu
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "${GITHUB_SHA}" origin/main; then
+            echo "::error::${GITHUB_SHA} is not an ancestor of origin/main; tag a commit that reached main through a pull request"
+            exit 1
+          fi
+          echo "Tagged commit $(git rev-parse --short HEAD) is on main."
+
+      - name: gofmt verification
+        run: test -z "$(gofmt -l .)"
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: Race tests (all packages)
+        # Same ceiling as the CI quality job: the ticket regression suites
+        # legitimately exceed Go's default race budget.
+        run: go test -race -timeout 30m ./...
+
+      - name: Coverage gate (internal core >= 85% statements)
+        run: |
+          set -eu
+          go test -coverpkg=./internal/... -coverprofile=coverage.out ./...
+          coverage="$(go tool cover -func=coverage.out | awk '/^total:/ {print $3}' | tr -d '%')"
+          echo "internal core coverage: ${coverage}%"
+          awk -v c="${coverage}" 'BEGIN { exit (c >= 85) ? 0 : 1 }' || {
+            echo "::error::coverage ${coverage}% is below the 85% gate"
+            exit 1
+          }
+
+      - name: Offline catalogue validation
+        run: |
+          go run ./cmd/gencatalog -validate
+          go run ./cmd/gencatalog -check internal/catalog
+
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+        with:
+          version: v2.15.0
+
+      - name: Build every command
+        run: go build ./cmd/...
+
+  # ---------------------------------------------------------------------------
+  # Module: prove the tag is fetchable as a Go module from a clean consumer.
+  #
+  # A consumer runs `go get github.com/javiyt/gridiron-intelligence@TAG`. This
+  # does exactly that in a throwaway module and compiles a program against the
+  # fetched copy. A tag that cannot be fetched fails the release.
+  # ---------------------------------------------------------------------------
+  module:
+    name: Module fetch by tag (clean consumer)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: gate
+    permissions:
+      contents: read
+    steps:
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          # An explicit version, not go-version-file: this job deliberately has
+          # no checkout, so there is no go.mod in the workspace to read. A policy
+          # test asserts this value matches the go directive in go.mod.
+          go-version: "1.23"
+          cache: false
+
+      - name: Fetch the module at the tag and compile against it
+        env:
+          GOPROXY: https://proxy.golang.org,direct
+        run: |
+          set -eu
+          work="$(mktemp -d)"
+          trap 'rm -rf "${work}"' EXIT
+          cd "${work}"
+          go mod init consumer.invalid/probe
+          # The version a consumer would type. A tag that is not a valid module
+          # version, or that the proxy cannot serve, fails here.
+          GOFLAGS=-mod=mod go get "github.com/javiyt/gridiron-intelligence@${RELEASE_VERSION}"
+          go list -m "github.com/javiyt/gridiron-intelligence@${RELEASE_VERSION}"
+          printf '%b\n' \
+            'package main' \
+            '' \
+            'import (' \
+            '\t"fmt"' \
+            '' \
+            '\tgridironintelligence "github.com/javiyt/gridiron-intelligence"' \
+            ')' \
+            '' \
+            'func main() {' \
+            '\tcfg := gridironintelligence.DefaultConfig()' \
+            '\te, err := gridironintelligence.New(cfg)' \
+            '\tif err != nil {' \
+            '\t\tpanic(err)' \
+            '\t}' \
+            '\tfmt.Println("config_version", e.ConfigVersion())' \
+            '\tfmt.Println("diagnostic_codes", len(gridironintelligence.DiagnosticCodes()))' \
+            '}' > main.go
+          GOFLAGS=-mod=mod go mod tidy
+          go run .
+
+  # ---------------------------------------------------------------------------
+  # Bundle: build every platform, package it, verify it, publish the draft.
+  #
+  # All four targets are cross-compiled from one runner with CGO_ENABLED=0, so
+  # the bundles are portable and the build is reproducible: no runner-specific
+  # toolchain differences leak into the artifacts. ci.yml still builds and
+  # tests natively on macOS.
+  # ---------------------------------------------------------------------------
+  bundle:
+    name: Bundle, checksum and draft release
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: [gate, module]
+    # The only job that writes, and only to the release it creates.
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout the tagged commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Cross-compile every supported platform
+        # The target set is release.Platforms(). releasepolicy39_test.go asserts
+        # the matrix below and that function agree, so a platform cannot be
+        # added to one and forgotten in the other.
+        run: |
+          set -eu
+          for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64; do
+            goos="${target%/*}"
+            goarch="${target#*/}"
+            out="stage/${goos}-${goarch}"
+            mkdir -p "${out}"
+            # CGO_ENABLED=0 keeps the binary free of a libc dependency, which is
+            # what makes one bundle per platform portable.
+            GOOS="${goos}" GOARCH="${goarch}" CGO_ENABLED=0 \
+              go build -trimpath -o "${out}/gridiron-intelligence" ./cmd/gridiron-intelligence
+            cp LICENSE "${out}/"
+          done
+          find stage -type f | sort
+
+      - name: Smoke-test the native bundle
+        # The linux-amd64 bundle is the one this runner can execute, so it is
+        # the one that proves the packaged binary actually runs.
+        run: |
+          set -eu
+          ./stage/linux-amd64/gridiron-intelligence version
+          ./stage/linux-amd64/gridiron-intelligence help >/dev/null
+
+      - name: Pre-flight the version, the stage and the changelog
+        # girelease check writes nothing: it proves the tag is a valid semantic
+        # version, that every platform is staged and that CHANGELOG.md already
+        # carries a section for it. A release with no notes cannot be cut.
+        run: go run ./cmd/girelease check -version "${RELEASE_VERSION}" -stage stage -changelog CHANGELOG.md
+
+      - name: Package the bundles
+        run: |
+          set -eu
+          go run ./cmd/girelease package -version "${RELEASE_VERSION}" -stage stage -dist dist
+          ls -l dist
+
+      - name: Verify the distribution offline
+        # Recomputes every digest from the bytes on disk. No network access.
+        run: go run ./cmd/girelease verify -version "${RELEASE_VERSION}" -dist dist
+
+      - name: Prove sha256sum consumers can check the bundles
+        run: |
+          set -eu
+          cd dist
+          if command -v sha256sum >/dev/null 2>&1; then
+            sha256sum -c SHA256SUMS
+          else
+            shasum -a 256 -c SHA256SUMS
+          fi
+
+      - name: Extract the release notes
+        # The notes are the changelog section for this version, verbatim. The
+        # check step already failed without one; this is the second line.
+        run: |
+          set -eu
+          go run ./cmd/girelease notes -version "${RELEASE_VERSION}" -changelog CHANGELOG.md > release-notes.md
+          test -s release-notes.md
+          cat release-notes.md
+
+      - name: Create the draft release
+        # --draft is deliberate. The workflow stops here; a maintainer reviews
+        # the notes and publishes. There is no step that publishes automatically,
+        # and no step that creates or moves a tag.
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          draft: true
+          # A tag with a pre-release suffix is published as a pre-release, so
+          # consumers on the default channel do not pick it up.
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          files: |
+            dist/*.tar.gz
+            dist/*.sha256
+            dist/SHA256SUMS
+            dist/manifest.json
+          body_path: release-notes.md
+          fail_on_unmatched_files: true
