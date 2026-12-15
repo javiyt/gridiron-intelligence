@@ -150,6 +150,10 @@ var (
 	ErrUnknownTaxonomy      = validation.ErrUnknownTaxonomy
 	ErrIncompatibleTaxonomy = validation.ErrIncompatibleTaxonomy
 
+	// Work-bound and configuration-shape sentinels (ticket #36).
+	ErrLimitExceeded            = validation.ErrLimitExceeded
+	ErrUnsupportedConfigVersion = validation.ErrUnsupportedConfigVersion
+
 	// Retrieval sentinel (ticket #27).
 	ErrDuplicateCorpusID = retrieval.ErrDuplicateCorpusID
 
@@ -157,6 +161,21 @@ var (
 	ErrEmptyArticleID = reconcile.ErrEmptyArticleID
 	ErrUnknownArticle = reconcile.ErrUnknownArticle
 )
+
+// Limits bounds the work one engine call may perform (ticket #36). See
+// DefaultLimits for the shipped policy and domain.Limits for each bound.
+type Limits = domain.Limits
+
+// DefaultLimits returns the shipped work-bound policy (ticket #36): text,
+// per-article events, batch size and candidate pool. A zero-valued limit in a
+// Config falls back to these values, so the runtime is always bounded; limits
+// can be raised but never disabled.
+func DefaultLimits() Limits { return domain.DefaultLimits() }
+
+// SupportedConfigVersion is the configuration shape this build implements
+// (ticket #36). A Config that omits ConfigVersion is read as this version;
+// any other value is rejected with ErrUnsupportedConfigVersion.
+const SupportedConfigVersion = domain.SupportedConfigVersion
 
 // Engine is the deterministic processing engine (internal/engine).
 type Engine = engine.Engine

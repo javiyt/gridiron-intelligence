@@ -29,6 +29,13 @@ var (
 	ErrInvalidConfig        = errors.New("invalid configuration")
 	ErrUnknownTaxonomy      = errors.New("unknown event taxonomy reference (event id, family, role or status)")
 	ErrIncompatibleTaxonomy = errors.New("event taxonomy reference is incompatible with the canonical definition")
+	// ErrLimitExceeded marks an input that is well formed but larger than the
+	// engine's configured limit (ticket #36). The message states both the
+	// observed size and the limit, and the input is never truncated.
+	ErrLimitExceeded = errors.New("input exceeds a configured limit")
+	// ErrUnsupportedConfigVersion marks a configuration whose declared shape
+	// this build does not implement (ticket #36).
+	ErrUnsupportedConfigVersion = errors.New("unsupported configuration version")
 )
 
 // ValidationError describes one rejected field of public input or
@@ -50,6 +57,18 @@ func (e *ValidationError) Unwrap() error { return e.Cause }
 
 func validationError(field, message string, cause error) error {
 	return &ValidationError{Field: field, Message: message, Cause: cause}
+}
+
+// LimitError reports that an input exceeded a configured limit (ticket #36).
+// Field is the dotted path of the rejected input (for example "content",
+// "events" or "batch"), limitName the name of the configured limit and the
+// message states both the observed size and the bound; Cause is always
+// ErrLimitExceeded. Exceeding a limit is a rejection, never a truncation:
+// silently dropping text or events would make output depend on a limit the
+// consumer cannot see.
+func LimitError(field, limitName string, limit, observed int) error {
+	return validationError(field, fmt.Sprintf("%d exceeds the configured %s limit of %d",
+		observed, limitName, limit), ErrLimitExceeded)
 }
 
 // isSeasonYear reports whether s is a 4-digit season year (e.g. "2026").
@@ -125,6 +144,16 @@ func ValidateArticles(articles []domain.Article) error {
 func ValidateConfig(c domain.Config) error {
 	if c.WindowHours <= 0 {
 		return validationError("window_hours", "must be greater than zero", ErrInvalidConfig)
+	}
+	// Configuration shape (ticket #36): an omitted version reads as the
+	// supported one, and a version this build does not implement is rejected
+	// instead of being guessed at.
+	if v := c.EffectiveConfigVersion(); v != domain.SupportedConfigVersion {
+		return validationError("config_version", fmt.Sprintf("%q is not supported by this build (supported: %q; empty means %q)",
+			v, domain.SupportedConfigVersion, domain.SupportedConfigVersion), ErrUnsupportedConfigVersion)
+	}
+	if err := validateLimits(c.Limits); err != nil {
+		return err
 	}
 	// Per-family windows (ticket #28): 0 means "fall back to window_hours";
 	// negative overrides are configuration errors.
@@ -464,4 +493,27 @@ func AmbiguousAliases(teams []domain.Team) []AliasConflict {
 		}
 	}
 	return out
+}
+
+// validateLimits checks the declared work bounds (ticket #36). Zero means
+// "use the shipped default" and is accepted; a negative limit is a
+// configuration error, because it would either disable the bound or be
+// silently replaced by it.
+func validateLimits(l domain.Limits) error {
+	for _, f := range []struct {
+		name  string
+		value int
+	}{
+		{"max_field_bytes", l.MaxFieldBytes},
+		{"max_article_bytes", l.MaxArticleBytes},
+		{"max_events", l.MaxEvents},
+		{"max_batch_articles", l.MaxBatchArticles},
+		{"max_candidates", l.MaxCandidates},
+	} {
+		if f.value < 0 {
+			return validationError("limits."+f.name,
+				"must not be negative (0 uses the shipped default of the same policy)", ErrInvalidConfig)
+		}
+	}
+	return nil
 }

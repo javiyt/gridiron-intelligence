@@ -101,13 +101,24 @@ type RolesCatalogue struct {
 
 // Config is the full library configuration: static catalogues plus bounded
 // numeric settings. The engine deep-copies it at construction so a live
-// engine can never be mutated by a caller.
+// engine can never be mutated by a caller, and the copy is never shared with
+// the caller (ticket #35).
 type Config struct {
 	Teams         []Team   `json:"teams"`
 	Rules         []Rule   `json:"rules"`
 	Roles         []string `json:"roles"`
 	WindowHours   int      `json:"window_hours"`
 	TextThreshold float64  `json:"text_threshold"`
+	// ConfigVersion names the shape of this configuration document
+	// (ticket #36). An empty value means SupportedConfigVersion, so
+	// configurations written before versioning existed keep working; a value
+	// this build does not understand is rejected with
+	// validation.ErrUnsupportedConfigVersion rather than being guessed.
+	ConfigVersion string `json:"config_version,omitempty"`
+	// Limits bounds the work one engine call may perform (ticket #36). Zero
+	// fields fall back to DefaultLimits; a limit can be raised but never
+	// removed, so the runtime always stays bounded.
+	Limits Limits `json:"limits"`
 	// WindowHoursByKind optionally narrows the publication time window per
 	// event family (Rule.Kind: person, team_pair, league, team or ""). A
 	// positive entry overrides WindowHours for that family; a missing or
@@ -126,4 +137,86 @@ func (c Config) WindowHoursFor(kind string) int {
 		return w
 	}
 	return c.WindowHours
+}
+
+// Limits bounds the work a single engine call may perform (ticket #36). Every
+// limit is enforced at the engine boundary and reported as a
+// *validation.ValidationError whose Cause is validation.ErrLimitExceeded; an
+// exceeded limit is never worked around by silently truncating input or
+// output, because a silent bound would make results depend on a limit the
+// consumer cannot see.
+//
+// The shipped defaults are far above anything the repository's fixtures and
+// corpora produce (the largest fixture article is 316 bytes of text and the
+// largest batch is 150 articles), so enabling them does not change existing
+// behaviour. They exist to keep a hostile or accidentally enormous input from
+// turning into unbounded CPU work: text bounds the regex pass, the event
+// bound caps output size, and the batch and candidate bounds cap the
+// quadratic pairing work in Cluster and Group, which measures roughly
+// 122 ms at 100 features, 460 ms at 200, 1.56 s at 400 and 6.02 s at 800.
+//
+// A zero field means "use the shipped default"; a negative field is rejected
+// by ValidateConfig. Limits can be raised, never disabled.
+type Limits struct {
+	// MaxFieldBytes is the largest accepted size, in bytes, of one text
+	// field (title, description or content).
+	MaxFieldBytes int `json:"max_field_bytes"`
+	// MaxArticleBytes is the largest accepted combined size, in bytes, of the
+	// three text fields of one article.
+	MaxArticleBytes int `json:"max_article_bytes"`
+	// MaxEvents is the largest number of events one article may extract.
+	MaxEvents int `json:"max_events"`
+	// MaxBatchArticles is the largest number of features accepted by one
+	// Cluster, Group or Candidates call.
+	MaxBatchArticles int `json:"max_batch_articles"`
+	// MaxCandidates is the largest candidate pool one Candidates call may
+	// inspect.
+	MaxCandidates int `json:"max_candidates"`
+}
+
+// DefaultLimits returns the shipped limit policy (ticket #36).
+func DefaultLimits() Limits {
+	return Limits{
+		MaxFieldBytes:    256 * 1024,
+		MaxArticleBytes:  1024 * 1024,
+		MaxEvents:        512,
+		MaxBatchArticles: 1000,
+		MaxCandidates:    5000,
+	}
+}
+
+// Resolve returns the effective limits: every non-positive field replaced by
+// its shipped default. Resolve never lowers a positive limit, so the result is
+// always at least as permissive as the configured value.
+func (l Limits) Resolve() Limits {
+	d := DefaultLimits()
+	if l.MaxFieldBytes <= 0 {
+		l.MaxFieldBytes = d.MaxFieldBytes
+	}
+	if l.MaxArticleBytes <= 0 {
+		l.MaxArticleBytes = d.MaxArticleBytes
+	}
+	if l.MaxEvents <= 0 {
+		l.MaxEvents = d.MaxEvents
+	}
+	if l.MaxBatchArticles <= 0 {
+		l.MaxBatchArticles = d.MaxBatchArticles
+	}
+	if l.MaxCandidates <= 0 {
+		l.MaxCandidates = d.MaxCandidates
+	}
+	return l
+}
+
+// SupportedConfigVersion is the only Config shape this build accepts.
+// Configurations that omit ConfigVersion are read as this version.
+const SupportedConfigVersion = "1"
+
+// EffectiveConfigVersion returns the version this Config declares, resolving
+// the empty value to SupportedConfigVersion.
+func (c Config) EffectiveConfigVersion() string {
+	if c.ConfigVersion == "" {
+		return SupportedConfigVersion
+	}
+	return c.ConfigVersion
 }

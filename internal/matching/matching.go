@@ -5,6 +5,7 @@
 package matching
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"math"
@@ -312,10 +313,33 @@ func unmatched(cfg domain.Config, a, b domain.Features, ai, bi []int, pairs []do
 // Related articles are not merged. Sorted by time and ID so results do not
 // depend on input ordering. Intended for bounded batches.
 func Cluster(cfg domain.Config, features []domain.Features) [][]domain.Features {
+	clusters, _ := cluster(nil, cfg, features)
+	return clusters
+}
+
+// ClusterContext is Cluster with cooperative cancellation (ticket #36): the
+// context is inspected once per article and a cancelled scan returns ctx.Err()
+// instead of a partial clustering.
+func ClusterContext(ctx context.Context, cfg domain.Config, features []domain.Features) ([][]domain.Features, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	clusters, cancelled := cluster(stopFunc(ctx), cfg, features)
+	if cancelled {
+		return nil, ctx.Err()
+	}
+	return clusters, nil
+}
+
+// cluster is the shared implementation; a nil stop never cancels.
+func cluster(stop func() bool, cfg domain.Config, features []domain.Features) ([][]domain.Features, bool) {
 	v := append([]domain.Features(nil), features...)
 	sortFeatures(v)
 	var clusters [][]domain.Features
 	for _, f := range v {
+		if stop != nil && stop() {
+			return nil, true
+		}
 		added := false
 		for i, c := range clusters {
 			ok := true
@@ -336,7 +360,7 @@ func Cluster(cfg domain.Config, features []domain.Features) [][]domain.Features 
 			clusters = append(clusters, []domain.Features{f})
 		}
 	}
-	return clusters
+	return clusters, false
 }
 
 // sortFeatures is the canonical batch order shared by Cluster and Group
@@ -363,8 +387,31 @@ func sortFeatures(v []domain.Features) {
 // cross-league events inside a consumer-supplied feature pool. No
 // persistent index is implemented; use bounded batches.
 func Candidates(cfg domain.Config, f domain.Features, pool []domain.Features) []domain.Features {
+	out, _ := candidates(nil, cfg, f, pool)
+	return out
+}
+
+// CandidatesContext is Candidates with cooperative cancellation (ticket #36):
+// the context is inspected once per pool entry and a cancelled scan returns
+// ctx.Err() instead of a partial candidate set.
+func CandidatesContext(ctx context.Context, cfg domain.Config, f domain.Features, pool []domain.Features) ([]domain.Features, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	out, cancelled := candidates(stopFunc(ctx), cfg, f, pool)
+	if cancelled {
+		return nil, ctx.Err()
+	}
+	return out, nil
+}
+
+// candidates is the shared implementation; a nil stop never cancels.
+func candidates(stop func() bool, cfg domain.Config, f domain.Features, pool []domain.Features) ([]domain.Features, bool) {
 	var out []domain.Features
 	for _, x := range pool {
+		if stop != nil && stop() {
+			return nil, true
+		}
 		if f.Article.ID != "" && f.Article.ID == x.Article.ID {
 			continue
 		}
@@ -388,5 +435,5 @@ func Candidates(cfg domain.Config, f domain.Features, pool []domain.Features) []
 			out = append(out, x)
 		}
 	}
-	return out
+	return out, false
 }

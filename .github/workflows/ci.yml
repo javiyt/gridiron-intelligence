@@ -34,12 +34,14 @@ jobs:
       - name: Race tests (all packages)
         # The root package's integration suite legitimately exceeds Go's
         # default 10-minute race budget as ticket regressions accumulate;
-        # raise the ceiling instead of trimming real coverage.
-        run: go test -race -timeout 20m ./...
+        # raise the ceiling instead of trimming real coverage. The ceiling is
+        # revisited whenever the suite consumes most of it (ticket #36 lifted
+        # the root package from ~673s to ~833s, hence 20m -> 30m).
+        run: go test -race -timeout 30m ./...
 
       - name: Coverage gate (internal core >= 85% statements)
         run: |
-          go test -race -timeout 20m -coverpkg=./internal/... -coverprofile=coverage.out ./...
+          go test -race -timeout 30m -coverpkg=./internal/... -coverprofile=coverage.out ./...
           coverage="$(go tool cover -func=coverage.out | awk '/^total:/ {print $3}' | tr -d '%')"
           echo "Internal core statement coverage: ${coverage}%"
           if awk -v cov="${coverage}" 'BEGIN { exit (cov + 0 >= 85.0 ? 0 : 1) }'; then

@@ -212,6 +212,43 @@ The library is a pure function of its inputs: no I/O, no clocks, no randomness, 
 
 These guarantees are enforced by `concurrency35_test.go` under `-race`, which CI runs on every pull request. Fuzz targets (`fuzz35_test.go`, `internal/normalization/fuzz35_test.go`, `internal/matching/fuzz35_test.go`) additionally assert that malformed text, invalid UTF-8, huge punctuation runs, malformed configs/JSON and malformed rule patterns are rejected or handled without panicking; see [CONTRIBUTING.md](CONTRIBUTING.md) for the commands.
 
+### Configuration, limits and cancellation (ticket #36)
+
+**Work bounds.** The engine is always bounded. `Config.Limits` carries five bounds and a zero field means "use the shipped default", so a limit can be raised but never removed:
+
+| limit | default | bounds |
+|---|---|---|
+| `MaxFieldBytes` | 262,144 (256 KiB) | bytes in one text field (`title`, `description` or `content`) |
+| `MaxArticleBytes` | 1,048,576 (1 MiB) | combined bytes of the three text fields of one article |
+| `MaxEvents` | 512 | events one article may extract |
+| `MaxBatchArticles` | 1,000 | features accepted by one `Cluster`/`Group` call |
+| `MaxCandidates` | 5,000 | candidate pool one `Candidates` call may inspect |
+
+The defaults sit far above anything the repository's fixtures produce (the largest fixture article is 316 bytes of text; the largest batch is 150 articles), so enabling them does not change existing behaviour. They exist because `Cluster` and `Group` are quadratic by design: measured on `darwin/arm64`, grouping costs ~122 ms at 100 features, ~460 ms at 200, ~1.56 s at 400 and ~6.02 s at 800, so an unbounded batch is an unbounded call.
+
+**Exceeding a limit is a rejection, never a truncation.** `Extract`, `ExtractContext`, `ClusterContext`, `GroupContext` and `CandidatesContext` return a `*ValidationError` whose `Cause` is `ErrLimitExceeded`, carrying the offending field path and a message that states both the observed size and the bound:
+
+```go
+_, err := e.Extract(a)
+var ve *gridironintelligence.ValidationError
+if errors.As(err, &ve) && errors.Is(err, gridironintelligence.ErrLimitExceeded) {
+    log.Printf("rejected %s: %s", ve.Field, ve.Message)
+    // validation: content: 300000 exceeds the configured max_field_bytes limit of 262144
+}
+```
+
+Dropping text or events would make results depend on a limit the consumer cannot see, so nothing is silently dropped: an oversized article yields no features and an oversized batch yields no grouping. `Engine.Limits()` reports the effective bounds (with defaults applied) and hands back a copy, so a consumer cannot widen or narrow a live engine.
+
+**Cancellation.** The core does no I/O and spawns no goroutine, so cancellation is cooperative. Each `*Context` entry point inspects the context at a documented granularity — once per clause in `ExtractContext`, once per article in `ClusterContext`/`GroupContext`, once per pool entry in `CandidatesContext` — and returns the context's own error (`context.Canceled` or `context.DeadlineExceeded`) with **no partial result**. Pass `context.Background()` when you do not need cancellation: the `*Context` variants then produce byte-identical results to `Extract`/`Cluster`/`Group`/`Candidates`, which `TestT36BackgroundContextMatchesLegacyEntryPoints` asserts. `Match` takes no context: it is pure, cheap and bounded by the text limits of the inputs it is handed.
+
+The cancellation-free `Cluster`, `Group` and `Candidates` are kept for API compatibility and cannot report an error, so they enforce neither the batch limit nor cancellation. **New code should use the `*Context` variants**; the migration is a mechanical call-site change with identical results inside the limits.
+
+**Configuration versioning.** `Config.ConfigVersion` names the shape of the configuration. An omitted version reads as `SupportedConfigVersion` (`"1"`), so configurations written before versioning existed keep working; any other value is rejected with `ErrUnsupportedConfigVersion` naming the supported version rather than being guessed at. `Engine.ConfigVersion()` reports the effective version.
+
+**Supplying your own rules, catalogues and index.** A caller may extend or replace `Config.Teams`, `Config.Rules` and `Config.Roles` before calling `New`, and may raise any limit; `New` validates the configuration (including the version and the bounds) and deep-copies what it keeps, so nothing you hold is shared with a live engine. The candidate index stays a separate, consumer-owned port (`NewBoundedCandidateIndex`): the engine never owns or mutates it, and retrieved candidates are review evidence only — `Match` remains the sole decision authority.
+
+**Intentional behavior changes in this ticket.** `Extract` now rejects oversized input instead of processing it (previously unbounded); `Config`'s JSON shape gained `config_version` and `limits`, which changes the `config_sha256` recorded in `testdata/eval/baseline.json` — every extraction, matching and grouping metric in that baseline is unchanged.
+
 A regression baseline (fixtures, golden outputs, coverage and benchmark figures) is recorded in [BASELINE.md](BASELINE.md); fixture provenance is in [`testdata/PROVENANCE.md`](testdata/PROVENANCE.md).
 
 ### Event dates, time zones and historical context (ticket #23)

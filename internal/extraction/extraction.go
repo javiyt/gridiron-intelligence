@@ -5,6 +5,7 @@
 package extraction
 
 import (
+	"context"
 	"fmt"
 	"regexp"
 	"sort"
@@ -749,6 +750,17 @@ func keys(m map[string]bool) []string {
 // feature set: deduplicated, stably sorted events, sorted event-linked team
 // ids and warnings. It never performs cross-article reasoning or I/O.
 func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.Features, error) {
+	return ExtractContext(context.Background(), cfg, book, a)
+}
+
+// ExtractContext is Extract with cooperative cancellation (ticket #36). The
+// context is inspected once per clause, so cancelling an article in flight
+// returns ctx.Err() instead of a feature set; no partial feature set is ever
+// returned. A context.Background caller sees exactly the behavior of Extract.
+func ExtractContext(ctx context.Context, cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.Features, error) {
+	if err := ctx.Err(); err != nil {
+		return domain.Features{}, err
+	}
 	if err := validation.ValidateArticle(a); err != nil {
 		return domain.Features{}, err
 	}
@@ -778,6 +790,12 @@ func Extract(cfg domain.Config, book *rules.Rulebook, a domain.Article) (domain.
 		for ci, clause := range normalization.Clauses(field.text) {
 			if clause == "" {
 				continue
+			}
+			// Cooperative cancellation (ticket #36): one check per clause,
+			// the natural granularity of the extraction pass. A cancelled
+			// article yields no features rather than a partial result.
+			if err := ctx.Err(); err != nil {
+				return domain.Features{}, err
 			}
 			// Coordinated action clauses are split into segments (ticket #18)
 			// so each action keeps its own status, history and team context.
