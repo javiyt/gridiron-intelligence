@@ -74,6 +74,9 @@ func TestT36ShippedLimitPolicy(t *testing.T) {
 	if want.MaxEvents != 512 || want.MaxBatchArticles != 1000 || want.MaxCandidates != 5000 {
 		t.Fatalf("count bounds changed: %+v", want)
 	}
+	if want.MaxDiagnostics != DefaultLimits().MaxDiagnostics || want.MaxDiagnostics <= 0 {
+		t.Fatalf("diagnostic bound changed: %+v", want)
+	}
 }
 
 // TestT36LimitsCannotDisableBounds proves a limit can be raised but never
@@ -99,6 +102,7 @@ func TestT36LimitsCannotDisableBounds(t *testing.T) {
 		{"max_article_bytes", got.MaxArticleBytes, DefaultLimits().MaxArticleBytes},
 		{"max_batch_articles", got.MaxBatchArticles, DefaultLimits().MaxBatchArticles},
 		{"max_candidates", got.MaxCandidates, DefaultLimits().MaxCandidates},
+		{"max_diagnostics", got.MaxDiagnostics, DefaultLimits().MaxDiagnostics},
 	} {
 		if k.got != k.want {
 			t.Fatalf("%s = %d, want the shipped %d", k.name, k.got, k.want)
@@ -120,6 +124,7 @@ func TestT36NegativeLimitsRejected(t *testing.T) {
 		{"max_events", func(l *Limits) { l.MaxEvents = -1 }, "limits.max_events"},
 		{"max_batch_articles", func(l *Limits) { l.MaxBatchArticles = -1 }, "limits.max_batch_articles"},
 		{"max_candidates", func(l *Limits) { l.MaxCandidates = -1 }, "limits.max_candidates"},
+		{"max_diagnostics", func(l *Limits) { l.MaxDiagnostics = -1 }, "limits.max_diagnostics"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			c := DefaultConfig()

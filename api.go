@@ -2,10 +2,12 @@ package gridironintelligence
 
 import (
 	"github.com/javiyt/gridiron-intelligence/internal/catalog"
+	"github.com/javiyt/gridiron-intelligence/internal/diagnostics"
 	"github.com/javiyt/gridiron-intelligence/internal/domain"
 	"github.com/javiyt/gridiron-intelligence/internal/engine"
 	"github.com/javiyt/gridiron-intelligence/internal/matching"
 	"github.com/javiyt/gridiron-intelligence/internal/observed"
+	"github.com/javiyt/gridiron-intelligence/internal/provenance"
 	"github.com/javiyt/gridiron-intelligence/internal/reconcile"
 	"github.com/javiyt/gridiron-intelligence/internal/retrieval"
 	"github.com/javiyt/gridiron-intelligence/internal/taxonomy"
@@ -176,6 +178,93 @@ func DefaultLimits() Limits { return domain.DefaultLimits() }
 // (ticket #36). A Config that omits ConfigVersion is read as this version;
 // any other value is rejected with ErrUnsupportedConfigVersion.
 const SupportedConfigVersion = domain.SupportedConfigVersion
+
+// Diagnostic is one machine-readable record of a decision the engine declined
+// to interpret, or of evidence a consumer must review (ticket #37). Diagnostics
+// are typed codes, never free text: Code identifies the situation, TeamID /
+// MemberIDs name catalogue entries, and Start / End locate the relevant span
+// inside the consumer's own article text.
+//
+// Diagnostics never carry source article text, and the library never logs,
+// prints or persists them. Emitting them is the consumer's decision, which is
+// what keeps telemetry policy, retention and redaction out of the runtime.
+type Diagnostic = diagnostics.Diagnostic
+
+// DiagnosticCode is a stable identifier for a situation the engine reports
+// (ticket #37). Codes are a compatibility contract: their meaning never
+// changes and a retired code is never reused. DiagnosticCodes() enumerates
+// every code this build can emit.
+type DiagnosticCode = diagnostics.Code
+
+// DiagnosticSeverity qualifies a diagnostic (ticket #37): Warning marks a rule
+// that matched but produced nothing, Info marks evidence a consumer may want to
+// review. Neither implies the engine took or rejected a decision on its own.
+type DiagnosticSeverity = diagnostics.Severity
+
+// Severity values reported alongside a diagnostic.
+const (
+	SeverityInfo    = diagnostics.SeverityInfo
+	SeverityWarning = diagnostics.SeverityWarning
+)
+
+// ConfigProvenance is the deterministic fingerprint record of the
+// configuration and catalogues an Engine was built from (ticket #37). It
+// answers "which rules and which catalogue versions produced this output?"
+// without any external state: the digests are pure functions of the
+// configuration, so the same inputs always yield the same record.
+//
+// It is distinct from Provenance, which describes where a catalogue came
+// from; this describes the exact bytes the running engine used.
+type ConfigProvenance = provenance.Record
+
+// Diagnostic codes (ticket #37). They are a compatibility contract: a code's
+// meaning never changes and a retired code is never reused. Consumers switch
+// on codes, never on message text.
+const (
+	// CodeAmbiguousTeamAlias reports a team mention whose alias matches more
+	// than one team in the article's competition. The mention stays
+	// unassigned; CandidateTeamIDs lists what was not decided.
+	CodeAmbiguousTeamAlias = diagnostics.CodeAmbiguousTeamAlias
+	// CodeTeamAliasSuppressed reports an alias-shaped span the engine
+	// refused to read as a team because it is part of a validated person
+	// name (the Washington false-alias guard).
+	CodeTeamAliasSuppressed = diagnostics.CodeTeamAliasSuppressed
+	// CodeUnresolvedTeamReference reports a rule capture the catalogue cannot
+	// resolve to a team in this competition. No event is emitted.
+	CodeUnresolvedTeamReference = diagnostics.CodeUnresolvedTeamReference
+	// CodeMissingPerson reports a person rule that matched without a
+	// validated person. No event is emitted.
+	CodeMissingPerson = diagnostics.CodeMissingPerson
+	// CodeMissingEventDate reports an event with no resolved event date. The
+	// event stays as evidence but is excluded from strict fingerprints.
+	CodeMissingEventDate = diagnostics.CodeMissingEventDate
+	// CodeNoStructuredEvent reports an article from which no rule produced an
+	// event.
+	CodeNoStructuredEvent = diagnostics.CodeNoStructuredEvent
+	// CodeRuleNotActivated reports a rule whose pattern matches the text but
+	// that is not activated for the article's competition (the incompatible
+	// activation case). No event is invented.
+	CodeRuleNotActivated = diagnostics.CodeRuleNotActivated
+	// CodeEventConflict reports a hard conflict that prevented two events
+	// from pairing. Tag names the conflict rule.
+	CodeEventConflict = diagnostics.CodeEventConflict
+	// CodeCandidateWindowRejected reports a conflict caused by the
+	// publication-time window (Tag "time_window").
+	CodeCandidateWindowRejected = diagnostics.CodeCandidateWindowRejected
+	// CodeNoCandidateEvents reports one side having no events to pair.
+	CodeNoCandidateEvents = diagnostics.CodeNoCandidateEvents
+	// CodeClusterMerged reports a cluster that merged more than one article
+	// and the agreement that allowed the merge.
+	CodeClusterMerged = diagnostics.CodeClusterMerged
+	// CodePartialRelationship reports a related/candidate relationship
+	// complete-link grouping deliberately kept separate.
+	CodePartialRelationship = diagnostics.CodePartialRelationship
+)
+
+// DiagnosticCodes returns every code this build can emit (ticket #37). The
+// list is sorted and complete, so a consumer can validate its mapping and
+// detect a code it does not know yet.
+func DiagnosticCodes() []DiagnosticCode { return diagnostics.Codes() }
 
 // Engine is the deterministic processing engine (internal/engine).
 type Engine = engine.Engine

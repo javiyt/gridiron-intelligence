@@ -73,6 +73,31 @@
     ],
     "warnings": [
       "placed_on_ir event has no resolved date"
+    ],
+    "diagnostics": [
+      {
+        "code": "missing_event_date",
+        "severity": "warning",
+        "message": "event has no resolved date; it stays evidence but is excluded from strict fingerprints and never auto-matches",
+        "article_id": "a",
+        "field": "content",
+        "rule": "placed_on_ir",
+        "event_index": -1,
+        "start": -1,
+        "end": -1
+      },
+      {
+        "code": "team_alias_suppressed",
+        "severity": "info",
+        "message": "alias-shaped span lies inside the rule's person capture; it is not read as a team mention",
+        "article_id": "a",
+        "field": "content",
+        "rule": "placed_on_ir",
+        "event_index": -1,
+        "team_id": "nfl.washington_commanders",
+        "start": 26,
+        "end": 87
+      }
     ]
   },
   {
@@ -149,6 +174,31 @@
     ],
     "warnings": [
       "placed_on_ir event has no resolved date"
+    ],
+    "diagnostics": [
+      {
+        "code": "missing_event_date",
+        "severity": "warning",
+        "message": "event has no resolved date; it stays evidence but is excluded from strict fingerprints and never auto-matches",
+        "article_id": "b",
+        "field": "content",
+        "rule": "placed_on_ir",
+        "event_index": -1,
+        "start": -1,
+        "end": -1
+      },
+      {
+        "code": "team_alias_suppressed",
+        "severity": "info",
+        "message": "alias-shaped span lies inside the rule's person capture; it is not read as a team mention",
+        "article_id": "b",
+        "field": "content",
+        "rule": "placed_on_ir",
+        "event_index": -1,
+        "team_id": "nfl.washington_commanders",
+        "start": 26,
+        "end": 87
+      }
     ]
   },
   {
@@ -203,6 +253,42 @@
     ],
     "warnings": [
       "transfer_portal_entered event has no resolved date"
+    ],
+    "diagnostics": [
+      {
+        "code": "team_alias_suppressed",
+        "severity": "info",
+        "message": "alias-shaped span lies inside the rule's person capture; it is not read as a team mention",
+        "article_id": "c",
+        "field": "title",
+        "rule": "transfer_portal_entered",
+        "event_index": -1,
+        "team_id": "ncaa.michigan_wolverines",
+        "start": 0,
+        "end": 22
+      },
+      {
+        "code": "missing_event_date",
+        "severity": "warning",
+        "message": "event has no resolved date; it stays evidence but is excluded from strict fingerprints and never auto-matches",
+        "article_id": "c",
+        "field": "title",
+        "rule": "transfer_portal_entered",
+        "event_index": -1,
+        "start": -1,
+        "end": -1
+      },
+      {
+        "code": "missing_event_date",
+        "severity": "warning",
+        "message": "event has no resolved date; it stays evidence but is excluded from strict fingerprints and never auto-matches",
+        "article_id": "c",
+        "field": "content",
+        "rule": "transfer_portal_entered",
+        "event_index": -1,
+        "start": -1,
+        "end": -1
+      }
     ]
   },
   {
@@ -221,6 +307,39 @@
     ],
     "warnings": [
       "no structured event extracted"
+    ],
+    "diagnostics": [
+      {
+        "code": "missing_event_date",
+        "severity": "warning",
+        "message": "event has no resolved date; it stays evidence but is excluded from strict fingerprints and never auto-matches",
+        "article_id": "d",
+        "field": "title",
+        "rule": "game_win",
+        "event_index": -1,
+        "start": -1,
+        "end": -1
+      },
+      {
+        "code": "missing_event_date",
+        "severity": "warning",
+        "message": "event has no resolved date; it stays evidence but is excluded from strict fingerprints and never auto-matches",
+        "article_id": "d",
+        "field": "content",
+        "rule": "game_win",
+        "event_index": -1,
+        "start": -1,
+        "end": -1
+      },
+      {
+        "code": "no_structured_event",
+        "severity": "info",
+        "message": "no rule produced an event for this article",
+        "article_id": "d",
+        "event_index": -1,
+        "start": -1,
+        "end": -1
+      }
     ]
   },
   {
@@ -274,6 +393,54 @@
     ],
     "warnings": [
       "placed_on_ir event has no resolved date"
+    ],
+    "diagnostics": [
+      {
+        "code": "missing_event_date",
+        "severity": "warning",
+        "message": "event has no resolved date; it stays evidence but is excluded from strict fingerprints and never auto-matches",
+        "article_id": "e",
+        "field": "title",
+        "rule": "placed_on_ir",
+        "event_index": -1,
+        "start": -1,
+        "end": -1
+      },
+      {
+        "code": "team_alias_suppressed",
+        "severity": "info",
+        "message": "alias-shaped span lies inside the rule's person capture; it is not read as a team mention",
+        "article_id": "e",
+        "field": "title",
+        "rule": "placed_on_ir",
+        "event_index": -1,
+        "team_id": "nfl.washington_commanders",
+        "start": 15,
+        "end": 31
+      },
+      {
+        "code": "missing_event_date",
+        "severity": "warning",
+        "message": "event has no resolved date; it stays evidence but is excluded from strict fingerprints and never auto-matches",
+        "article_id": "e",
+        "field": "content",
+        "rule": "placed_on_ir",
+        "event_index": -1,
+        "start": -1,
+        "end": -1
+      },
+      {
+        "code": "team_alias_suppressed",
+        "severity": "info",
+        "message": "alias-shaped span lies inside the rule's person capture; it is not read as a team mention",
+        "article_id": "e",
+        "field": "content",
+        "rule": "placed_on_ir",
+        "event_index": -1,
+        "team_id": "nfl.washington_commanders",
+        "start": 26,
+        "end": 56
+      }
     ]
   }
 ]

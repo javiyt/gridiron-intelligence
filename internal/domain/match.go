@@ -1,5 +1,7 @@
 package domain
 
+import "github.com/javiyt/gridiron-intelligence/internal/diagnostics"
+
 // Decision is the pairwise matching outcome between two articles' features.
 type Decision string
 
@@ -51,4 +53,9 @@ type Match struct {
 	Jaccard        float64          `json:"jaccard"`
 	TextSimilarity float64          `json:"text_similarity"`
 	Reasons        []string         `json:"reasons"`
+	// Diagnostics are the structured, machine-readable form of the reasons
+	// above (ticket #37): one coded entry per hard-conflict rule that fired
+	// between the two sides, and one when a side had no events to pair.
+	// They never carry source article text. Empty serializes away.
+	Diagnostics []diagnostics.Diagnostic `json:"diagnostics,omitempty"`
 }

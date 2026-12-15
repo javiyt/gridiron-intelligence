@@ -251,6 +251,73 @@ The cancellation-free `Cluster`, `Group` and `Candidates` are kept for API compa
 
 A regression baseline (fixtures, golden outputs, coverage and benchmark figures) is recorded in [BASELINE.md](BASELINE.md); fixture provenance is in [`testdata/PROVENANCE.md`](testdata/PROVENANCE.md).
 
+### Diagnostics and provenance (ticket #37)
+
+The engine returns machine-readable evidence alongside its results, so a consumer can investigate a wrong answer without re-deriving the reason.
+
+- **`Features.Diagnostics`, `Match.Diagnostics` and `GroupResult.Diagnostics`** carry `Diagnostic` values: a stable `Code`, a `Severity` (`warning` for input the engine declined to interpret, `info` for a decision it took deliberately), catalogue identifiers (`Rule`, `TeamID`, `Tag`, `MemberIDs`, `CandidateTeamIDs`) and byte offsets into the field (`Start`/`End`; `-1` means not span-scoped).
+- **Codes are a contract.** `DiagnosticCodes()` enumerates every code this build can emit; a code's meaning never changes and a retired code is never reused. Switch on codes, never on message text.
+- **Nothing is logged.** The library has no logger and performs no I/O. Diagnostics are returned values: whether to export them, redact them or drop them is the consumer's decision. **A diagnostic never contains source article text** — only identifiers, positions and counts — so the runtime core stays free of telemetry policy (ARCHITECTURE.md A9).
+- **Output is bounded.** `Limits.MaxDiagnostics` caps the list and `Features.DiagnosticsDropped` reports how many were refused, so truncation is never silent.
+
+| Code | Pass | Meaning |
+| --- | --- | --- |
+| `ambiguous_team_alias` | extraction | An alias matches more than one team in the article's competition; the mention stays unassigned and `CandidateTeamIDs` lists what was not decided. |
+| `team_alias_suppressed` | extraction | An alias-shaped span lies inside a rule's person capture and is not read as a team. |
+| `unresolved_team_reference` | extraction | A rule captured a team, origin or opponent the catalogue cannot resolve in this competition; no event emitted. |
+| `missing_person` | extraction | A person rule matched without a validated person; no event emitted. |
+| `missing_event_date` | extraction | The event has no resolved date; it stays evidence but is excluded from strict fingerprints. |
+| `rule_not_activated` | extraction | A rule's pattern matched but the rule is not activated for this competition. |
+| `no_structured_event` | extraction | No rule produced an event for this article. |
+| `event_conflict` | matching | A hard conflict prevented two events from pairing; `Tag` names the conflict rule. |
+| `candidate_window_rejected` | matching | The events were published outside the configured window; they stay review candidates. |
+| `no_candidate_events` | matching | One side has no events to pair against. |
+| `cluster_merged` | clustering | Articles merged under complete-link agreement; `MemberIDs` and `Tag` record what joined and why. |
+| `partial_relationship` | clustering | A related/candidate relationship deliberately kept separate. |
+
+**`Engine.Provenance()`** returns the deterministic fingerprint record of the configuration and catalogues the engine was built from: SHA-256 digests of the whole configuration and of each catalogue part, the folded catalogue digest, the configuration / taxonomy / fingerprint versions, the catalogue sizes and seasons, and the resolved work bounds. It is a pure function of the configuration — no clock, no I/O — so the same inputs always yield the same record.
+
+#### Troubleshooting a false merge
+
+A cluster joined articles that should be separate. Read `GroupResult.Diagnostics` for the `cluster_merged` entry naming the cluster:
+
+```json
+{"code":"cluster_merged","severity":"info",
+ "message":"3 articles merged under complete-link duplicate/same_story agreement",
+ "tag":"joined: duplicate/same_story with every member (complete-link)",
+ "member_ids":["a","b","e"],"event_index":-1,"start":-1,"end":-1}
+```
+
+Then inspect the pair that allowed it with `Match`, whose `Unmatched` entries and `event_conflict` diagnostics name the rule that *did* block pairing elsewhere in the batch. A merge driven by a person whose surname spells a team is the classic false alias: check `team_alias_suppressed`, which reports the team the alias *would* have matched and the offset of the person capture it was refused for.
+
+#### Troubleshooting a missed match
+
+Two articles that should have merged stayed separate. `Match.Diagnostics` says which evidence was refused:
+
+```json
+{"code":"event_conflict","severity":"warning",
+ "message":"hard conflict prevented this event from pairing",
+ "article_id":"ir-activated","tag":"action","event_index":0,"start":-1,"end":-1}
+```
+
+`tag` is the conflict rule (`action`, `team`, `person`, `event_date`, `status`, `competition`, `origin`, ...). For an IR story, `tag: "action"` means one article reports a placement and the other an activation — different actions, never auto-merged. `candidate_window_rejected` means the events agree but were published outside `WindowHours`; `no_candidate_events` means one side extracted nothing, in which case its own `Features.Diagnostics` will carry `no_structured_event` plus the reason (`missing_person`, `unresolved_team_reference`, `rule_not_activated`, `ambiguous_team_alias`).
+
+#### Investigating an ambiguous catalogue entry
+
+`ambiguous_team_alias` lists every team the alias could have meant inside the article's competition and assigns none:
+
+```json
+{"code":"ambiguous_team_alias","severity":"warning",
+ "message":"4 teams in this competition match the alias; the mention stays unassigned",
+ "article_id":"lions-ncaa-ambiguous","candidate_team_ids":
+   ["ncaa.columbia_lions","ncaa.east_texas_a_m_lions","ncaa.lindenwood_lions","ncaa.north_alabama_lions"],
+ "event_index":0,"start":-1,"end":-1}
+```
+
+The fix is a catalogue change (a qualified alias such as "Columbia Lions"), not an engine change. Confirm the fingerprint moved by comparing `Engine.Provenance()` before and after: `RulesSHA256`, `TeamsSHA256` and `CatalogueSHA256` all change, and `ConfigSHA256` changes with them.
+
+**Intentional behavior changes in this ticket.** `Features`, `Match` and `GroupResult` gained `Diagnostics` fields (all `omitempty`, so serialized output is unchanged until a diagnostic exists); `Limits` gained `MaxDiagnostics`, which changes the `config_sha256` recorded in `testdata/eval/baseline.json` with every metric unchanged. The pinned batch extraction and match goldens now include the diagnostics those fixtures produce.
+
 ### Event dates, time zones and historical context (ticket #23)
 
 Every extracted event carries its own resolved date on `Event.Date` (`EventDateInfo`): a day- or scope-level `date`, an optional resolved instant `time`, the IANA `zone` used for relative arithmetic, `precision` (`day`/`week`/`month`/`season`), `uncertainty` (`verified`/`low`/`medium`/`high`/`approx`), `provenance` (`article_event_date`/`explicit_text`/`relative_text`/`season_scope`) and a `retrospective` flag, plus the source evidence span. `Event.EventDate` remains the day-level projection (non-empty exactly for day-precision dates), so existing keying, matching and fingerprinting behavior is unchanged.

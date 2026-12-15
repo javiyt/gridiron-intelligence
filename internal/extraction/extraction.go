@@ -13,6 +13,7 @@ import (
 	"strings"
 	"unicode"
 
+	"github.com/javiyt/gridiron-intelligence/internal/diagnostics"
 	"github.com/javiyt/gridiron-intelligence/internal/domain"
 	"github.com/javiyt/gridiron-intelligence/internal/normalization"
 	"github.com/javiyt/gridiron-intelligence/internal/rules"
@@ -687,11 +688,17 @@ func validatePerson(book *rules.Rulebook, c personCandidate) (domain.Person, boo
 	return domain.Person{Name: c.name, Key: normalization.PersonKey(c.name), Role: c.role, Uncertainty: u, Start: c.start, End: c.end}, true
 }
 
-// resolve maps a team span to a team id. Fully qualified names override the
-// league context only for cross-league rules; otherwise only teams of the
-// supplied league are eligible, and an ambiguous alias resolves to nothing
-// (never an ID by guesswork).
-func resolve(book *rules.Rulebook, s string, league domain.Competition, cross bool) string {
+// resolveDetailed maps a team span to a team id and reports what an ambiguous
+// alias could have meant. Fully qualified names override the league context
+// only for cross-league rules; otherwise only teams of the supplied league are
+// eligible, and an ambiguous alias resolves to nothing (never an ID by
+// guesswork).
+//
+// It returns the resolved team id, or the empty id plus the sorted team ids the
+// alias could have resolved to when the alias matches more than one team of the
+// supplied league. The candidates are catalogue identifiers, never article text,
+// so a consumer can see exactly what was not decided (ticket #37).
+func resolveDetailed(book *rules.Rulebook, s string, league domain.Competition, cross bool) (string, []string) {
 	v := book.Aliases[normalization.Norm(s)]
 	if cross {
 		var exact []domain.Team
@@ -701,7 +708,7 @@ func resolve(book *rules.Rulebook, s string, league domain.Competition, cross bo
 			}
 		}
 		if len(exact) == 1 {
-			return exact[0].ID
+			return exact[0].ID, nil
 		}
 	}
 	var local []domain.Team
@@ -711,14 +718,164 @@ func resolve(book *rules.Rulebook, s string, league domain.Competition, cross bo
 		}
 	}
 	if len(local) == 1 {
-		return local[0].ID
+		return local[0].ID, nil
 	}
-	return ""
+	if len(local) > 1 {
+		ids := make([]string, 0, len(local))
+		for _, t := range local {
+			ids = append(ids, t.ID)
+		}
+		sort.Strings(ids)
+		return "", ids
+	}
+	return "", nil
+}
+
+// noteAmbiguity records the ambiguity of a team mention once per field: the
+// diagnostic is deliberately not span-scoped, so the deduplicating Set
+// collapses every overlapping occurrence of the same candidate set into a
+// single observation instead of flooding the result.
+func noteAmbiguity(set *diagnostics.Set, articleID string, field string, candidates []string) {
+	if set == nil || len(candidates) < 2 {
+		return
+	}
+	set.Add(diagnostics.Diagnostic{
+		Code:     diagnostics.CodeAmbiguousTeamAlias,
+		Severity: diagnostics.SeverityWarning,
+		Message: fmt.Sprintf("%d teams in this competition match the alias; the mention stays unassigned",
+			len(candidates)),
+		ArticleID:        articleID,
+		Field:            field,
+		CandidateTeamIDs: candidates,
+		Start:            -1,
+		End:              -1,
+	})
+}
+
+// noteInactiveRules records every rule whose pattern matches the article but
+// that is not activated for its competition. It is called only for articles
+// that produced no event, which keeps the probe off the extraction hot path.
+// One diagnostic per rule: the observation is about the rule, not about a
+// single occurrence, so no span is recorded.
+func noteInactiveRules(set *diagnostics.Set, a domain.Article, book *rules.Rulebook) {
+	if set == nil || book == nil {
+		return
+	}
+	probe := func(field, text string) {
+		if text == "" {
+			return
+		}
+		for _, cr := range book.Rules {
+			if len(cr.Rule.Competitions) == 0 {
+				continue
+			}
+			activated := false
+			for _, l := range cr.Rule.Competitions {
+				if l == a.Competition {
+					activated = true
+				}
+			}
+			if activated {
+				continue
+			}
+			for _, re := range cr.Patterns {
+				if !re.MatchString(text) {
+					continue
+				}
+				set.Add(diagnostics.Diagnostic{
+					Code:       diagnostics.CodeRuleNotActivated,
+					Severity:   diagnostics.SeverityWarning,
+					Message:    "rule pattern matched but the rule is not activated for this competition; no event emitted",
+					ArticleID:  a.ID,
+					Field:      field,
+					Rule:       cr.Rule.ID,
+					EventIndex: -1,
+					Start:      -1,
+					End:        -1,
+				})
+				break
+			}
+		}
+	}
+	probe("title", a.Title)
+	probe("content", a.Content)
+}
+
+// noteMissing records a person rule that matched without a validated person.
+func noteMissing(set *diagnostics.Set, articleID, field, rule string, span [2]int) {
+	if set == nil {
+		return
+	}
+	set.Add(diagnostics.Diagnostic{
+		Code:       diagnostics.CodeMissingPerson,
+		Severity:   diagnostics.SeverityWarning,
+		Message:    "rule matched without a validated person; no event emitted",
+		ArticleID:  articleID,
+		Field:      field,
+		Rule:       rule,
+		EventIndex: -1,
+		Start:      span[0],
+		End:        span[1],
+	})
+}
+
+// noteUnresolved records a rule capture the catalogue could not resolve to a
+// team in the article's competition. It names the reference kind and its
+// position, never the captured text.
+func noteUnresolved(set *diagnostics.Set, articleID, field, rule, kind string, span [2]int) {
+	if set == nil {
+		return
+	}
+	set.Add(diagnostics.Diagnostic{
+		Code:       diagnostics.CodeUnresolvedTeamReference,
+		Severity:   diagnostics.SeverityWarning,
+		Message:    "rule captured a " + kind + " the catalogue cannot resolve in this competition; no event emitted",
+		ArticleID:  articleID,
+		Field:      field,
+		Rule:       rule,
+		EventIndex: -1,
+		Start:      span[0],
+		End:        span[1],
+	})
+}
+
+// noteSuppressedAlias records an alias-shaped span the engine refused to read
+// as a team because it is part of a validated person name (ticket #37): a
+// surname that spells a team is a person, never a team mention. The diagnostic
+// names the teams the span *would* have matched and locates the span by
+// offset; it never carries the text.
+func noteSuppressedAlias(set *diagnostics.Set, book *rules.Rulebook, articleID, field, rule string,
+	league domain.Competition, personSpan string, span [2]int) {
+	if set == nil || strings.TrimSpace(personSpan) == "" {
+		return
+	}
+	for _, id := range mentions(book, personSpan, league) {
+		set.Add(diagnostics.Diagnostic{
+			Code:       diagnostics.CodeTeamAliasSuppressed,
+			Severity:   diagnostics.SeverityInfo,
+			Message:    "alias-shaped span lies inside the rule's person capture; it is not read as a team mention",
+			ArticleID:  articleID,
+			Field:      field,
+			Rule:       rule,
+			TeamID:     id,
+			EventIndex: -1,
+			Start:      span[0],
+			End:        span[1],
+		})
+	}
 }
 
 // mentions finds team mentions in a clause: token spans, longest match
 // first, no substring matching.
 func mentions(book *rules.Rulebook, s string, league domain.Competition) []string {
+	return mentionsIn(book, s, league, "", "", nil)
+}
+
+// mentionsIn is mentions with ambiguity reporting (ticket #37). When set is
+// non-nil, an alias that matches more than one team of the supplied league is
+// recorded as a diagnostic and the span stays unresolved; the scan itself is
+// unchanged, so results never depend on whether diagnostics are collected.
+func mentionsIn(book *rules.Rulebook, s string, league domain.Competition, field, articleID string, set *diagnostics.Set) []string {
 	words := strings.FieldsFunc(s, func(r rune) bool {
 		return !unicode.IsLetter(r) && !unicode.IsDigit(r) && r != '-' && r != '\'' && r != '’'
 	})
@@ -726,10 +883,12 @@ func mentions(book *rules.Rulebook, s string, league domain.Competition) []strin
 	for i := 0; i < len(words); i++ {
 		for j := min(i+6, len(words)); j > i; j-- {
 			p := strings.Join(words[i:j], " ")
-			if id := resolve(book, p, league, false); id != "" {
+			if id, ambiguous := resolveDetailed(book, p, league, false); id != "" {
 				out[id] = true
 				i = j - 1
 				break
+			} else {
+				noteAmbiguity(set, articleID, field, ambiguous)
 			}
 		}
 	}
@@ -769,6 +928,11 @@ func ExtractContext(ctx context.Context, cfg domain.Config, book *rules.Rulebook
 	// (UTC fallback) and a deduplicating warning sink. The resolver reads
 	// no clock: only the article's published_at and supplied context.
 	zone := zoneForArticle(a)
+	// Structured diagnostics (ticket #37): a bounded, deduplicating sink
+	// that records what the engine declined to interpret and why. It is
+	// pure evidence: nothing below reads it, so collecting diagnostics can
+	// never change the extracted feature set.
+	diag := diagnostics.NewSet(cfg.Limits.Resolve().MaxDiagnostics)
 	warned := map[string]bool{}
 	addWarning := func(w string) {
 		if warned[w] {
@@ -779,7 +943,7 @@ func ExtractContext(ctx context.Context, cfg domain.Config, book *rules.Rulebook
 	}
 	fields := []struct{ name, text string }{{"title", a.Title}, {"description", a.Description}, {"content", a.Content}}
 	// Article-wide fallback is conservative: title must name exactly one team and no second title team.
-	titleTeams := mentions(book, a.Title, a.Competition)
+	titleTeams := mentionsIn(book, a.Title, a.Competition, "title", a.ID, diag)
 	defaultTeam := ""
 	if len(titleTeams) == 1 {
 		defaultTeam = titleTeams[0]
@@ -882,20 +1046,28 @@ func ExtractContext(ctx context.Context, cfg domain.Config, book *rules.Rulebook
 								// but no discovered span survived validation —
 								// report it, emit no event, fabricate nothing.
 								addWarning(fmt.Sprintf("%s rule matched without a validated person; no event emitted", r.ID))
+								noteMissing(diag, a.ID, field.name, r.ID, span)
 								continue
 							}
-							team := resolve(book, cap["team"], a.Competition, r.CrossLeague)
-							origin := resolve(book, cap["origin"], a.Competition, r.CrossLeague)
-							opponent := resolve(book, cap["opponent"], a.Competition, false)
+							team, teamAmbiguous := resolveDetailed(book, cap["team"], a.Competition, r.CrossLeague)
+							origin, _ := resolveDetailed(book, cap["origin"], a.Competition, r.CrossLeague)
+							opponent, _ := resolveDetailed(book, cap["opponent"], a.Competition, false)
+							noteAmbiguity(diag, a.ID, field.name, teamAmbiguous)
 							if cap["team"] != "" && team == "" {
+								// The rule named a participant the catalogue cannot
+								// resolve in this competition: report which reference
+								// and where, and emit nothing rather than guessing.
+								noteUnresolved(diag, a.ID, field.name, r.ID, "team", capIdx["team"])
 								continue
 							}
 							if cap["origin"] != "" && origin == "" {
+								noteUnresolved(diag, a.ID, field.name, r.ID, "origin", capIdx["origin"])
 								continue
 							}
 							if team == "" && r.Kind != "league" && r.ID != "draft_declared" && r.ID != "award_won" && r.ID != "award_nomination" { // Remove person spans before resolving context (Washington is not a team in Malik Washington).
 								context := strings.ReplaceAll(cl, cap["person"], " ")
-								ts := mentions(book, context, a.Competition)
+								noteSuppressedAlias(diag, book, a.ID, field.name, r.ID, a.Competition, cap["person"], span)
+								ts := mentionsIn(book, context, a.Competition, field.name, a.ID, diag)
 								if !hasTeam && teamFired[r.ID] {
 									// Byproduct gate (ticket #18): the same rule already matched
 									// this segment with an explicit team, so this teamless match
@@ -996,6 +1168,19 @@ func ExtractContext(ctx context.Context, cfg domain.Config, book *rules.Rulebook
 							for _, w := range dateWarnings {
 								addWarning(w)
 							}
+							if v.EventDate == "" {
+								diag.Add(diagnostics.Diagnostic{
+									Code:       diagnostics.CodeMissingEventDate,
+									Severity:   diagnostics.SeverityWarning,
+									Message:    "event has no resolved date; it stays evidence but is excluded from strict fingerprints and never auto-matches",
+									ArticleID:  a.ID,
+									Field:      field.name,
+									Rule:       r.ID,
+									EventIndex: -1,
+									Start:      -1,
+									End:        -1,
+								})
+							}
 							// Abstention (ticket #21): a game result without a game
 							// date (or consumer-supplied game id) is missing required
 							// identity and yields no event; historical recaps clear the
@@ -1077,9 +1262,28 @@ func ExtractContext(ctx context.Context, cfg domain.Config, book *rules.Rulebook
 	f.Events = suppressIdentityByproducts(f.Events)
 	f.Teams = keys(teamSet)
 	if len(f.Events) == 0 {
+		// Incompatible activation (ticket #37): the article produced no
+		// event, so before reporting that, check whether a rule exists that
+		// would have matched but is not activated for this competition. The
+		// probe runs only for eventless articles: it is a diagnostic for the
+		// "why is there nothing here?" question, and running it on every
+		// clause of every article would dominate extraction cost for evidence
+		// nobody asked for.
+		noteInactiveRules(diag, a, book)
 		addWarning("no structured event extracted")
+		diag.Add(diagnostics.Diagnostic{
+			Code:       diagnostics.CodeNoStructuredEvent,
+			Severity:   diagnostics.SeverityInfo,
+			Message:    "no rule produced an event for this article",
+			ArticleID:  a.ID,
+			EventIndex: -1,
+			Start:      -1,
+			End:        -1,
+		})
 	}
 	sort.Slice(f.Events, func(i, j int) bool { return domain.EventKey(f.Events[i]) < domain.EventKey(f.Events[j]) })
 	resolveReferences(&f) // document-local short-reference resolution (ticket #15)
+	f.Diagnostics = diag.Items()
+	f.DiagnosticsDropped = diag.Dropped()
 	return f, nil
 }
