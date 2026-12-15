@@ -46,7 +46,23 @@ Open an issue with:
    golangci-lint run
    go run ./cmd/gencatalog -validate
    ```
-5. Submit a pull request with a clear description
+5. Add an entry to the `Unreleased` section of [CHANGELOG.md](CHANGELOG.md) if
+   the change is user-visible (see below)
+6. Submit a pull request with a clear description
+
+### Changelog entries
+
+Every user-visible change lands with its changelog entry **in the same pull
+request**, under `## [Unreleased]`. This is not a formality: `girelease check`
+refuses to pre-flight a version whose `CHANGELOG.md` section does not exist, so
+a release with no notes cannot be cut. Write the entry for a reader of the
+released version — what changed, what it affects and what a consumer must do —
+not for a reviewer of the diff.
+
+Use the Keep a Changelog heading shape (`### Added`, `### Changed`, `### Fixed`,
+`### Removed`), because the release tooling parses those sections to build the
+release notes. A pull request that changes behaviour without a changelog entry
+is incomplete.
 
 ### Code Style
 
@@ -114,9 +130,13 @@ The committed team files must stay byte-identical to the `cmd/gencatalog` output
 
 1. Ensure all tests pass
 2. Update documentation if needed
-3. Include a description of changes
-4. Reference any related issues
-5. Wait for maintainer review
+3. Add the changelog entry described above
+4. Include a description of changes
+5. Reference any related issues
+6. Wait for maintainer review
+
+Releases are cut by a maintainer from a tag, never automatically; the procedure,
+the compatibility promise and rollback are in [RELEASE.md](RELEASE.md).
 
 ## Code of Conduct
 
