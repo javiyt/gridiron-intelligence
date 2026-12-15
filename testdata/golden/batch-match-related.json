@@ -21,5 +21,17 @@
   "text_similarity": 0.4008918628686366,
   "reasons": [
     "shared event; distinct or additional primary events prevent story merge"
+  ],
+  "diagnostics": [
+    {
+      "code": "event_conflict",
+      "severity": "warning",
+      "message": "hard conflict prevented this event from pairing",
+      "article_id": "a",
+      "event_index": 1,
+      "tag": "person",
+      "start": -1,
+      "end": -1
+    }
   ]
 }

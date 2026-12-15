@@ -509,6 +509,7 @@ func validateLimits(l domain.Limits) error {
 		{"max_events", l.MaxEvents},
 		{"max_batch_articles", l.MaxBatchArticles},
 		{"max_candidates", l.MaxCandidates},
+		{"max_diagnostics", l.MaxDiagnostics},
 	} {
 		if f.value < 0 {
 			return validationError("limits."+f.name,

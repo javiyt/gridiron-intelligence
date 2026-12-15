@@ -13,6 +13,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/javiyt/gridiron-intelligence/internal/diagnostics"
 	"github.com/javiyt/gridiron-intelligence/internal/domain"
 	"github.com/javiyt/gridiron-intelligence/internal/normalization"
 )
@@ -229,6 +230,13 @@ func primary(v []domain.Event) []int {
 // Match decides the relationship between two articles' features:
 // duplicate, same_story, related, candidate or separate.
 func Match(cfg domain.Config, a, b domain.Features) domain.Match {
+	m := match(cfg, a, b)
+	noteMatchDiagnostics(&m, a, b, cfg.Limits.Resolve().MaxDiagnostics)
+	return m
+}
+
+// match is the decision algorithm; Match adds the coded diagnostics.
+func match(cfg domain.Config, a, b domain.Features) domain.Match {
 	m := domain.Match{Decision: domain.Separate, TextSimilarity: similarity(a.Article, b.Article)}
 	u, v := canonicalURL(a.Article.URL), canonicalURL(b.Article.URL)
 	if u != "" && u == v {
@@ -268,6 +276,52 @@ func Match(cfg domain.Config, a, b domain.Features) domain.Match {
 	}
 	m.Reasons = []string{"insufficient evidence"}
 	return m
+}
+
+// noteMatchDiagnostics records the coded form of the reasons Match already
+// computed (ticket #37). It is derived from the decision, never from the
+// article text: a conflict names the rule that fired and the event index it
+// fired against, and a candidate rejection names the window. Diagnostics are
+// evidence for review; they never change a decision.
+func noteMatchDiagnostics(m *domain.Match, a, b domain.Features, limit int) {
+	// Nothing was refused, so there is nothing to report. Match is called in
+	// quadratic loops by grouping, so this early return keeps the common
+	// same-story path free of diagnostic allocation.
+	if len(m.Unmatched) == 0 {
+		return
+	}
+	set := diagnostics.NewSet(limit)
+	for _, u := range m.Unmatched {
+		articleID := b.Article.ID
+		if u.Article == "a" {
+			articleID = a.Article.ID
+		}
+		for _, tag := range u.Reasons {
+			d := diagnostics.Diagnostic{
+				Code:       diagnostics.CodeEventConflict,
+				Severity:   diagnostics.SeverityWarning,
+				Message:    "hard conflict prevented this event from pairing",
+				ArticleID:  articleID,
+				Tag:        tag,
+				EventIndex: u.Index,
+				Start:      -1,
+				End:        -1,
+			}
+			switch tag {
+			case "no_candidate_events":
+				d.Code = diagnostics.CodeNoCandidateEvents
+				d.Severity = diagnostics.SeverityInfo
+				d.Message = "the other article has no events to pair against"
+			case "time_window":
+				// Candidate filtering: the events may describe the same thing,
+				// but they were published too far apart in time.
+				d.Code = diagnostics.CodeCandidateWindowRejected
+				d.Message = "events are outside the configured publication window; they stay review candidates"
+			}
+			set.Add(d)
+		}
+	}
+	m.Diagnostics = set.Items()
 }
 
 // unmatched reports every primary event without a one-to-one counterpart,
@@ -344,7 +398,7 @@ func cluster(stop func() bool, cfg domain.Config, features []domain.Features) ([
 		for i, c := range clusters {
 			ok := true
 			for _, member := range c {
-				d := Match(cfg, member, f).Decision
+				d := match(cfg, member, f).Decision
 				if d != domain.SameStory && d != domain.Duplicate {
 					ok = false
 					break

@@ -119,6 +119,17 @@ Determinism alone does not make a call safe to run on untrusted input: `Cluster`
 - **Configuration is versioned.** `Config.ConfigVersion` names the configuration shape; an empty value reads as `domain.SupportedConfigVersion` so pre-versioning configurations keep working, and any other value is rejected with `ErrUnsupportedConfigVersion` instead of being guessed at. Adding a field to `Config` therefore changes the `config_sha256` recorded in the pinned evaluation baseline without changing a single metric — the hash is the versioning evidence, and the baseline diff shows it.
 - **The candidate index stays a separate port.** The engine never owns or mutates a consumer-supplied index, so bounding the engine does not imply any persistent state (N3) and the index's own capacity/top-k policy remains the consumer's.
 
+### A9. Structured diagnostics and configuration provenance (ticket #37)
+
+A rule-based engine is only as debuggable as the evidence it returns. When it declines to interpret something — an ambiguous alias, a rule capture with no validated person, a conflict that blocked a merge — the consumer previously had to re-derive the reason by reading the source. Ticket #37 makes the engine state its reasoning as data:
+
+- **Diagnostics are coded, not prose.** Every observation carries a stable `Code` from a closed registry (`DiagnosticCodes()`), a `Severity`, catalogue identifiers (`Rule`, `TeamID`, `Tag`, `MemberIDs`, `CandidateTeamIDs`) and byte offsets (`Start`/`End`, always present so `-1` means "not span-scoped" and `0` is a real offset). Codes are a compatibility contract: their meaning never changes and a retired code is never reused. Consumers switch on codes, never on message text.
+- **A diagnostic never carries source text, and the library never logs.** Messages are generated only from identifiers, positions and counts. There is no logger, no writer and no sink anywhere in the core: emitting diagnostics, computing metrics from them, redacting them or dropping them is entirely the consumer's decision. That boundary is what keeps telemetry policy, retention and PII handling out of the runtime (N3) — the same reason the core does no I/O.
+- **Diagnostic collection cannot change a result.** The passes record observations into a bounded `Set` that nothing downstream reads, so the feature set, the match decision and the clustering are identical with or not without diagnostics. A test asserts this directly rather than by inspection.
+- **Bounded, and never silently truncated.** `Config.Limits.MaxDiagnostics` caps the recorded list; `Features.DiagnosticsDropped` reports how many were refused, so an incomplete list says so. Structurally identical observations deduplicate, which keeps one pathological article from producing unbounded output.
+- **The clustering hot path stays allocation-free.** `Match` is the public decision authority and adds diagnostics; the internal `match` algorithm it wraps does not, so `Group`'s quadratic inner loop never allocates a diagnostic set per pair.
+- **Provenance is a pure function of the configuration.** `Engine.Provenance()` returns SHA-256 digests of the whole configuration and of each catalogue part (`teams.json`, `rules.json`, `roles.json`), the folded catalogue digest, the configuration/taxonomy/fingerprint versions, the catalogue sizes and seasons, and the resolved work bounds. No clock, no I/O, no ambient state: the same inputs always yield the same record, so it can be pinned in a report or compared across deployments to answer "which rules and catalogues produced this output?". Adding any field to `Config` or `Limits` changes `config_sha256` — the hash is the versioning evidence, and the pinned evaluation baseline records the move with every metric unchanged.
+
 ## Module boundaries
 
 The pipeline is: **ingest (consumer) → validation → extraction → normalization → matching → clustering → (optional) candidate indexing (consumer-supplied pool)**. The library owns everything from validation through clustering; ingestion and persistence are outside it.
@@ -127,12 +138,14 @@ The core is organized as a hexagonal architecture. The root package `gridironint
 
 - `internal/domain` — value objects and entities (article, team, rule, config, event, features, match). No behavior beyond value checks.
 - `internal/normalization` — shared deterministic text normalization (norm, person keys, clauses, tokens).
+- `internal/diagnostics` — the coded diagnostic vocabulary and its bounded, deduplicating collector (A9). Imports nothing but `sort` and `strconv`, so every other package can use it without a cycle.
 - `internal/validation` — boundary contracts: sentinels, `ValidationError`, article/batch/config validation.
 - `internal/catalog` — embedded seed catalogues (teams, versioned rules, versioned roles, provenance) and `DefaultConfig`.
 - `internal/catalogcheck` — offline schema/contract validation of the catalogue documents on disk (A6); used by `cmd/gencatalog -validate` and CI.
 - `internal/rules` — rulebook compilation: RE2 patterns, alias/name indexes, role grammar.
 - `internal/extraction` — event extraction over clauses (person discovery, team resolution, status classification, dedup and ordering).
 - `internal/matching` — fingerprints, pairwise compatibility, `Match`, `Cluster`, `Candidates`, text similarity.
+- `internal/provenance` — deterministic configuration and catalogue fingerprints (A9); a pure function of `domain.Config`.
 - `internal/engine` — the application service that owns the rulebook and delegates the pipeline steps.
 
 The CLI (`cmd/gridiron-intelligence`) is the one adapter in the repository; consumers of the library use the root facade directly.

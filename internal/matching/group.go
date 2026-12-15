@@ -2,8 +2,10 @@ package matching
 
 import (
 	"context"
+	"fmt"
 	"strings"
 
+	"github.com/javiyt/gridiron-intelligence/internal/diagnostics"
 	"github.com/javiyt/gridiron-intelligence/internal/domain"
 )
 
@@ -59,6 +61,11 @@ func stopFunc(ctx context.Context) func() bool {
 // group is the shared implementation. A nil stop never cancels, which is what
 // keeps the cancellation-free entry point allocation- and branch-free.
 func group(stop func() bool, cfg domain.Config, features []domain.Features) (domain.GroupResult, bool) {
+	// Structured clustering diagnostics (ticket #37): one entry per merged
+	// cluster and one per partial relationship kept separate. They are
+	// derived from the decisions already computed, so they can never change
+	// a clustering, and they never carry source article text.
+	diag := diagnostics.NewSet(cfg.Limits.Resolve().MaxDiagnostics)
 	v := append([]domain.Features(nil), features...)
 	sortFeatures(v)
 	var clusters [][]domain.Features
@@ -70,7 +77,7 @@ func group(stop func() bool, cfg domain.Config, features []domain.Features) (dom
 		for i, c := range clusters {
 			ok := true
 			for _, member := range c {
-				d := Match(cfg, member, f).Decision
+				d := match(cfg, member, f).Decision
 				if d != domain.SameStory && d != domain.Duplicate {
 					ok = false
 					break
@@ -115,7 +122,7 @@ func group(stop func() bool, cfg domain.Config, features []domain.Features) (dom
 			var b best
 			for _, fa := range clusters[i] {
 				for _, fb := range clusters[j] {
-					m := Match(cfg, fa, fb)
+					m := match(cfg, fa, fb)
 					if strength[m.Decision] > strength[b.d] {
 						b = best{d: m.Decision, m: m}
 					}
@@ -148,7 +155,7 @@ func group(stop func() bool, cfg domain.Config, features []domain.Features) (dom
 				continue
 			}
 			for _, of := range other {
-				m := Match(cfg, solo, of)
+				m := match(cfg, solo, of)
 				if strength[m.Decision] > strength[b.d] {
 					b = best{d: m.Decision, m: m}
 				}
@@ -165,5 +172,42 @@ func group(stop func() bool, cfg domain.Config, features []domain.Features) (dom
 		}
 		out.Clusters[i].Members[0].Reason = reason
 	}
+
+	// Coded evidence for the decisions above: a false-merge investigation
+	// starts here, because each merged cluster names its members and the
+	// agreement that allowed the merge, and each kept-separate pair names
+	// the relationship complete-link refused to act on.
+	for _, c := range out.Clusters {
+		if len(c.Members) < 2 {
+			continue
+		}
+		ids := make([]string, 0, len(c.Members))
+		for _, m := range c.Members {
+			ids = append(ids, m.ArticleID)
+		}
+		diag.Add(diagnostics.Diagnostic{
+			Code:       diagnostics.CodeClusterMerged,
+			Severity:   diagnostics.SeverityInfo,
+			Message:    fmt.Sprintf("%d articles merged under complete-link duplicate/same_story agreement", len(ids)),
+			Tag:        c.Members[1].Reason,
+			MemberIDs:  ids,
+			EventIndex: -1,
+			Start:      -1,
+			End:        -1,
+		})
+	}
+	for _, p := range out.Partials {
+		diag.Add(diagnostics.Diagnostic{
+			Code:       diagnostics.CodePartialRelationship,
+			Severity:   diagnostics.SeverityInfo,
+			Message:    "clusters kept separate: the relationship is review evidence, never a merge",
+			Tag:        string(p.Decision),
+			MemberIDs:  []string{p.A, p.B},
+			EventIndex: -1,
+			Start:      -1,
+			End:        -1,
+		})
+	}
+	out.Diagnostics = diag.Items()
 	return out, false
 }

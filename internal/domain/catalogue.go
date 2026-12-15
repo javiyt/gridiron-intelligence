@@ -1,5 +1,7 @@
 package domain
 
+import "github.com/javiyt/gridiron-intelligence/internal/diagnostics"
+
 // HistoricalName is an applicable former name of a team with validity
 // metadata: the season range during which the name was used. Historical
 // names are catalogue metadata — validated and provenance-tracked, but not
@@ -172,6 +174,12 @@ type Limits struct {
 	// MaxCandidates is the largest candidate pool one Candidates call may
 	// inspect.
 	MaxCandidates int `json:"max_candidates"`
+	// MaxDiagnostics is the largest number of structured diagnostics one
+	// engine call records (ticket #37). Diagnostics are bounded so a
+	// pathological input cannot produce unbounded evidence; the number of
+	// entries refused because of the bound stays observable
+	// (Features.DiagnosticsDropped), so evidence is never dropped silently.
+	MaxDiagnostics int `json:"max_diagnostics"`
 }
 
 // DefaultLimits returns the shipped limit policy (ticket #36).
@@ -182,6 +190,7 @@ func DefaultLimits() Limits {
 		MaxEvents:        512,
 		MaxBatchArticles: 1000,
 		MaxCandidates:    5000,
+		MaxDiagnostics:   diagnostics.DefaultLimit,
 	}
 }
 
@@ -204,6 +213,9 @@ func (l Limits) Resolve() Limits {
 	}
 	if l.MaxCandidates <= 0 {
 		l.MaxCandidates = d.MaxCandidates
+	}
+	if l.MaxDiagnostics <= 0 {
+		l.MaxDiagnostics = d.MaxDiagnostics
 	}
 	return l
 }

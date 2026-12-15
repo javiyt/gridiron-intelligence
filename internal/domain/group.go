@@ -1,5 +1,7 @@
 package domain
 
+import "github.com/javiyt/gridiron-intelligence/internal/diagnostics"
+
 // Story grouping output types (ticket #29). Grouping is conservative:
 // stories merge only under complete-link duplicate/same_story agreement;
 // shared event subsets and transitive bridges never fuse stories, and
@@ -39,4 +41,10 @@ type StoryPartial struct {
 type GroupResult struct {
 	Clusters []StoryCluster `json:"clusters"`
 	Partials []StoryPartial `json:"partials,omitempty"`
+	// Diagnostics are the structured, machine-readable clustering evidence
+	// (ticket #37): one entry per cluster that merged more than one
+	// article (the entry point for investigating a false merge) and one per
+	// partial relationship complete-link deliberately kept separate. They
+	// never carry source article text. Empty serializes away.
+	Diagnostics []diagnostics.Diagnostic `json:"diagnostics,omitempty"`
 }

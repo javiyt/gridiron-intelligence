@@ -11,6 +11,7 @@ import (
 	"github.com/javiyt/gridiron-intelligence/internal/domain"
 	"github.com/javiyt/gridiron-intelligence/internal/extraction"
 	"github.com/javiyt/gridiron-intelligence/internal/matching"
+	"github.com/javiyt/gridiron-intelligence/internal/provenance"
 	"github.com/javiyt/gridiron-intelligence/internal/rules"
 	"github.com/javiyt/gridiron-intelligence/internal/validation"
 )
@@ -22,9 +23,10 @@ import (
 // goroutine. Its work is bounded by the configured Limits, which are resolved
 // once at construction and never mutated afterwards.
 type Engine struct {
-	config domain.Config
-	limits domain.Limits
-	book   *rules.Rulebook
+	config     domain.Config
+	limits     domain.Limits
+	book       *rules.Rulebook
+	provenance provenance.Record
 }
 
 // New validates the configuration and compiles the rulebook. It owns a deep
@@ -52,7 +54,26 @@ func New(c domain.Config) (*Engine, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &Engine{config: deep, limits: deep.Limits.Resolve(), book: book}, nil
+	return &Engine{
+		config:     deep,
+		limits:     deep.Limits.Resolve(),
+		book:       book,
+		provenance: provenance.Compute(deep),
+	}, nil
+}
+
+// Provenance returns the deterministic fingerprint record of the
+// configuration and catalogues this engine was built from (ticket #37):
+// SHA-256 digests of the whole configuration and of each catalogue part, the
+// configuration/taxonomy/fingerprint versions, the catalogue sizes and seasons
+// and the effective work bounds.
+//
+// It is a pure function of the configuration: it reads no clock, performs no
+// I/O and is identical across runs, so it can be pinned in a report or
+// compared across deployments to answer "which rules and catalogues produced
+// this output?". The returned record is a copy.
+func (e *Engine) Provenance() provenance.Record {
+	return e.provenance
 }
 
 // Limits returns the effective work bounds this engine enforces: every

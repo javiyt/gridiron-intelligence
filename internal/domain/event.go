@@ -4,6 +4,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/javiyt/gridiron-intelligence/internal/diagnostics"
 )
 
 // Status is the linguistic status of a reported action within its clause
@@ -216,4 +218,15 @@ type Features struct {
 	Events   []Event  `json:"events"`
 	Teams    []string `json:"teams"`
 	Warnings []string `json:"warnings,omitempty"`
+	// Diagnostics are the structured, machine-readable observations about
+	// this extraction (ticket #37): ambiguous team aliases, references the
+	// engine refused to resolve, missing dates and attributes. They never
+	// carry source article text and they never change the events: a
+	// diagnostic is evidence for review, not a decision. Empty result sets
+	// serialize away, keeping existing golden output byte-identical.
+	Diagnostics []diagnostics.Diagnostic `json:"diagnostics,omitempty"`
+	// DiagnosticsDropped counts observations refused because the configured
+	// diagnostic bound was reached. A non-zero value means Diagnostics is
+	// incomplete; the engine never drops evidence silently.
+	DiagnosticsDropped int `json:"diagnostics_dropped,omitempty"`
 }
