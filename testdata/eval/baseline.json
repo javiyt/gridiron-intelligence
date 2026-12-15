@@ -3,7 +3,7 @@
     "corpus_version": "1",
     "fingerprint_version": "1",
     "taxonomy_version": "1.6.0",
-    "config_sha256": "9c3e91bb33c810779b3b29fb2e4e8f47a1472b1ca3bfde3473aedb572404fdce",
+    "config_sha256": "914e900723f909be181afee7a36943bdbd52d723680c2a3e88dd726580de8d52",
     "split": "all"
   },
   "extraction": {

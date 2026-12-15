@@ -1,6 +1,7 @@
 package matching
 
 import (
+	"context"
 	"strings"
 
 	"github.com/javiyt/gridiron-intelligence/internal/domain"
@@ -29,10 +30,42 @@ import (
 // computed over all member pairs (bounded batches only; the scan is
 // quadratic by design and documented as a complete-link tradeoff).
 func Group(cfg domain.Config, features []domain.Features) domain.GroupResult {
+	result, _ := group(nil, cfg, features)
+	return result
+}
+
+// GroupContext is Group with cooperative cancellation (ticket #36). The
+// context is inspected once per article, before its pairwise comparisons;
+// cancelling a batch in flight returns ctx.Err() and no partial grouping.
+// GroupContext does not enforce configured limits — the engine does that, so
+// the bound applies to every entry point.
+func GroupContext(ctx context.Context, cfg domain.Config, features []domain.Features) (domain.GroupResult, error) {
+	if err := ctx.Err(); err != nil {
+		return domain.GroupResult{}, err
+	}
+	result, cancelled := group(stopFunc(ctx), cfg, features)
+	if cancelled {
+		return domain.GroupResult{}, ctx.Err()
+	}
+	return result, nil
+}
+
+// stopFunc reports whether the context has been cancelled. It is cheap (an
+// atomic load), so it is safe to call on every article of a quadratic scan.
+func stopFunc(ctx context.Context) func() bool {
+	return func() bool { return ctx.Err() != nil }
+}
+
+// group is the shared implementation. A nil stop never cancels, which is what
+// keeps the cancellation-free entry point allocation- and branch-free.
+func group(stop func() bool, cfg domain.Config, features []domain.Features) (domain.GroupResult, bool) {
 	v := append([]domain.Features(nil), features...)
 	sortFeatures(v)
 	var clusters [][]domain.Features
 	for _, f := range v {
+		if stop != nil && stop() {
+			return domain.GroupResult{}, true
+		}
 		added := false
 		for i, c := range clusters {
 			ok := true
@@ -132,5 +165,5 @@ func Group(cfg domain.Config, features []domain.Features) domain.GroupResult {
 		}
 		out.Clusters[i].Members[0].Reason = reason
 	}
-	return out
+	return out, false
 }
