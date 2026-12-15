@@ -275,6 +275,10 @@ The committed `internal/catalog/snapshots/fbs.html` and `snapshots/fcs.html` are
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the recorded architecture decisions (mandatory league context, static team catalogues, discovered person mentions, deterministic rule-based processing), the module boundaries (catalogues, extraction, normalization, matching, clustering, optional indexing) and the explicit non-goals that keep network, database, RSS and Hugo integration outside the core library.
 
+## Performance
+
+See [BENCH.md](BENCH.md) for the measured benchmark harness, the recorded results on the hardware that was available, the bottleneck analysis (extraction is ~99% regular-expression work and scales linearly with catalogue size) and the resource targets consumers can size a worker against. Benchmarks do not run in CI.
+
 ## Known limitations
 
 This is a proof of concept, not a production-ready event coreference engine.
@@ -285,7 +289,7 @@ This is a proof of concept, not a production-ready event coreference engine.
 - Replace simple text similarity with an optional deterministic corpus-snapshot TF-IDF index; keep statistical-only matches non-merging by default.
 - Implement stable event identities with temporal and qualifier resolution, better one-to-one assignment, candidate indexing and incremental reconciliation.
 - Date resolution covers the closed supported set above (ticket #23): unsupported relative forms abstain, month-day years are inferred conservatively, and week/season scopes carry no day; fuzzy natural-language dates and cross-sentence date propagation remain out of scope.
-- Label a real multi-league corpus with positive and difficult negative pairs; measure precision, recall and F1, by league and action. Evaluate on Raspberry Pi and macOS ARM64. Current automated tests check behavior on synthetic fixtures; coverage is not extraction accuracy.
+- Label a real multi-league corpus with positive and difficult negative pairs; measure precision, recall and F1, by league and action. Raspberry Pi and macOS ARM64 measurements are tracked by ticket #34; only macOS ARM64 has been measured so far (see [BENCH.md](BENCH.md)). Current automated tests check behavior on synthetic fixtures; coverage is not extraction accuracy.
 - Run in shadow mode alongside HuddleScope before using automatic story merges.
 
 ## Contributing

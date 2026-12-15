@@ -1,0 +1,44 @@
+Ticket #34 measured benchmark report
+
+Captured by: benchmarks harness bench34_test.go (BenchmarkT34*)
+Captured at: 2026-12-15T09:44:02Z
+goos=darwin goarch=arm64
+go version: go version go1.27.4 darwin/arm64
+cpu: Apple M1 Pro
+mem: 17179869184 bytes
+os: macOS 27.2.1
+commit: 8246825e54cecf040ea767d6da6dc0552f6c5b5d
+command: go test -run ^$ -bench BenchmarkT34 -benchmem -benchtime=3x -timeout 25m .
+scales: T34_SMALL=10 T34_MEDIUM=50 T34_LARGE=150 T34_POOL_SMALL=25 T34_POOL_MEDIUM=100 T34_POOL_LARGE=300 (defaults)
+
+goos: darwin
+goarch: arm64
+pkg: github.com/javiyt/gridiron-intelligence
+cpu: Apple M1 Pro
+BenchmarkT34Extract/n=10-8             	       3	 664010333 ns/op	   0.00 MB/s	        10.00 events/op	  66401021 ns/article	 3421472 B/op	    6097 allocs/op
+BenchmarkT34Extract/n=50-8             	       3	3347903125 ns/op	   0.00 MB/s	        50.00 events/op	  66958060 ns/article	 4846258 B/op	   19347 allocs/op
+BenchmarkT34Extract/n=150-8            	       3	9836671861 ns/op	   0.00 MB/s	       151.0 events/op	  65577812 ns/article	 3900624 B/op	   50953 allocs/op
+BenchmarkT34MatchPair/same-story-8     	       3	     34597 ns/op	   15544 B/op	     130 allocs/op
+BenchmarkT34MatchPair/distinct-8       	       3	     40306 ns/op	   16416 B/op	     148 allocs/op
+BenchmarkT34Group/n=10-8               	       3	   3774875 ns/op	   0.35 MB/s	 3084512 B/op	   25735 allocs/op
+BenchmarkT34Group/n=50-8               	       3	 102284222 ns/op	   0.07 MB/s	84813573 B/op	  700110 allocs/op
+BenchmarkT34Group/n=150-8              	       3	 799171167 ns/op	   0.03 MB/s	671859941 B/op	 5551753 allocs/op
+BenchmarkT34Cluster/n=10-8             	       3	    947972 ns/op	  774296 B/op	    6430 allocs/op
+BenchmarkT34Cluster/n=50-8             	       3	  26157930 ns/op	21217672 B/op	  174987 allocs/op
+BenchmarkT34Cluster/n=150-8            	       3	 199322028 ns/op	167557877 B/op	 1383470 allocs/op
+BenchmarkT34Candidates/pool=25-8       	       3	    109028 ns/op	       312.0 cand/op	  205904 B/op	    1084 allocs/op
+BenchmarkT34Candidates/pool=100-8      	       3	   1878972 ns/op	      3636 cand/op	 3478944 B/op	   21736 allocs/op
+BenchmarkT34Candidates/pool=300-8      	       3	  19911306 ns/op	     13232 cand/op	20910272 B/op	  257920 allocs/op
+BenchmarkT34CandidateIndexBuild/pool=25-8         	       3	   4550305 ns/op	   0.74 MB/s	 4448770 B/op	   22282 allocs/op
+BenchmarkT34CandidateIndexBuild/pool=100-8        	       3	  59995028 ns/op	   0.23 MB/s	51311304 B/op	  309713 allocs/op
+BenchmarkT34CandidateIndexBuild/pool=300-8        	       3	 500371944 ns/op	   0.08 MB/s	415605208 B/op	 2663664 allocs/op
+BenchmarkT34CandidateIndexRetrieve/pool=25-8      	       3	   8594944 ns/op	       232.0 cand/op	 5634178 B/op	   37860 allocs/op
+BenchmarkT34CandidateIndexRetrieve/pool=100-8     	       3	 124189875 ns/op	      1000 cand/op	81245349 B/op	  549244 allocs/op
+BenchmarkT34CandidateIndexRetrieve/pool=300-8     	       3	 870562764 ns/op	      3000 cand/op	574558330 B/op	 3890419 allocs/op
+BenchmarkT34IndexMemory/pool=25-8                 	       3	   4763889 ns/op	      9400 B/article	       229.5 KiB/total	 4444386 B/op	   22210 allocs/op
+BenchmarkT34IndexMemory/pool=100-8                	       3	  60212125 ns/op	      8238 B/article	       804.5 KiB/total	51295200 B/op	  309428 allocs/op
+BenchmarkT34IndexMemory/pool=300-8                	       3	 496266555 ns/op	      7508 B/article	      2199 KiB/total	415556757 B/op	 2662782 allocs/op
+BenchmarkT34StressGenericHeadline-8               	       3	  15293472 ns/op	  644426 B/op	     820 allocs/op
+BenchmarkT34StressRepeatedAliases-8               	       3	  70447361 ns/op	  995282 B/op	    2429 allocs/op
+PASS
+ok  	github.com/javiyt/gridiron-intelligence	111.915s
