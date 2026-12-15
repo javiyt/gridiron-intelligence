@@ -448,7 +448,12 @@ func Package(stage, dist string, v Version, contracts Contracts, module, goVersi
 	// Every platform is staged, so packaging can start. A failure part-way
 	// through leaves bundles in dist but no manifest, and Verify refuses a
 	// directory without one.
-	if err := os.MkdirAll(dist, 0o755); err != nil { // #nosec G302 -- documented mode
+	//
+	// The directory and file modes below are deliberately world-readable: these
+	// are public release artifacts that a consumer downloads and checks as a
+	// different user. gosec's permission rules assume a private file, so each
+	// call names its rule and the reason the mode is intentional.
+	if err := os.MkdirAll(dist, 0o755); err != nil { // #nosec G301 -- public release artifacts, readable by any consumer
 		return Manifest{}, err
 	}
 	m := Manifest{
@@ -467,8 +472,8 @@ func Package(stage, dist string, v Version, contracts Contracts, module, goVersi
 		if err != nil {
 			return Manifest{}, err
 		}
-		if err := os.WriteFile(filepath.Join(dist, ChecksumName(file)), // #nosec G302 -- documented mode
-			[]byte(fmt.Sprintf("%s  %s\n", sum, file)), 0o644); err != nil {
+		sumFile := fmt.Sprintf("%s  %s\n", sum, file)
+		if err := os.WriteFile(filepath.Join(dist, ChecksumName(file)), []byte(sumFile), 0o644); err != nil { // #nosec G306 -- public release artifact
 			return Manifest{}, err
 		}
 		m.Artifacts = append(m.Artifacts, Artifact{
@@ -514,7 +519,9 @@ func packBundle(bundlePath, dir string) (string, int64, error) {
 	}
 	sort.Strings(names)
 
-	f, err := os.Create(bundlePath) // #nosec G302 -- documented mode
+	// The path is built from a validated platform label and a validated version,
+	// joined under the caller's distribution directory.
+	f, err := os.Create(bundlePath) // #nosec G304 -- path is a validated os/arch label under a caller-supplied directory
 	if err != nil {
 		return "", 0, err
 	}
@@ -723,7 +730,7 @@ func Decode(b []byte) (Manifest, error) {
 
 // WriteSums writes the combined checksum file into a distribution directory.
 func (m Manifest) WriteSums(dir string) error {
-	return os.WriteFile(filepath.Join(dir, SumsName), []byte(m.Sums()), 0o644) // #nosec G302 -- documented mode
+	return os.WriteFile(filepath.Join(dir, SumsName), []byte(m.Sums()), 0o644) // #nosec G306 -- public release artifact
 }
 
 // Sums returns the combined checksum document in the format `sha256sum -c`
@@ -801,7 +808,7 @@ func WriteManifest(dir string, m Manifest) error {
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(filepath.Join(dir, ManifestName), b, 0o644) // #nosec G302 -- documented mode
+	return os.WriteFile(filepath.Join(dir, ManifestName), b, 0o644) // #nosec G306 -- public release artifact
 }
 
 // Notes extracts the changelog section for one version from a Keep a Changelog
