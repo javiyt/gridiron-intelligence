@@ -43,6 +43,8 @@ Open an issue with:
    go vet ./...
    go test -race ./...
    go test -coverprofile=coverage.out .   # core package: must stay >= 85%
+   golangci-lint run
+   go run ./cmd/gencatalog -validate
    ```
 5. Submit a pull request with a clear description
 
@@ -54,8 +56,8 @@ Open an issue with:
 
 CI runs on every pull request and push to `main`:
 
-- **Quality job**: `gofmt` verification, `go vet`, full test suite with `-race`, and a statement-coverage gate of at least **85% for the core package** (repository root).
-  - Intentional exclusion: `cmd/gridiron-intelligence` is a thin CLI wrapper (flag parsing and stdin/stdout JSON plumbing) and is not subject to the coverage gate; all behavior is tested through the core library.
+- **Quality job**: `gofmt` verification, `go vet`, full test suite with `-race` and `-coverpkg=./internal/...`, and a statement-coverage gate of at least **85% for the internal core** (`go tool cover -func` total).
+  - Intentional exclusion: the `cmd/` binaries are thin adapters (argument parsing, I/O and JSON encoding) and are measured through `-coverpkg=./internal/...` rather than excluded. `cmd/gridiron-intelligence`'s behaviour is additionally pinned by `cli38_test.go`, which builds the real binary once per package run with `GOPROXY=off` and asserts its exit codes, stdout/stderr separation and no-partial-output guarantees; the shared wiring lives in `internal/pipeline` and is covered by `internal/pipeline/pipeline38_test.go`.
 - **Lint job**: pinned `golangci-lint` with `errcheck` on top of the standard linters (see `.golangci.yaml`).
 - **Security job**: pinned `gosec` static analysis and `go mod verify`. The project has no external Go dependencies today; `go mod verify` guards against dependency tampering if modules are added later.
 - **Catalogue job**: offline schema/contract validation of every catalogue document (`go run ./cmd/gencatalog -validate`: strict JSON, canonical byte form, canonical ordering, cross-file contracts — see `schemas/README.md` and ARCHITECTURE.md A6) plus a deterministic-regeneration check (`go run ./cmd/gencatalog -check internal/catalog`) that re-runs `cmd/gencatalog` from the embedded standings snapshots, requires byte-identical output against the committed team files and reports the affected team ids on any missing, unexpected, duplicate or misclassified entry. No network access.
