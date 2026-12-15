@@ -247,6 +247,51 @@ Contract rules:
 - **No fabricated thresholds (N6 boundary).** The report contains metrics only — no pass/fail, no thresholds, no learned models; establishing release thresholds from the recorded baseline is a future, explicitly documented decision.
 - **Error analysis and calibration (ticket #33).** The report enumerates every extraction false positive/negative with its league, family, source format and event type, and lists pairwise/cluster false merges explicitly. `internal/calibrate` sweeps an explicit configuration grid on the **development split only** under a conservative policy (any point producing a false automatic merge is rejected; ties keep the frozen default) and freezes the winner before held-out evaluation. The process, results and unresolved failures are recorded in `CALIBRATION.md`; accuracy is never overclaimed.
 
+### B11. CLI hardening and the thin-adapter rule (`internal/pipeline`, ticket #38)
+
+Ticket #38 hardened `cmd/gridiron-intelligence` into a complete offline adapter
+and moved the pipeline wiring both CLIs need into `internal/pipeline`, so the
+two commands **cannot drift**: `gireval` and `gridiron-intelligence evaluate`
+produce the same numbers for the same corpus because they call the same
+`pipeline.Run`.
+
+Contract rules:
+
+- **The CLI is a thin adapter, not a second implementation.** It contains no
+  extraction, matching, grouping or metric logic — only argument parsing,
+  I/O, exit codes and document encoding. Every behaviour it offers already
+  exists as a public API call, which is what keeps the pure-Go library and the
+  CLI from diverging. `cmd/gireval` was refactored onto the same adapter in the
+  same change for exactly this reason.
+- **stdout is data, stderr is diagnostics.** A successful run writes exactly one
+  JSON document to stdout and nothing to stderr. A failing run writes nothing to
+  stdout and one JSON error document to stderr. A consumer can therefore pipe
+  stdout into `jq` without filtering prose.
+- **Exit codes are the machine-readable failure.** `0` success, `1` usage, `2`
+  input, `3` configuration, `4` corpus, `5` output. The five classes are distinct
+  so a caller can tell "you called me wrong" from "your data is bad" from "I
+  could not write the answer" without parsing a message.
+- **No partial success.** The batch is validated as a whole, then processed; any
+  validation, limit or extraction failure aborts the run before any output is
+  written. A limit is a rejection, never a truncation (A8).
+- **Versioned documents.** Every stdout document carries `schema_version`,
+  `cli_version` and the engine's `provenance` record (A9), so a stored answer
+  can always be tied to the exact configuration and catalogues that produced it.
+- **Overrides are applied last.** `-config` loads a document and the numeric
+  flags override it; `0` is the documented "no override" sentinel. This keeps
+  "shared file plus one flag" unambiguous.
+- **No release policy in the CLI.** `evaluate` reports metrics and exits 0 even
+  when the numbers are poor. Establishing a threshold is a consumer decision
+  (B10, N6 boundary).
+- **Backwards compatibility.** The pre-ticket-#38 `-mode <name>` form is
+  translated into the equivalent subcommand rather than removed, so existing
+  scripts keep working; `-mode evaluate` is refused because evaluation needs a
+  corpus, not an article batch.
+- **Runnable examples.** `example38_test.go` holds compiled and executed
+  integration examples (pure-Go use, batch validation, limit rejection,
+  incremental reconciliation, cross-league grouping, provenance, diagnostics),
+  so the documented integration surface cannot silently rot.
+
 ## Explicit non-goals (out of scope for the core library)
 
 The following are excluded from the core library **by design**; consumers implement them outside:
@@ -284,8 +329,9 @@ gridiron-intelligence/
     eval/                    offline quality metrics: extraction/pairwise/cluster P-R-F1, false merges, missed matches (B10)
     calibrate/               conservative configuration sweeps on the dev split (B10, ticket #33)
     engine/                  application service: owns rulebook + config, delegates pipeline steps
-  cmd/gridiron-intelligence/ CLI adapter: extract | match | cluster over stdin JSON, optional -config
-  cmd/gireval/               offline evaluation CLI: metrics + baseline report over the labeled corpus (B10)
+    pipeline/                offline batch adapter shared by both CLIs: extract -> match -> group -> evaluate (B11)
+  cmd/gridiron-intelligence/ thin CLI adapter: extract | match | cluster | evaluate | version over stdin or -input (B11)
+  cmd/gireval/               offline evaluation CLI: metrics + baseline report over the labeled corpus (B10, B11)
   testdata/                  fixtures + provenance (see testdata/PROVENANCE.md)
   testdata/corpus/           labeled multi-competition evaluation corpus (NFL/NCAA/CFL/UFL) + annotation guidelines
   testdata/eval/             pinned reproducible baseline evaluation report (B10)

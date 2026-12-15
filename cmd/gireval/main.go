@@ -25,7 +25,7 @@ import (
 	"github.com/javiyt/gridiron-intelligence/internal/calibrate"
 	"github.com/javiyt/gridiron-intelligence/internal/eval"
 	"github.com/javiyt/gridiron-intelligence/internal/evalcorpus"
-	"github.com/javiyt/gridiron-intelligence/internal/taxonomy"
+	"github.com/javiyt/gridiron-intelligence/internal/pipeline"
 )
 
 func main() {
@@ -65,19 +65,13 @@ func sweepDev(corpusPath, configPath string) (calibrate.SweepReport, error) {
 	if err != nil {
 		return calibrate.SweepReport{}, err
 	}
-	e, err := gridironintelligence.New(cfg)
+	// Tuning only ever sees the development split; the winner is frozen before
+	// any held-out evaluation.
+	res, err := pipeline.Run(pipeline.Options{Corpus: corpus, Config: cfg, Split: "dev"})
 	if err != nil {
 		return calibrate.SweepReport{}, err
 	}
-	feats := map[string]gridironintelligence.Features{}
-	for _, a := range corpus.Articles {
-		f, err := e.Extract(toArticle(a))
-		if err != nil {
-			return calibrate.SweepReport{}, fmt.Errorf("article %s: %w", a.ID, err)
-		}
-		feats[a.ID] = f
-	}
-	return calibrate.Sweep(cfg, corpus, feats, calibrate.DefaultGrid(), "dev", taxonomy.Version)
+	return res.Sweep(cfg, corpus, "dev")
 }
 
 func load(corpusPath, configPath string) (evalcorpus.Corpus, gridironintelligence.Config, error) {
@@ -113,73 +107,14 @@ func evaluate(corpusPath, split, configPath string) (eval.Report, error) {
 	if err != nil {
 		return eval.Report{}, err
 	}
-	switch split {
-	case "all", "train", "dev", "test":
-	default:
-		return eval.Report{}, fmt.Errorf("unknown split %q", split)
-	}
-	e, err := gridironintelligence.New(cfg)
+	// The wiring that turns a corpus into pipeline outputs lives in
+	// internal/pipeline, so this command and cmd/gridiron-intelligence cannot
+	// drift apart (ticket #38).
+	res, err := pipeline.Run(pipeline.Options{Corpus: corpus, Config: cfg, Split: split})
 	if err != nil {
 		return eval.Report{}, err
 	}
-	in := eval.Input{
-		Corpus:     corpus,
-		Config:     cfg,
-		Extracted:  map[string][]gridironintelligence.Event{},
-		Decisions:  map[string]gridironintelligence.Decision{},
-		Clusters:   map[string]string{},
-		Split:      split,
-		TaxVersion: taxonomy.Version,
-	}
-	for _, a := range corpus.Articles {
-		f, err := e.Extract(toArticle(a))
-		if err != nil {
-			return eval.Report{}, fmt.Errorf("article %s: %w", a.ID, err)
-		}
-		in.Extracted[a.ID] = f.Events
-	}
-	for _, p := range corpus.Pairs {
-		m := e.Match(inFeat(in, p.A), inFeat(in, p.B))
-		in.Decisions[eval.PairKey(p.A, p.B)] = m.Decision
-	}
-	feats := make([]gridironintelligence.Features, 0, len(corpus.Articles))
-	for _, a := range corpus.Articles {
-		feats = append(feats, inFeat(in, a.ID))
-	}
-	g := e.Group(feats)
-	for _, c := range g.Clusters {
-		for _, m := range c.Members {
-			in.Clusters[m.ArticleID] = c.ID
-		}
-	}
-	return eval.Evaluate(in), nil
-}
-
-func toArticle(a evalcorpus.Article) gridironintelligence.Article {
-	return gridironintelligence.Article{
-		ID:          a.ID,
-		Competition: gridironintelligence.Competition(a.Competition),
-		URL:         a.Source.URL,
-		Title:       a.Title,
-		Content:     a.Content,
-		PublishedAt: a.Source.PublishedAt,
-	}
-}
-
-func inFeat(in eval.Input, id string) gridironintelligence.Features {
-	return gridironintelligence.Features{
-		Article: toArticle(findArticle(in.Corpus, id)),
-		Events:  in.Extracted[id],
-	}
-}
-
-func findArticle(c evalcorpus.Corpus, id string) evalcorpus.Article {
-	for _, a := range c.Articles {
-		if a.ID == id {
-			return a
-		}
-	}
-	return evalcorpus.Article{ID: id}
+	return res.Report, nil
 }
 
 func write(out string, asJSON bool, rep eval.Report) error {

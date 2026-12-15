@@ -14,12 +14,29 @@ Requires Go 1.23 or later (tested with Go 1.23.2, Linux amd64).
 go test ./...
 go test -race ./...
 go vet ./...
-go run ./cmd/gridiron-intelligence -mode extract < testdata/dolphins-ir.json
-go run ./cmd/gridiron-intelligence -mode match < testdata/dolphins-ir.json
-go run ./cmd/gridiron-intelligence -mode cluster < testdata/dolphins-ir.json
+go run ./cmd/gridiron-intelligence extract < testdata/dolphins-ir.json
+go run ./cmd/gridiron-intelligence match   < testdata/dolphins-ir.json
+go run ./cmd/gridiron-intelligence cluster < testdata/dolphins-ir.json
+go run ./cmd/gridiron-intelligence version
 ```
 
-The fixture reproduces the facts of two Dolphins stories using reconstructed text; it is not a copy or a live scrape of the original articles. The match command should return `same_story`, two matching event pairs, Jaccard and overlap of 1.
+The fixture reproduces the facts of two Dolphins stories using reconstructed text; it is not a copy or a live scrape of the original articles. The `match` command returns `same_story` with one matching event pair, Jaccard and overlap of 1.
+
+For embedding the library in a Go service, running batch and incremental
+workflows, and operating across competitions, see **[INTEGRATION.md](INTEGRATION.md)**.
+
+## Documentation
+
+| Document | What it covers |
+| --- | --- |
+| [INTEGRATION.md](INTEGRATION.md) | Embedding in Go, batch and incremental workflows, cross-league policies |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Module boundaries (A1–A9, B1–B11), invariants and explicit non-goals |
+| [BASELINE.md](BASELINE.md) | Pinned behavioral baseline and how to regenerate it |
+| [BENCH.md](BENCH.md) | Measured throughput and memory, by platform |
+| [CALIBRATION.md](CALIBRATION.md) | Configuration sweep, frozen winner and unresolved failures |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Local verification commands and conventions |
+| [schemas/README.md](schemas/README.md) | Machine-readable catalogue JSON Schemas |
+| [SECURITY.md](SECURITY.md) | Threat model and reporting |
 
 ## Mandatory requirements
 
@@ -117,6 +134,76 @@ Cluster 1: [a, b]
 ```
 
 Articles a and b cluster together as duplicates of the same story.
+
+## Command-line interface
+
+`cmd/gridiron-intelligence` is a thin adapter over the same public API the
+library exposes. It holds no state, makes no network calls and writes nothing to
+disk unless you pass `-out`.
+
+```
+gridiron-intelligence <command> [flags]
+
+  extract    Extract events from a batch of articles
+  match      Compare exactly two articles pairwise
+  cluster    Group a batch of articles into same-story clusters
+  evaluate   Run the offline evaluation corpus and report metrics
+  version    Print the CLI, taxonomy, fingerprint and configuration versions
+  help       Show usage
+```
+
+### Reading input
+
+```sh
+gridiron-intelligence extract < testdata/dolphins-ir.json          # stdin
+gridiron-intelligence extract -input testdata/batch.json           # file
+gridiron-intelligence extract -input - < testdata/batch.json       # stdin, explicit
+gridiron-intelligence cluster -input testdata/batch.json -out clusters.json
+```
+
+`-input` accepts either a bare JSON array of articles or an envelope
+`{"schema_version":"1","articles":[...]}`. `-out` defaults to stdout.
+
+### Configuration overrides
+
+`-config` loads a configuration document; the numeric flags then override it, so
+a single flag on top of a shared file is unambiguous. `0` means "no override"
+and leaves the shipped default in place.
+
+```sh
+gridiron-intelligence extract -input testdata/batch.json -window-hours 96
+gridiron-intelligence cluster -input testdata/batch.json -text-threshold 0.9 -max-diagnostics 20
+```
+
+The effective configuration travels with every result: each document carries a
+`provenance` block with the configuration and catalogue digests, the resolved
+version numbers and the resolved limits.
+
+### Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| `0` | Success |
+| `1` | Usage: bad command, flag or argument count |
+| `2` | Input: malformed or invalid article batch |
+| `3` | Configuration: unreadable, malformed or unsupported |
+| `4` | Corpus: unreadable or invalid evaluation corpus |
+| `5` | Output: writing the result failed |
+
+A failing run writes **nothing** to stdout and one JSON document to stderr:
+
+```json
+{"schema_version":"1","ok":false,"exit_code":2,"error":"articles: validation: competition: must be one of NFL, NCAA, CFL or UFL"}
+```
+
+An invalid batch is rejected whole. The CLI never emits a partial result: if any
+article fails validation or extraction, the run exits before writing anything.
+
+### Legacy `-mode` form
+
+The pre-ticket-#38 `-mode extract|match|cluster` form still works and is
+translated into the equivalent subcommand, so existing scripts keep running.
+`-mode evaluate` is refused: evaluation needs a corpus, not an article batch.
 
 ## Library API
 
