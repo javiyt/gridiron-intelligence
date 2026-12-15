@@ -21,24 +21,32 @@ type Engine struct {
 	book   *rules.Rulebook
 }
 
-// New validates the configuration and compiles the rulebook. It owns a
-// deep copy of the config so callers cannot mutate a live engine.
+// New validates the configuration and compiles the rulebook. It owns a deep
+// copy of the config, so a caller can neither mutate a live engine nor have
+// the engine share memory with the caller's config.
+//
+// The copy unmarshals into a fresh zero value, never into the by-value
+// parameter: encoding/json reuses a destination slice's backing array when it
+// is large enough, so unmarshalling into the parameter would write through the
+// caller's own arrays. Two goroutines calling New with one shared Config would
+// then race on that memory (found by the ticket #35 concurrency tests).
 func New(c domain.Config) (*Engine, error) {
 	b, err := json.Marshal(c)
 	if err != nil {
 		return nil, err
 	}
-	if err = json.Unmarshal(b, &c); err != nil {
+	var deep domain.Config
+	if err = json.Unmarshal(b, &deep); err != nil {
 		return nil, err
 	}
-	if err := validation.ValidateConfig(c); err != nil {
+	if err := validation.ValidateConfig(deep); err != nil {
 		return nil, err
 	}
-	book, err := rules.NewBook(c)
+	book, err := rules.NewBook(deep)
 	if err != nil {
 		return nil, err
 	}
-	return &Engine{config: c, book: book}, nil
+	return &Engine{config: deep, book: book}, nil
 }
 
 // Extract validates one article and returns its deterministic features.

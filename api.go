@@ -199,7 +199,9 @@ func NoopObservedPersonIndex() ObservedPersonIndex { return observed.Noop() }
 // the optional pluggable candidate index (ticket #27). It is caller-owned
 // and in-memory (no database, no global state, no I/O), keyed on team,
 // person, event-action and time features with deterministic TF-IDF scoring
-// and a capped rare-phrase bonus. Retrieved features are review candidates
+// and a capped rare-phrase bonus. Unlike the engine and the observed-person
+// index below, it is single-owner and is *not* safe for concurrent use: give
+// each goroutine its own index. Retrieved features are review candidates
 // only; the consumer must still run Match, which stays the sole decision
 // authority. The runtime core is unaffected by which index a consumer uses
 // (or by using none).

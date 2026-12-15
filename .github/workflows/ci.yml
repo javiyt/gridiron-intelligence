@@ -130,6 +130,53 @@ jobs:
           tar -xzf gosec_2.30.0_linux_amd64.tar.gz
           ./gosec -exclude-generated ./...
 
+  fuzz:
+    name: Fuzz (bounded smoke sweep)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      # Bounded smoke sweep of every fuzz target (ticket #35). Fuzz targets
+      # only run as real fuzzing when -fuzz is passed; the plain `go test`
+      # jobs above execute their seed corpus. Recorded failing seeds live in
+      # testdata/fuzz/ and are replayed by every run, so a fixed crash cannot
+      # come back silently. Longer sweeps are documented in CONTRIBUTING.md.
+      - name: Fuzz smoke sweep
+        run: |
+          set -eu
+          run_fuzz() {
+            pkg="$1"; target="$2"; budget="$3"
+            echo "::group::fuzz ${target} (${budget})"
+            go test "${pkg}" -run '^$' -fuzz "^${target}\$" -fuzztime "${budget}" -timeout 15m
+            echo "::endgroup::"
+          }
+          # Unicode tokenization and normalization.
+          run_fuzz ./internal/normalization FuzzNorm 20s
+          run_fuzz ./internal/normalization FuzzPersonKey 20s
+          run_fuzz ./internal/normalization FuzzTokens 20s
+          run_fuzz ./internal/normalization FuzzClauses 20s
+          run_fuzz ./internal/normalization FuzzPersonNameSpan 20s
+          run_fuzz ./internal/normalization FuzzTextGrams 20s
+          # URL canonicalization for duplicate detection.
+          run_fuzz ./internal/matching FuzzCanonicalURL 20s
+          run_fuzz ./internal/matching FuzzCanonicalURLDuplicateDetection 20s
+          # Public extraction, config, batch and URL contracts.
+          run_fuzz . FuzzArticleText 30s
+          run_fuzz . FuzzArticleJSON 20s
+          run_fuzz . FuzzValidateArticles 20s
+          run_fuzz . FuzzRulePattern 20s
+          run_fuzz . FuzzConfigJSON 20s
+          run_fuzz . FuzzArticleURLDuplicate 20s
+
   build:
     name: Build (${{ matrix.os }})
     runs-on: ${{ matrix.os }}

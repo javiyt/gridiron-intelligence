@@ -169,6 +169,11 @@ func pairEvents(cfg domain.Config, a, b []domain.Event, ai, bi []int) []domain.E
 }
 
 // canonicalURL drops fragments and utm_* parameters for duplicate detection.
+// A query that is empty after tracking removal must also drop the bare "?"
+// that url.Parse records in ForceQuery: otherwise "…/a?" canonicalizes to
+// "…/a?" while "…/a?utm_source=x" canonicalizes to "…/a", and two articles
+// differing only by a tracking parameter would never be seen as duplicates
+// (found by the ticket #35 fuzz target).
 func canonicalURL(s string) string {
 	u, err := url.Parse(s)
 	if err != nil || u.Host == "" {
@@ -182,6 +187,7 @@ func canonicalURL(s string) string {
 		}
 	}
 	u.RawQuery = q.Encode()
+	u.ForceQuery = false
 	u.Host = strings.ToLower(u.Host)
 	return u.String()
 }

@@ -202,6 +202,16 @@ Configuration contract, enforced by `ValidateConfig` (used by `New`):
 
 The library is a pure function of its inputs: no I/O, no clocks, no randomness, no external services and no learned models. Go's RE2 guarantees linear-time pattern compilation and matching. `Extract` emits events sorted by a stable key, `Cluster` sorts its input before the greedy complete-link pass, and `Fingerprint` is SHA-256 over the sorted event key, so identical inputs always produce identical outputs across runs and platforms. Requires Go 1.23 or later.
 
+### Concurrency
+
+- **`Engine` is safe for concurrent use.** One `*Engine` may be shared across goroutines: after `New` it holds no mutable state, spawns no goroutine, reads no clock and lazily caches nothing. `Extract`, `Match`, `Cluster`, `Group` and `Candidates` are safe to call concurrently, and results do not depend on which goroutine computed them.
+- **`New` shares no memory with the config you pass in.** The config is deep-copied at construction, so mutating your own copy afterwards cannot change a live engine, and a live engine cannot corrupt your config.
+- **`NewBoundedObservedPersonIndex` is safe for concurrent use** by the owning consumer (mutex-guarded).
+- **`NewBoundedCandidateIndex` is single-owner and is *not* concurrency-safe.** Give each goroutine its own index; identical index state produces identical retrieval.
+- The library never spawns goroutines and never performs I/O, so a consumer's worker pool needs no locking around the core.
+
+These guarantees are enforced by `concurrency35_test.go` under `-race`, which CI runs on every pull request. Fuzz targets (`fuzz35_test.go`, `internal/normalization/fuzz35_test.go`, `internal/matching/fuzz35_test.go`) additionally assert that malformed text, invalid UTF-8, huge punctuation runs, malformed configs/JSON and malformed rule patterns are rejected or handled without panicking; see [CONTRIBUTING.md](CONTRIBUTING.md) for the commands.
+
 A regression baseline (fixtures, golden outputs, coverage and benchmark figures) is recorded in [BASELINE.md](BASELINE.md); fixture provenance is in [`testdata/PROVENANCE.md`](testdata/PROVENANCE.md).
 
 ### Event dates, time zones and historical context (ticket #23)
