@@ -97,6 +97,17 @@ Why:
 - Byte-identical regeneration from reviewed sources keeps the catalogue auditable: a diff against `cmd/gencatalog` output catches accidental hand-edits to generated data.
 - There remains no player or coach catalogue (A2/A3): none of the schemas admit person records.
 
+### A7. Concurrency and determinism guarantees (ticket #35)
+
+The core is a **pure function of its inputs**, and the guarantee is stated per component because the optional consumer-owned components do not all share it:
+
+- **`Engine` is safe for concurrent use.** After `New` it holds no mutable state: it performs no I/O, reads no clock, spawns no goroutines and lazily caches nothing (every package-level table in `internal/` is a read-only literal). `Extract`, `Match`, `Cluster`, `Group` and `Candidates` may be called concurrently on one shared `*Engine` from any number of goroutines, and identical inputs always produce identical results.
+- **`New` shares no memory with the caller's config, in either direction.** The config is deep-copied at construction by unmarshalling into a *fresh* value. It must not unmarshal into the by-value parameter: `encoding/json` reuses a destination slice's backing array when it is large enough, which would write through the caller's own arrays and make two concurrent `New(cfg)` calls race on caller memory. This was a real defect found by the ticket #35 concurrency tests under `-race` and is fixed; `TestT35ConcurrentEnginesIndependent` is the regression guard and only fails under the race detector.
+- **Identical inputs produce byte-identical canonical output** regardless of call order, batch permutation or which goroutine ran. `Extract` emits events sorted by a stable key, `Cluster` sorts before the greedy pass, `Group` sorts members by `(PublishedAt, ArticleID)` and derives cluster ids from the lowest member id, and `Fingerprint` is SHA-256 over the sorted event key.
+- **The observed-person index is safe for concurrent use** by the owning consumer (B8): it is mutex-guarded. The library itself never spawns a goroutine.
+- **The bounded candidate index is single-owner** (B7): it is explicitly *not* concurrency-safe. A consumer that wants concurrency gives each goroutine its own index; `TestT35CandidateIndexSingleOwnerContract` asserts that per-owner indexes agree. Making it concurrency-safe is a design decision left to ticket #36.
+- **Fuzzing backs the no-panic and determinism claims.** Go fuzz targets cover Unicode tokenization, extraction, malformed config/JSON, malformed rule patterns, URL normalization and duplicate detection, with bounded input sizes and retained failing seeds (`testdata/fuzz/`). CI runs a bounded smoke sweep; longer sweeps are documented in CONTRIBUTING.md.
+
 ## Module boundaries
 
 The pipeline is: **ingest (consumer) → validation → extraction → normalization → matching → clustering → (optional) candidate indexing (consumer-supplied pool)**. The library owns everything from validation through clustering; ingestion and persistence are outside it.

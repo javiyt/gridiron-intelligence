@@ -60,8 +60,33 @@ CI runs on every pull request and push to `main`:
 - **Security job**: pinned `gosec` static analysis and `go mod verify`. The project has no external Go dependencies today; `go mod verify` guards against dependency tampering if modules are added later.
 - **Catalogue job**: offline schema/contract validation of every catalogue document (`go run ./cmd/gencatalog -validate`: strict JSON, canonical byte form, canonical ordering, cross-file contracts — see `schemas/README.md` and ARCHITECTURE.md A6) plus a deterministic-regeneration check (`go run ./cmd/gencatalog -check internal/catalog`) that re-runs `cmd/gencatalog` from the embedded standings snapshots, requires byte-identical output against the committed team files and reports the affected team ids on any missing, unexpected, duplicate or misclassified entry. No network access.
 - **Build matrix**: Linux (`ubuntu-latest`, amd64) and macOS (`macos-latest`, ARM64) native builds with tests, plus cross-compilation checks for `linux/arm64`, `linux/amd64`, `darwin/arm64`, and `darwin/amd64`.
+- **Fuzz job**: a bounded smoke sweep of every Go fuzz target (`-fuzztime` per target, a few minutes total), so malformed text, invalid UTF-8, malformed configs/JSON and malformed rule patterns stay panic-free. See the fuzzing section below.
 
 All third-party actions are pinned to commit SHAs (the version tag is kept in a trailing comment), workflows run with least-privilege permissions (`contents: read`), and Dependabot is configured for the `gomod` and `github-actions` ecosystems.
+
+### Fuzzing and concurrency
+
+The fuzz targets assert the documented contracts (no panics, deterministic output, machine-verifiable evidence spans) and bound their input size, so a run cannot become an input-amplification test:
+
+```sh
+# Seed corpus only (what plain `go test` runs, and what CI's normal jobs run).
+go test -run 'Fuzz' ./...
+
+# Bounded smoke sweep of one target.
+go test . -run '^$' -fuzz FuzzArticleText -fuzztime 30s
+
+# Longer local sweep before shipping a change to extraction or normalization.
+go test . -run '^$' -fuzz FuzzArticleText -fuzztime 10m
+go test ./internal/normalization -run '^$' -fuzz FuzzNorm -fuzztime 10m
+```
+
+A failing input is written by the go tool to `testdata/fuzz/<FuzzName>/<hash>` and is **retained as a seed**: every later run replays it, so a fixed crash cannot come back silently. When you triage a failure, keep the seed and add a focused unit test that documents the contract it violated.
+
+Concurrency and determinism are asserted by `concurrency35_test.go`, which must pass under the race detector (CI runs it):
+
+```sh
+go test -race -run 'TestT35' .
+```
 
 ### Catalogue maintenance (teams, rules, roles, taxonomy, provenance)
 
