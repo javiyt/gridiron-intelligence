@@ -25,6 +25,8 @@ behaviour changes.
 | Determinism of results | `concurrency35_test.go`, `consumer40_test.go` | Yes |
 | Release evaluation thresholds | `internal/release` gate + `RELEASE.md` | Yes |
 | Shadow-comparison report and criteria | `huddlescope41_test.go`, `shadow41_test.go` | Yes |
+| Usability by a second, differently shaped consumer | `consumer42_test.go` | Yes |
+| No consumer infrastructure in the runtime core | `consumer42_test.go` (real dependency graph) | Yes |
 |Behaviour of unexported internals | nothing | **No** |
 | Error message text | nothing | **No** |
 | Field order in JSON output | nothing | **No** |
