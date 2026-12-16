@@ -148,6 +148,8 @@ The core is organized as a hexagonal architecture. The root package `gridironint
 - `internal/provenance` — deterministic configuration and catalogue fingerprints (A9); a pure function of `domain.Config`.
 - `internal/engine` — the application service that owns the rulebook and delegates the pipeline steps.
 - `internal/release` — the release contract: semantic versions, the supported build matrix, the manifest, checksums and offline verification (B12). Imports no network and spawns no process, which is what lets CI test it on the runner.
+- `internal/apicontract` — the public API surface extractor and contract-document differ (B13). Reads source; no runtime dependency.
+- `internal/shadow` — pure comparison of two groupings of one corpus, plus the cutover criteria (B14). Performs no I/O, stores nothing and decides nothing: it reports evidence for a consumer's own rollout.
 
 The CLI (`cmd/gridiron-intelligence`) is the one adapter in the repository; consumers of the library use the root facade directly. `cmd/girelease` is a maintainer tool, not a consumer adapter: it packages and verifies release artifacts and never touches the runtime core.
 
@@ -373,7 +375,7 @@ Contract rules:
   consumer implementing `CandidateIndex` or `ObservedPersonIndex` must match
   those signatures exactly.
 - **The rendered surface is diffed against a committed file.**
-  `testdata/api-v1.txt` holds 184 declarations. `TestT40GoldenSurface` fails on
+  `testdata/api-v1.txt` holds 207 declarations. `TestT40GoldenSurface` fails on
   any addition, removal or signature change, so a break is caught here rather
   than in a consumer's build. Regeneration is an explicit `-update` run whose
   diff a human reads.
@@ -401,6 +403,62 @@ Contract rules:
 The extractor is unchanged by any of this. The contract layer reads source and
 compares text; it adds no runtime dependency, performs no I/O inside the engine
 and starts no goroutines.
+
+### B14. Shadow-mode comparison (`internal/shadow`, ticket #41)
+
+Ticket #41 gave a consumer a way to evaluate a new clustering path **against the
+one it already publishes**, before any cutover.
+
+The problem it solves: a consumer replacing its clustering has no safe way to
+find out whether the new one is better. Running it in production either changes
+what readers see or measures nothing. Comparing the two groupings over one
+corpus and reporting where they disagree answers the question without touching
+the publication path.
+
+Rules:
+
+- **The comparison is a pure function of two groupings.** `Compare` takes the
+  article-to-cluster maps and nothing else: no clock, no random source, no I/O,
+  no goroutines. The same two groupings always produce the same report.
+- **The article set is the union of both groupings.** An article the incumbent
+  clustered and the candidate silently dropped is a dispute, not an invisible
+  omission — the failure mode a comparison over one grouping's article list
+  cannot see.
+- **The incumbent is a reference, not ground truth.** The report answers "how
+  far apart are the two implementations", never "which one is correct". The
+  gold-labelled question belongs to `internal/eval` (B10) and the release gate
+  (B12); conflating the two would let a comparison certify itself.
+- **Dispute order comes from sorted article ids**, never from map iteration, so
+  a repeated run is byte-identical and two stored reports can be diffed.
+- **An unclustered article is a position, not a missing entry.** An id absent
+  from a grouping's map, or mapped to the empty string, means "this
+  implementation kept it alone" — which is what makes a split observable.
+- **Listing bounds never change counts.** `ReviewLimit` truncates the dispute
+  listing; `Report.Truncated` says how many were dropped and the exact counts
+  stay whole. A truncated listing never understates the disagreement.
+- **The criteria are a recommendation.** `Criteria.Evaluate` reports every
+  breach it finds, sorted, and `Verdict.CutOver` is evidence. `internal/shadow`
+  publishes nothing, flips no switch and stores nothing: acting on the verdict
+  is the consumer's decision in the consumer's repository. This keeps N2, N3
+  and N5 intact — a rollout plan is not a licence to move infrastructure into
+  the core.
+
+The bar is deliberately asymmetric, because the two disagreement directions are
+not equally costly: a missed merge leaves stories apart and is recoverable by
+hand, while an extra merge fuses two stories a reader was seeing separately and
+propagates into whatever consumes the published cluster. The shipped criteria
+tolerate a bounded number of the first and **none** of the second.
+
+The accounting invariants are fuzzed rather than merely documented:
+`FuzzShadowCompare` and `FuzzShadowTruncation` require the cells to sum to the
+pair count, the listing to stay bounded and consistent with the counts, and the
+report to be reproducible, over inputs no unit test would think to write.
+
+The reference integration lives in `huddlescope41_test.go` and the rollout plan
+in `SHADOW.md`. Both are evidence rather than aspiration: the reference imports
+nothing outside the standard library and the public package, and the module
+carries no third-party dependency at all, so consumer infrastructure cannot
+arrive through the back door.
 
 ## Explicit non-goals (out of scope for the core library)
 
@@ -442,6 +500,7 @@ gridiron-intelligence/
     pipeline/                offline batch adapter shared by both CLIs: extract -> match -> group -> evaluate (B11)
     release/                 release contract: semantic versions, build matrix, manifest, checksums, offline verification, evaluation gate (B12, B13)
     apicontract/             public API surface extractor and contract document (B13)
+    shadow/                  pure side-by-side grouping comparison and cutover criteria (B14)
   cmd/gridiron-intelligence/ thin CLI adapter: extract | match | cluster | evaluate | version over stdin or -input (B11)
   cmd/girelease/             maintainer release tooling: package | verify | check | gate | notes | version (B12, B13)
   cmd/gireval/               offline evaluation CLI: metrics + baseline report over the labeled corpus (B10, B11)

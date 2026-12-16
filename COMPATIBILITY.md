@@ -24,14 +24,15 @@ behaviour changes.
 | Configuration migration rules | `compat40_test.go` | Yes |
 | Determinism of results | `concurrency35_test.go`, `consumer40_test.go` | Yes |
 | Release evaluation thresholds | `internal/release` gate + `RELEASE.md` | Yes |
+| Shadow-comparison report and criteria | `huddlescope41_test.go`, `shadow41_test.go` | Yes |
 |Behaviour of unexported internals | nothing | **No** |
 | Error message text | nothing | **No** |
 | Field order in JSON output | nothing | **No** |
 
 ## The exported surface
 
-The package exports **184 declarations**: 23 functions, 27 methods, 8 interface
-methods, 51 types, 61 constants and 14 variables. The full list, with exact
+The package exports **207 declarations**: 27 functions, 33 methods, 8 interface
+methods, 60 types, 64 constants and 15 variables. The full list, with exact
 signatures, is `internal/apicontract/testdata/api-v1.txt`.
 
 That file exists because `go doc` is not sufficient. Every public type in this

@@ -178,6 +178,9 @@ jobs:
           run_fuzz . FuzzRulePattern 20s
           run_fuzz . FuzzConfigJSON 20s
           run_fuzz . FuzzArticleURLDuplicate 20s
+          # Shadow-comparison accounting and listing bounds (ticket #41).
+          run_fuzz ./internal/shadow FuzzShadowCompare 20s
+          run_fuzz ./internal/shadow FuzzShadowTruncation 20s
 
   build:
     name: Build (${{ matrix.os }})

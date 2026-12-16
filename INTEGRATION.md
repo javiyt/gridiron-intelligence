@@ -293,7 +293,33 @@ equivalent subcommand, so existing scripts keep running.
 
 ---
 
-## 6. What the library will not do
+## 6. Rolling out over an existing clustering
+
+If you already publish stories grouped some other way, you do not have to choose
+between shipping this and betting your publication path on it. Run both, publish
+only what you publish today, and compare:
+
+```go
+incumbent := gi.NewShadowGrouping("current", ids, currentClusters)
+candidate := gi.NewShadowGrouping("gridiron-intelligence", ids, clustersOf(g))
+
+report, err := gi.CompareShadow(gi.DefaultShadowConfig(), incumbent, candidate)
+verdict := gi.DefaultShadowCriteria().Evaluate(report)
+```
+
+`gi.CompareShadow` is a pure function of two groupings, so the comparison costs
+one extra pass and changes nothing a reader sees. It reports disagreements in
+both directions and keeps its counts exact even when the dispute listing hits
+its ceiling.
+
+[SHADOW.md](SHADOW.md) is the full plan: the adapter boundary, what stays in your
+repository, the metrics, the review process, the cutover criteria and rollback.
+[`huddlescope41_test.go`](huddlescope41_test.go) is a runnable reference
+integration — a consumer-shaped record type, the mapper into the public API, and
+the named cases as tests. It imports nothing outside the standard library and
+this package.
+
+## 7. What the library will not do
 
 Worth restating because it shapes every integration:
 

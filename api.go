@@ -10,6 +10,7 @@ import (
 	"github.com/javiyt/gridiron-intelligence/internal/provenance"
 	"github.com/javiyt/gridiron-intelligence/internal/reconcile"
 	"github.com/javiyt/gridiron-intelligence/internal/retrieval"
+	"github.com/javiyt/gridiron-intelligence/internal/shadow"
 	"github.com/javiyt/gridiron-intelligence/internal/taxonomy"
 	"github.com/javiyt/gridiron-intelligence/internal/validation"
 )
@@ -82,6 +83,21 @@ type (
 	RetrievalTermWeight     = retrieval.TermWeight
 	CandidateIndex          = retrieval.CandidateIndex
 	CandidateIndexConfig    = retrieval.Config
+
+	// Shadow-mode comparison (ticket #41, boundary B14). A consumer running a
+	// new clustering path keeps the incumbent publishing and compares the two
+	// over the same corpus before any cutover. The comparison is a pure value:
+	// the library reads no file, opens no connection and stores nothing, so
+	// persistence, feeds and publication stay in the consumer's repository.
+	ShadowConfig      = shadow.Config
+	ShadowGrouping    = shadow.Grouping
+	ShadowReport      = shadow.Report
+	ShadowAgreement   = shadow.Agreement
+	ShadowDispute     = shadow.Dispute
+	ShadowDisputeKind = shadow.DisputeKind
+	ShadowCriteria    = shadow.Criteria
+	ShadowVerdict     = shadow.Verdict
+	ShadowRatios      = shadow.Ratios
 )
 
 const (
@@ -137,6 +153,11 @@ const (
 	Related   = domain.Related
 	Candidate = domain.Candidate
 	Separate  = domain.Separate
+
+	// Shadow-version and dispute kinds (ticket #41).
+	ShadowVersion     = shadow.ShadowVersion
+	ShadowExtraMerge  = shadow.ExtraMerge
+	ShadowMissedMerge = shadow.MissedMerge
 )
 
 // Sentinel error classes returned, directly or wrapped, by the validation
@@ -162,6 +183,9 @@ var (
 	// Incremental story reconciliation sentinels (ticket #30).
 	ErrEmptyArticleID = reconcile.ErrEmptyArticleID
 	ErrUnknownArticle = reconcile.ErrUnknownArticle
+
+	// Shadow-mode sentinel (ticket #41).
+	ErrShadowNoGrouping = shadow.ErrNilGrouping
 )
 
 // Limits bounds the work one engine call may perform (ticket #36). See
@@ -416,3 +440,43 @@ func Fingerprint(v Event) (string, bool) { return matching.Fingerprint(v) }
 // version that produced them; fingerprints from different versions never
 // compare equal by construction.
 func FingerprintVersion() string { return matching.FingerprintVersion }
+
+// DefaultShadowConfig returns the shipped shadow-comparison policy: the
+// default review ceiling and no corpus label. ReviewLimit bounds the dispute
+// listing only — the counts in a ShadowReport are always exact, and the report
+// says when the listing was truncated.
+func DefaultShadowConfig() ShadowConfig { return shadow.DefaultConfig() }
+
+// DefaultShadowCriteria returns the shipped acceptance bar for cutting over.
+// It is deliberately much tighter on extra merges than on missed merges,
+// because an extra merge fuses two stories the consumer was showing separately
+// and cannot be undone, while a missed merge leaves stories apart and stays
+// recoverable by hand.
+func DefaultShadowCriteria() ShadowCriteria { return shadow.DefaultCriteria() }
+
+// NewShadowGrouping describes one clustering implementation's view of one
+// corpus. clusterOf maps article id to the cluster that implementation placed
+// it in; an id absent from the map, or mapped to "", is unclustered, which is
+// a real position rather than a missing entry — it is what makes "the
+// candidate split a story" observable.
+func NewShadowGrouping(implementation string, articles []string, clusterOf map[string]string) ShadowGrouping {
+	return shadow.NewGrouping(implementation, articles, clusterOf)
+}
+
+// CompareShadow compares two groupings of one corpus and reports where they
+// disagree. The article set is the union of both, so an article the incumbent
+// clustered and the candidate dropped is a dispute rather than an invisible
+// omission.
+//
+// It is a pure function: the same two groupings always produce the same
+// report, and the dispute order is derived from the sorted article ids, never
+// from map iteration. It returns ErrShadowNoGrouping when it cannot tell what
+// it is comparing; a corpus with one article is not an error, it is a
+// comparison with no measurable pair.
+//
+// The comparison is evidence. Nothing here publishes a candidate, flips a
+// switch or stores anything: acting on the verdict is the consumer's decision
+// in the consumer's repository.
+func CompareShadow(cfg ShadowConfig, inc, cand ShadowGrouping) (ShadowReport, error) {
+	return shadow.Compare(cfg, inc, cand)
+}
