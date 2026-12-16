@@ -1,0 +1,188 @@
+# gridiron-intelligence public API contract v1
+# 184 exported declarations: 23 func, 27 method, 8 iface, 51 type, 61 const, 14 var
+# Regenerate after an intentional API change:
+#   go test ./internal/apicontract -run TestT40UpdateGolden -update
+const	APIContractVersion	const APIContractVersion
+const	Asserted	const Asserted
+const	CFL	const CFL
+const	Canceled	const Canceled
+const	Candidate	const Candidate
+const	CodeAmbiguousTeamAlias	const CodeAmbiguousTeamAlias
+const	CodeCandidateWindowRejected	const CodeCandidateWindowRejected
+const	CodeClusterMerged	const CodeClusterMerged
+const	CodeEventConflict	const CodeEventConflict
+const	CodeMissingEventDate	const CodeMissingEventDate
+const	CodeMissingPerson	const CodeMissingPerson
+const	CodeNoCandidateEvents	const CodeNoCandidateEvents
+const	CodeNoStructuredEvent	const CodeNoStructuredEvent
+const	CodePartialRelationship	const CodePartialRelationship
+const	CodeRuleNotActivated	const CodeRuleNotActivated
+const	CodeTeamAliasSuppressed	const CodeTeamAliasSuppressed
+const	CodeUnresolvedTeamReference	const CodeUnresolvedTeamReference
+const	Corrected	const Corrected
+const	DatePrecisionDay	const DatePrecisionDay
+const	DatePrecisionMonth	const DatePrecisionMonth
+const	DatePrecisionNone	const DatePrecisionNone
+const	DatePrecisionSeason	const DatePrecisionSeason
+const	DatePrecisionWeek	const DatePrecisionWeek
+const	DateProvenanceArticleEventDate	const DateProvenanceArticleEventDate
+const	DateProvenanceExplicitText	const DateProvenanceExplicitText
+const	DateProvenanceNone	const DateProvenanceNone
+const	DateProvenanceRelativeText	const DateProvenanceRelativeText
+const	DateProvenanceSeasonScope	const DateProvenanceSeasonScope
+const	DateUncertaintyApprox	const DateUncertaintyApprox
+const	DateUncertaintyHigh	const DateUncertaintyHigh
+const	DateUncertaintyLow	const DateUncertaintyLow
+const	DateUncertaintyMedium	const DateUncertaintyMedium
+const	DateUncertaintyVerified	const DateUncertaintyVerified
+const	Denied	const Denied
+const	Duplicate	const Duplicate
+const	MentionActor	const MentionActor
+const	MentionAuthor	const MentionAuthor
+const	MentionContextual	const MentionContextual
+const	MentionParticipant	const MentionParticipant
+const	MentionSource	const MentionSource
+const	MentionSpeaker	const MentionSpeaker
+const	NCAA	const NCAA
+const	NFL	const NFL
+const	Negated	const Negated
+const	ObservationMultipleHints	const ObservationMultipleHints
+const	ObservationNoCompatible	const ObservationNoCompatible
+const	ObservationNoObservation	const ObservationNoObservation
+const	ObservationUniqueHint	const ObservationUniqueHint
+const	Planned	const Planned
+const	Related	const Related
+const	ResolutionMultipleCandidates	const ResolutionMultipleCandidates
+const	ResolutionNoCompatibleCandidate	const ResolutionNoCompatibleCandidate
+const	ResolutionNoFullNameCandidate	const ResolutionNoFullNameCandidate
+const	ResolutionUniqueCandidate	const ResolutionUniqueCandidate
+const	Rumored	const Rumored
+const	SameStory	const SameStory
+const	Separate	const Separate
+const	SeverityInfo	const SeverityInfo
+const	SeverityWarning	const SeverityWarning
+const	SupportedConfigVersion	const SupportedConfigVersion
+const	UFL	const UFL
+func	AmbiguousAliases	func AmbiguousAliases(teams []Team) []AliasConflict
+func	CatalogProvenance	func CatalogProvenance() (Provenance, error)
+func	DefaultConfig	func DefaultConfig() Config
+func	DefaultLimits	func DefaultLimits() Limits
+func	DiagnosticCodes	func DiagnosticCodes() []DiagnosticCode
+func	EventKey	func EventKey(v Event) string
+func	EventTaxonomy	func EventTaxonomy() Taxonomy
+func	Fingerprint	func Fingerprint(v Event) (string, bool)
+func	FingerprintVersion	func FingerprintVersion() string
+func	New	func New(c Config) (*Engine, error)
+func	NewBoundedCandidateIndex	func NewBoundedCandidateIndex(c CandidateIndexConfig) CandidateIndex
+func	NewBoundedObservedPersonIndex	func NewBoundedObservedPersonIndex(c ObservedPersonConfig) ObservedPersonIndex
+func	NewRetrievalCorpus	func NewRetrievalCorpus(docs []RetrievalCorpusDocument) (RetrievalCorpus, error)
+func	NoopObservedPersonIndex	func NoopObservedPersonIndex() ObservedPersonIndex
+func	StoryAdd	func StoryAdd(s StoryState, features ...Features) (StoryState, error)
+func	StoryClusters	func StoryClusters(c Config, s StoryState) StoryGroup
+func	StoryCorrect	func StoryCorrect(s StoryState, corrected Features) (StoryState, error)
+func	StoryReconcile	func StoryReconcile(c Config, prev, next StoryState) StoryDelta
+func	StoryRemove	func StoryRemove(s StoryState, articleID string) (StoryState, error)
+func	ValidateArticle	func ValidateArticle(a Article) error
+func	ValidateArticles	func ValidateArticles(articles []Article) error
+func	ValidateConfig	func ValidateConfig(c Config) error
+func	ValidateEvent	func ValidateEvent(v Event) error
+iface	CandidateIndex.Add	func Add(f Features)
+iface	CandidateIndex.Len	func Len() int
+iface	CandidateIndex.Retrieve	func Retrieve(f Features, k int) []Features
+iface	ObservedPersonIndex.Candidates	func Candidates(now time.Time, competition Competition, team, role, mention string) []Observation
+iface	ObservedPersonIndex.Prune	func Prune(now time.Time)
+iface	ObservedPersonIndex.Record	func Record(obs Observation)
+iface	ObservedPersonIndex.Resolve	func Resolve(now time.Time, competition Competition, team, role, mention string) (Observation, bool, string)
+iface	ObservedPersonIndex.Size	func Size() int
+method	Competition.Prefix	func (Competition) Prefix() string
+method	Competition.Valid	func (Competition) Valid() bool
+method	Config.EffectiveConfigVersion	func (Config) EffectiveConfigVersion() string
+method	Config.WindowHoursFor	func (Config) WindowHoursFor(kind string) int
+method	Diagnostic.Key	func (Diagnostic) Key() string
+method	Engine.Candidates	func (*Engine) Candidates(f Features, pool []Features) []Features
+method	Engine.CandidatesContext	func (*Engine) CandidatesContext(ctx context.Context, f Features, pool []Features) ([]Features, error)
+method	Engine.Cluster	func (*Engine) Cluster(features []Features) [][]Features
+method	Engine.ClusterContext	func (*Engine) ClusterContext(ctx context.Context, features []Features) ([][]Features, error)
+method	Engine.ConfigVersion	func (*Engine) ConfigVersion() string
+method	Engine.Extract	func (*Engine) Extract(a Article) (Features, error)
+method	Engine.ExtractContext	func (*Engine) ExtractContext(ctx context.Context, a Article) (Features, error)
+method	Engine.Group	func (*Engine) Group(features []Features) StoryGroup
+method	Engine.GroupContext	func (*Engine) GroupContext(ctx context.Context, features []Features) (StoryGroup, error)
+method	Engine.Limits	func (*Engine) Limits() Limits
+method	Engine.Match	func (*Engine) Match(a, b Features) Match
+method	Engine.Provenance	func (*Engine) Provenance() ConfigProvenance
+method	Limits.Resolve	func (Limits) Resolve() Limits
+method	MentionRole.Valid	func (MentionRole) Valid() bool
+method	RetrievalCorpus.Len	func (RetrievalCorpus) Len() int
+method	RetrievalCorpus.RarePhrases	func (RetrievalCorpus) RarePhrases(maxDocs int) []string
+method	RetrievalCorpus.Score	func (RetrievalCorpus) Score(query, text string) float64
+method	RetrievalCorpus.TermWeights	func (RetrievalCorpus) TermWeights(text string) []TermWeight
+method	Status.Valid	func (Status) Valid() bool
+method	StoryDelta.Empty	func (StoryDelta) Empty() bool
+method	ValidationError.Error	func (*ValidationError) Error() string
+method	ValidationError.Unwrap	func (*ValidationError) Unwrap() error
+type	AliasConflict	type AliasConflict = github.com/javiyt/gridiron-intelligence/internal/validation.AliasConflict
+type	Article	type Article = github.com/javiyt/gridiron-intelligence/internal/domain.Article
+type	CandidateIndex	type CandidateIndex = github.com/javiyt/gridiron-intelligence/internal/retrieval.CandidateIndex
+type	CandidateIndexConfig	type CandidateIndexConfig = github.com/javiyt/gridiron-intelligence/internal/retrieval.Config
+type	Competition	type Competition = github.com/javiyt/gridiron-intelligence/internal/domain.Competition
+type	Config	type Config = github.com/javiyt/gridiron-intelligence/internal/domain.Config
+type	ConfigProvenance	type ConfigProvenance = github.com/javiyt/gridiron-intelligence/internal/provenance.Record
+type	DatePrecision	type DatePrecision = github.com/javiyt/gridiron-intelligence/internal/domain.DatePrecision
+type	DateProvenance	type DateProvenance = github.com/javiyt/gridiron-intelligence/internal/domain.DateProvenance
+type	DateUncertainty	type DateUncertainty = github.com/javiyt/gridiron-intelligence/internal/domain.DateUncertainty
+type	Decision	type Decision = github.com/javiyt/gridiron-intelligence/internal/domain.Decision
+type	Diagnostic	type Diagnostic = github.com/javiyt/gridiron-intelligence/internal/diagnostics.Diagnostic
+type	DiagnosticCode	type DiagnosticCode = github.com/javiyt/gridiron-intelligence/internal/diagnostics.Code
+type	DiagnosticSeverity	type DiagnosticSeverity = github.com/javiyt/gridiron-intelligence/internal/diagnostics.Severity
+type	Engine	type Engine = github.com/javiyt/gridiron-intelligence/internal/engine.Engine
+type	Event	type Event = github.com/javiyt/gridiron-intelligence/internal/domain.Event
+type	EventDateInfo	type EventDateInfo = github.com/javiyt/gridiron-intelligence/internal/domain.EventDateInfo
+type	EventPair	type EventPair = github.com/javiyt/gridiron-intelligence/internal/domain.EventPair
+type	Evidence	type Evidence = github.com/javiyt/gridiron-intelligence/internal/domain.Evidence
+type	Features	type Features = github.com/javiyt/gridiron-intelligence/internal/domain.Features
+type	Limits	type Limits = github.com/javiyt/gridiron-intelligence/internal/domain.Limits
+type	Match	type Match = github.com/javiyt/gridiron-intelligence/internal/domain.Match
+type	MentionRole	type MentionRole = github.com/javiyt/gridiron-intelligence/internal/domain.MentionRole
+type	Observation	type Observation = github.com/javiyt/gridiron-intelligence/internal/domain.Observation
+type	ObservedPersonConfig	type ObservedPersonConfig = github.com/javiyt/gridiron-intelligence/internal/observed.Config
+type	ObservedPersonIndex	type ObservedPersonIndex = github.com/javiyt/gridiron-intelligence/internal/observed.Index
+type	Person	type Person = github.com/javiyt/gridiron-intelligence/internal/domain.Person
+type	Provenance	type Provenance = github.com/javiyt/gridiron-intelligence/internal/domain.Provenance
+type	ProvenanceSource	type ProvenanceSource = github.com/javiyt/gridiron-intelligence/internal/domain.ProvenanceSource
+type	Resolution	type Resolution = github.com/javiyt/gridiron-intelligence/internal/domain.Resolution
+type	RetrievalCorpus	type RetrievalCorpus = github.com/javiyt/gridiron-intelligence/internal/retrieval.Corpus
+type	RetrievalCorpusDocument	type RetrievalCorpusDocument = github.com/javiyt/gridiron-intelligence/internal/retrieval.CorpusDocument
+type	RetrievalTermWeight	type RetrievalTermWeight = github.com/javiyt/gridiron-intelligence/internal/retrieval.TermWeight
+type	Rule	type Rule = github.com/javiyt/gridiron-intelligence/internal/domain.Rule
+type	Status	type Status = github.com/javiyt/gridiron-intelligence/internal/domain.Status
+type	StoryCluster	type StoryCluster = github.com/javiyt/gridiron-intelligence/internal/domain.StoryCluster
+type	StoryDelta	type StoryDelta = github.com/javiyt/gridiron-intelligence/internal/reconcile.StoryDelta
+type	StoryGroup	type StoryGroup = github.com/javiyt/gridiron-intelligence/internal/domain.GroupResult
+type	StoryMember	type StoryMember = github.com/javiyt/gridiron-intelligence/internal/domain.StoryMember
+type	StoryMerge	type StoryMerge = github.com/javiyt/gridiron-intelligence/internal/reconcile.StoryMerge
+type	StoryPartial	type StoryPartial = github.com/javiyt/gridiron-intelligence/internal/domain.StoryPartial
+type	StoryRelationChange	type StoryRelationChange = github.com/javiyt/gridiron-intelligence/internal/reconcile.StoryRelationChange
+type	StorySplit	type StorySplit = github.com/javiyt/gridiron-intelligence/internal/reconcile.StorySplit
+type	StoryState	type StoryState = github.com/javiyt/gridiron-intelligence/internal/reconcile.State
+type	Taxonomy	type Taxonomy = github.com/javiyt/gridiron-intelligence/internal/taxonomy.Taxonomy
+type	TaxonomyEvent	type TaxonomyEvent = github.com/javiyt/gridiron-intelligence/internal/taxonomy.Event
+type	TaxonomyFamily	type TaxonomyFamily = github.com/javiyt/gridiron-intelligence/internal/taxonomy.Family
+type	TaxonomyRole	type TaxonomyRole = github.com/javiyt/gridiron-intelligence/internal/taxonomy.Role
+type	Team	type Team = github.com/javiyt/gridiron-intelligence/internal/domain.Team
+type	UnmatchedEvent	type UnmatchedEvent = github.com/javiyt/gridiron-intelligence/internal/domain.UnmatchedEvent
+type	ValidationError	type ValidationError = github.com/javiyt/gridiron-intelligence/internal/validation.ValidationError
+var	ErrDuplicateCorpusID	var ErrDuplicateCorpusID
+var	ErrDuplicateID	var ErrDuplicateID
+var	ErrEmptyArticleID	var ErrEmptyArticleID
+var	ErrIncompatibleTaxonomy	var ErrIncompatibleTaxonomy
+var	ErrInvalidCompetition	var ErrInvalidCompetition
+var	ErrInvalidConfig	var ErrInvalidConfig
+var	ErrInvalidEventDate	var ErrInvalidEventDate
+var	ErrInvalidTimezone	var ErrInvalidTimezone
+var	ErrLimitExceeded	var ErrLimitExceeded
+var	ErrMissingPublishedAt	var ErrMissingPublishedAt
+var	ErrMissingText	var ErrMissingText
+var	ErrUnknownArticle	var ErrUnknownArticle
+var	ErrUnknownTaxonomy	var ErrUnknownTaxonomy
+var	ErrUnsupportedConfigVersion	var ErrUnsupportedConfigVersion

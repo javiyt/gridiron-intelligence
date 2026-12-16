@@ -30,7 +30,8 @@ workflows, and operating across competitions, see **[INTEGRATION.md](INTEGRATION
 | Document | What it covers |
 | --- | --- |
 | [INTEGRATION.md](INTEGRATION.md) | Embedding in Go, batch and incremental workflows, cross-league policies |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Module boundaries (A1–A9, B1–B12), invariants and explicit non-goals |
+| [COMPATIBILITY.md](COMPATIBILITY.md) | The v1 public API contract: what is pinned, what changes are breaking, and the release gate |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Module boundaries (A1–A9, B1–B13), invariants and explicit non-goals |
 | [BASELINE.md](BASELINE.md) | Pinned behavioral baseline and how to regenerate it |
 | [BENCH.md](BENCH.md) | Measured throughput and memory, by platform |
 | [CALIBRATION.md](CALIBRATION.md) | Configuration sweep, frozen winner and unresolved failures |
@@ -279,6 +280,12 @@ func main() {
     fmt.Println(e.Match(x, y).Decision) // same_story
 }
 ```
+
+The exported surface is 184 declarations and is pinned as a document, because
+`go doc` stops at an alias and hides the methods a consumer actually calls.
+`gridironintelligence.APIContractVersion` names the contract a build implements,
+and [COMPATIBILITY.md](COMPATIBILITY.md) states what is guaranteed, what counts
+as a breaking change, and how a break is caught before it reaches a consumer.
 
 ### Optional observed-person context index
 

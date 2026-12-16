@@ -106,6 +106,46 @@ Concurrency and determinism are asserted by `concurrency35_test.go`, which must 
 go test -race -run 'TestT35' .
 ```
 
+### The public API contract (ticket #40)
+
+The exported surface is pinned as a document, because `go doc` stops at an alias
+and hides the methods a consumer actually calls. See
+[COMPATIBILITY.md](COMPATIBILITY.md) and ARCHITECTURE.md B13.
+
+**If your change adds, removes or changes an exported name, signature, error
+sentinel, diagnostic code or JSON field, you must regenerate the pinned
+documents and read the diff.** An intended addition and an accidental deletion
+look identical in a build log.
+
+```sh
+# Public API surface. Fails on any undocumented change to the exported names.
+go test ./internal/apicontract -count=1
+
+# Regenerate it after an intentional change, then read the diff.
+go test ./internal/apicontract -run TestT40UpdateGolden -update
+git diff internal/apicontract/testdata/api-v1.txt
+
+# JSON wire format of the types a consumer stores. Same rule: regenerate and read.
+go test . -run 'TestT40WireFormatIsPinned|TestT40CommittedGoldenFixtures' -count=1
+go test . -run TestT40UpdateWireFixture -update
+git diff testdata/compat/v1.json
+
+# The boundary, checked from a module outside this repository: an external
+# program must compile against the facade and must be refused when it imports
+# internal/. Network is off in all of these.
+go test . -run 'TestT40External' -count=1 -v
+
+# The release evaluation gate: the committed report must meet the thresholds.
+go run ./cmd/girelease gate
+```
+
+Two rules apply to every test here. A guard that says "this must never happen"
+needs a companion test that makes it happen — `TestT40LeakDetectionFires` and
+`TestT40ExternalModuleRejectsInternalImports` exist for exactly that reason,
+because a gate that only ever passes proves nothing. And `-update` is off by
+default: `TestT40UpdateGolden` fails if it rewrote nothing, so a broken
+extractor cannot pass silently.
+
 ### Catalogue maintenance (teams, rules, roles, taxonomy, provenance)
 
 Catalogue documents follow the machine-readable schemas in `schemas/` (conventions: `schemas/README.md`). After editing or regenerating any of them:

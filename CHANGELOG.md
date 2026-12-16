@@ -22,6 +22,45 @@ policy live in [RELEASE.md](RELEASE.md).
 
 ### Added
 
+- **Public API compatibility contract** (ticket #40). The exported surface is
+  now a pinned document: `internal/apicontract` renders the 184 exported
+  declarations a consumer actually sees — including the methods of aliased
+  types, which `go doc` hides — and `TestT40GoldenSurface` diffs it against
+  `internal/apicontract/testdata/api-v1.txt`. Leaks (a signature naming an
+  internal package type a consumer cannot write) must be zero. Interface method
+  sets are contract. See `COMPATIBILITY.md` and ARCHITECTURE.md B13.
+- **`APIContractVersion`** in the facade, naming the contract a build
+  implements, so a consumer can log it, record it or refuse to run against a
+  build whose contract it does not implement.
+- **Wire-format pin** (`testdata/compat/v1.json`): the JSON field names of the
+  19 types a consumer stores, plus a round-trip check over the committed
+  fixtures in `testdata/golden/` and `schemas/v1/`. A renamed field is invisible
+  to a consumer's compiler, so it is pinned here instead.
+- **Consumer verification harness** (`consumer40_test.go`): a throwaway module
+  outside this repository compiles and runs against the facade with the network
+  off, runs twice and requires byte-identical output, cross-compiles with
+  `CGO_ENABLED=0`, and is **refused** when it imports an `internal/` package.
+- **Runnable compatibility examples** (`contract40_test.go`): contract version,
+  sentinel-based error classification, configuration migration, limits as
+  rejections rather than truncations, the stable diagnostic vocabulary, stable
+  event fingerprints, the candidate index as a review aid, and inspectable
+  provenance. Every example has an expected output.
+- **Release evaluation gate** (`internal/release` gate, `girelease gate`): the
+  documented v1 thresholds checked against the committed evaluation report, with
+  every violation reported and exit code `7` on a shortfall. An undefined ratio
+  fails rather than passes. The thresholds and the measured evidence are in
+  `RELEASE.md`, and the release workflow runs the gate on the tagged commit.
+- **`COMPATIBILITY.md`**: what the v1 contract guarantees, what counts as a
+  breaking change, the configuration migration rules, the supported platforms,
+  and — stated plainly — what is not guaranteed.
+
+### Changed
+
+- `girelease` gained a `gate` subcommand and exit code `7`. Unlike the other
+  subcommands it writes its report to stdout whether it passes or fails, because
+  the violations are the result a maintainer came to read; the exit code and the
+  stderr document still carry the verdict.
+
 - **Release contract** (`internal/release`): semantic version parsing and
   comparison, the supported build matrix, deterministic bundle packaging with
   per-bundle and combined SHA-256 checksums, a versioned release manifest and

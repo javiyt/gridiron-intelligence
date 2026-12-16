@@ -1,0 +1,176 @@
+{
+  "contract_version": "v1",
+  "schema_version": "1",
+  "types": {
+    "AliasConflict": [
+      "alias",
+      "competition",
+      "teams"
+    ],
+    "Article": [
+      "competition",
+      "content",
+      "description",
+      "event_date",
+      "id",
+      "published_at",
+      "source",
+      "timezone",
+      "title",
+      "url"
+    ],
+    "CandidateIndexConfig": [
+      "Capacity",
+      "RarePhraseMaxDocs",
+      "TopK",
+      "WindowHours"
+    ],
+    "Config": [
+      "config_version",
+      "limits",
+      "roles",
+      "rules",
+      "teams",
+      "text_threshold",
+      "window_hours",
+      "window_hours_by_kind"
+    ],
+    "ConfigProvenance": [
+      "catalogue_sha256",
+      "config_sha256",
+      "config_version",
+      "fingerprint_version",
+      "limits",
+      "roles",
+      "roles_sha256",
+      "rules",
+      "rules_sha256",
+      "seasons",
+      "taxonomy_version",
+      "teams",
+      "teams_sha256"
+    ],
+    "Diagnostic": [
+      "article_id",
+      "candidate_team_ids",
+      "code",
+      "end",
+      "event_index",
+      "field",
+      "member_ids",
+      "message",
+      "rule",
+      "severity",
+      "start",
+      "tag",
+      "team_id"
+    ],
+    "Event": [
+      "action",
+      "article_competition",
+      "award",
+      "category",
+      "competition",
+      "cross_league",
+      "date",
+      "draft_pick",
+      "draft_round",
+      "draft_year",
+      "event_date",
+      "evidence",
+      "game_id",
+      "kind",
+      "opponent",
+      "origin",
+      "person",
+      "primary",
+      "published_at",
+      "rule_id",
+      "sanction",
+      "season",
+      "status",
+      "team"
+    ],
+    "Features": [
+      "article",
+      "diagnostics",
+      "diagnostics_dropped",
+      "events",
+      "teams",
+      "warnings"
+    ],
+    "Limits": [
+      "max_article_bytes",
+      "max_batch_articles",
+      "max_candidates",
+      "max_diagnostics",
+      "max_events",
+      "max_field_bytes"
+    ],
+    "Match": [
+      "decision",
+      "diagnostics",
+      "jaccard",
+      "overlap",
+      "pairs",
+      "reasons",
+      "text_similarity",
+      "unmatched"
+    ],
+    "Observation": [
+      "as_of",
+      "competition",
+      "key",
+      "name",
+      "role",
+      "team"
+    ],
+    "ObservedPersonConfig": [
+      "Capacity",
+      "TTL"
+    ],
+    "Provenance": [
+      "notes",
+      "seasons",
+      "sources",
+      "verified_on"
+    ],
+    "RetrievalCorpusDocument": [
+      "id",
+      "text"
+    ],
+    "StoryDelta": [
+      "memberships",
+      "merges",
+      "relation_changes",
+      "splits"
+    ],
+    "StoryGroup": [
+      "clusters",
+      "diagnostics",
+      "partials"
+    ],
+    "StoryState": [
+      "articles",
+      "version"
+    ],
+    "Team": [
+      "abbreviations",
+      "aliases",
+      "city",
+      "competition",
+      "conference",
+      "division",
+      "historical_names",
+      "id",
+      "name",
+      "nickname",
+      "school",
+      "season"
+    ],
+    "ValidationError": [
+      "field",
+      "message"
+    ]
+  }
+}

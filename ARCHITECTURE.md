@@ -342,12 +342,65 @@ Contract rules:
   throwaway directory so a failed pre-flight leaves no half-built release
   behind.
 - **Exit codes are the contract.** `1` usage, `2` version, `3` stage, `4` dist,
-  `5` changelog, `6` output, with one mapping table so a tampered bundle is
-  classified the same way everywhere. A failing run writes nothing to stdout.
+  `5` changelog, `6` output, `7` gate, with one mapping table so a tampered
+  bundle is classified the same way everywhere. A failing run writes nothing to
+  stdout, with one deliberate exception: `gate` writes its report to stdout
+  whether it passes or fails, because the violations are the result a maintainer
+  came to read. The exit code and the stderr document still carry the verdict.
 
 The runtime core is untouched by any of this: the release path is packaging,
 hashing and document encoding. No I/O, no process spawning and no network enter
 the engine, and the analysis pipeline stays exactly as pure as before.
+
+### B13. The public API contract (`internal/apicontract`, ticket #40)
+
+Ticket #40 made the public API a **pinned document** rather than an accident of
+what happens to be exported.
+
+Why a document is needed: every public type in the facade is an alias of an
+`internal` type (`type Article = domain.Article`), and `go doc` stops at the
+alias. `go doc . Engine` shows no methods at all, so the surface a consumer
+actually calls — `Engine.Extract`, `Engine.Match`, the `CandidateIndex` method
+set — is invisible to the documentation and to any tool that trusts it. A
+signature change there compiles, passes tests and breaks a consumer.
+
+Contract rules:
+
+- **The surface is rendered from source, not from documentation.**
+  `internal/apicontract` walks the package, resolves every alias to its origin
+  package, and records the facade name a consumer writes. It captures functions,
+  methods, types, constants, variables **and interface method sets**, because a
+  consumer implementing `CandidateIndex` or `ObservedPersonIndex` must match
+  those signatures exactly.
+- **The rendered surface is diffed against a committed file.**
+  `testdata/api-v1.txt` holds 184 declarations. `TestT40GoldenSurface` fails on
+  any addition, removal or signature change, so a break is caught here rather
+  than in a consumer's build. Regeneration is an explicit `-update` run whose
+  diff a human reads.
+- **A leak is a first-class concept.** A signature naming a type from a package
+  inside this module but outside the facade cannot be written by a consumer, so
+  it is a leak and the count must be zero. Standard-library types are not leaks:
+  a consumer can name `context.Context`, and reporting it would put noise in a
+  gate, which is how real leaks get ignored.
+- **The boundary is enforced from outside the module.** `consumer40_test.go`
+  builds a throwaway module with a `replace` directive and requires `go build`
+  to **fail** with `use of internal package` when the consumer reaches into
+  `internal/`. It also runs the consumer twice and requires byte-identical
+  output, which checks determinism from outside the library.
+- **The wire format is contract too.** No Go signature covers a JSON field name,
+  and a renamed field is invisible to a consumer's compiler: the decode yields a
+  zero value and the pipeline quietly produces nothing.
+  `testdata/compat/v1.json` pins the field names of 19 types, and the committed
+  fixtures in `testdata/golden/` and `schemas/v1/` must still round-trip.
+- **The release gate is measured, never asserted.** `internal/release` holds the
+  threshold table; `girelease gate` checks the committed evaluation report
+  against it and reports every violation. An undefined ratio fails, because a
+  metric with a zero denominator has no measured value and treating "no value"
+  as a pass would let an empty report satisfy the gate.
+
+The extractor is unchanged by any of this. The contract layer reads source and
+compares text; it adds no runtime dependency, performs no I/O inside the engine
+and starts no goroutines.
 
 ## Explicit non-goals (out of scope for the core library)
 
@@ -387,9 +440,10 @@ gridiron-intelligence/
     calibrate/               conservative configuration sweeps on the dev split (B10, ticket #33)
     engine/                  application service: owns rulebook + config, delegates pipeline steps
     pipeline/                offline batch adapter shared by both CLIs: extract -> match -> group -> evaluate (B11)
-    release/                 release contract: semantic versions, build matrix, manifest, checksums, offline verification (B12)
+    release/                 release contract: semantic versions, build matrix, manifest, checksums, offline verification, evaluation gate (B12, B13)
+    apicontract/             public API surface extractor and contract document (B13)
   cmd/gridiron-intelligence/ thin CLI adapter: extract | match | cluster | evaluate | version over stdin or -input (B11)
-  cmd/girelease/             maintainer release tooling: package | verify | check | notes | version (B12)
+  cmd/girelease/             maintainer release tooling: package | verify | check | gate | notes | version (B12, B13)
   cmd/gireval/               offline evaluation CLI: metrics + baseline report over the labeled corpus (B10, B11)
   testdata/                  fixtures + provenance (see testdata/PROVENANCE.md)
   testdata/corpus/           labeled multi-competition evaluation corpus (NFL/NCAA/CFL/UFL) + annotation guidelines
