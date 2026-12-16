@@ -38,6 +38,35 @@ real article. Concretely:
   articles can only be added as `reconstructed`, `permitted_snippet` or
   `link_only` — never as a copy of a full copyrighted article.
 
+### The news store contributes vocabulary, never text (ticket #94)
+
+The scaled corpus planned in #98–#100 is generated from the news store
+(see [`../store/INVENTORY.md`](../store/INVENTORY.md)). The store's part
+to play is fixed and narrow:
+
+- **It supplies vocabulary and distribution** — which teams exist, which
+  competitions and report shapes dominate, which date range is plausible.
+- **It supplies no prose.** No stored headline or summary may be copied
+  into the corpus, **rewritten or not**.
+
+That second rule is the one worth stating plainly, because paraphrasing is
+the tempting shortcut and it does not work here. A light rewrite of a
+167-character summary is still a derivative of a copyrighted text; it
+inherits whatever is wrong with the original; and it hands us ground truth
+we did not choose, because the facts we end up asserting are the original
+author's rather than ones we picked so the label is unambiguous. Rebuilding
+from facts is both cleaner legally and better for the library.
+
+For the same reason the scaled corpus is `reconstructed` **only**. The
+`permitted_snippet` and `link_only` kinds the validator accepts stay valid
+for hand-written articles, but neither may be used for generated ones: an
+excerpt is stored text, and a link resolves to a real article.
+
+Note what this does *not* claim. `internal/evalcorpus.Validate` checks
+that a licensing record exists; it does not pin the policy string, and it
+does not enforce the `example.invalid` domain. Both are conventions held
+by test, not by the validator.
+
 ## Corpus schema (version 1)
 
 ```jsonc
@@ -137,6 +166,30 @@ article: `internal/evalcorpus.SplitFor` is a pure FNV-1a modulo function
 | injury      | NFL (multi- and single-player IR)                    |
 | portal      | NCAA (transfer portal entry)                         |
 | coaching    | NCAA (coordinator hires)                             |
+
+### What this coverage cannot show (ticket #94)
+
+The corpus is 17 articles across 4 families and 20 events. The rule
+catalogue has **41 rules in 17 categories**, so the honest reading of the
+table above is that most of the rule surface is untested here — including
+the four `team_pair` rules (`game_win`, `game_loss`, `game_preview`,
+`game_prediction`), for which the corpus carries **zero** events and
+cannot express an opponent at all.
+
+Two further limits come from the store, not from this corpus (#94):
+
+- **No article bodies exist upstream.** The store's article-shaped tables
+  are empty; only headlines and summaries do, averaging 168 characters.
+  Nothing here can demonstrate extraction from body text, and adding
+  articles by hand does not change that the *shape* being evaluated is a
+  headline plus a dek.
+- **No person labels exist upstream.** `people` is empty in all 25,432
+  stories. Every annotated person today is synthetic and hand-invented.
+
+A high score on this corpus is therefore a statement about matching and
+grouping over short fixture text. It is not evidence about extraction from
+full reports, and #97 exists to widen the schema before anyone reads it as
+more than that.
 
 All four leagues, all three pair labels and both partial-coverage shapes
 (multi-event IR story, two-hire story) are represented; `Corpus.Report`
