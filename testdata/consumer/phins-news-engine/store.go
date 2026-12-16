@@ -13,6 +13,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strings"
 
 	gi "github.com/javiyt/gridiron-intelligence"
 )
@@ -48,20 +49,45 @@ type store struct {
 	name string
 }
 
+// storeFileName is the one file the consumer writes, inside the directory it was
+// given. It is a constant rather than something an operator can influence, so
+// the only thing a caller controls is *where* the consumer stores, never *what*.
+const storeFileName = "run.json"
+
+// storeDirPerm is the permission the consumer gives its own store directory.
+// The store holds nothing secret, but a consumer's storage should not be
+// world-readable by default.
+const storeDirPerm os.FileMode = 0o750
+
 // newStore returns the consumer's store for a directory it owns.
+//
+// The directory arrives from the consumer's own configuration, which in this
+// program means the environment. A path an operator supplies is a path that can
+// be wrong, so it is validated before anything touches the filesystem: it must be
+// absolute, and it must not be the filesystem root. Without that, a stray value
+// would send this program creating directories wherever it pointed.
 func newStore(dir string) (*store, error) {
-	if dir == "" {
+	if strings.TrimSpace(dir) == "" {
 		return nil, fmt.Errorf("the consumer was given no store directory")
 	}
-	if err := os.MkdirAll(dir, 0o755); err != nil {
+	root := filepath.Clean(dir)
+	if !filepath.IsAbs(root) {
+		return nil, fmt.Errorf("the store directory %q must be absolute", dir)
+	}
+	if root == string(filepath.Separator) {
+		return nil, fmt.Errorf("refusing to store into the filesystem root")
+	}
+	if err := os.MkdirAll(root, storeDirPerm); err != nil { // #nosec G703 -- root is absolute and cleaned above; the caller owns its own storage root
 		return nil, fmt.Errorf("creating the store directory: %w", err)
 	}
-	return &store{dir: dir, name: "run.json"}, nil
+	return &store{dir: root, name: storeFileName}, nil
 }
 
-// path is where the consumer writes. The consumer's directory is outside this
-// repository, which is the point: a run of this consumer must not leave a
-// single file behind in the library's tree.
+// path is where the consumer writes. The directory was validated by newStore and
+// the file name is a constant, so nothing outside the consumer's own directory
+// can be reached. The consumer's directory is outside this repository, which is
+// the point: a run of this consumer must not leave a single file behind in the
+// library's tree.
 func (s *store) path() string { return filepath.Join(s.dir, s.name) }
 
 // save writes the document and reports its size. Entries are sorted so two runs
@@ -78,7 +104,7 @@ func (s *store) save(doc storeDocument) (int, error) {
 		return 0, fmt.Errorf("marshalling the store document: %w", err)
 	}
 	body = append(body, '\n')
-	if err := os.WriteFile(s.path(), body, 0o644); err != nil { // #nosec G306 -- the consumer owns this file
+	if err := os.WriteFile(s.path(), body, 0o644); err != nil { // #nosec G306 G703 -- the consumer owns this file, inside the directory newStore validated
 		return 0, fmt.Errorf("writing the store document: %w", err)
 	}
 	return len(body), nil
@@ -87,7 +113,7 @@ func (s *store) save(doc storeDocument) (int, error) {
 // load reads the document back, so the consumer can prove what it wrote is what
 // it reads.
 func (s *store) load() (storeDocument, error) {
-	body, err := os.ReadFile(s.path()) // #nosec G304 -- the consumer owns this file
+	body, err := os.ReadFile(s.path()) // #nosec G304 G703 -- the consumer owns this file, inside the directory newStore validated
 	if err != nil {
 		return storeDocument{}, fmt.Errorf("reading the store document: %w", err)
 	}

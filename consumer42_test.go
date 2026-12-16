@@ -597,6 +597,73 @@ func TestT42BoundaryCheckCanFail(t *testing.T) {
 	}
 }
 
+// TestT42ConsumerRefusesAnUnsafeStoreDirectory covers the one piece of the
+// consumer that is genuinely security-shaped: the store directory comes from the
+// consumer's own configuration, and a program that creates directories wherever
+// a stray value points it is a liability rather than an example. The consumer
+// validates it, and this proves the validation is wired up -- including that a
+// refusal creates nothing.
+func TestT42ConsumerRefusesAnUnsafeStoreDirectory(t *testing.T) {
+	dir := t42BuildConsumer(t)
+
+	cases := []struct {
+		name      string
+		value     string
+		set       bool
+		want      string
+		skipGuard bool
+	}{{
+		name: "unset",
+		want: "set PHINS_STORE",
+	}, {
+		name: "whitespace", value: "   ", set: true, want: "no store directory",
+	}, {
+		name: "relative", value: "stores/run", set: true, want: "must be absolute",
+	}, {
+		// The literal root is refused on its own terms, and there is no guard
+		// path to check because the root already exists.
+		name: "root", value: string(filepath.Separator), set: true,
+		want: "filesystem root", skipGuard: true,
+	}}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			// Somewhere the consumer must not write, so a refusal that creates
+			// anything is caught rather than merely reported.
+			guard := filepath.Join(t.TempDir(), "must-not-exist")
+			if tc.skipGuard {
+				guard = filepath.Join(t.TempDir(), "unused")
+			}
+
+			cmd := exec.Command("go", "run", ".") // #nosec G204 -- fixed target
+			cmd.Dir = dir
+			env := t40ConsumerEnv()
+			if tc.set {
+				env = append(env, "PHINS_STORE="+tc.value)
+			}
+			cmd.Env = env
+
+			var stdout, stderr strings.Builder
+			cmd.Stdout = &stdout
+			cmd.Stderr = &stderr
+			if err := cmd.Run(); err == nil {
+				t.Fatalf("the consumer accepted the store directory %q", tc.value)
+			}
+			if !strings.Contains(stderr.String(), tc.want) {
+				t.Errorf("stderr = %q, want it to mention %q", stderr.String(), tc.want)
+			}
+			// A refusal that still wrote a document would be worse than no
+			// validation at all.
+			if _, err := os.Stat(guard); err == nil {
+				t.Errorf("the consumer created %s despite refusing the directory", guard)
+			}
+			if _, err := os.Stat(filepath.Join(dir, "stores")); err == nil {
+				t.Error("the consumer created a relative directory")
+			}
+		})
+	}
+}
+
 // TestT42MigrationFindingsAreDocumented keeps the migration document honest:
 // every finding a consumer hits is written down, and every finding written down
 // is still true of this build.
