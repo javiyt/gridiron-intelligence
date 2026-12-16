@@ -91,6 +91,10 @@ var (
 	// ErrVersionNotReleased is returned when the changelog has no section for
 	// the version.
 	ErrVersionNotReleased = errors.New("release: version has no changelog section")
+	// ErrGateNotMet is returned when the committed evaluation report does not
+	// meet the documented release thresholds. It never carries the numbers:
+	// the caller reads them from the GateResult it already has.
+	ErrGateNotMet = errors.New("release: release gate not met")
 )
 
 // FieldError names the manifest field or file an error is about.

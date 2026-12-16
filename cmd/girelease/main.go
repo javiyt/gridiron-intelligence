@@ -20,12 +20,14 @@
 //	4  dist: the distribution directory does not satisfy the contract
 //	5  changelog: the changelog has no section for the version
 //	6  output: writing the result failed
+//	7  gate: the committed evaluation report does not meet the release thresholds
 //
 // Usage:
 //
 //	girelease package -version v1.2.3 -stage stage -dist dist
 //	girelease verify  -version v1.2.3 -dist dist
 //	girelease check   -version v1.2.3 -stage stage -changelog CHANGELOG.md
+//	girelease gate    [-baseline testdata/eval/baseline.json]
 //	girelease notes   -version v1.2.3 -changelog CHANGELOG.md
 //	girelease version [-json]
 package main
@@ -58,6 +60,7 @@ const (
 	exitDist      = 4
 	exitChangelog = 5
 	exitOutput    = 6
+	exitGate      = 7
 )
 
 // schemaVersion is the version of this command's own JSON documents. It is
@@ -125,6 +128,8 @@ func exitCode(err error) int {
 		return exitDist
 	case errors.Is(err, release.ErrVersionNotReleased):
 		return exitChangelog
+	case errors.Is(err, release.ErrGateNotMet):
+		return exitGate
 	}
 	return exitOutput
 }
@@ -162,7 +167,7 @@ func main() {
 }
 
 // commands lists the supported subcommands, in the order usage prints them.
-var commands = []string{"package", "verify", "check", "notes", "version", "help"}
+var commands = []string{"package", "verify", "check", "gate", "notes", "version", "help"}
 
 // run is the testable entry point: it takes its arguments and its streams and
 // returns the exit code instead of calling os.Exit.
@@ -180,6 +185,8 @@ func run(_ context.Context, args []string, _ io.Reader, stdout, stderr io.Writer
 		return dispatch(verifyCommand, rest, stdout, stderr)
 	case "check":
 		return dispatch(checkCommand, rest, stdout, stderr)
+	case "gate":
+		return dispatch(gateCommand, rest, stdout, stderr)
 	case "notes":
 		return dispatch(notesCommand, rest, stdout, stderr)
 	case "version":
@@ -344,6 +351,42 @@ func checkCommand(args []string, stdout io.Writer) error {
 	return err
 }
 
+// gateCommand runs the release evaluation gate: it reads the committed
+// evaluation report and checks it against the documented thresholds. It is the
+// evidence step before a tag, and it never writes anything.
+//
+// Unlike the other subcommands, the gate writes its report to stdout whether it
+// passes or fails, because the violations are the result a maintainer came to
+// read. The exit code and the machine-readable document on stderr still carry
+// the verdict, so a script can rely on either.
+func gateCommand(args []string, stdout io.Writer) error {
+	fs := flag.NewFlagSet("gate", flag.ContinueOnError)
+	fs.SetOutput(os.Stderr)
+	baseline := fs.String("baseline", release.BaselineName, "committed evaluation report to gate on")
+	asJSON := fs.Bool("json", false, "emit the gate result as JSON")
+	if err := fs.Parse(args); err != nil {
+		return wrapf(exitUsage, err)
+	}
+	if extra := fs.Args(); len(extra) > 0 {
+		return fail(exitUsage, errors.New("unexpected argument"), "girelease gate takes no positional arguments, got %q", extra[0])
+	}
+	result, err := release.CheckBaseline(*baseline)
+	if err != nil {
+		return exitMapped(err)
+	}
+	if *asJSON {
+		if err := emit(stdout, result); err != nil {
+			return err
+		}
+	} else if _, err := io.WriteString(stdout, result.String()); err != nil {
+		return wrapf(exitOutput, err)
+	}
+	if !result.Passed() {
+		return fail(exitGate, release.ErrGateNotMet, "%d of %d thresholds are not met", len(result.Violations), result.Checked)
+	}
+	return nil
+}
+
 // notesCommand prints the changelog section for a version.
 func notesCommand(args []string, stdout io.Writer) error {
 	fs := flag.NewFlagSet("notes", flag.ContinueOnError)
@@ -485,14 +528,16 @@ Commands:
   package   Package staged build output into a distribution directory
   verify    Verify a distribution directory against the release contract
   check     Pre-flight a version before a tag is cut (writes nothing)
+  gate      Check the committed evaluation report against the release thresholds
   notes     Print the changelog section for a version
   version   Print the contract versions and the supported build matrix
   help      Show this usage
 
 Flags:
-  -version vX.Y.Z   release version or tag (required for every command but version and help)
+  -version vX.Y.Z   release version or tag (required for every command but gate, version and help)
   -stage DIR        staged build output, one sub-directory per platform label (default "stage")
   -dist DIR         distribution directory (default "dist")
+  -baseline FILE    evaluation report the gate reads (default "testdata/eval/baseline.json")
   -changelog FILE   changelog to read release notes from (default "CHANGELOG.md")
   -module PATH      Go module path consumers fetch by tag
   -json             emit JSON instead of a human summary
@@ -505,12 +550,16 @@ Exit codes:
   4  dist (distribution does not satisfy the contract)
   5  changelog (no section for the version)
   6  output (writing the result failed)
+  7  gate (the evaluation report does not meet the release thresholds)
 
 Examples:
   # Stage the four platform builds, then package and verify them.
   girelease check   -version v1.2.3 -stage stage -changelog CHANGELOG.md
   girelease package -version v1.2.3 -stage stage -dist dist
   girelease verify  -version v1.2.3 -dist dist
+
+  # Evaluation gate: the committed report must meet every threshold.
+  girelease gate
 
   # Release notes for the tag you are about to cut.
   girelease notes -version v1.2.3 -changelog CHANGELOG.md

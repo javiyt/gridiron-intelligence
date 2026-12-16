@@ -179,6 +179,21 @@ func DefaultLimits() Limits { return domain.DefaultLimits() }
 // any other value is rejected with ErrUnsupportedConfigVersion.
 const SupportedConfigVersion = domain.SupportedConfigVersion
 
+// APIContractVersion names the public API compatibility contract this build
+// implements (ticket #40).
+//
+// It is a property of the compiled package, not of an engine instance: every
+// exported name, signature, error sentinel, diagnostic code and JSON field
+// documented under this version is fixed until the version moves. Adding a
+// name is compatible; changing or removing one is not, and is a new version.
+//
+// The contract is not only a promise in prose. internal/apicontract renders
+// the real exported surface — including the methods of aliased types, which
+// `go doc` does not show — and diffs it against a committed document, so an
+// accidental break fails a test rather than a consumer's build. See
+// COMPATIBILITY.md for what is and is not guaranteed.
+const APIContractVersion = "v1"
+
 // Diagnostic is one machine-readable record of a decision the engine declined
 // to interpret, or of evidence a consumer must review (ticket #37). Diagnostics
 // are typed codes, never free text: Code identifies the situation, TeamID /

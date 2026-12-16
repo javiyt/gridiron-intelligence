@@ -107,6 +107,12 @@ jobs:
       - name: Build every command
         run: go build ./cmd/...
 
+      - name: Evaluation gate (release thresholds)
+        # The committed evaluation report must meet the documented thresholds
+        # before a tag becomes a release. Exit code 7 means a threshold is not
+        # met; the report on stdout names which one and why.
+        run: go run ./cmd/girelease gate
+
   # ---------------------------------------------------------------------------
   # Module: prove the tag is fetchable as a Go module from a clean consumer.
   #

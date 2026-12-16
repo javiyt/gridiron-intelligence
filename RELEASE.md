@@ -223,6 +223,11 @@ results, so they follow the same rules:
 
 ## Compatibility policy
 
+The machine-readable form of the public API promise is
+[COMPATIBILITY.md](COMPATIBILITY.md), which lists what is pinned, what counts as
+a breaking change, and the tests behind each claim. The product promises below
+are the ones a release must keep regardless of API shape.
+
 The project promises the following across releases:
 
 | Promise | Meaning |
@@ -244,11 +249,91 @@ What is **not** promised:
 - Anything under a MAJOR bump. A MAJOR release may break a contract, and the
   changelog entry for it must say exactly what broke and how to migrate.
 
+## The release gate
+
+A tag is a promise, so the numbers are checked before the promise is made. Three
+gates stand between a commit and a published release, and all three must pass.
+
+### Evaluation gate
+
+`girelease gate` reads the committed evaluation report and checks it against the
+thresholds in `internal/release/gate.go`. It is pure and offline: the thresholds
+live in source next to the code they describe, so a change to one is a diff a
+reviewer reads.
+
+```console
+$ girelease gate
+gate         1 (8 thresholds)
+result       PASS: every threshold is met by the committed report
+```
+
+| Metric | Minimum | Why |
+| --- | --- | --- |
+| `extraction.overall.exact.precision` | 1.000 | every extracted event must carry a gold annotation |
+| `extraction.overall.exact.recall` | 1.000 | no annotated event may be missed |
+| `extraction.overall.partial.precision` | 1.000 | partial matching must not invent events |
+| `extraction.overall.partial.recall` | 1.000 | no annotated event may be missed under partial matching |
+| `pairwise.overall.precision` | 1.000 | no pair may be called same-story without a gold match |
+| `pairwise.overall.recall` | 1.000 | every gold same-story pair must be decided |
+| `cluster.overall.precision` | 1.000 | no cluster may merge two gold-distinct stories |
+| `cluster.overall.recall` | 0.600 | three missed matches are documented in CALIBRATION.md |
+
+The measured evidence, from `testdata/eval/baseline.json`:
+
+| Section | TP | FP | FN | Precision | Recall | F1 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Extraction, exact | 20 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| Extraction, partial | 20 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| Pairwise | 5 (+8 TN) | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| Clustering | 5 | 0 | 3 | 1.000 | 0.625 | 0.769 |
+
+The clustering recall floor is the only threshold below 1.0, and it is below
+1.0 because the committed corpus has three known missed matches. Publishing a
+1.0 recall gate would be a claim the evidence does not support, and lowering the
+measured number to fit a rounder gate would be worse. `TestT40GateThresholdsAreMeasured`
+keeps that the single sub-1.0 threshold is the documented one.
+
+An undefined ratio **fails** the gate. A metric whose denominator is zero has no
+measured value, and treating "no value" as a pass would let an empty report
+satisfy the gate.
+
+The gate reports **every** violation rather than stopping at the first, because a
+release decision needs the whole picture. It exits 7 when a threshold is not
+met — a decision, not a malfunction — and 6 when the report cannot be read.
+
+### Quality gate
+
+Enforced by the `quality` job of `.github/workflows/ci.yml` and re-run by the
+`gate` job of `release.yml` on the tagged commit:
+
+| Check | Threshold |
+| --- | --- |
+| `gofmt -l .` | empty |
+| `go vet ./...` | no findings |
+| `go test -race -timeout 30m ./...` | all packages pass |
+| Internal core coverage | **≥ 85%** statements (`-coverpkg=./internal/...`) |
+| `golangci-lint` | no findings |
+| Catalogue validation | `gencatalog -validate` and `-check` |
+| Fuzz targets | every target runs its budget with no new corpus entry |
+
+### Performance gate
+
+**Not enforced automatically.** Throughput is recorded in [BENCH.md](BENCH.md)
+for one measured platform (darwin/arm64, Apple M1 Pro) and is compared by hand
+against the previous release. `linux/amd64` on real hardware and Raspberry Pi
+are recorded as **not measured** rather than estimated.
+
+A gate that cannot be measured is stated as such. Claiming a performance gate
+that nothing checks would be worse than having none.
+
 ## Checking a release candidate locally
 
 The whole procedure is reproducible on a workstation, with no network access:
 
 ```console
+# 0. Run the evaluation gate. Nothing else matters if this fails.
+girelease gate
+
 # 1. Build one binary per platform into stage/<platform-label>/.
 mkdir -p stage/{linux-amd64,linux-arm64,darwin-amd64,darwin-arm64}
 GOOS=linux  GOARCH=amd64 CGO_ENABLED=0 go build -o stage/linux-amd64/gridiron-intelligence  ./cmd/gridiron-intelligence
