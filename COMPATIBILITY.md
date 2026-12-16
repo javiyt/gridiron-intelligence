@@ -30,6 +30,7 @@ behaviour changes.
 |Behaviour of unexported internals | nothing | **No** |
 | Error message text | nothing | **No** |
 | Field order in JSON output | nothing | **No** |
+| Catalogue team ids and metadata | `internal/catalog/catalog64_test.go` | **No** — versioned data, corrected in place (see [Catalogue data](#catalogue-data)) |
 
 ## The exported surface
 
@@ -176,6 +177,38 @@ wrong output.
 `TestT40ConfigRoundTrip` proves an old document survives a marshal/unmarshal
 cycle unchanged, and `TestT40LimitsResolveIsPinned` pins how a zero-valued
 limit falls back to the shipped default.
+
+## Catalogue data
+
+The embedded team catalogue is **data, not API surface**. It is versioned by
+season and verified against named sources, but no v1 guarantee covers a
+specific team's id, city or nickname: when the catalogue is wrong, it is
+corrected, and a correction can change an id.
+
+A canonical NCAA id is derived from `school + " " + nickname`, so correcting a
+program's identity necessarily renumbers it. Ticket #64 did exactly that, twice:
+
+- `ncaa.texas_a_m_international_dustdevils` → `ncaa.incarnate_word_cardinals`
+- `ncaa.southeastern_louisiana_fires` → `ncaa.southeastern_louisiana_lions`
+
+What a consumer can rely on instead:
+
+- **Every correction is recorded.** `provenance.json` names the replaced id and
+  its replacement, and `internal/catalog/PROVENANCE.md` carries the same table
+  with the sources. Looking up an id that stopped resolving is a documentation
+  lookup, not a guess.
+- **Membership does not move silently.** `TestT64RosterCountsAreUnchanged`
+  pins the per-conference and per-subdivision counts, so a correction cannot
+  quietly add or drop a program.
+- **The generator is the source of truth.** Team files are never hand-edited;
+  `internal/catalog.TestGeneratorDeterminism` fails if a committed file drifts
+  from what `cmd/gencatalog` produces from the embedded standings snapshots.
+
+If a consumer persists team ids as keys, treat a missing id as a data migration
+rather than a crash, and record the replacement alongside it. Correcting the
+Southeastern Louisiana nickname also made a bare `Lions` genuinely ambiguous
+inside the Southland, so a mention that used to resolve now abstains and reports
+`ambiguous_team_alias` — see the changelog entry for ticket #64.
 
 ## Determinism
 

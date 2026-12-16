@@ -24,14 +24,13 @@ Every NCAA team entry is:
 
 ```json
 {
-  "id": "ncaa.laredo_dustdevils",
+  "id": "ncaa.incarnate_word_cardinals",
   "competition": "NCAA",
-  "school": "Texas A&M International",
-  "city": "Laredo",
-  "nickname": "Dustdevils",
-  "name": "Texas A&M International Dustdevils",
-  "abbreviations": ["UIW"],
-  "aliases": ["Texas A&M International", "Dustdevils", "UIW"],
+  "school": "Incarnate Word",
+  "city": "San Antonio",
+  "nickname": "Cardinals",
+  "name": "Incarnate Word Cardinals",
+  "aliases": ["Incarnate Word", "Cardinals", "UIW", "University of the Incarnate Word"],
   "conference": "Southland",
   "division": "FCS",
   "season": "2026"
@@ -39,8 +38,8 @@ Every NCAA team entry is:
 ```
 
 - `school` — institution/program name (NCAA-only field; empty for pro teams).
-- `city` — the geographic city of the program (e.g. `Laredo`, `Coral Gables`).
-- `nickname` — the team nickname (e.g. `Dustdevils`, `Hurricanes`).
+- `city` — the geographic city of the program (e.g. `Hammond`, `Coral Gables`).
+- `nickname` — the team nickname (e.g. `Cardinals`, `Hurricanes`).
 - `name` — `school + " " + nickname` for NCAA teams; `city + " " + nickname`
   for professional teams.
 - `conference` — primary conference for the documented season (e.g. `Big 12`,
@@ -107,8 +106,35 @@ Sources (see `provenance.json` and `PROVENANCE.md`):
 - NCAA.com 2026 FBS standings (authoritative FBS team set + conferences).
 - NCAA.com 2026 FCS standings (authoritative FCS team set + conferences).
 - ESPN college football teams endpoint (metadata enrichment).
-- Wikipedia fallbacks for the two programs not in the ESPN endpoint
-  (UIW, UTRGV).
+- Wikipedia and athletics-site sources for the two programs not in the ESPN
+  endpoint (UIW, UTRGV) and for the five corrected FCS entries.
 
 UIW and UTRGV are the only 2026 NCAA programs absent from the ESPN endpoint;
-their metadata was verified against Wikipedia.
+their metadata was verified against Wikipedia. UIW is the University of the
+Incarnate Word Cardinals of San Antonio.
+
+### Corrections (ticket #64)
+
+Five 2026 FCS entries carried wrong metadata. The fix was made in
+`internal/cataloggen/enrichment.go` and the team files were regenerated; the
+committed JSON is never edited by hand.
+
+| Program | Was | Now |
+| --- | --- | --- |
+| UIW | Texas A&M International Dustdevils, Laredo | Incarnate Word Cardinals, San Antonio |
+| Southeastern Louisiana | Fires | Lions, Hammond |
+| North Dakota | Fargo | Grand Forks |
+| Indiana State | South Bend | Terre Haute |
+| Western Carolina | Cullman | Cullowhee |
+
+Two canonical ids changed because the team identity changed, not because of a
+renumbering: `ncaa.texas_a_m_international_dustdevils` became
+`ncaa.incarnate_word_cardinals`, and `ncaa.southeastern_louisiana_fires` became
+`ncaa.southeastern_louisiana_lions`. The three city corrections leave their ids
+untouched. Aliases introduced by the wrong identities (`Texas A&M International`,
+`Dustdevils`, `Fires`) are no longer indexed.
+
+Correcting the nickname makes `Lions` a genuine collision inside the Southland —
+Southeastern Louisiana and East Texas A&M are both the Lions — so a bare
+`Lions` resolves to nothing in that competition by design, exactly as a bare
+`Tigers` does. Only the full names resolve, each to a distinct team.

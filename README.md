@@ -568,6 +568,38 @@ The committed `internal/catalog/snapshots/fbs.html` and `snapshots/fcs.html` are
 3. Update the documented season and verified-on date in `internal/catalog/provenance.json` and `PROVENANCE.md` (and the generator's `Season` constant if it changed).
 4. Commit snapshots + regenerated files; CI re-runs `gencatalog -check` and `-validate` fully offline and fails on any drift, so the committed catalogue is always the reproducible output of the checked-in snapshots.
 
+### Correcting catalogue metadata
+
+A wrong entry is fixed in `internal/cataloggen/enrichment.go`, the source of
+truth, and then regenerated with `go run ./cmd/gencatalog`. **The committed
+JSON is never edited by hand:** CI re-runs the generator against the embedded
+standings snapshots and fails on any drift, so a hand edit is caught rather
+than shipped.
+
+Three things to expect when an entry is corrected:
+
+1. **The id can change.** A canonical NCAA id is the `ncaa.` prefix followed by
+   the school and the nickname, so correcting a program's identity renumbers it.
+   Correcting only a city or an alias does not. Ticket #64 corrected five
+   entries and renumbered two; the replacements are recorded in
+   `internal/catalog/provenance.json` and `internal/catalog/PROVENANCE.md`, so a
+   consumer that persisted an old id has a documented place to look.
+2. **The configuration digest moves.** `config_sha256` covers the whole
+catalogue, so `testdata/eval/baseline.json` is regenerated with
+   `go run ./cmd/gireval -corpus testdata/corpus/corpus.json -split all -json
+   -out testdata/eval/baseline.json`. Read that diff: the digest line should be
+   the only change, and if a metric moved, the correction changed behaviour
+   somewhere you did not intend.
+3. **An alias can become ambiguous.** Fixing a nickname can make a bare mention
+   collide with another program in the same competition. That mention then
+   resolves to *nothing* and reports `ambiguous_team_alias`, which is the
+   intended outcome — a confident guess about the wrong team is worse than an
+   honest refusal.
+
+`internal/catalog/catalog64_test.go` and `catalog64_test.go` pin the corrected
+metadata against expectations written independently of the generated JSON, so a
+regeneration that repeated the same error would fail.
+
 ## Architecture and non-goals
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the recorded architecture decisions (mandatory league context, static team catalogues, discovered person mentions, deterministic rule-based processing), the module boundaries (catalogues, extraction, normalization, matching, clustering, optional indexing) and the explicit non-goals that keep network, database, RSS and Hugo integration outside the core library.

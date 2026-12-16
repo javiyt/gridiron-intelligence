@@ -36,6 +36,23 @@
     "season": "2026"
   },
   {
+    "id": "ncaa.incarnate_word_cardinals",
+    "competition": "NCAA",
+    "school": "Incarnate Word",
+    "city": "San Antonio",
+    "nickname": "Cardinals",
+    "name": "Incarnate Word Cardinals",
+    "aliases": [
+      "Incarnate Word",
+      "Cardinals",
+      "UIW",
+      "University of the Incarnate Word"
+    ],
+    "conference": "Southland",
+    "division": "FCS",
+    "season": "2026"
+  },
+  {
     "id": "ncaa.lamar_cardinals",
     "competition": "NCAA",
     "school": "Lamar",
@@ -110,18 +127,18 @@
     "season": "2026"
   },
   {
-    "id": "ncaa.southeastern_louisiana_fires",
+    "id": "ncaa.southeastern_louisiana_lions",
     "competition": "NCAA",
     "school": "Southeastern Louisiana",
     "city": "Hammond",
-    "nickname": "Fires",
-    "name": "Southeastern Louisiana Fires",
+    "nickname": "Lions",
+    "name": "Southeastern Louisiana Lions",
     "abbreviations": [
       "SEU"
     ],
     "aliases": [
       "Southeastern Louisiana",
-      "Fires"
+      "Lions"
     ],
     "conference": "Southland",
     "division": "FCS",
@@ -141,22 +158,6 @@
       "Stephen F. Austin",
       "Lumberjacks",
       "Stephen F Austin"
-    ],
-    "conference": "Southland",
-    "division": "FCS",
-    "season": "2026"
-  },
-  {
-    "id": "ncaa.texas_a_m_international_dustdevils",
-    "competition": "NCAA",
-    "school": "Texas A\u0026M International",
-    "city": "Laredo",
-    "nickname": "Dustdevils",
-    "name": "Texas A\u0026M International Dustdevils",
-    "aliases": [
-      "Texas A\u0026M International",
-      "Dustdevils",
-      "UIW"
     ],
     "conference": "Southland",
     "division": "FCS",

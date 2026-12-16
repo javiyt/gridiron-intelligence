@@ -253,12 +253,12 @@ var standingsMeta = map[string]Enrichment{
 	key("South Dakota St."): {School: "South Dakota State", City: "Brookings", Nickname: "Jackrabbits", Abbrev: []string{"SDST"}, Aliases: []string{"South Dakota State"}},
 	key("South Dakota"):     {School: "South Dakota", City: "Vermillion", Nickname: "Coyotes", Abbrev: []string{"SDAK"}},
 	key("Youngstown St."):   {School: "Youngstown State", City: "Youngstown", Nickname: "Penguins", Abbrev: []string{"YSU"}, Aliases: []string{"Youngstown State"}},
-	key("North Dakota"):     {School: "North Dakota", City: "Fargo", Nickname: "Fighting Hawks", Abbrev: []string{"UND"}},
+	key("North Dakota"):     {School: "North Dakota", City: "Grand Forks", Nickname: "Fighting Hawks", Abbrev: []string{"UND"}},
 	key("Illinois St."):     {School: "Illinois State", City: "Normal", Nickname: "Redbirds", Abbrev: []string{"ILST"}, Aliases: []string{"Illinois State"}},
 	key("Southern Ill."):    {School: "Southern Illinois", City: "Carbondale", Nickname: "Salukis", Abbrev: []string{"SIU"}, Aliases: []string{"Southern Illinois"}},
 	key("UNI"):              {School: "Northern Iowa", City: "Cedar Falls", Nickname: "Panthers", Abbrev: []string{"UNI"}, Aliases: []string{"Northern Iowa"}},
 	key("Murray St."):       {School: "Murray State", City: "Murray", Nickname: "Racers", Abbrev: []string{"MUR"}, Aliases: []string{"Murray State"}},
-	key("Indiana St."):      {School: "Indiana State", City: "South Bend", Nickname: "Sycamores", Abbrev: []string{"INST"}, Aliases: []string{"Indiana State"}},
+	key("Indiana St."):      {School: "Indiana State", City: "Terre Haute", Nickname: "Sycamores", Abbrev: []string{"INST"}, Aliases: []string{"Indiana State"}},
 
 	// ---- FCS: NEC ----
 	key("Central Conn. St."): {School: "Central Connecticut State", City: "New Britain", Nickname: "Blue Devils", Abbrev: []string{"CCSU"}, Aliases: []string{"Central Connecticut", "Central Conn State"}},
@@ -310,7 +310,7 @@ var standingsMeta = map[string]Enrichment{
 	key("Tennessee Tech"): {School: "Tennessee Tech", City: "Cookeville", Nickname: "Golden Eagles", Abbrev: []string{"TNTC"}},
 	key("Chattanooga"):    {School: "Chattanooga", City: "Chattanooga", Nickname: "Mocs", Abbrev: []string{"UTC"}},
 	key("ETSU"):           {School: "East Tennessee State", City: "Johnson City", Nickname: "Buccaneers", Abbrev: []string{"ETSU"}, Aliases: []string{"East Tennessee State"}},
-	key("Western Caro."):  {School: "Western Carolina", City: "Cullman", Nickname: "Catamounts", Abbrev: []string{"WCU"}, Aliases: []string{"Western Carolina"}},
+	key("Western Caro."):  {School: "Western Carolina", City: "Cullowhee", Nickname: "Catamounts", Abbrev: []string{"WCU"}, Aliases: []string{"Western Carolina"}},
 	key("Samford"):        {School: "Samford", City: "Birmingham", Nickname: "Bulldogs", Abbrev: []string{"SAM"}},
 	key("Wofford"):        {School: "Wofford", City: "Spartanburg", Nickname: "Terriers", Abbrev: []string{"WOF"}},
 	key("Furman"):         {School: "Furman", City: "Greenville", Nickname: "Paladins", Abbrev: []string{"FUR"}},
@@ -318,10 +318,19 @@ var standingsMeta = map[string]Enrichment{
 	key("VMI"):            {School: "VMI", City: "Lexington", Nickname: "Keydets", Abbrev: []string{"VMI"}, Aliases: []string{"Virginia Military Institute"}},
 
 	// ---- FCS: Southland ----
-	key("SFA"):               {School: "Stephen F. Austin", City: "Nacogdoches", Nickname: "Lumberjacks", Abbrev: []string{"SFA"}, Aliases: []string{"Stephen F Austin"}},
-	key("Lamar University"):  {School: "Lamar", City: "Beaumont", Nickname: "Cardinals", Abbrev: []string{"LAM"}, Aliases: []string{"Lamar"}},
-	key("UIW"):               {School: "Texas A&M International", City: "Laredo", Nickname: "Dustdevils", Abbrev: []string{"UIW"}, Aliases: []string{"UIW"}},
-	key("Southeastern La."):  {School: "Southeastern Louisiana", City: "Hammond", Nickname: "Fires", Abbrev: []string{"SEU"}, Aliases: []string{"Southeastern Louisiana"}},
+	key("SFA"):              {School: "Stephen F. Austin", City: "Nacogdoches", Nickname: "Lumberjacks", Abbrev: []string{"SFA"}, Aliases: []string{"Stephen F Austin"}},
+	key("Lamar University"): {School: "Lamar", City: "Beaumont", Nickname: "Cardinals", Abbrev: []string{"LAM"}, Aliases: []string{"Lamar"}},
+	// UIW is the University of the Incarnate Word, whose football program is the
+	// Cardinals of San Antonio. "UIW" is indexed as an alias as well as the
+	// scoreboard abbreviation, because a consumer's article saying "UIW" has to
+	// resolve to a team; the generator folds the duplicate abbreviation into the
+	// alias list, leaving `abbreviations` empty (the same shape as UTRGV).
+	key("UIW"): {School: "Incarnate Word", City: "San Antonio", Nickname: "Cardinals", Abbrev: []string{"UIW"}, Aliases: []string{"UIW", "University of the Incarnate Word"}},
+	// Southeastern Louisiana's team is the Lions, not the "Fires". The corrected
+	// nickname makes "Lions" a genuine collision inside the Southland -- East
+	// Texas A&M are also the Lions -- so a bare "Lions" stays ambiguous by design
+	// and only the full names resolve.
+	key("Southeastern La."):  {School: "Southeastern Louisiana", City: "Hammond", Nickname: "Lions", Abbrev: []string{"SEU"}, Aliases: []string{"Southeastern Louisiana"}},
 	key("UTRGV"):             {School: "UTRGV", City: "Edinburg", Nickname: "Vaqueros", Abbrev: []string{"UTRGV"}, Aliases: []string{"University of Texas Rio Grande Valley"}},
 	key("Houston Christian"): {School: "Houston Christian", City: "Houston", Nickname: "Huskies", Abbrev: []string{"HCU"}},
 	key("McNeese"):           {School: "McNeese", City: "Lake Charles", Nickname: "Cowboys", Abbrev: []string{"MCN"}, Aliases: []string{"McNeese State"}},
