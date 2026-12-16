@@ -186,6 +186,36 @@ parses its own imports and refuses anything that is not the standard library or
 the public package. A test that needs a database to compile belongs in a
 consumer's repository, not here.
 
+### Reuse verification (ticket #42)
+
+`testdata/consumer/phins-news-engine/` is a second consumer, and it is the only
+honest test of whether the facade is a library API or one application's data
+model wearing a package name.
+
+```sh
+go test . -run 'TestT42' -count=1 -v
+```
+
+- **Change the facade and this fixture must still build.** It imports the
+  package and nothing else. If a change forces the consumer to reach for an
+  `internal/` package, the change is a leak, not a refactor.
+- **Keep the two adapters genuinely independent.** They must not be called twice
+  or share a mapper. Their disagreement about ordering is what makes the
+  equivalence check mean something: `TestT42TwoAdaptersConvergeOnOneAPI` fails if
+  they ever start agreeing about order.
+- **Compare by identifier, never by position.** Ordering is the consumer's
+  business; the library normalises it internally. A position-sensitive
+  comparison turns a legitimate difference into a false alarm and hides a real
+  one.
+- **A guard needs a companion that trips it.** `TestT42BoundaryCheckCanFail`
+  writes a throwaway internal package that imports what the boundary check
+  forbids and requires the scan to reject it. Without it, a scan that quietly
+  stopped reading the dependency graph would look like a pass.
+- **Record findings, do not smooth them over.** The five API findings in
+  MIGRATION.md are measured, and two of them are pinned by test
+  (`TestT42ConfigInjectionReachesTheEngine`, `TestT42MigrationFindingsAreDocumented`)
+  so a finding cannot silently become a trap for the next consumer.
+
 ### Catalogue maintenance (teams, rules, roles, taxonomy, provenance)
 
 Catalogue documents follow the machine-readable schemas in `schemas/` (conventions: `schemas/README.md`). After editing or regenerating any of them:

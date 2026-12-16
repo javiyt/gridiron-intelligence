@@ -31,13 +31,14 @@ workflows, and operating across competitions, see **[INTEGRATION.md](INTEGRATION
 | --- | --- |
 | [INTEGRATION.md](INTEGRATION.md) | Embedding in Go, batch and incremental workflows, cross-league policies |
 | [COMPATIBILITY.md](COMPATIBILITY.md) | The v1 public API contract: what is pinned, what changes are breaking, and the release gate |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Module boundaries (A1–A9, B1–B14), invariants and explicit non-goals |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Module boundaries (A1–A9, B1–B15), invariants and explicit non-goals |
 | [BASELINE.md](BASELINE.md) | Pinned behavioral baseline and how to regenerate it |
 | [BENCH.md](BENCH.md) | Measured throughput and memory, by platform |
 | [CALIBRATION.md](CALIBRATION.md) | Configuration sweep, frozen winner and unresolved failures |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Local verification commands and conventions |
 | [RELEASE.md](RELEASE.md) | Versioning, the release procedure, verification and rollback |
 | [SHADOW.md](SHADOW.md) | Replacing an existing clustering: the adapter boundary, side-by-side metrics, review process and rollback |
+| [MIGRATION.md](MIGRATION.md) | Migrating an existing integration: the five steps, the ownership boundary, and the findings from a second consumer |
 | [CHANGELOG.md](CHANGELOG.md) | What changed in each version, and what is pending |
 | [schemas/README.md](schemas/README.md) | Machine-readable catalogue JSON Schemas |
 | [SECURITY.md](SECURITY.md) | Threat model and reporting |
@@ -315,6 +316,22 @@ is evidence for the consumer's own decision: the library publishes nothing,
 stores nothing and flips no switch. The adapter boundary, the review process and
 the rollback plan are in [SHADOW.md](SHADOW.md), with a runnable reference in
 `huddlescope41_test.go`.
+
+### A second consumer, and what it found
+
+Reuse is verified by building a **second** consumer rather than by asserting the
+first one was generic. `testdata/consumer/phins-news-engine/` is a
+consumer-shaped program with its own wire field names, its own league codes, two
+independently written ingest adapters and its own persistence; `consumer42_test.go`
+copies it into a throwaway module and builds it with the network disabled.
+
+The two adapters deliberately disagree about the order in which they visit the
+feed, and still produce identical articles, events, decisions, clusters and
+diagnostics — because ordering is the consumer's business, not the library's.
+The same run shows configuration injection reaching the engine (a tightened field
+limit is refused by name; a narrowed window turns `same_story` into `separate`),
+and the migration steps and the five API findings it turned up are in
+[MIGRATION.md](MIGRATION.md).
 
 ### Optional observed-person context index
 

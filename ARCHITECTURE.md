@@ -151,6 +151,11 @@ The core is organized as a hexagonal architecture. The root package `gridironint
 - `internal/apicontract` — the public API surface extractor and contract-document differ (B13). Reads source; no runtime dependency.
 - `internal/shadow` — pure comparison of two groupings of one corpus, plus the cutover criteria (B14). Performs no I/O, stores nothing and decides nothing: it reports evidence for a consumer's own rollout.
 
+No `internal/` package imports `net/http`, `database/*`, `os/exec` or any feed
+parser; the only `net/` import in the whole core is `net/url`, for canonical URL
+comparison. That is checked against the real dependency graph rather than
+asserted, by `TestT42NoConsumerShapeEntersTheCore` (B15).
+
 The CLI (`cmd/gridiron-intelligence`) is the one adapter in the repository; consumers of the library use the root facade directly. `cmd/girelease` is a maintainer tool, not a consumer adapter: it packages and verifies release artifacts and never touches the runtime core.
 
 ### B1. Validation (`validate.go`)
@@ -460,6 +465,61 @@ nothing outside the standard library and the public package, and the module
 carries no third-party dependency at all, so consumer infrastructure cannot
 arrive through the back door.
 
+### B15. Reuse verification against a second consumer (ticket #42)
+
+B13 pins what the public surface *is*. It cannot show that the surface is usable
+by someone who did not design it: one consumer can be served by an API that
+accidentally mirrors that consumer's schema, and nothing about a single
+integration would reveal it.
+
+So reuse is verified by building a **second** consumer. `consumer42_test.go`
+copies `testdata/consumer/phins-news-engine/` into a throwaway module outside
+the repository, with a `replace` directive and `GOPROXY=off`, and builds it
+against the facade alone. A build that needs to fetch anything fails instead of
+reaching out, and a build that needs an `internal/` package fails for the same
+reason Go gives everyone else.
+
+The consumer is shaped differently in every way that matters: its own wire field
+names (`guid`, `headline`, `standfirst`, `event_day`), its own feed league codes
+(`nfl`, `college`), its own timestamp handling, and **two independently written
+adapters** — a streaming path that validates one record at a time, and a batch
+path that builds an intermediate shape, validates the batch as a unit and visits
+records in id order.
+
+The adapters therefore disagree about ordering, and that is the point: they must
+still produce identical articles, events, decisions, clusters and diagnostics.
+Agreement is compared by identifier rather than by position, because ordering is
+the consumer's business and the library normalises it internally. If the two
+adapters had agreed about order, the check would have been a fact about the
+fixture instead of about the library, and the test refuses to run in that case.
+
+The same run covers three further questions, each answered with a measurement
+rather than a claim:
+
+- **Configuration injection.** A tightened `MaxFieldBytes` is refused at the
+  engine boundary as a `*ValidationError` whose `Cause` is `ErrLimitExceeded`,
+  naming the field; a window narrowed from 48 to 1 hours turns a `same_story`
+  pair into `separate`. Neither needs a fork or a rebuild.
+- **Symmetry.** `Match` takes an ordered pair, so a consumer storing one decision
+  per pair needs the answer to be symmetric. The strongest pair in the batch is
+  measured in both directions rather than assumed.
+- **The boundary.** `go list` over every `internal/` package must report no
+  `net/http`, no `database/*`, no `os/exec`, no feed parser, and no consumer
+  vocabulary. `TestT42BoundaryCheckCanFail` writes a throwaway internal package
+  that does exactly what the guard forbids and requires the scan to reject it,
+  because a guard that cannot fail is indistinguishable from one that never ran.
+
+Five findings about the public API came out of it — the config field versus the
+engine's own version answer, two names for "clusters", an unguided `Source`
+field, a limit error that names the field checked first rather than the worst,
+and a story that reports *that* it extracted nothing but not *why*. All five are
+written down in `MIGRATION.md` with a recommendation each, and the two that are
+checkable are pinned by test so a finding cannot silently become a trap again.
+
+None of the five is a defect and none changes the contract. They are the shape of
+the friction a second consumer meets, recorded so the next one meets it
+deliberately rather than accidentally.
+
 ## Explicit non-goals (out of scope for the core library)
 
 The following are excluded from the core library **by design**; consumers implement them outside:
@@ -501,6 +561,7 @@ gridiron-intelligence/
     release/                 release contract: semantic versions, build matrix, manifest, checksums, offline verification, evaluation gate (B12, B13)
     apicontract/             public API surface extractor and contract document (B13)
     shadow/                  pure side-by-side grouping comparison and cutover criteria (B14)
+    ../testdata/consumer/    a second consumer, built offline against the facade (B15)
   cmd/gridiron-intelligence/ thin CLI adapter: extract | match | cluster | evaluate | version over stdin or -input (B11)
   cmd/girelease/             maintainer release tooling: package | verify | check | gate | notes | version (B12, B13)
   cmd/gireval/               offline evaluation CLI: metrics + baseline report over the labeled corpus (B10, B11)

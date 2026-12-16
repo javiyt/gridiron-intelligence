@@ -319,7 +319,28 @@ integration — a consumer-shaped record type, the mapper into the public API, a
 the named cases as tests. It imports nothing outside the standard library and
 this package.
 
-## 7. What the library will not do
+## 7. Migrating an existing integration
+
+[MIGRATION.md](MIGRATION.md) is the step-by-step: how to map your records onto
+`Article`, how to inject configuration so you never have to fork the library,
+what to do about event dates, which of the two clustering entry points to use for
+what, and how to read diagnostics without parsing prose.
+
+It also records what building a **second** consumer turned up about this API —
+five findings, each with a recommendation. The one that bites first:
+`gi.DefaultConfig()` leaves `Config.ConfigVersion` **empty**, while
+`engine.ConfigVersion()` returns the supported version. Record the engine's
+answer, or set the field yourself, or you will store a blank version next to your
+results and be unable to say later which API produced them.
+
+The reference second consumer is `testdata/consumer/phins-news-engine/`. It has
+its own wire field names, its own league codes and two independently written
+adapters, and it is built offline against this package alone. To check your own
+integration the same way, put it in a module of its own with a `replace` directive
+pointing here and build it with `GOPROXY=off`. If it needs an `internal/` package
+to compile, that is a bug in this library — report it rather than working around it.
+
+## 8. What the library will not do
 
 Worth restating because it shapes every integration:
 

@@ -22,6 +22,33 @@ policy live in [RELEASE.md](RELEASE.md).
 
 ### Added
 
+- **Reuse verified against a second consumer** (ticket #42).
+  `testdata/consumer/phins-news-engine/` is a consumer-shaped program with its
+  own wire field names, its own feed league codes and **two independently
+  written adapters** — a streaming path that validates one record at a time, and
+  a batch path that builds an intermediate shape, validates the batch as a unit
+  and visits records in id order. `consumer42_test.go` copies it into a
+  throwaway module outside the repository and builds it with `GOPROXY=off`, so a
+  build that needs to fetch or reach an `internal/` package fails instead of
+  succeeding. The adapters disagree about ordering on purpose and must still
+  produce identical articles, events, decisions, clusters and diagnostics;
+  `TestT42TwoAdaptersConvergeOnOneAPI` refuses to run if they ever agree about
+  order, because then the check would be a fact about the fixture. The same run
+  measures configuration injection (a tightened field limit refused by name,
+  a narrowed window turning `same_story` into `separate`) and the symmetry of
+  `Match` in both directions. `TestT42NoConsumerShapeEntersTheCore` checks the
+  real dependency graph from `go list` for `net/http`, `database/*`, `os/exec`
+  and consumer vocabulary, and `TestT42BoundaryCheckCanFail` proves the guard
+  can fail. See ARCHITECTURE.md B15.
+- **`MIGRATION.md`** — the migration steps and the compatibility findings. Five
+  findings came out of building the second consumer: `Config.ConfigVersion` is
+  empty after `DefaultConfig()` while `Engine.ConfigVersion()` returns the
+  supported version; `Engine.Cluster` and `Engine.Group` return two different
+  shapes for "clusters"; `Article.Source` is free text with no vocabulary;
+  a limit error names the field checked first rather than the largest;
+  and a story that extracts nothing reports *that* but not *why*. Each carries a
+  recommendation, and the two that are checkable are pinned by test.
+
 - **Shadow-mode comparison** (ticket #41). `internal/shadow`, re-exported on the
   facade, compares two groupings of one corpus and reports every disagreement
   without touching the publication path: `NewShadowGrouping`, `CompareShadow`,
