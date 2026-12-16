@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-12-03",
+  "verified_on": "2026-12-16",
   "seasons": {
     "CFL": "2026",
     "NCAA": "2026",
@@ -38,9 +38,29 @@
       "used_for": "CFL 2026 active team set (9 teams)"
     },
     {
-      "name": "Wikipedia — Texas A\u0026M International University",
-      "url": "https://en.wikipedia.org/wiki/Texas_A%26M_International_University",
-      "used_for": "UIW Dustdevils metadata (program, city, nickname): the program is not listed in the ESPN college football teams endpoint"
+      "name": "Wikipedia — Incarnate Word Cardinals football",
+      "url": "https://en.wikipedia.org/wiki/Incarnate_Word_Cardinals_football",
+      "used_for": "UIW metadata (University of the Incarnate Word Cardinals, San Antonio, Southland Conference): the program is not listed in the ESPN college football teams endpoint. Replaces the earlier Texas A\u0026M International University citation, which named the wrong program."
+    },
+    {
+      "name": "Southeastern Louisiana Athletics — Southeastern Louisiana at East Texas A\u0026M (2026 Southland contest)",
+      "url": "https://slusports.com/news/2026-10-29/football-men-southeastern-louisiana-at-east-texas-a-m/",
+      "used_for": "Southeastern Louisiana's team is the Lions (Hammond, Louisiana); the 2026 Southland fixtures against East Texas A\u0026M (Oct 31, 2026, Memorial Stadium, Commerce, Texas) and against UIW"
+    },
+    {
+      "name": "Wikipedia — North Dakota Fighting Hawks football",
+      "url": "https://en.wikipedia.org/wiki/North_Dakota_Fighting_Hawks_football",
+      "used_for": "North Dakota's home city is Grand Forks, North Dakota, not Fargo (which is North Dakota State's city)"
+    },
+    {
+      "name": "Wikipedia — Indiana State Sycamores football",
+      "url": "https://en.wikipedia.org/wiki/Indiana_State_Sycamores_football",
+      "used_for": "Indiana State's home city is Terre Haute, Indiana, not South Bend (which is Notre Dame's city)"
+    },
+    {
+      "name": "Wikipedia — Western Carolina Catamounts football",
+      "url": "https://en.wikipedia.org/wiki/Western_Carolina_Catamounts_football",
+      "used_for": "Western Carolina's home city is Cullowhee, North Carolina, not Cullman (Alabama, home of Concordia University Alabama)"
     },
     {
       "name": "Wikipedia — University of Texas Rio Grande Valley",
@@ -54,13 +74,15 @@
     }
   ],
   "notes": [
-    "Documented season for all verified entries is 2026 (verified on 2026-12-03).",
+    "Documented season for all verified entries is 2026 (verified on 2026-12-16).",
     "TEAM FILES: internal/catalog embeds one JSON file per league (nfl.json, cfl.json, ufl.json) and one per NCAA conference per subdivision (ncaa_fbs_*.json, ncaa_fcs_*.json). The loader merges them in a deterministic order (pro leagues first, then FBS conferences sorted, then FCS conferences sorted).",
     "NCAA (ticket #8): complete 2026 coverage — 138 FBS programs (including Independents) and 127 FCS programs — taken from the official NCAA.com standings pages; team set and primary conference come from those pages, while school, city, nickname, abbreviation and alias metadata come from the verified table in internal/cataloggen (sourced from the ESPN college football teams endpoint plus the two Wikipedia fallbacks).",
-    "NCAA CONVENTION: school is the institution/program name (e.g. 'Texas A\u0026M International'), city is the geographic city (e.g. 'Laredo') and name is school + ' ' + nickname. Professional teams have no school and name is city + ' ' + nickname.",
+    "NCAA CONVENTION: school is the institution/program name (e.g. 'Incarnate Word'), city is the geographic city (e.g. 'San Antonio') and name is school + ' ' + nickname. Professional teams have no school and name is city + ' ' + nickname.",
     "PROFESSIONAL LEAGUES: NFL entries carry no conference or FBS/FCS subdivision (those are NCAA-only concepts); every team carries a 2026 season marker.",
     "GENERATION: cmd/gencatalog is a deterministic generator — identical standings HTML snapshots and metadata table produce byte-identical team files. The committed internal/catalog/snapshots/*.html files are the exact standings HTML the shipped team files were generated from; internal/catalog's TestGeneratorDeterminism re-runs the generator against those snapshots and fails if the committed team files do not match the tool output.",
-    "UIW and UTRGV are the only 2026 NCAA programs absent from the ESPN endpoint; their metadata was verified against Wikipedia (see sources).",
+    "UIW and UTRGV are the only 2026 NCAA programs absent from the ESPN endpoint; their metadata was verified against Wikipedia and athletics-site sources (see sources). UIW is the University of the Incarnate Word Cardinals of San Antonio, not the Texas A\u0026M International Dustdevils of Laredo.",
+    "METADATA CORRECTIONS (ticket #64, verified 2026-12-16): five 2026 NCAA FCS entries carried wrong metadata and were corrected at the source in internal/cataloggen/enrichment.go, then regenerated — UIW became ncaa.incarnate_word_cardinals (Cardinals, San Antonio; was ncaa.texas_a_m_international_dustdevils, Dustdevils, Laredo — a different program that is not in the 2026 standings); Southeastern Louisiana's team became the Lions (was 'Fires'), changing ncaa.southeastern_louisiana_fires to ncaa.southeastern_louisiana_lions; North Dakota is in Grand Forks (was Fargo); Indiana State is in Terre Haute (was South Bend); Western Carolina is in Cullowhee (was Cullman). The three city-only corrections leave their canonical ids untouched. Aliases introduced by the wrong identities (Texas A\u0026M International, Dustdevils, Fires) are no longer indexed. Team membership, conference and subdivision are unchanged: the Southland still has 10 teams, FCS 127 and NCAA 265.",
+    "MIGRATION (ticket #64): two canonical ids changed because the team identity itself changed, not because of a renumbering. No test corpus, golden fixture or example in this repository names ncaa.texas_a_m_international_dustdevils or ncaa.southeastern_louisiana_fires, so no stored record had to be rewritten; a consumer that pins either id by name will see it fail to resolve and must adopt the replacement id, which this record names. One persisted artifact does reference the catalogue indirectly: testdata/eval/baseline.json pins the configuration digest, so it was regenerated. Its only change is that digest -- every precision, recall and F1 value is byte-identical, because the evaluation corpus names none of the five corrected programs. The correction is deliberately not silent: TestT64ChangedIDsAreDocumented and TestT64ReplacedIDsAreNotSilentlyAccepted fail if a replaced id comes back or stops being documented.",
     "HISTORICAL NAMES: the catalogue focuses on current affiliations and names; long-standing historical name windows are recorded in historical_names arrays for the affected professional franchises.",
     "AMBIGUOUS ALIASES: bare nicknames shared by multiple programs in one competition (e.g. 'Tigers' across the NCAA) are reported by AmbiguousAliases and resolve to nothing in that competition by design; cross-competition collisions (e.g. 'Lions' in NFL, CFL and NCAA) are resolved by the article's declared competition."
   ]

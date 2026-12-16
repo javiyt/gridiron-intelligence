@@ -108,6 +108,44 @@ policy live in [RELEASE.md](RELEASE.md).
 
 ### Changed
 
+- **Five wrong 2026 NCAA FCS catalogue entries corrected** (ticket #64). The
+  metadata was fixed at its source in `internal/cataloggen/enrichment.go` and
+  the team files were regenerated — the committed JSON is never edited by hand,
+  and `TestGeneratorDeterminism` fails if it drifts from the generator.
+
+  | Program | Was | Now |
+  | --- | --- | --- |
+  | UIW | Texas A&M International Dustdevils, Laredo | Incarnate Word Cardinals, San Antonio |
+  | Southeastern Louisiana | Fires | Lions, Hammond |
+  | North Dakota | Fargo | Grand Forks |
+  | Indiana State | South Bend | Terre Haute |
+  | Western Carolina | Cullman | Cullowhee |
+
+  The UIW entry was not a misspelled program: it named a **different**
+  university, which is not in the 2026 FCS standings at all. Two canonical ids
+  therefore changed, because `id` is derived from `school + " " + nickname`:
+  `ncaa.texas_a_m_international_dustdevils` → `ncaa.incarnate_word_cardinals`
+  and `ncaa.southeastern_louisiana_fires` → `ncaa.southeastern_louisiana_lions`.
+  The three city corrections leave their ids untouched. No released artifact, test
+  corpus, golden fixture or persisted record in this repository referenced either
+  replaced id, so nothing stored needed rewriting; a consumer that hard-coded one
+  will see it stop resolving, which is why the change and its replacement are
+  recorded in `provenance.json` and in `internal/catalog/PROVENANCE.md`.
+  Aliases introduced by the wrong identities (`Texas A&M International`,
+  `Dustdevils`, `Fires`) are no longer indexed; `UIW` stays indexed, because it
+  is the real short form of the University of the Incarnate Word.
+
+  **Correcting the nickname creates one real ambiguity.** `Lions` now names two
+  Southland programs — Southeastern Louisiana and East Texas A&M — so a bare
+  `Lions`, even scoped to the Southland, resolves to **nothing** and is reported
+  through `AmbiguousAliases` and the `ambiguous_team_alias` diagnostic, exactly
+  as a bare `Tigers` does. Only the full names resolve, each to a distinct team.
+  That is the intended trade: a wrong but deterministic guess about which Lions a
+  consumer meant is worse than an honest ambiguity. Team membership is unchanged
+  (Southland 10, FCS 127, NCAA 265).
+
+  See `catalog64_test.go` and `internal/catalog/catalog64_test.go`.
+
 - `girelease` gained a `gate` subcommand and exit code `7`. Unlike the other
   subcommands it writes its report to stdout whether it passes or fails, because
   the violations are the result a maintainer came to read; the exit code and the
