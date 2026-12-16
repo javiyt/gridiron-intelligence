@@ -31,12 +31,13 @@ workflows, and operating across competitions, see **[INTEGRATION.md](INTEGRATION
 | --- | --- |
 | [INTEGRATION.md](INTEGRATION.md) | Embedding in Go, batch and incremental workflows, cross-league policies |
 | [COMPATIBILITY.md](COMPATIBILITY.md) | The v1 public API contract: what is pinned, what changes are breaking, and the release gate |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Module boundaries (A1–A9, B1–B13), invariants and explicit non-goals |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Module boundaries (A1–A9, B1–B14), invariants and explicit non-goals |
 | [BASELINE.md](BASELINE.md) | Pinned behavioral baseline and how to regenerate it |
 | [BENCH.md](BENCH.md) | Measured throughput and memory, by platform |
 | [CALIBRATION.md](CALIBRATION.md) | Configuration sweep, frozen winner and unresolved failures |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Local verification commands and conventions |
 | [RELEASE.md](RELEASE.md) | Versioning, the release procedure, verification and rollback |
+| [SHADOW.md](SHADOW.md) | Replacing an existing clustering: the adapter boundary, side-by-side metrics, review process and rollback |
 | [CHANGELOG.md](CHANGELOG.md) | What changed in each version, and what is pending |
 | [schemas/README.md](schemas/README.md) | Machine-readable catalogue JSON Schemas |
 | [SECURITY.md](SECURITY.md) | Threat model and reporting |
@@ -281,11 +282,39 @@ func main() {
 }
 ```
 
-The exported surface is 184 declarations and is pinned as a document, because
+The exported surface is 207 declarations and is pinned as a document, because
 `go doc` stops at an alias and hides the methods a consumer actually calls.
 `gridironintelligence.APIContractVersion` names the contract a build implements,
 and [COMPATIBILITY.md](COMPATIBILITY.md) states what is guaranteed, what counts
 as a breaking change, and how a break is caught before it reaches a consumer.
+
+### Replacing an existing clustering
+
+A consumer already publishing stories can evaluate this library's clustering
+against the grouping it publishes today, without changing what readers see:
+
+```go
+incumbent := gridironintelligence.NewShadowGrouping("current", ids, currentClusters)
+candidate := gridironintelligence.NewShadowGrouping("gridiron-intelligence", ids, clustersOf(g))
+
+report, err := gridironintelligence.CompareShadow(
+    gridironintelligence.DefaultShadowConfig(), incumbent, candidate)
+verdict := gridironintelligence.DefaultShadowCriteria().Evaluate(report)
+```
+
+`CompareShadow` is a pure function of two groupings: no I/O, no clock, and the
+dispute order comes from sorted article ids rather than map iteration, so a
+repeated run is byte-identical. It reports every disagreement in both
+directions — pairs the candidate fused that the incumbent kept apart, and pairs
+the incumbent merged that the candidate split — with exact counts that stay
+whole even when the listing hits its ceiling.
+
+The two directions are not equally costly, so the shipped criteria tolerate a
+bounded number of missed merges and **none** of the extra ones. `Verdict.CutOver`
+is evidence for the consumer's own decision: the library publishes nothing,
+stores nothing and flips no switch. The adapter boundary, the review process and
+the rollback plan are in [SHADOW.md](SHADOW.md), with a runnable reference in
+`huddlescope41_test.go`.
 
 ### Optional observed-person context index
 

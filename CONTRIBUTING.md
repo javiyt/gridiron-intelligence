@@ -146,6 +146,46 @@ because a gate that only ever passes proves nothing. And `-update` is off by
 default: `TestT40UpdateGolden` fails if it rewrote nothing, so a broken
 extractor cannot pass silently.
 
+### Shadow-mode comparison (ticket #41)
+
+A change to `internal/shadow` or to the criteria must not quietly move the bar
+anyone is measured against.
+
+```sh
+go test ./internal/shadow -count=1 -cover
+go test . -run 'TestT41' -count=1 -v
+go test ./internal/shadow -run '^$' -fuzz FuzzShadowCompare -fuzztime 30s
+go run ./cmd/girelease gate
+```
+
+Three rules apply:
+
+- **The criteria table is a published number.** Changing
+  `DefaultCriteria` changes what every consumer is told to do, so a change to it
+  needs a test that shows the *consequence*: which disagreement now passes and
+  which now fails. `TestT41BarToleratesMissedMergesButNotFusions` is that test,
+  and it isolates each bar on a corpus large enough that the others cannot mask
+  it — if you loosen one bar, add the case that proves the loosening.
+- **Never let an undefined ratio become a number.** `Agreement.Rate` and
+  `Ratios()` are nil when the denominator is zero. "No pair of that kind" is a
+  measurement, and turning it into `0` or `1` turns a gap into a result.
+- **A comparison that only ever agrees proves nothing.** Every new invariant in
+  `internal/shadow` needs a fixture that actually disagrees — in *both*
+  directions, because a reviewer acting on the wrong label fuses stories that
+  were correctly apart.
+- **The accounting invariants are fuzzed**, because they are what a rollout
+  decision rests on: `FuzzShadowCompare` requires the cells to sum to the pair
+  count, the rate to stay in [0,1] or be absent, the listing to be bounded and
+  consistent with the counts, and the report to be reproducible. Note that
+  `Agreement.Rate` is a `*float64`, so comparing two `Agreement` values with
+  `==` compares pointers — use `reflect.DeepEqual` or compare the fields.
+
+The reference integration in `huddlescope41_test.go` is the contract with
+consumers, so it stays free of infrastructure: `TestT41ReferenceNeedsNoConsumerInfrastructure`
+parses its own imports and refuses anything that is not the standard library or
+the public package. A test that needs a database to compile belongs in a
+consumer's repository, not here.
+
 ### Catalogue maintenance (teams, rules, roles, taxonomy, provenance)
 
 Catalogue documents follow the machine-readable schemas in `schemas/` (conventions: `schemas/README.md`). After editing or regenerating any of them:

@@ -1,5 +1,5 @@
 # gridiron-intelligence public API contract v1
-# 184 exported declarations: 23 func, 27 method, 8 iface, 51 type, 61 const, 14 var
+# 207 exported declarations: 27 func, 33 method, 8 iface, 60 type, 64 const, 15 var
 # Regenerate after an intentional API change:
 #   go test ./internal/apicontract -run TestT40UpdateGolden -update
 const	APIContractVersion	const APIContractVersion
@@ -61,12 +61,18 @@ const	SameStory	const SameStory
 const	Separate	const Separate
 const	SeverityInfo	const SeverityInfo
 const	SeverityWarning	const SeverityWarning
+const	ShadowExtraMerge	const ShadowExtraMerge
+const	ShadowMissedMerge	const ShadowMissedMerge
+const	ShadowVersion	const ShadowVersion
 const	SupportedConfigVersion	const SupportedConfigVersion
 const	UFL	const UFL
 func	AmbiguousAliases	func AmbiguousAliases(teams []Team) []AliasConflict
 func	CatalogProvenance	func CatalogProvenance() (Provenance, error)
+func	CompareShadow	func CompareShadow(cfg ShadowConfig, inc, cand ShadowGrouping) (ShadowReport, error)
 func	DefaultConfig	func DefaultConfig() Config
 func	DefaultLimits	func DefaultLimits() Limits
+func	DefaultShadowConfig	func DefaultShadowConfig() ShadowConfig
+func	DefaultShadowCriteria	func DefaultShadowCriteria() ShadowCriteria
 func	DiagnosticCodes	func DiagnosticCodes() []DiagnosticCode
 func	EventKey	func EventKey(v Event) string
 func	EventTaxonomy	func EventTaxonomy() Taxonomy
@@ -76,6 +82,7 @@ func	New	func New(c Config) (*Engine, error)
 func	NewBoundedCandidateIndex	func NewBoundedCandidateIndex(c CandidateIndexConfig) CandidateIndex
 func	NewBoundedObservedPersonIndex	func NewBoundedObservedPersonIndex(c ObservedPersonConfig) ObservedPersonIndex
 func	NewRetrievalCorpus	func NewRetrievalCorpus(docs []RetrievalCorpusDocument) (RetrievalCorpus, error)
+func	NewShadowGrouping	func NewShadowGrouping(implementation string, articles []string, clusterOf map[string]string) ShadowGrouping
 func	NoopObservedPersonIndex	func NoopObservedPersonIndex() ObservedPersonIndex
 func	StoryAdd	func StoryAdd(s StoryState, features ...Features) (StoryState, error)
 func	StoryClusters	func StoryClusters(c Config, s StoryState) StoryGroup
@@ -117,6 +124,12 @@ method	RetrievalCorpus.Len	func (RetrievalCorpus) Len() int
 method	RetrievalCorpus.RarePhrases	func (RetrievalCorpus) RarePhrases(maxDocs int) []string
 method	RetrievalCorpus.Score	func (RetrievalCorpus) Score(query, text string) float64
 method	RetrievalCorpus.TermWeights	func (RetrievalCorpus) TermWeights(text string) []TermWeight
+method	ShadowConfig.Validate	func (ShadowConfig) Validate() error
+method	ShadowCriteria.Evaluate	func (ShadowCriteria) Evaluate(rep Report) Verdict
+method	ShadowDispute.Key	func (ShadowDispute) Key() string
+method	ShadowReport.Ratios	func (ShadowReport) Ratios() Ratios
+method	ShadowReport.Summary	func (ShadowReport) Summary() string
+method	ShadowVerdict.String	func (ShadowVerdict) String() string
 method	Status.Valid	func (Status) Valid() bool
 method	StoryDelta.Empty	func (StoryDelta) Empty() bool
 method	ValidationError.Error	func (*ValidationError) Error() string
@@ -155,6 +168,15 @@ type	RetrievalCorpus	type RetrievalCorpus = github.com/javiyt/gridiron-intellige
 type	RetrievalCorpusDocument	type RetrievalCorpusDocument = github.com/javiyt/gridiron-intelligence/internal/retrieval.CorpusDocument
 type	RetrievalTermWeight	type RetrievalTermWeight = github.com/javiyt/gridiron-intelligence/internal/retrieval.TermWeight
 type	Rule	type Rule = github.com/javiyt/gridiron-intelligence/internal/domain.Rule
+type	ShadowAgreement	type ShadowAgreement = github.com/javiyt/gridiron-intelligence/internal/shadow.Agreement
+type	ShadowConfig	type ShadowConfig = github.com/javiyt/gridiron-intelligence/internal/shadow.Config
+type	ShadowCriteria	type ShadowCriteria = github.com/javiyt/gridiron-intelligence/internal/shadow.Criteria
+type	ShadowDispute	type ShadowDispute = github.com/javiyt/gridiron-intelligence/internal/shadow.Dispute
+type	ShadowDisputeKind	type ShadowDisputeKind = github.com/javiyt/gridiron-intelligence/internal/shadow.DisputeKind
+type	ShadowGrouping	type ShadowGrouping = github.com/javiyt/gridiron-intelligence/internal/shadow.Grouping
+type	ShadowRatios	type ShadowRatios = github.com/javiyt/gridiron-intelligence/internal/shadow.Ratios
+type	ShadowReport	type ShadowReport = github.com/javiyt/gridiron-intelligence/internal/shadow.Report
+type	ShadowVerdict	type ShadowVerdict = github.com/javiyt/gridiron-intelligence/internal/shadow.Verdict
 type	Status	type Status = github.com/javiyt/gridiron-intelligence/internal/domain.Status
 type	StoryCluster	type StoryCluster = github.com/javiyt/gridiron-intelligence/internal/domain.StoryCluster
 type	StoryDelta	type StoryDelta = github.com/javiyt/gridiron-intelligence/internal/reconcile.StoryDelta
@@ -183,6 +205,7 @@ var	ErrInvalidTimezone	var ErrInvalidTimezone
 var	ErrLimitExceeded	var ErrLimitExceeded
 var	ErrMissingPublishedAt	var ErrMissingPublishedAt
 var	ErrMissingText	var ErrMissingText
+var	ErrShadowNoGrouping	var ErrShadowNoGrouping
 var	ErrUnknownArticle	var ErrUnknownArticle
 var	ErrUnknownTaxonomy	var ErrUnknownTaxonomy
 var	ErrUnsupportedConfigVersion	var ErrUnsupportedConfigVersion

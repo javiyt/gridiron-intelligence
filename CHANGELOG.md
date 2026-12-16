@@ -22,8 +22,33 @@ policy live in [RELEASE.md](RELEASE.md).
 
 ### Added
 
+- **Shadow-mode comparison** (ticket #41). `internal/shadow`, re-exported on the
+  facade, compares two groupings of one corpus and reports every disagreement
+  without touching the publication path: `NewShadowGrouping`, `CompareShadow`,
+  `DefaultShadowConfig`, `DefaultShadowCriteria`, `ShadowReport`,
+  `ShadowDispute`, `ShadowCriteria`, `ShadowVerdict` and `ErrShadowNoGrouping`.
+  The comparison is a pure function of two groupings — no I/O, no clock, no
+  goroutines — the article set is the **union** of both so a silently dropped
+  article is a dispute rather than an omission, and the dispute order comes from
+  sorted article ids rather than map iteration, so a repeated run is
+  byte-identical. Truncating the dispute listing never changes the exact counts,
+  and `Report.Truncated` says how much was dropped.
+- **Cutover criteria with an asymmetric bar** (`ShadowCriteria.Evaluate`,
+  `DefaultShadowCriteria`): the shipped thresholds tolerate a bounded number of
+  missed merges and **no** extra merges, because fusing two stories a reader was
+  seeing separately is harder to undo than leaving two apart. `Evaluate` reports
+  every breach it finds rather than stopping at the first, and `Verdict.CutOver`
+  is evidence — the library publishes nothing and flips no switch.
+- **`SHADOW.md`** — the rollout plan: the adapter boundary, what stays in the
+  consumer's repository, the side-by-side metrics, the review process, the
+  cutover criteria and rollback. `huddlescope41_test.go` is a runnable
+  reference integration (a consumer-shaped record type, the mapper into the
+  public API, and the named cases as tests) that imports nothing outside the
+  standard library and the public package; `TestT41PublicAPIHasNoConsumerDependencies`
+  pins that the module still carries no third-party requirement. See
+  ARCHITECTURE.md B14.
 - **Public API compatibility contract** (ticket #40). The exported surface is
-  now a pinned document: `internal/apicontract` renders the 184 exported
+  now a pinned document: `internal/apicontract` renders the exported
   declarations a consumer actually sees — including the methods of aliased
   types, which `go doc` hides — and `TestT40GoldenSurface` diffs it against
   `internal/apicontract/testdata/api-v1.txt`. Leaks (a signature naming an
