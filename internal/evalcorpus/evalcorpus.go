@@ -50,6 +50,16 @@ const (
 // Leagues the corpus must cover.
 var leagues = []domain.Competition{domain.NFL, domain.NCAA, domain.CFL, domain.UFL}
 
+// Leagues returns the leagues a corpus must cover, in the order Validate
+// reports them. A generator building a corpus asks here rather than keeping its
+// own list: the set the validator insists on and the set a generator emits are
+// the same set, so they cannot drift apart.
+func Leagues() []domain.Competition {
+	out := make([]domain.Competition, len(leagues))
+	copy(out, leagues)
+	return out
+}
+
 // Source records the provenance and licensing of one corpus article.
 // Full copyrighted articles are never redistributed: Kind is
 // "reconstructed" for synthetic text reproducing only the facts, or

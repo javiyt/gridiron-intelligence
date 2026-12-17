@@ -82,6 +82,13 @@ jobs:
       - name: Deterministic regeneration (byte-identical, id-level report)
         run: go run ./cmd/gencatalog -check internal/catalog
 
+      # Same guarantee for the synthetic evaluation corpus: it is the output of
+      # internal/corpusgen over the committed template set and catalogues, so a
+      # hand edit or a drifted template shows up here rather than silently
+      # changing every metric computed from it. No arguments, no network.
+      - name: Synthetic corpus regeneration (byte-identical)
+        run: go run ./cmd/gencorpus -check testdata/corpus/synthetic-v1.json
+
   lint:
     name: Lint (golangci-lint v2.15.0)
     runs-on: ubuntu-latest

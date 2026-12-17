@@ -27,6 +27,7 @@ import (
 	"encoding/binary"
 	"fmt"
 	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/javiyt/gridiron-intelligence/internal/domain"
@@ -199,6 +200,18 @@ func (p *Pseudonym) For(name string) string {
 	last := LastPseudonym(poolIndex(b, len(t94LastStem)*len(t94LastTail)))
 	initial := string(t94MiddleInitials[c%uint64(len(t94MiddleInitials))])
 	return first + " " + initial + ". " + last
+}
+
+// SyntheticName returns a synthetic name for an index, with no real name as
+// input. The template-driven corpus generator (#98) needs people who were never
+// real, and routing them through For keeps one name vocabulary rather than two
+// that can drift apart: a name this function produces is a name the mapping
+// would produce for some real input.
+func (p *Pseudonym) SyntheticName(index int) string {
+	if index < 0 {
+		return ""
+	}
+	return p.For("synthetic-person-" + strconv.Itoa(index))
 }
 
 // Map builds the real-to-pseudonym table for a set of names and fails if two

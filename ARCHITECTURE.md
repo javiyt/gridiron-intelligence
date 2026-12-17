@@ -520,6 +520,90 @@ None of the five is a defect and none changes the contract. They are the shape o
 the friction a second consumer meets, recorded so the next one meets it
 deliberately rather than accidentally.
 
+### B16. Datasets the repository builds itself (`internal/corpusgen`, `internal/scaledcorpus`, `internal/scaledcoverage`, tickets #94–#100)
+
+Evaluation quality is only as honest as the dataset it is measured on, and a
+dataset assembled by hand drifts: it covers the shapes its author thought of,
+and a rule added to the catalogue six months later is simply absent from every
+number anyone quotes. So the corpora here are **built**, versioned, and
+regenerable from committed inputs, and the build is verified in CI rather than
+asserted in prose.
+
+Three packages, one rule each:
+
+- **`internal/scaledcoverage`** states the *target* — articles per league, a
+  minimum per rule, articles per family — and measures any corpus against it.
+  `Validate` never looks at a corpus (a profile that disagrees with the
+  catalogue is wrong whatever the corpus holds) and `Measure` never fails (a
+  missing target is a finding, not an error). Thin leagues carry a **stated
+  floor** rather than a proportional share: a proportional share of 96 articles
+gives UFL 0.11 of an article, and rounding that to zero would mean a league the
+  library claims to support is never tested.
+- **`internal/scaledcorpus`** assembles a corpus from a store snapshot and
+  caller-supplied rewrites. It performs no I/O: the snapshot and the rewrites
+  arrive as arguments. The store contributes **vocabulary and distribution,
+  never text** — no stored headline or summary may be copied into a corpus,
+  *rewritten or not*, because a light rewrite of a 167-character summary is
+  still a derivative of a copyrighted text and it hands us ground truth we did
+  not choose.
+- **`internal/corpusgen`** generates a corpus from the committed catalogue and
+  an embedded template set, with no store involvement at all. Templates are
+  `//go:embed`-ed and the catalogue and profile arrive as arguments, so the
+  package does **no I/O** and its tests need no filesystem — the same rule
+  `internal/evalcorpus` follows, applied to a second dataset package rather
+  than reinvented.
+
+Contract rules:
+
+- **Determinism is a build property, not a hope.** `corpusgen` draws every slot
+  from `FNV-1a(seed ‖ article id ‖ slot name)` — never a counter, never
+  `math/rand`, which the core does not use anyway (A4). Two runs are
+  byte-identical, and `cmd/gencorpus -check` regenerates in memory and compares
+  **rendered bytes**, so a hand edit fails CI with `not what the generator
+  produces`. The seed is a constant in the CLI, not a flag: there is no way to
+  verify a corpus against a seed nobody recorded.
+- **Article identity survives re-seeding.** The id
+  (`nfl-syn-signed-025-a`) names a slot and carries no seed, so a corpus built
+  with a different seed stays comparable article-for-article with the committed
+  one. Only the text changes.
+- **Templates are source, not data.** The template set is checked for exact
+  set-equality against the rule catalogue, so a rule added without a template
+  fails the build instead of silently escaping measurement, and editing a
+  template changes the corpus and trips `-check`.
+- **A label states what the article states, no more.** The label is derived
+  from the template that produced the text, not from the rule's required
+  fields. A template that never puts a club in the prose labels no club. This
+  matters because the extractor resolves teams and people from the text it
+  matched: filling a field the article does not support puts a claim in the
+  corpus that the engine is *right* not to make, and records its correctness as
+  a miss.
+- **Every article is `reconstructed`.** No stored text, `example.invalid` URLs,
+  and a licence record on every article. The validator requires the record; the
+  policy itself is held by test, because a validator cannot know which prose is
+  derivative.
+- **The label must survive the engine, field for field.** A corpus that the
+  extractor cannot reproduce is not ground truth, it is an opinion. Two tests
+  require every labelled field to come back identical and the extractor to
+  assert nothing extra — one over the committed file, one over a corpus built
+  in-process, because a test that only reads the file cannot see a defect in
+  the generator. Reaching that property found three real defects rather than
+  confirming a guess: the extractor matched a title in a different voice as a
+  second event (#108's family), an event with no resolved date can never match
+  exactly, and the month name *May* is matched as the modal verb *may* (#109).
+  The generator works around the last by keeping its dates out of May — a
+  known defect is not encoded as ground truth — with the month list named and
+  the issue referenced beside it.
+- **A corpus is honest about its own ceilings.** Where a metric is short of
+  1.000, the document says which pairs are missed and why, separating what the
+  metric counts by construction from what the library could still improve.
+  `testdata/corpus/SYNTHETIC.md` does this for the synthetic corpus.
+
+What these packages do **not** do is feed the core. Nothing under
+`internal/corpusgen`, `internal/scaledcorpus` or `internal/scaledcoverage` is
+imported by the runtime path, no consumer vocabulary appears in it, and no
+corpus is read at runtime (N1, N2). They exist to measure the library and to
+make the measurement reproducible by anyone who clones the repository.
+
 ## Explicit non-goals (out of scope for the core library)
 
 The following are excluded from the core library **by design**; consumers implement them outside:
@@ -554,6 +638,9 @@ gridiron-intelligence/
     observed/                optional caller-managed observed-person context index (hints only, B8)
     reconcile/               caller-owned incremental story state and deterministic reconciliation (B9)
     evalcorpus/              labeled evaluation-corpus schema, validation, coverage report, story-level splits (ticket #31)
+    scaledcorpus/            scaled-corpus assembly from a store snapshot and caller rewrites; no I/O (B16, ticket #95)
+    scaledcoverage/          coverage profile: article/league/family/rule targets, measured against a corpus (B16, ticket #96)
+    corpusgen/               deterministic synthetic corpus generator: embedded templates over the catalogue, no I/O (B16, ticket #98)
     eval/                    offline quality metrics: extraction/pairwise/cluster P-R-F1, false merges, missed matches (B10)
     calibrate/               conservative configuration sweeps on the dev split (B10, ticket #33)
     engine/                  application service: owns rulebook + config, delegates pipeline steps
@@ -565,6 +652,8 @@ gridiron-intelligence/
   cmd/gridiron-intelligence/ thin CLI adapter: extract | match | cluster | evaluate | version over stdin or -input (B11)
   cmd/girelease/             maintainer release tooling: package | verify | check | gate | notes | version (B12, B13)
   cmd/gireval/               offline evaluation CLI: metrics + baseline report over the labeled corpus (B10, B11)
+  cmd/genscaled/             maintainer tool: assemble the scaled corpus from a snapshot and rewrites (B16, ticket #95)
+  cmd/gencorpus/             maintainer tool: regenerate the synthetic corpus, or -check it matches (B16, ticket #98)
   testdata/                  fixtures + provenance (see testdata/PROVENANCE.md)
   testdata/corpus/           labeled multi-competition evaluation corpus (NFL/NCAA/CFL/UFL) + annotation guidelines
   testdata/eval/             pinned reproducible baseline evaluation report (B10)
