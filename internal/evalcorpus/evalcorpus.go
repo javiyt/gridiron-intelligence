@@ -38,6 +38,11 @@ var families = map[string]bool{
 	"coaching":    true,
 }
 
+// IsFamily reports whether name is an annotation family the schema accepts.
+// Exported so a coverage profile can be checked against the set the schema
+// actually allows rather than a copy of it.
+func IsFamily(name string) bool { return families[name] }
+
 // Leagues the corpus must cover.
 var leagues = []domain.Competition{domain.NFL, domain.NCAA, domain.CFL, domain.UFL}
 

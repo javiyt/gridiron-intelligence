@@ -9,6 +9,11 @@ it at runtime.
 
 - `corpus.json` — the versioned corpus (schema version `1`): articles with
   provenance, ground-truth event annotations and labeled story pairs.
+- `scaled-v1.json` — the first scaled regression batch, rewritten from the
+  news store. See [`SCALED.md`](SCALED.md).
+- `coverage.json` — the coverage profile a scaled corpus must match, with the
+  reason for every number. See [`COVERAGE.md`](COVERAGE.md) and
+  `internal/scaledcoverage`.
 - `README.md` — this document: annotation guidelines, licensing, hard
   negatives, split strategy and family coverage.
 
