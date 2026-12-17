@@ -10,7 +10,7 @@
       "competition": "NFL",
       "story_id": "nfl-ir-dolphins",
       "title": "Dolphins place two players on IR",
-      "content": "The Miami Dolphins placed wide receiver Malik Washington and safety Ronnie Harrison Jr. on injured reserve.",
+      "content": "The Miami Dolphins placed wide receiver Rheice S. Crumpham and safety Cecoth G. Ulibelridge on injured reserve.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/nfl-ir-a",
@@ -21,8 +21,8 @@
       "annotation": {
         "family": "injury_transaction",
         "events": [
-          {"action": "placed_on_ir", "person": "Malik Washington", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"},
-          {"action": "placed_on_ir", "person": "Ronnie Harrison Jr.", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
+          {"action": "placed_on_ir", "person": "Rheice S. Crumpham", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"},
+          {"action": "placed_on_ir", "person": "Cecoth G. Ulibelridge", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
         ]
       }
     },
@@ -31,7 +31,7 @@
       "competition": "NFL",
       "story_id": "nfl-ir-dolphins",
       "title": "Miami makes IR moves",
-      "content": "The Miami Dolphins placed safety Ronnie Harrison Jr. and wide receiver Malik Washington on injured reserve.",
+      "content": "The Miami Dolphins placed safety Cecoth G. Ulibelridge and wide receiver Rheice S. Crumpham on injured reserve.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/nfl-ir-b",
@@ -42,8 +42,8 @@
       "annotation": {
         "family": "injury_transaction",
         "events": [
-          {"action": "placed_on_ir", "person": "Malik Washington", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"},
-          {"action": "placed_on_ir", "person": "Ronnie Harrison Jr.", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
+          {"action": "placed_on_ir", "person": "Rheice S. Crumpham", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"},
+          {"action": "placed_on_ir", "person": "Cecoth G. Ulibelridge", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
         ]
       }
     },
@@ -52,7 +52,7 @@
       "competition": "NFL",
       "story_id": "nfl-ir-dolphins",
       "title": "Dolphins place one player on IR",
-      "content": "The Miami Dolphins placed safety Ronnie Harrison Jr. on injured reserve.",
+      "content": "The Miami Dolphins placed safety Cecoth G. Ulibelridge on injured reserve.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/nfl-ir-c",
@@ -63,7 +63,7 @@
       "annotation": {
         "family": "injury_transaction",
         "events": [
-          {"action": "placed_on_ir", "person": "Ronnie Harrison Jr.", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
+          {"action": "placed_on_ir", "person": "Cecoth G. Ulibelridge", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
         ]
       }
     },
@@ -71,8 +71,8 @@
       "id": "nfl-sign-a",
       "competition": "NFL",
       "story_id": "nfl-sign-dolphins-washington",
-      "title": "Dolphins sign Malik Washington",
-      "content": "The Miami Dolphins signed Malik Washington to a three-year contract.",
+      "title": "Dolphins sign Rheice S. Crumpham",
+      "content": "The Miami Dolphins signed Rheice S. Crumpham to a three-year contract.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/nfl-sign-a",
@@ -83,7 +83,7 @@
       "annotation": {
         "family": "roster_transaction",
         "events": [
-          {"action": "signed", "person": "Malik Washington", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
+          {"action": "signed", "person": "Rheice S. Crumpham", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
         ]
       }
     },
@@ -91,8 +91,8 @@
       "id": "nfl-sign-b",
       "competition": "NFL",
       "story_id": "nfl-sign-dolphins-washington",
-      "title": "Malik Washington agrees to deal with Miami",
-      "content": "The Miami Dolphins signed Malik Washington to a three-year contract. The team announced the deal on Wednesday.",
+      "title": "Rheice S. Crumpham agrees to deal with Miami",
+      "content": "The Miami Dolphins signed Rheice S. Crumpham to a three-year contract. The team announced the deal on Wednesday.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/nfl-sign-b",
@@ -103,7 +103,7 @@
       "annotation": {
         "family": "roster_transaction",
         "events": [
-          {"action": "signed", "person": "Malik Washington", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
+          {"action": "signed", "person": "Rheice S. Crumpham", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
         ]
       }
     },
@@ -111,8 +111,8 @@
       "id": "nfl-waive-washington",
       "competition": "NFL",
       "story_id": "nfl-waive-washington",
-      "title": "Dolphins waive Malik Washington",
-      "content": "The Miami Dolphins waived Malik Washington.",
+      "title": "Dolphins waive Rheice S. Crumpham",
+      "content": "The Miami Dolphins waived Rheice S. Crumpham.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/nfl-waive-washington",
@@ -123,7 +123,7 @@
       "annotation": {
         "family": "roster_transaction",
         "events": [
-          {"action": "waived", "person": "Malik Washington", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
+          {"action": "waived", "person": "Rheice S. Crumpham", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
         ]
       }
     },
@@ -131,8 +131,8 @@
       "id": "nfl-sign-jones",
       "competition": "NFL",
       "story_id": "nfl-sign-jones",
-      "title": "Dolphins sign Robert Jones",
-      "content": "The Miami Dolphins signed Robert Jones to a reserve contract.",
+      "title": "Dolphins sign Minnys M. Cinnmont",
+      "content": "The Miami Dolphins signed Minnys M. Cinnmont to a reserve contract.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/nfl-sign-jones",
@@ -143,7 +143,7 @@
       "annotation": {
         "family": "roster_transaction",
         "events": [
-          {"action": "signed", "person": "Robert Jones", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
+          {"action": "signed", "person": "Minnys M. Cinnmont", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
         ]
       }
     },
@@ -152,7 +152,7 @@
       "competition": "NFL",
       "story_id": "nfl-game-chiefs-raiders",
       "title": "Chiefs beat Raiders 27-10",
-      "content": "The Kansas City Chiefs beat the Las Vegas Raiders 27-10 at Arrowhead Stadium on September 14, 2026.",
+      "content": "The Kansas City Chiefs beat the Las Vegas Raiders 27-10 at Harbor Field on September 14, 2026.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/nfl-game-win",
@@ -163,7 +163,7 @@
       "annotation": {
         "family": "game",
         "events": [
-          {"action": "game_win", "team": "nfl.kansas_city_chiefs", "opponent": "nfl.las_vegas_raiders", "score": "27-10", "venue": "Arrowhead Stadium", "date": "2026-09-14", "competition": "NFL", "status": "asserted"}
+          {"action": "game_win", "team": "nfl.kansas_city_chiefs", "opponent": "nfl.las_vegas_raiders", "score": "27-10", "venue": "Harbor Field", "date": "2026-09-14", "competition": "NFL", "status": "asserted"}
         ]
       }
     },
@@ -171,8 +171,8 @@
       "id": "ncaa-portal-a",
       "competition": "NCAA",
       "story_id": "ncaa-portal-smith",
-      "title": "John Smith enters the transfer portal",
-      "content": "Michigan quarterback John Smith entered the transfer portal on Monday.",
+      "title": "Talord G. Gathrham enters the transfer portal",
+      "content": "Michigan quarterback Talord G. Gathrham entered the transfer portal on Monday.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ncaa-portal-a",
@@ -183,7 +183,7 @@
       "annotation": {
         "family": "transfer_portal",
         "events": [
-          {"action": "transfer_portal_entered", "person": "John Smith", "team": "ncaa.michigan_wolverines", "competition": "NCAA", "status": "asserted"}
+          {"action": "transfer_portal_entered", "person": "Talord G. Gathrham", "team": "ncaa.michigan_wolverines", "competition": "NCAA", "status": "asserted"}
         ]
       }
     },
@@ -191,8 +191,8 @@
       "id": "ncaa-portal-b",
       "competition": "NCAA",
       "story_id": "ncaa-portal-smith",
-      "title": "John Smith entered the transfer portal",
-      "content": "Michigan quarterback John Smith entered the transfer portal. His representative confirmed the move on Friday.",
+      "title": "Talord G. Gathrham entered the transfer portal",
+      "content": "Michigan quarterback Talord G. Gathrham entered the transfer portal. His representative confirmed the move on Friday.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ncaa-portal-b",
@@ -203,7 +203,7 @@
       "annotation": {
         "family": "transfer_portal",
         "events": [
-          {"action": "transfer_portal_entered", "person": "John Smith", "team": "ncaa.michigan_wolverines", "competition": "NCAA", "status": "asserted"}
+          {"action": "transfer_portal_entered", "person": "Talord G. Gathrham", "team": "ncaa.michigan_wolverines", "competition": "NCAA", "status": "asserted"}
         ]
       }
     },
@@ -211,8 +211,8 @@
       "id": "ncaa-portal-hardneg",
       "competition": "NCAA",
       "story_id": "ncaa-portal-jones",
-      "title": "Robert Jones enters the transfer portal",
-      "content": "Ohio State quarterback Robert Jones entered the transfer portal on Tuesday.",
+      "title": "Minnys M. Cinnmont enters the transfer portal",
+      "content": "Ohio State quarterback Minnys M. Cinnmont entered the transfer portal on Tuesday.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ncaa-portal-hardneg",
@@ -223,7 +223,7 @@
       "annotation": {
         "family": "transfer_portal",
         "events": [
-          {"action": "transfer_portal_entered", "person": "Robert Jones", "team": "ncaa.ohio_state_buckeyes", "competition": "NCAA", "status": "asserted"}
+          {"action": "transfer_portal_entered", "person": "Minnys M. Cinnmont", "team": "ncaa.ohio_state_buckeyes", "competition": "NCAA", "status": "asserted"}
         ]
       }
     },
@@ -231,8 +231,8 @@
       "id": "ncaa-hire-a",
       "competition": "NCAA",
       "story_id": "ncaa-hire-oregon",
-      "title": "Oregon Ducks hire Tom Baker",
-      "content": "The Oregon Ducks hired Tom Baker as defensive coordinator.",
+      "title": "Oregon Ducks hire Caryord G. Eshelmwood",
+      "content": "The Oregon Ducks hired Caryord G. Eshelmwood as defensive coordinator.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ncaa-hire-a",
@@ -243,7 +243,7 @@
       "annotation": {
         "family": "coaching",
         "events": [
-          {"action": "hired", "person": "Tom Baker", "team": "ncaa.oregon_ducks", "competition": "NCAA", "status": "asserted"}
+          {"action": "hired", "person": "Caryord G. Eshelmwood", "team": "ncaa.oregon_ducks", "competition": "NCAA", "status": "asserted"}
         ]
       }
     },
@@ -252,7 +252,7 @@
       "competition": "NCAA",
       "story_id": "ncaa-hire-oregon",
       "title": "Oregon Ducks add two assistants",
-      "content": "The Oregon Ducks hired Tom Baker as defensive coordinator. The Oregon Ducks hired Ray Cole as special teams coordinator.",
+      "content": "The Oregon Ducks hired Caryord G. Eshelmwood as defensive coordinator. The Oregon Ducks hired Vauence I. Bickelwood as special teams coordinator.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ncaa-hire-b",
@@ -263,8 +263,8 @@
       "annotation": {
         "family": "coaching",
         "events": [
-          {"action": "hired", "person": "Tom Baker", "team": "ncaa.oregon_ducks", "competition": "NCAA", "status": "asserted"},
-          {"action": "hired", "person": "Ray Cole", "team": "ncaa.oregon_ducks", "competition": "NCAA", "status": "asserted"}
+          {"action": "hired", "person": "Caryord G. Eshelmwood", "team": "ncaa.oregon_ducks", "competition": "NCAA", "status": "asserted"},
+          {"action": "hired", "person": "Vauence I. Bickelwood", "team": "ncaa.oregon_ducks", "competition": "NCAA", "status": "asserted"}
         ]
       }
     },
@@ -272,8 +272,8 @@
       "id": "cfl-sign-a",
       "competition": "CFL",
       "story_id": "cfl-lions-sign-boyd",
-      "title": "BC Lions sign Tyler Boyd",
-      "content": "The BC Lions signed Tyler Boyd to a one-year contract.",
+      "title": "BC Lions sign Ramys Y. Gathrshire",
+      "content": "The BC Lions signed Ramys Y. Gathrshire to a one-year contract.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/cfl-sign-a",
@@ -284,7 +284,7 @@
       "annotation": {
         "family": "roster_transaction",
         "events": [
-          {"action": "signed", "person": "Tyler Boyd", "team": "cfl.bc_lions", "competition": "CFL", "status": "asserted"}
+          {"action": "signed", "person": "Ramys Y. Gathrshire", "team": "cfl.bc_lions", "competition": "CFL", "status": "asserted"}
         ]
       }
     },
@@ -292,8 +292,8 @@
       "id": "cfl-sign-b",
       "competition": "CFL",
       "story_id": "cfl-lions-sign-boyd",
-      "title": "Tyler Boyd joins the BC Lions",
-      "content": "The BC Lions signed Tyler Boyd to a one-year contract. The club confirmed the signing on Thursday.",
+      "title": "Ramys Y. Gathrshire joins the BC Lions",
+      "content": "The BC Lions signed Ramys Y. Gathrshire to a one-year contract. The club confirmed the signing on Thursday.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/cfl-sign-b",
@@ -304,7 +304,7 @@
       "annotation": {
         "family": "roster_transaction",
         "events": [
-          {"action": "signed", "person": "Tyler Boyd", "team": "cfl.bc_lions", "competition": "CFL", "status": "asserted"}
+          {"action": "signed", "person": "Ramys Y. Gathrshire", "team": "cfl.bc_lions", "competition": "CFL", "status": "asserted"}
         ]
       }
     },
@@ -312,8 +312,8 @@
       "id": "cfl-hardneg-lions",
       "competition": "NFL",
       "story_id": "nfl-lions-sign-boyd",
-      "title": "Detroit Lions sign Tyler Boyd",
-      "content": "The Detroit Lions signed Tyler Boyd to a one-year contract.",
+      "title": "Detroit Lions sign Ramys Y. Gathrshire",
+      "content": "The Detroit Lions signed Ramys Y. Gathrshire to a one-year contract.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/cfl-hardneg-lions",
@@ -324,7 +324,7 @@
       "annotation": {
         "family": "roster_transaction",
         "events": [
-          {"action": "signed", "person": "Tyler Boyd", "team": "nfl.detroit_lions", "competition": "NFL", "status": "asserted"}
+          {"action": "signed", "person": "Ramys Y. Gathrshire", "team": "nfl.detroit_lions", "competition": "NFL", "status": "asserted"}
         ]
       }
     },
@@ -332,8 +332,8 @@
       "id": "ufl-sign-a",
       "competition": "UFL",
       "story_id": "ufl-defenders-sign-boyd",
-      "title": "DC Defenders sign Tyler Boyd",
-      "content": "The DC Defenders signed Tyler Boyd to a one-year contract.",
+      "title": "DC Defenders sign Ramys Y. Gathrshire",
+      "content": "The DC Defenders signed Ramys Y. Gathrshire to a one-year contract.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ufl-sign-a",
@@ -344,7 +344,7 @@
       "annotation": {
         "family": "roster_transaction",
         "events": [
-          {"action": "signed", "person": "Tyler Boyd", "team": "ufl.dc_defenders", "competition": "UFL", "status": "asserted"}
+          {"action": "signed", "person": "Ramys Y. Gathrshire", "team": "ufl.dc_defenders", "competition": "UFL", "status": "asserted"}
         ]
       }
     },
@@ -352,8 +352,8 @@
       "id": "ufl-sign-b",
       "competition": "UFL",
       "story_id": "ufl-defenders-sign-boyd",
-      "title": "Tyler Boyd agrees to terms with the Defenders",
-      "content": "The DC Defenders signed Tyler Boyd to a one-year contract. The league office confirmed the deal.",
+      "title": "Ramys Y. Gathrshire agrees to terms with the Defenders",
+      "content": "The DC Defenders signed Ramys Y. Gathrshire to a one-year contract. The league office confirmed the deal.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ufl-sign-b",
@@ -364,7 +364,7 @@
       "annotation": {
         "family": "roster_transaction",
         "events": [
-          {"action": "signed", "person": "Tyler Boyd", "team": "ufl.dc_defenders", "competition": "UFL", "status": "asserted"}
+          {"action": "signed", "person": "Ramys Y. Gathrshire", "team": "ufl.dc_defenders", "competition": "UFL", "status": "asserted"}
         ]
       }
     }

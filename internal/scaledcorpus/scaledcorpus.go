@@ -66,7 +66,7 @@ func League(storeLeague string) (domain.Competition, bool) {
 // not generated at run time, so the pool is part of the reproducibility
 // contract -- changing it changes every pseudonym in the corpus.
 var (
-	t94FirstHead = [...]string{
+	t94FirstHead = []string{
 		"Har", "Glad", "Ver", "Luc", "Ern", "Dor", "Clif", "Marj", "Wall", "Bea",
 		"Lest", "Eun", "Milt", "Thel", "Cec", "Ram", "Dua", "Yv", "Ros", "Op",
 		"Vau", "Imo", "Blai", "Cor", "Emm", "Leol", "Gay", "Mau", "Hers", "Zon",
@@ -79,11 +79,11 @@ var (
 		"Am", "Brog", "Cey", "Dru", "Eli", "Far", "Gian", "Hal", "Isa", "Kann",
 		"Land", "Mak", "Os", "Pay", "Sang", "Tie", "Uly", "Viol", "Wale", "Xzav",
 	}
-	t94FirstTail = [...]string{
+	t94FirstTail = []string{
 		"old", "ys", "ence", "ie", "nest", "oth", "ord", "orie", "ace", "ice",
 		"al", "ette",
 	}
-	t94LastStem = [...]string{
+	t94LastStem = []string{
 		"Quim", "Tark", "Bellw", "Crump", "Hollow", "Pett", "Whit", "Kestl", "Dobb", "Fen",
 		"Grimsh", "Holly", "Ivan", "Jarm", "Laid", "Mowbr", "Nunn", "Ostrand", "Pyle", "Radcl",
 		"Stroud", "Thistl", "Under", "Vanc", "Wexl", "Yarb", "Zink", "Ashb", "Brack", "Cadle",
@@ -95,7 +95,7 @@ var (
 		"Fosset", "Gliss", "Havem", "Imes", "Jarnag", "Kindig", "Lindav", "Macumb", "Pender", "Quint",
 		"Rosenb", "Sanderl", "Troscl", "Ulibel", "Villal", "Westl", "Yearw", "Zufelt", "Batter", "Cleft",
 	}
-	t94LastTail = [...]string{
+	t94LastTail = []string{
 		"by", "ton", "well", "ham", "wood", "field", "man", "shire", "bury", "ford",
 		"land", "worth", "ridge", "mont",
 	}
@@ -212,6 +212,55 @@ func (p *Pseudonym) SyntheticName(index int) string {
 		return ""
 	}
 	return p.For("synthetic-person-" + strconv.Itoa(index))
+}
+
+// IsPseudonym reports whether name is one the committed pools can compose:
+// "<given> <initial>. <surname>", with each part drawn from a pool.
+//
+// This is a **closed-vocabulary** check, and the difference from a list of real
+// players is the whole point. A list of real names rejects the names on the
+// list and is silent about every other name in the language, so passing it
+// proves almost nothing; a closed vocabulary rejects every name the
+// substitution could not have written, which is the property an audit needs.
+// The pools are committed, finite and reviewable, so the check is reproducible
+// by anyone who clones the repository and needs no person catalogue.
+func IsPseudonym(name string) bool {
+	fields := strings.Fields(strings.TrimSpace(name))
+	if len(fields) != 3 {
+		return false
+	}
+	if !inPool(fields[0], t94FirstHead, t94FirstTail) {
+		return false
+	}
+	if len(fields[1]) != 2 || fields[1][1] != '.' ||
+		!strings.ContainsRune(t94MiddleInitials, rune(fields[1][0])) {
+		return false
+	}
+	return inPool(fields[2], t94LastStem, t94LastTail)
+}
+
+// inPool reports whether name is head+tail for the two pools a synthetic name
+// component is built from. It tests the split rather than enumerating the
+// cross product, which would be a thousand strings per call.
+func inPool(name string, heads, tails []string) bool {
+	if name == "" {
+		return false
+	}
+	for _, tail := range tails {
+		if !strings.HasSuffix(name, tail) {
+			continue
+		}
+		stem := strings.TrimSuffix(name, tail)
+		if stem == "" {
+			continue
+		}
+		for _, head := range heads {
+			if head == stem {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // Map builds the real-to-pseudonym table for a set of names and fails if two

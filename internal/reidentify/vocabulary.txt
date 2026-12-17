@@ -1,0 +1,126 @@
+# The proper nouns and ordinary words an evaluation corpus is entitled to use
+# beyond what the catalogue and the pseudonym pools already account for.
+#
+# This file is the OTHER HALF of the audit's vocabulary, and it exists because
+# a corpus written by hand or rewritten by a model is not closed the way a
+# generated one is. Everything here has been read by a person: the list is
+# deliberately short enough that adding a word means someone looks at it.
+#
+# The check this feeds is not "is this name on a list of real players". A list
+# of real players rejects the names on it and says nothing about the rest of the
+# language, so passing one proves very little. What this enables instead is the
+# complement: a proper noun in a corpus that is neither a team, a role, an
+# award, a pseudonym nor a word on this list is a proper noun nobody accounted
+# for, and that is what gets flagged.
+#
+# One word per line. '#' starts a comment; blank lines are ignored.
+
+# Calendar. The corpora state dates in prose, and a month or a day name is not
+# an identifier on its own.
+January
+February
+March
+April
+May
+June
+July
+August
+September
+October
+November
+December
+Monday
+Tuesday
+Wednesday
+Thursday
+Friday
+Saturday
+Sunday
+
+# Words the corpus generators write. These are the ordinary English the
+# templates and their fillers are made of, not names.
+Details
+His
+He
+League
+Note
+Report
+Year
+Week
+
+# Position and staff words. The catalogue's role list is mostly abbreviations
+# (HC, OG, EDGE), so prose that spells a position out is not covered by it.
+Coach
+Offensive
+Defensive
+Player
+Quarterback
+Receiver
+Lineman
+Linebacker
+Wide
+Cornerback
+Tight
+End
+Back
+Safety
+Guard
+Tackle
+Coordinator
+General
+Manager
+Junior
+
+# Honours. An award name is public and shared across the sport; naming one
+# identifies no individual.
+Award
+Bowl
+Heisman
+Trophy
+Rose
+Shrine
+Pro
+All
+
+# Competition vocabulary, including the abbreviations the coverage uses. An
+# abbreviation names a league or a list, not a person.
+American
+IR
+MVP
+NFL
+PUP
+Canadian
+Conference
+College
+Draft
+Football
+Playoff
+National
+United
+Defenders
+Mustangs
+
+# The placeholder venue the generator writes. Split across two words by the
+# tokenizer, so both halves are listed.
+Synthetic
+Venue
+Stadium
+Field
+Harbor
+
+# Place names carried by reconstructed source text. A club's own city is not
+# an identifier — the club is public — but a birthplace or a hometown attached
+# to a person is, and that is a separate check (biographical_detail) rather
+# than something this list can settle. Adding a place here permits the word;
+# it does not permit the combination.
+Cedar
+Honolulu
+Quebec
+Rwanda
+Waco
+Xavier
+Memphis
+Toronto
+Montreal
+Michigan
+Oregon

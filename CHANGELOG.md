@@ -22,6 +22,46 @@ policy live in [RELEASE.md](RELEASE.md).
 
 ### Added
 
+- **De-identification audit for the published corpora** (ticket #99).
+  `internal/reidentify` audits a corpus for re-identification risk and performs
+  no I/O: the corpus arrives as a value, the catalogue as an argument. It does
+  **not** use a list of real players and coaches — a blacklist rejects the
+  names on it and is silent about the rest of the language, and the library
+  already holds a rule against carrying a people catalogue. It takes the
+  complement instead: a proper noun is accounted for if it is a club, a role, a
+  name the committed pseudonym pools can compose, or one of 120 reviewed words.
+  Four codes: `url_resolvable`, `person_not_synthetic`, `name_not_synthetic`
+  and `biographical_detail`, the last of which exists because a pseudonymised
+  player attached to a real club and a real birthplace can still be found and no
+  rename fixes it. `cmd/deidaudit` runs it, and `cmd/deidaudit -check` compares
+  a corpus against the committed record in `testdata/corpus/DEIDENTIFIED.json`,
+  matching findings **and** counts so that trading one finding for another is
+  drift. CI runs it; the audit needs no network because the catalogues, the
+  pools and the word list are embedded. Three false-positive guards carry as
+  much weight as the checks: a pseudonym is matched as a whole (`Quarterback
+  Chaunette U. Rosenbwell` is one run, `LaVoth` is one word), and a capital
+  that only capitalises an ordinary word is not a name. `TestT99VocabularyStaysSmall`
+  caps the word list at 120 entries so it cannot grow into the catalogue it
+  replaced. See `testdata/corpus/DEIDENTIFICATION.md` for the decisions,
+  including why game dates and scores are invented rather than perturbed.
+
+### Changed
+
+- **`corpus.json` names are now drawn from the committed pseudonym pools**
+  (ticket #99). Seven names a reader could match to real people — `Tyler Boyd`,
+  `Ronnie Harrison Jr.`, `Malik Washington`, `Robert Jones`, `John Smith`,
+  `Tom Baker`, `Ray Cole` — and one real stadium (`Arrowhead Stadium`, now a
+  synthetic venue) are gone. The corpus README described those names as
+  synthetic; they are not, and the audit now enforces that the claim is true.
+  Engine metrics on the corpus are unchanged to the digit (extraction `tp=21`,
+  `P=1.000 R=1.000 F1=1.000`; pairwise `1.000`; cluster `R=0.625 F1=0.769`;
+  false merges `0`), which is what a corpus whose labels follow the text should
+  do when its people are renamed.
+- **`scaledcorpus.Pseudonym` gained `IsPseudonym`**, a closed-vocabulary check
+  that reports whether a name is one the committed pools can compose. It tests
+  the head/tail split rather than enumerating the cross product. The four name
+  pools changed from arrays to slices to support it; the pool contents are
+  unchanged, so no pseudonym in any corpus moves.
 - **Reuse verified against a second consumer** (ticket #42).
   `testdata/consumer/phins-news-engine/` is a consumer-shaped program with its
   own wire field names, its own feed league codes and **two independently

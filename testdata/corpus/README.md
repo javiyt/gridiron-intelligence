@@ -17,6 +17,9 @@ it at runtime.
 - `coverage.json` — the coverage profile a scaled corpus must match, with the
   reason for every number. See [`COVERAGE.md`](COVERAGE.md) and
   `internal/scaledcoverage`.
+- `DEIDENTIFIED.json` — the committed record of what the re-identification
+  audit found in each corpus above, and the ticket that clears each recorded
+  finding. See [`DEIDENTIFICATION.md`](DEIDENTIFICATION.md).
 - `README.md` — this document: annotation guidelines, licensing, hard
   negatives, split strategy and family coverage.
 
@@ -32,9 +35,10 @@ No copyrighted article text is redistributed. Every article in
 an IR placement, a portal entry, a coaching hire) without copying any
 real article. Concretely:
 
-- Player and coach names are synthetic (`Malik Washington` aside, which
-  reuses the already-public synthetic-fixture name from
-  `testdata/PROVENANCE.md`; all others are invented).
+- Player and coach names are drawn from the committed pseudonym pools in
+  `internal/scaledcorpus`, and the audit in `internal/reidentify` rejects any
+  name they cannot compose. See
+  [`DEIDENTIFICATION.md`](DEIDENTIFICATION.md).
 - `source.url` always uses the reserved, non-resolving domain
   `example.invalid` (RFC 2606), so no CI run or consumer can reach a
   real source.
@@ -99,7 +103,7 @@ by test, not by the validator.
         "team": "catalogue team id",
         "opponent": "catalogue team id (required when the rule kind is team_pair)",
         "score": "27-10 (optional; requires date)",
-        "venue": "Arrowhead Stadium (optional)",
+        "venue": "Harbor Field (optional)",
         "date": "2026-09-14 (optional, YYYY-MM-DD)",
         "competition": "must equal the article competition",
         "status": "asserted"
@@ -157,7 +161,7 @@ explaining why it is hard. The corpus ships these families:
 - **Same nickname, different leagues**: `cfl-sign-a` (BC Lions) vs
   `cfl-hardneg-lions` (Detroit Lions).
 - **Identical person name, cross-league**: `cfl-sign-a` vs `ufl-sign-a`
-  (both "signed Tyler Boyd").
+  (both "signed Ramys Y. Gathrshire").
 
 ## Split strategy (no leakage)
 
