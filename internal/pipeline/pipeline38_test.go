@@ -34,7 +34,7 @@ func t38Corpus(t *testing.T) evalcorpus.Corpus {
 	if err := json.Unmarshal(b, &c); err != nil {
 		t.Fatalf("decoding corpus: %v", err)
 	}
-	if err := evalcorpus.Validate(c); err != nil {
+	if err := evalcorpus.Validate(c, t38Config(t)); err != nil {
 		t.Fatalf("validating corpus: %v", err)
 	}
 	return c

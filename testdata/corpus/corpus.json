@@ -1,5 +1,5 @@
 {
-  "version": "1",
+  "version": "2",
   "license": {
     "policy": "reconstructed-fixtures",
     "notes": "Every article in this corpus is reconstructed synthetic text that reproduces the facts of common football-news report shapes without copying, redistributing or scraping any copyrighted article. Names of players and coaches are synthetic; source URLs use the reserved example.invalid domain and never resolve. See README.md for the full annotation guidelines."
@@ -19,7 +19,7 @@
         "published_at": "2026-09-01T14:00:00Z"
       },
       "annotation": {
-        "family": "injury",
+        "family": "injury_transaction",
         "events": [
           {"action": "placed_on_ir", "person": "Malik Washington", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"},
           {"action": "placed_on_ir", "person": "Ronnie Harrison Jr.", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
@@ -40,7 +40,7 @@
         "published_at": "2026-09-01T17:00:00Z"
       },
       "annotation": {
-        "family": "injury",
+        "family": "injury_transaction",
         "events": [
           {"action": "placed_on_ir", "person": "Malik Washington", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"},
           {"action": "placed_on_ir", "person": "Ronnie Harrison Jr.", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
@@ -61,7 +61,7 @@
         "published_at": "2026-09-01T19:00:00Z"
       },
       "annotation": {
-        "family": "injury",
+        "family": "injury_transaction",
         "events": [
           {"action": "placed_on_ir", "person": "Ronnie Harrison Jr.", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
         ]
@@ -81,7 +81,7 @@
         "published_at": "2026-09-02T15:00:00Z"
       },
       "annotation": {
-        "family": "transaction",
+        "family": "roster_transaction",
         "events": [
           {"action": "signed", "person": "Malik Washington", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
         ]
@@ -101,7 +101,7 @@
         "published_at": "2026-09-02T17:00:00Z"
       },
       "annotation": {
-        "family": "transaction",
+        "family": "roster_transaction",
         "events": [
           {"action": "signed", "person": "Malik Washington", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
         ]
@@ -121,7 +121,7 @@
         "published_at": "2026-09-02T20:00:00Z"
       },
       "annotation": {
-        "family": "transaction",
+        "family": "roster_transaction",
         "events": [
           {"action": "waived", "person": "Malik Washington", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
         ]
@@ -141,9 +141,29 @@
         "published_at": "2026-09-03T10:00:00Z"
       },
       "annotation": {
-        "family": "transaction",
+        "family": "roster_transaction",
         "events": [
           {"action": "signed", "person": "Robert Jones", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
+        ]
+      }
+    },
+    {
+      "id": "nfl-game-win",
+      "competition": "NFL",
+      "story_id": "nfl-game-chiefs-raiders",
+      "title": "Chiefs beat Raiders 27-10",
+      "content": "The Kansas City Chiefs beat the Las Vegas Raiders 27-10 at Arrowhead Stadium on September 14, 2026.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/nfl-game-win",
+        "license": "reconstructed-fixture-facts",
+        "reconstructed": true,
+        "published_at": "2026-09-14T23:00:00Z"
+      },
+      "annotation": {
+        "family": "game",
+        "events": [
+          {"action": "game_win", "team": "nfl.kansas_city_chiefs", "opponent": "nfl.las_vegas_raiders", "score": "27-10", "venue": "Arrowhead Stadium", "date": "2026-09-14", "competition": "NFL", "status": "asserted"}
         ]
       }
     },
@@ -161,7 +181,7 @@
         "published_at": "2026-09-05T18:00:00Z"
       },
       "annotation": {
-        "family": "portal",
+        "family": "transfer_portal",
         "events": [
           {"action": "transfer_portal_entered", "person": "John Smith", "team": "ncaa.michigan_wolverines", "competition": "NCAA", "status": "asserted"}
         ]
@@ -181,7 +201,7 @@
         "published_at": "2026-09-05T19:00:00Z"
       },
       "annotation": {
-        "family": "portal",
+        "family": "transfer_portal",
         "events": [
           {"action": "transfer_portal_entered", "person": "John Smith", "team": "ncaa.michigan_wolverines", "competition": "NCAA", "status": "asserted"}
         ]
@@ -201,7 +221,7 @@
         "published_at": "2026-09-06T12:00:00Z"
       },
       "annotation": {
-        "family": "portal",
+        "family": "transfer_portal",
         "events": [
           {"action": "transfer_portal_entered", "person": "Robert Jones", "team": "ncaa.ohio_state_buckeyes", "competition": "NCAA", "status": "asserted"}
         ]
@@ -262,7 +282,7 @@
         "published_at": "2026-09-10T16:00:00Z"
       },
       "annotation": {
-        "family": "transaction",
+        "family": "roster_transaction",
         "events": [
           {"action": "signed", "person": "Tyler Boyd", "team": "cfl.bc_lions", "competition": "CFL", "status": "asserted"}
         ]
@@ -282,7 +302,7 @@
         "published_at": "2026-09-10T18:00:00Z"
       },
       "annotation": {
-        "family": "transaction",
+        "family": "roster_transaction",
         "events": [
           {"action": "signed", "person": "Tyler Boyd", "team": "cfl.bc_lions", "competition": "CFL", "status": "asserted"}
         ]
@@ -302,7 +322,7 @@
         "published_at": "2026-09-10T17:00:00Z"
       },
       "annotation": {
-        "family": "transaction",
+        "family": "roster_transaction",
         "events": [
           {"action": "signed", "person": "Tyler Boyd", "team": "nfl.detroit_lions", "competition": "NFL", "status": "asserted"}
         ]
@@ -322,7 +342,7 @@
         "published_at": "2026-09-11T19:00:00Z"
       },
       "annotation": {
-        "family": "transaction",
+        "family": "roster_transaction",
         "events": [
           {"action": "signed", "person": "Tyler Boyd", "team": "ufl.dc_defenders", "competition": "UFL", "status": "asserted"}
         ]
@@ -342,7 +362,7 @@
         "published_at": "2026-09-11T22:00:00Z"
       },
       "annotation": {
-        "family": "transaction",
+        "family": "roster_transaction",
         "events": [
           {"action": "signed", "person": "Tyler Boyd", "team": "ufl.dc_defenders", "competition": "UFL", "status": "asserted"}
         ]

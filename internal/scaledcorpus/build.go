@@ -52,12 +52,17 @@ type Rewrite struct {
 	// The relation is declared, never inferred from text length. Deriving it
 	// from the rewrite would make the ground truth a function of the thing
 	// being measured, which is the opposite of what a labelled corpus is for.
-	Relation string   `json:"relation,omitempty"`
-	Title    string   `json:"title"`
-	Content  string   `json:"content"`
-	Family   string   `json:"family"`
-	Persons  []string `json:"persons"`
-	Events   []Event  `json:"events"`
+	Relation string `json:"relation,omitempty"`
+	Title    string `json:"title"`
+	Content  string `json:"content"`
+	Family   string `json:"family"`
+	// Diagnostics are diagnostic codes the article must produce. Empty means
+	// the article is expected to yield nothing, which is how a story the rule
+	// catalogue has no rule for is recorded: the text stays, the label does
+	// not pretend to a rule that does not exist.
+	Diagnostics []string `json:"diagnostics,omitempty"`
+	Persons     []string `json:"persons"`
+	Events      []Event  `json:"events"`
 }
 
 // Build assembles a corpus from a snapshot and its rewrites.
@@ -128,9 +133,15 @@ func Build(seed string, stories []Story, rewrites []Rewrite, cfg domain.Config) 
 	if err != nil {
 		return evalcorpus.Corpus{}, err
 	}
+	ruleByID := make(map[string]domain.Rule, len(cfg.Rules))
+	for _, r := range cfg.Rules {
+		ruleByID[r.ID] = r
+	}
 
 	c := evalcorpus.Corpus{
-		Version: Version,
+		// The corpus schema version, not the generator version: a reader of the
+		// file needs the schema it can parse, not the tool that wrote it.
+		Version: evalcorpus.CorpusVersion,
 		License: evalcorpus.Policy{
 			Policy: "reconstructed-fixtures",
 			Notes: "Text is model-rewritten from facts observed in a news-store " +
@@ -177,7 +188,22 @@ func Build(seed string, stories []Story, rewrites []Rewrite, cfg domain.Config) 
 		}
 
 		ann := evalcorpus.Annotation{Family: rw.Family}
+		for _, code := range rw.Diagnostics {
+			ann.Diagnostics = append(ann.Diagnostics, evalcorpus.Diagnostic{Code: code})
+		}
 		for _, ev := range rw.Events {
+			rule, ok := ruleByID[ev.Action]
+			if !ok {
+				return evalcorpus.Corpus{}, fmt.Errorf(
+					"scaledcorpus: story %s: action %q is not a rule in the catalogue", story.StoryID, ev.Action)
+			}
+			if len(ann.Events) == 0 {
+				ann.Family = rule.Category
+			} else if existing := ann.Events[0]; existing.Action != "" && categoryOf(ruleByID, existing.Action) != rule.Category {
+				return evalcorpus.Corpus{}, fmt.Errorf(
+					"scaledcorpus: story %s: events span categories %q and %q; an article belongs to one family",
+					story.StoryID, categoryOf(ruleByID, existing.Action), rule.Category)
+			}
 			teamID := ""
 			if ev.Team != "" {
 				id, ok := index[SlugForm(ev.Team)]
@@ -209,6 +235,13 @@ func Build(seed string, stories []Story, rewrites []Rewrite, cfg domain.Config) 
 				Competition: string(league),
 				Status:      ev.Status,
 			})
+		}
+
+		if len(ann.Events) == 0 && !isCategory(cfg, ann.Family) {
+			// An article with no labelled event still names the family it is
+			// shaped like, and that name has to be one the schema accepts.
+			return evalcorpus.Corpus{}, fmt.Errorf(
+				"scaledcorpus: story %s: family %q is not a rule catalogue category", story.StoryID, ann.Family)
 		}
 
 		c.Articles = append(c.Articles, evalcorpus.Article{
@@ -386,6 +419,26 @@ func checkTeamLabels(articles []evalcorpus.Article, rewrites []Rewrite, byID map
 }
 
 // newIndex indexes the catalogue by every surface form a store slug can take.
+// isCategory reports whether name is a rule catalogue category, which is
+// what an annotation family is.
+func isCategory(cfg domain.Config, name string) bool {
+	for _, r := range cfg.Rules {
+		if r.Category == name {
+			return true
+		}
+	}
+	return false
+}
+
+// categoryOf returns the catalogue category of a rule id, or "" when the
+// catalogue has no such rule.
+func categoryOf(rules map[string]domain.Rule, id string) string {
+	if r, ok := rules[id]; ok {
+		return r.Category
+	}
+	return ""
+}
+
 func newIndex(cfg domain.Config) (map[string]string, map[string]domain.Competition, error) {
 	idx := make(map[string]string, len(cfg.Teams)*3)
 	comp := make(map[string]domain.Competition, len(cfg.Teams))

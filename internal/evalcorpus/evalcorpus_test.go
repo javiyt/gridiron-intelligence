@@ -4,6 +4,9 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/javiyt/gridiron-intelligence/internal/catalog"
+	"github.com/javiyt/gridiron-intelligence/internal/domain"
 )
 
 // baseCorpus is a minimal valid four-league corpus used to mutate one
@@ -25,13 +28,13 @@ func baseCorpus() Corpus {
 		Version: CorpusVersion,
 		License: Policy{Policy: "reconstructed-fixtures", Notes: "synthetic"},
 		Articles: []Article{
-			art("n1", "NFL", "s-nfl", "transaction", "signed", "A"),
-			art("n2", "NFL", "s-nfl", "transaction", "signed", "A"),
-			art("n3", "NFL", "s-nfl", "transaction", "signed", "A"),
-			art("c1", "CFL", "s-cfl", "transaction", "signed", "B"),
-			art("u1", "UFL", "s-ufl", "transaction", "signed", "C"),
-			art("d1", "NCAA", "s-college-6", "portal", "transfer_portal_entered", "D"),
-			art("d2", "NCAA", "s-college-8", "portal", "transfer_portal_entered", "E"),
+			art("n1", "NFL", "s-nfl", "roster_transaction", "signed", "A"),
+			art("n2", "NFL", "s-nfl", "roster_transaction", "signed", "A"),
+			art("n3", "NFL", "s-nfl", "roster_transaction", "signed", "A"),
+			art("c1", "CFL", "s-cfl", "roster_transaction", "signed", "B"),
+			art("u1", "UFL", "s-ufl", "roster_transaction", "signed", "C"),
+			art("d1", "NCAA", "s-college-6", "transfer_portal", "transfer_portal_entered", "D"),
+			art("d2", "NCAA", "s-college-8", "transfer_portal", "transfer_portal_entered", "E"),
 		},
 		Pairs: []Pair{
 			{A: "n1", B: "n2", Label: LabelPositive, StoryID: "s-nfl"},
@@ -44,7 +47,7 @@ func baseCorpus() Corpus {
 }
 
 func TestValidateBase(t *testing.T) {
-	if err := Validate(baseCorpus()); err != nil {
+	if err := Validate(baseCorpus(), t97Catalog(t)); err != nil {
 		t.Fatalf("base corpus must validate: %v", err)
 	}
 }
@@ -75,7 +78,7 @@ func TestValidateRejects(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			c := baseCorpus()
 			tc.mut(&c)
-			err := Validate(c)
+			err := Validate(c, t97Catalog(t))
 			if err == nil || !strings.Contains(err.Error(), tc.want) {
 				t.Fatalf("want error containing %q, got %v", tc.want, err)
 			}
@@ -106,7 +109,7 @@ func validSplit(s string) bool {
 }
 
 func TestReportCounts(t *testing.T) {
-	r, err := baseCorpus().Report()
+	r, err := baseCorpus().Report(t97Catalog(t))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -122,7 +125,19 @@ func TestReportCounts(t *testing.T) {
 	// Report refuses to summarize an invalid corpus.
 	bad := baseCorpus()
 	bad.Version = "99"
-	if _, err := bad.Report(); err == nil {
+	if _, err := bad.Report(t97Catalog(t)); err == nil {
 		t.Fatal("report must fail on invalid corpus")
 	}
+}
+
+// t97Catalog loads the rule catalogue the vocabulary checks read from. The
+// family and action vocabularies are the catalogue's, so a test that does not
+// load it cannot say anything about them.
+func t97Catalog(t *testing.T) domain.Config {
+	t.Helper()
+	cfg, err := catalog.DefaultConfig()
+	if err != nil {
+		t.Fatalf("catalogue: %v", err)
+	}
+	return cfg
 }

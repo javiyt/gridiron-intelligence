@@ -6,6 +6,7 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/javiyt/gridiron-intelligence/internal/catalog"
 	"github.com/javiyt/gridiron-intelligence/internal/evalcorpus"
 )
 
@@ -78,10 +79,14 @@ func t31Setup(t *testing.T) (evalcorpus.Corpus, map[string]Features) {
 // all three labels and records its reconstruction licensing.
 func TestT31CorpusValidatesAndCovers(t *testing.T) {
 	c, _ := t31Setup(t)
-	if err := evalcorpus.Validate(c); err != nil {
+	cfg, cfgErr := catalog.DefaultConfig()
+	if cfgErr != nil {
+		t.Fatalf("catalogue: %v", cfgErr)
+	}
+	if err := evalcorpus.Validate(c, cfg); err != nil {
 		t.Fatalf("shipped corpus must validate: %v", err)
 	}
-	r, err := c.Report()
+	r, err := c.Report(cfg)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -147,15 +152,35 @@ func TestT31AnnotationsExtracted(t *testing.T) {
 		f := feats[a.ID]
 		got := map[string]bool{}
 		for _, ev := range f.Events {
+			person := ""
 			if ev.Person != nil {
-				got[ev.Action+"|"+ev.Person.Name] = true
+				person = ev.Person.Name
 			}
+			got[t31Key(ev.Action, person, ev.Team, ev.Opponent)] = true
 		}
 		for _, ev := range a.Annotation.Events {
-			if !got[ev.Action+"|"+ev.Person] {
-				t.Fatalf("article %s: annotated event %s|%s not extracted (got %v)", a.ID, ev.Action, ev.Person, got)
+			// The key is what the annotation actually claims: a person event is
+			// identified by its person, a team_pair event by its pair. Keying
+			// every event by person would make the game rules uncheckable.
+			if !got[t31Key(ev.Action, ev.Person, ev.Team, ev.Opponent)] {
+				t.Fatalf("article %s: annotated event %s not extracted (got %v)", a.ID, t31Key(ev.Action, ev.Person, ev.Team, ev.Opponent), got)
 			}
 		}
+	}
+}
+
+// t31Key names an extracted event the way the annotation does: the most
+// specific identity the annotation declares.
+func t31Key(action, person, team, opponent string) string {
+	switch {
+	case opponent != "":
+		return action + "|" + team + "|" + opponent
+	case person != "":
+		return action + "|" + person
+	case team != "":
+		return action + "|" + team
+	default:
+		return action
 	}
 }
 

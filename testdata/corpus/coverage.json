@@ -1,391 +1,445 @@
 {
- "version": "1",
- "measured_at": "2026-12-16",
- "store_stories": 26634,
- "store_with_teams": 17340,
- "store_with_people": 0,
- "store_with_competition": 18029,
- "league_floor": 4,
- "rule_floor": 2,
- "article_target": 96,
- "leagues": [
-  {
-   "competition": "NFL",
-   "stories": 12503,
-   "share": 0.69349,
-   "target": 61,
-   "basis": "proportional",
-   "reason": "12503 of 18029 competition-bearing stories; a proportional share would starve the thin leagues, so the floors are taken first and the remainder split here"
-  },
-  {
-   "competition": "NCAA",
-   "stories": 5411,
-   "share": 0.30013,
-   "target": 27,
-   "basis": "proportional",
-   "reason": "5411 of 18029 competition-bearing stories; a proportional share would starve the thin leagues, so the floors are taken first and the remainder split here"
-  },
-  {
-   "competition": "CFL",
-   "stories": 95,
-   "share": 0.00527,
-   "target": 4,
-   "basis": "floor",
-   "reason": "95 stories in the store; a proportional share of 96 articles would be 0.51 of an article, so this is a stated floor and not a proportion"
-  },
-  {
-   "competition": "UFL",
-   "stories": 20,
-   "share": 0.00111,
-   "target": 4,
-   "basis": "floor",
-   "reason": "20 stories in the store; a proportional share of 96 articles would be 0.11 of an article, so this is a stated floor and not a proportion"
-  }
- ],
- "excluded": [
-  {
-   "what": "stories with no competition",
-   "stories": 8605,
-   "reason": "the library requires competition context on every article, and these 8,605 stories carry none; they are the single largest group in the store and cannot become corpus articles as they stand. This is a finding about the store, not a gap in the profile."
-  },
-  {
-   "what": "people",
-   "stories": 0,
-   "reason": "the store records no person labels on any row, so person ground truth cannot come from it; every person in the corpus was identified from article text by the rewrite step"
-  },
-  {
-   "what": "annotation families outside transaction, injury, portal and coaching",
-   "reason": "the evaluation schema accepts exactly four annotation families, so award, game and rule_change rules cannot be labelled until the schema is extended"
-  },
-  {
-   "what": "cross-story clustering labels",
-   "reason": "the store records one article per story and never links two stories, so no two store stories can be shown to be the same event and cross-story positives would have to be invented"
-  },
-  {
-   "what": "catalogue rule for a voluntary resignation",
-   "reason": "the coaching category offers fired, hired, interview and promoted, and none expresses a coach stepping down of his own accord. A real store story of exactly that shape could not be labelled, so the article stays in the corpus unlabelled and the gap is recorded here rather than papered over by forcing it onto fired."
-  },
-  {
-   "what": "catalogue rule for a return from retirement",
-   "reason": "no category carries it. The nearest rules describe entering or leaving the transfer portal, which is a different event, so labelling one as the other would be wrong."
-  }
- ],
- "families": [
-  {
-   "family": "transaction",
-   "target": 46,
-   "reason": "carries 16 of the 41 catalogue rules and is the shape the store is densest in; targeted in proportion to rule count, not to store text"
-  },
-  {
-   "family": "injury",
-   "target": 22,
-   "reason": "carries 8 of the 41 catalogue rules"
-  },
-  {
-   "family": "portal",
-   "target": 14,
-   "reason": "carries 5 of the 41 catalogue rules, of which 3 are recruiting rules the store almost never covers"
-  },
-  {
-   "family": "coaching",
-   "target": 14,
-   "reason": "carries 5 of the 41 catalogue rules"
-  }
- ],
- "rules": [
-  {
-   "id": "activated_from_ir",
-   "category": "injury_transaction",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "activated_from_pup",
-   "category": "injury_transaction",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "award_nomination",
-   "category": "award",
-   "status": "targeted",
-   "min": 2,
-   "blocked_by": "#97",
-   "reason": "the annotation schema accepts no family for this category, so the corpus cannot label an example of it yet"
-  },
-  {
-   "id": "award_won",
-   "category": "award",
-   "status": "targeted",
-   "min": 2,
-   "blocked_by": "#97",
-   "reason": "the annotation schema accepts no family for this category, so the corpus cannot label an example of it yet"
-  },
-  {
-   "id": "claimed",
-   "category": "roster_transaction",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "committed",
-   "category": "recruiting",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "contract_extension",
-   "category": "contract",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "contract_restructure",
-   "category": "contract",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "decommitted",
-   "category": "recruiting",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "draft_declared",
-   "category": "draft",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "draft_selected",
-   "category": "draft",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "elevated",
-   "category": "roster_transaction",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "fired",
-   "category": "coaching",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "game_loss",
-   "category": "game",
-   "status": "targeted",
-   "min": 2,
-   "blocked_by": "#97",
-   "reason": "the four team_pair rules: a game fixture must name an opponent, a score, a venue and a date, and the annotation schema accepts no game family yet"
-  },
-  {
-   "id": "game_prediction",
-   "category": "game",
-   "status": "targeted",
-   "min": 2,
-   "blocked_by": "#97",
-   "reason": "the four team_pair rules: a game fixture must name an opponent, a score, a venue and a date, and the annotation schema accepts no game family yet"
-  },
-  {
-   "id": "game_preview",
-   "category": "game",
-   "status": "targeted",
-   "min": 2,
-   "blocked_by": "#97",
-   "reason": "the four team_pair rules: a game fixture must name an opponent, a score, a venue and a date, and the annotation schema accepts no game family yet"
-  },
-  {
-   "id": "game_win",
-   "category": "game",
-   "status": "targeted",
-   "min": 2,
-   "blocked_by": "#97",
-   "reason": "the four team_pair rules: a game fixture must name an opponent, a score, a venue and a date, and the annotation schema accepts no game family yet"
-  },
-  {
-   "id": "hired",
-   "category": "coaching",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "interview",
-   "category": "coaching",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "negotiation_list_added",
-   "category": "league_transaction",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "placed_on_ir",
-   "category": "injury_transaction",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "placed_on_practice_squad",
-   "category": "roster_transaction",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "placed_on_pup",
-   "category": "injury_transaction",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "practice_absence",
-   "category": "practice",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "practice_return",
-   "category": "practice",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "promoted",
-   "category": "coaching",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "released",
-   "category": "roster_transaction",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "retired",
-   "category": "retirement",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "returned_to_practice_squad",
-   "category": "roster_transaction",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "rule_change",
-   "category": "rule_change",
-   "status": "targeted",
-   "min": 2,
-   "blocked_by": "#97",
-   "reason": "the annotation schema accepts no family for this category, so the corpus cannot label an example of it yet"
-  },
-  {
-   "id": "ruled_out",
-   "category": "injury",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "scholarship_offered",
-   "category": "recruiting",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "signed",
-   "category": "roster_transaction",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "suspended",
-   "category": "discipline",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "suspended_list_added",
-   "category": "league_transaction",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "team_option_exercised",
-   "category": "contract",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "traded",
-   "category": "trade",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "transfer_portal_entered",
-   "category": "transfer_portal",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "transfer_portal_exited",
-   "category": "transfer_portal",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "tryout",
-   "category": "tryout",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  },
-  {
-   "id": "waived",
-   "category": "roster_transaction",
-   "status": "targeted",
-   "min": 2,
-   "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
-  }
- ]
+  "version": "1",
+  "measured_at": "2026-12-16",
+  "store_stories": 26634,
+  "store_with_teams": 17340,
+  "store_with_people": 0,
+  "store_with_competition": 18029,
+  "league_floor": 4,
+  "rule_floor": 2,
+  "article_target": 96,
+  "leagues": [
+    {
+      "competition": "NFL",
+      "stories": 12503,
+      "share": 0.69349,
+      "target": 61,
+      "basis": "proportional",
+      "reason": "12503 of 18029 competition-bearing stories; a proportional share would starve the thin leagues, so the floors are taken first and the remainder split here"
+    },
+    {
+      "competition": "NCAA",
+      "stories": 5411,
+      "share": 0.30013,
+      "target": 27,
+      "basis": "proportional",
+      "reason": "5411 of 18029 competition-bearing stories; a proportional share would starve the thin leagues, so the floors are taken first and the remainder split here"
+    },
+    {
+      "competition": "CFL",
+      "stories": 95,
+      "share": 0.00527,
+      "target": 4,
+      "basis": "floor",
+      "reason": "95 stories in the store; a proportional share of 96 articles would be 0.51 of an article, so this is a stated floor and not a proportion"
+    },
+    {
+      "competition": "UFL",
+      "stories": 20,
+      "share": 0.00111,
+      "target": 4,
+      "basis": "floor",
+      "reason": "20 stories in the store; a proportional share of 96 articles would be 0.11 of an article, so this is a stated floor and not a proportion"
+    }
+  ],
+  "excluded": [
+    {
+      "what": "stories with no competition",
+      "stories": 8605,
+      "reason": "the library requires competition context on every article, and these 8,605 stories carry none; they are the single largest group in the store and cannot become corpus articles as they stand. This is a finding about the store, not a gap in the profile."
+    },
+    {
+      "what": "people",
+      "stories": 0,
+      "reason": "the store records no person labels on any row, so person ground truth cannot come from it; every person in the corpus was identified from article text by the rewrite step"
+    },
+    {
+      "what": "cross-story clustering labels",
+      "reason": "the store records one article per story and never links two stories, so no two store stories can be shown to be the same event and cross-story positives would have to be invented"
+    },
+    {
+      "what": "catalogue rule for a voluntary resignation",
+      "reason": "the coaching category offers fired, hired, interview and promoted, and none expresses a coach stepping down of his own accord. A real store story of exactly that shape could not be labelled, so the article stays in the corpus unlabelled and the gap is recorded here rather than papered over by forcing it onto fired."
+    },
+    {
+      "what": "catalogue rule for a return from retirement",
+      "reason": "no category carries it. The nearest rules describe entering or leaving the transfer portal, which is a different event, so labelling one as the other would be wrong."
+    }
+  ],
+  "families": [
+    {
+      "family": "award",
+      "target": 5,
+      "reason": "2 of the 41 catalogue rules; unblocked by #97, which widened the annotation schema rather than the catalogue"
+    },
+    {
+      "family": "coaching",
+      "target": 9,
+      "reason": "4 of the 41 catalogue rules"
+    },
+    {
+      "family": "contract",
+      "target": 7,
+      "reason": "3 of the 41 catalogue rules"
+    },
+    {
+      "family": "discipline",
+      "target": 2,
+      "reason": "1 of the 41 catalogue rules"
+    },
+    {
+      "family": "draft",
+      "target": 5,
+      "reason": "2 of the 41 catalogue rules"
+    },
+    {
+      "family": "game",
+      "target": 9,
+      "reason": "4 of the 41 catalogue rules; every one of them is a team_pair rule, so each needs an opponent, and a result needs a score, a venue and a date"
+    },
+    {
+      "family": "injury",
+      "target": 2,
+      "reason": "1 of the 41 catalogue rules"
+    },
+    {
+      "family": "injury_transaction",
+      "target": 10,
+      "reason": "4 of the 41 catalogue rules"
+    },
+    {
+      "family": "league_transaction",
+      "target": 5,
+      "reason": "2 of the 41 catalogue rules"
+    },
+    {
+      "family": "practice",
+      "target": 5,
+      "reason": "2 of the 41 catalogue rules"
+    },
+    {
+      "family": "recruiting",
+      "target": 7,
+      "reason": "3 of the 41 catalogue rules, mostly portal-adjacent"
+    },
+    {
+      "family": "retirement",
+      "target": 2,
+      "reason": "1 of the 41 catalogue rules"
+    },
+    {
+      "family": "roster_transaction",
+      "target": 17,
+      "reason": "7 of the 41 catalogue rules; the shape the store is densest in"
+    },
+    {
+      "family": "rule_change",
+      "target": 2,
+      "reason": "1 of the 41 catalogue rules; a league-kind rule, so it names no team and no person"
+    },
+    {
+      "family": "trade",
+      "target": 2,
+      "reason": "1 of the 41 catalogue rules"
+    },
+    {
+      "family": "transfer_portal",
+      "target": 5,
+      "reason": "2 of the 41 catalogue rules"
+    },
+    {
+      "family": "tryout",
+      "target": 2,
+      "reason": "1 of the 41 catalogue rules"
+    }
+  ],
+  "rules": [
+    {
+      "id": "activated_from_ir",
+      "category": "injury_transaction",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "activated_from_pup",
+      "category": "injury_transaction",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "award_nomination",
+      "category": "award",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the annotation schema accepts no family for this category, so the corpus cannot label an example of it yet"
+    },
+    {
+      "id": "award_won",
+      "category": "award",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the annotation schema accepts no family for this category, so the corpus cannot label an example of it yet"
+    },
+    {
+      "id": "claimed",
+      "category": "roster_transaction",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "committed",
+      "category": "recruiting",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "contract_extension",
+      "category": "contract",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "contract_restructure",
+      "category": "contract",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "decommitted",
+      "category": "recruiting",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "draft_declared",
+      "category": "draft",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "draft_selected",
+      "category": "draft",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "elevated",
+      "category": "roster_transaction",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "fired",
+      "category": "coaching",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "game_loss",
+      "category": "game",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the four team_pair rules: a game fixture must name an opponent, a score, a venue and a date, and the annotation schema accepts no game family yet"
+    },
+    {
+      "id": "game_prediction",
+      "category": "game",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the four team_pair rules: a game fixture must name an opponent, a score, a venue and a date, and the annotation schema accepts no game family yet"
+    },
+    {
+      "id": "game_preview",
+      "category": "game",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the four team_pair rules: a game fixture must name an opponent, a score, a venue and a date, and the annotation schema accepts no game family yet"
+    },
+    {
+      "id": "game_win",
+      "category": "game",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the four team_pair rules: a game fixture must name an opponent, a score, a venue and a date, and the annotation schema accepts no game family yet"
+    },
+    {
+      "id": "hired",
+      "category": "coaching",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "interview",
+      "category": "coaching",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "negotiation_list_added",
+      "category": "league_transaction",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "placed_on_ir",
+      "category": "injury_transaction",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "placed_on_practice_squad",
+      "category": "roster_transaction",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "placed_on_pup",
+      "category": "injury_transaction",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "practice_absence",
+      "category": "practice",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "practice_return",
+      "category": "practice",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "promoted",
+      "category": "coaching",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "released",
+      "category": "roster_transaction",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "retired",
+      "category": "retirement",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "returned_to_practice_squad",
+      "category": "roster_transaction",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "rule_change",
+      "category": "rule_change",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the annotation schema accepts no family for this category, so the corpus cannot label an example of it yet"
+    },
+    {
+      "id": "ruled_out",
+      "category": "injury",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "scholarship_offered",
+      "category": "recruiting",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "signed",
+      "category": "roster_transaction",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "suspended",
+      "category": "discipline",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "suspended_list_added",
+      "category": "league_transaction",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "team_option_exercised",
+      "category": "contract",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "traded",
+      "category": "trade",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "transfer_portal_entered",
+      "category": "transfer_portal",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "transfer_portal_exited",
+      "category": "transfer_portal",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "tryout",
+      "category": "tryout",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    },
+    {
+      "id": "waived",
+      "category": "roster_transaction",
+      "status": "targeted",
+      "min": 2,
+      "reason": "the store records no report shapes, so this is a coverage minimum rather than a share of the store"
+    }
+  ]
 }

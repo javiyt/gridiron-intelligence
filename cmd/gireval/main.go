@@ -23,6 +23,7 @@ import (
 
 	gridironintelligence "github.com/javiyt/gridiron-intelligence"
 	"github.com/javiyt/gridiron-intelligence/internal/calibrate"
+	"github.com/javiyt/gridiron-intelligence/internal/catalog"
 	"github.com/javiyt/gridiron-intelligence/internal/eval"
 	"github.com/javiyt/gridiron-intelligence/internal/evalcorpus"
 	"github.com/javiyt/gridiron-intelligence/internal/pipeline"
@@ -86,7 +87,11 @@ func load(corpusPath, configPath string) (evalcorpus.Corpus, gridironintelligenc
 	if err := json.Unmarshal(b, &corpus); err != nil {
 		return evalcorpus.Corpus{}, gridironintelligence.Config{}, fmt.Errorf("corpus: %w", err)
 	}
-	if err := evalcorpus.Validate(corpus); err != nil {
+	catalogCfg, err := catalog.DefaultConfig()
+	if err != nil {
+		return evalcorpus.Corpus{}, gridironintelligence.Config{}, err
+	}
+	if err := evalcorpus.Validate(corpus, catalogCfg); err != nil {
 		return evalcorpus.Corpus{}, gridironintelligence.Config{}, err
 	}
 	cfg := gridironintelligence.DefaultConfig()

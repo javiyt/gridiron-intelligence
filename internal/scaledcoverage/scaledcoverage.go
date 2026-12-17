@@ -211,8 +211,8 @@ func (p Profile) Validate(cfg domain.Config) error {
 			add("family %q is targeted twice", ft.Family)
 		}
 		familySeen[ft.Family] = true
-		if !evalcorpus.IsFamily(ft.Family) {
-			add("family %q is not an annotation family the schema accepts", ft.Family)
+		if !categories[ft.Family] {
+			add("family %q is not a rule catalogue category", ft.Family)
 		}
 		if ft.Target <= 0 {
 			add("family %q has a non-positive target", ft.Family)
@@ -263,16 +263,25 @@ func (p Profile) Validate(cfg domain.Config) error {
 		}
 	}
 	// A rule in a family the profile does not target cannot be met.
+	// The annotation family is the rule category, so every family holding a
+	// targeted rule must itself be targeted, and must carry at least the rule
+	// floor: an article belongs to exactly one family.
 	targetedFamilies := map[string]bool{}
+	familyTarget := map[string]int{}
 	for _, ft := range p.Families {
 		targetedFamilies[ft.Family] = true
+		familyTarget[ft.Family] = ft.Target
 	}
 	for _, rt := range p.Rules {
 		if rt.Status != StatusTargeted || rt.BlockedBy != "" {
 			continue
 		}
-		if fam := familyOf(rt.Category, targetedFamilies); fam == "" {
-			add("rule %q in category %q is targeted but no family it could live in is targeted", rt.ID, rt.Category)
+		if !targetedFamilies[rt.Category] {
+			add("rule %q in category %q is targeted but that family is not targeted", rt.ID, rt.Category)
+			continue
+		}
+		if familyTarget[rt.Category] < p.RuleFloor {
+			add("family %q targets %d articles but holds a rule requiring %d", rt.Category, familyTarget[rt.Category], p.RuleFloor)
 		}
 	}
 
@@ -461,26 +470,6 @@ func (p Profile) Measure(c evalcorpus.Corpus) Report {
 	}
 	sort.Strings(rep.Unknown)
 	return rep
-}
-
-// familyOf maps a rule category onto the profile family that would carry it.
-// The mapping is a property of the annotation schema, not of the store: a
-// roster transaction is a transaction article.
-var categoryFamily = map[string]string{
-	"roster_transaction": "transaction", "contract": "transaction",
-	"trade": "transaction", "draft": "transaction", "tryout": "transaction",
-	"league_transaction": "transaction",
-	"injury":             "injury", "injury_transaction": "injury",
-	"practice": "injury", "discipline": "injury",
-	"transfer_portal": "portal", "recruiting": "portal",
-	"coaching": "coaching", "retirement": "coaching",
-}
-
-func familyOf(category string, targeted map[string]bool) string {
-	if fam, ok := categoryFamily[category]; ok && targeted[fam] {
-		return fam
-	}
-	return ""
 }
 
 // isCatalogueAction reports whether an action names a real catalogue rule

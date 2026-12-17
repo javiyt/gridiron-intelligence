@@ -1,5 +1,5 @@
 {
-  "version": "1",
+  "version": "2",
   "license": {
     "policy": "reconstructed-fixtures",
     "notes": "Text is model-rewritten from facts observed in a news-store snapshot; no stored sentence is reproduced. Team names are kept because the library resolves article text against the committed catalogue and an invented team would resolve to nothing. Person names are replaced by deterministic pseudonyms derived from the seed; the mapping is not stored."
@@ -19,7 +19,7 @@
         "published_at": "2026-10-06T22:00:00Z"
       },
       "annotation": {
-        "family": "transaction",
+        "family": "contract",
         "events": [
           {
             "action": "contract_extension",
@@ -45,7 +45,7 @@
         "published_at": "2026-10-06T22:00:00Z"
       },
       "annotation": {
-        "family": "transaction",
+        "family": "contract",
         "events": [
           {
             "action": "contract_extension",
@@ -71,7 +71,7 @@
         "published_at": "2026-10-06T22:00:00Z"
       },
       "annotation": {
-        "family": "transaction",
+        "family": "contract",
         "events": [
           {
             "action": "contract_extension",
@@ -97,7 +97,7 @@
         "published_at": "2027-07-08T05:00:00Z"
       },
       "annotation": {
-        "family": "transaction",
+        "family": "roster_transaction",
         "events": [
           {
             "action": "signed",
@@ -130,7 +130,7 @@
         "published_at": "2027-02-01T21:00:00Z"
       },
       "annotation": {
-        "family": "transaction",
+        "family": "roster_transaction",
         "events": [
           {
             "action": "signed",
@@ -156,7 +156,7 @@
         "published_at": "2027-07-28T05:00:00Z"
       },
       "annotation": {
-        "family": "transaction",
+        "family": "roster_transaction",
         "events": [
           {
             "action": "signed",
@@ -208,7 +208,7 @@
         "published_at": "2027-01-05T02:00:00Z"
       },
       "annotation": {
-        "family": "transaction",
+        "family": "roster_transaction",
         "events": [
           {
             "action": "signed",
@@ -287,13 +287,10 @@
       },
       "annotation": {
         "family": "coaching",
-        "events": [
+        "events": null,
+        "diagnostics": [
           {
-            "action": "stepped_down",
-            "person": "Marjence Y. Trawton",
-            "team": "ncaa.wake_forest_demon_deacons",
-            "competition": "NCAA",
-            "status": "asserted"
+            "code": "no_structured_event"
           }
         ]
       }
@@ -313,13 +310,10 @@
       },
       "annotation": {
         "family": "coaching",
-        "events": [
+        "events": null,
+        "diagnostics": [
           {
-            "action": "stepped_down",
-            "person": "Marjence Y. Trawton",
-            "team": "ncaa.wake_forest_demon_deacons",
-            "competition": "NCAA",
-            "status": "asserted"
+            "code": "no_structured_event"
           }
         ]
       }
@@ -338,7 +332,7 @@
         "published_at": "2027-09-09T08:00:00Z"
       },
       "annotation": {
-        "family": "portal",
+        "family": "transfer_portal",
         "events": [
           {
             "action": "transfer_portal_exited",
@@ -364,7 +358,7 @@
         "published_at": "2027-02-17T00:00:00Z"
       },
       "annotation": {
-        "family": "portal",
+        "family": "transfer_portal",
         "events": [
           {
             "action": "transfer_portal_entered",
@@ -390,7 +384,7 @@
         "published_at": "2027-02-09T23:00:00Z"
       },
       "annotation": {
-        "family": "injury",
+        "family": "practice",
         "events": [
           {
             "action": "practice_return",
@@ -417,13 +411,10 @@
       },
       "annotation": {
         "family": "injury",
-        "events": [
+        "events": null,
+        "diagnostics": [
           {
-            "action": "returned_from_retirement",
-            "person": "Makorie P. Yeastbury",
-            "team": "nfl.los_angeles_rams",
-            "competition": "NFL",
-            "status": "asserted"
+            "code": "no_structured_event"
           }
         ]
       }

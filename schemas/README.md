@@ -10,6 +10,7 @@ document shipped by `gridiron-intelligence` (ticket #12, ARCHITECTURE.md A6):
 | `v1/roles.schema.json` | `internal/catalog/roles.json` | `version` (semver) |
 | `v1/taxonomy.schema.json` | `internal/taxonomy/taxonomy.json` | `version` (semver) |
 | `v1/provenance.schema.json` | `internal/catalog/provenance.json` | `verified_on` (date) |
+| `v2/corpus.schema.json` | `testdata/corpus/corpus.json`, `testdata/corpus/scaled-v1.json` | `version` (`1` or `2`) |
 
 ## Versioning
 
@@ -21,6 +22,12 @@ document shipped by `gridiron-intelligence` (ticket #12, ARCHITECTURE.md A6):
   `version` semver strings (bump minor when entries are added, major when an
   id or pattern changes meaning); team records carry the documented `season`;
   the provenance record carries `verified_on`.
+- The evaluation corpus is the one document here that keeps its **old** version
+  readable (#97). Schema v2 adds optional fields only — an opponent, score,
+  venue and date on an event, and expected diagnostics, a cluster and evidence
+  spans on an annotation — so a v1 corpus still validates and a consumer
+  holding one is not broken. Both committed corpora were migrated to v2 anyway,
+  so the repository shows the new shape in use rather than only describing it.
 - The event **identity schema** — the `EventKey` serialization hashed by
   `Fingerprint` (ARCHITECTURE.md B5) — is code, not a catalogue document, and
   is versioned separately by `FingerprintVersion` (`internal/matching`),
@@ -40,6 +47,8 @@ canonical order:
 - `roles.json`: roles byte-sorted, unique case-insensitively
 - `taxonomy.json`: `families`, `roles` and `events` sorted by `id`; `statuses` in the fixed canonical order
 - `provenance.json`: sources in review order; map keys in sorted order
+- `corpus.json`: article order is meaningful (it is the order the pipeline
+  runs); no array is re-sorted
 
 Cross-file contracts: team ids are unique across all team files and match
 the filename metadata (competition, subdivision, conference); rule ids are
@@ -70,4 +79,19 @@ shipped and CI runs the Go mirror. Third-party JSON Schema tools may
 validate the same documents against the `v1` schemas directly.
 
 There is no player or coach catalogue by design (ARCHITECTURE.md A2/A3);
-none of the schemas admit person records.
+none of the schemas admit person records. Person names appear in the corpus
+only as synthetic fixture text inside an article, and the scaled corpus
+replaces them with deterministic pseudonyms.
+
+## The corpus vocabulary belongs to the catalogue
+
+`corpus.schema.json` deliberately does **not** enumerate annotation families
+or event actions. Those vocabularies are `internal/catalog/rules.json`, and
+`internal/evalcorpus.Validate(c, cfg)` checks every family and every action
+against it. A schema that repeated the list would be a second source of truth
+that drifts the moment a rule is added; the catalogue is the one list.
+
+What an event must name follows the rule's kind, which also comes from the
+catalogue: a `person` rule requires a person, a `team_pair` rule requires a
+team and an opponent, and a `league` rule requires neither. A score requires a
+date, because a score with no date cannot be placed against another game.

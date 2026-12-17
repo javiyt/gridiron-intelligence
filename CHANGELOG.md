@@ -106,7 +106,52 @@ policy live in [RELEASE.md](RELEASE.md).
   breaking change, the configuration migration rules, the supported platforms,
   and — stated plainly — what is not guaranteed.
 
+- **The evaluation corpus schema grew up** (ticket #97). An event can now name
+  an `opponent`, a `score`, a `venue` and a `date`, and an annotation can
+  record expected `diagnostics`, an expected `cluster` and evidence `spans`.
+  The schema moved to **version 2** and v1 stays readable, because every added
+  field is optional; both committed corpora were migrated anyway so the
+  repository shows the new shape in use rather than only describing it.
+  - **The vocabulary is no longer duplicated.** `evalcorpus` used to keep a
+    four-family map and an `IsFamily` helper; both are gone. A family *is* a
+    rule catalogue category and an action *is* a catalogue rule, so
+    `Validate(c, cfg)` checks annotations against `internal/catalog/rules.json`
+    and a rule added to the catalogue without corpus coverage becomes visible
+    instead of silently absent. `Report(cfg)` follows the same shape.
+  - **What an event must name is the rule's**, not a blanket requirement:
+    `rule.Kind` decides, so a `person` rule still requires a person while the
+    four `team_pair` rules — a game result has no person — require an
+    opponent. A score requires a date, because a score with no date cannot be
+    placed against another game. An empty kind falls back to
+    `rules.DefaultKind`, the same default the rulebook applies; guessing
+    differently would have let 36 of the 41 rules escape both checks.
+  - **Abstention is now labelable.** A story the catalogue has no rule for
+    keeps its text and carries `events: []` plus a diagnostic saying it has no
+    structured event, rather than being forced onto the nearest rule. Three
+    scaled-corpus articles were converted this way.
+  - `schemas/v2/corpus.schema.json` publishes the shape and is indexed in
+    `schemas/README.md`. It deliberately does **not** enumerate families or
+    actions: the catalogue owns those, and a schema repeating them would be a
+    second source of truth. `schema97_test.go` holds the document to the Go
+    types it mirrors, including that its version enum equals the set
+    `evalcorpus` can read.
+  - `testdata/eval/baseline.json` was regenerated for the widened schema, and
+    the committed corpus gained its first `team_pair` event: an NFL result with
+    opponent, score, venue and date.
+
 ### Changed
+
+- **Two tests that pinned figures another ticket legitimately changes were
+  turned into checks that the document agrees with the data** (#97). They had
+  been correct and had gone stale within one ticket.
+  `TestT94CorpusLimitsAreStatedHonestly` now reads the corpus README's figures
+  instead of hard-coding them, and the release gate test derives its expected
+  extraction count from the committed corpus rather than from a number quoted
+  in prose.
+- **The coverage profile covers all 17 catalogue categories** (#97). The four
+  `team_pair` rules and three others were marked `blocked_by: "#97"`; they are
+  now targeted, the "families outside the four the schema accepts" exclusion is
+  removed, and the profile's rule block carries no blockers.
 
 - **Five wrong 2026 NCAA FCS catalogue entries corrected** (ticket #64). The
   metadata was fixed at its source in `internal/cataloggen/enrichment.go` and
@@ -194,8 +239,9 @@ would ship:
 | Engine limits | `MaxFieldBytes`, `MaxArticleBytes`, `MaxEvents`, `MaxBatchArticles`, `MaxCandidates` | `internal/domain` (`DefaultLimits`) |
 | Event taxonomy | semantic version in `internal/catalog/taxonomy.json` | `internal/taxonomy` |
 | Event fingerprint | `fingerprint_version: "1"` | `internal/matching` |
-| Evaluation corpus | `corpus_version: "1"` | `internal/evalcorpus` |
+| Evaluation corpus | `corpus_version: "2"` (v1 stays readable) | `internal/evalcorpus` |
 | Catalogue JSON Schemas | `schemas/v1/` | `schemas/README.md` |
+| Evaluation corpus schema | `schemas/v2/corpus.schema.json` | `internal/evalcorpus` |
 | CLI envelope | `schema_version: "1"`, `cli_version: "1"` | `cmd/gridiron-intelligence` |
 | Diagnostics | 12 stable codes, closed contract | `internal/diagnostics` |
 
