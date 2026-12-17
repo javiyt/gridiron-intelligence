@@ -1,0 +1,251 @@
+{
+  "version": "1",
+  "note": "Sentence templates for the synthetic corpus. {team} is the labelled team, {opponent} the other side of a game, {origin} the team an event names but the label does not, {person} a synthetic name, {role} a role prefix from the role catalogue, and {score}, {venue}, {date}, {datelong}, {award}, {season} and {round} fill the remaining slots. \"status\" is optional and defaults to asserted: a template whose article states a fixture that has not happened says so, because labelling it as done would be a claim the text does not make.\n\nThree constraints the extractor imposes, each found by generating and reading the result back:\n  - A role prefix must be in the catalogue. An unknown prefix poisons the person span and the event is never extracted.\n  - A rule whose patterns name no club still needs one in context, either in the clause or as the only club in the title. Templates for those rules carry {team}.\n  - The title is read as well as the content, so a title that restates the fact in a different voice produces a second event. Templates therefore keep the title and the content in the same voice, and state a date in both: an event with no resolved date is excluded from strict fingerprints and could never match exactly, and a team_pair event with no resolved date can never pair with the article that reports it again.\n\nThe label follows the template, not the rule. A template that never puts a club in the prose labels no club, and one that states no person labels no person: the extractor resolves both from the text it matched, and filling a field the article does not support would put a claim in the corpus the engine is right not to make.",
+  "venues": [
+    "Synthetic Venue 01",
+    "Synthetic Venue 02",
+    "Synthetic Venue 03",
+    "Synthetic Venue 04",
+    "Synthetic Venue 05",
+    "Synthetic Venue 06",
+    "Synthetic Venue 07",
+    "Synthetic Venue 08",
+    "Synthetic Venue 09",
+    "Synthetic Venue 10",
+    "Synthetic Venue 11",
+    "Synthetic Venue 12"
+  ],
+  "scores": [
+    "27-10",
+    "24-21",
+    "31-28",
+    "17-14",
+    "35-14",
+    "20-17"
+  ],
+  "awards": [
+    "MVP",
+    "Heisman Trophy",
+    "Coach of the Year",
+    "Offensive Player of the Year"
+  ],
+  "rounds": [
+    "first",
+    "second",
+    "third"
+  ],
+  "fillers": [
+    "A club statement confirmed the announcement.",
+    "The announcement followed the midday news window.",
+    "Details accompanied the announcement.",
+    "The announcement was issued after the morning session."
+  ],
+  "templates": [
+    {
+      "action": "activated_from_ir",
+      "title": "{team} activate {person}",
+      "content": "The {team} activated {role} {person} from injured reserve."
+    },
+    {
+      "action": "activated_from_pup",
+      "title": "{team} activate {person} from PUP",
+      "content": "The {team} activated {role} {person} from the PUP list."
+    },
+    {
+      "action": "award_nomination",
+      "title": "{person} nominated for {award} on {datelong}",
+      "content": "{person} was nominated for {award} on {datelong}."
+    },
+    {
+      "action": "award_won",
+      "title": "{person} wins {award} on {datelong}",
+      "content": "{person} was named {award} on {datelong}."
+    },
+    {
+      "action": "claimed",
+      "title": "{team} claim {person}",
+      "content": "The {team} claimed {role} {person} off waivers."
+    },
+    {
+      "action": "committed",
+      "title": "{person} commits to {team}",
+      "content": "{person} committed to the {team}."
+    },
+    {
+      "action": "contract_extension",
+      "title": "{team} extend {person}",
+      "content": "The {team} extended {role} {person}."
+    },
+    {
+      "action": "contract_restructure",
+      "title": "{team} restructure contract for {person}",
+      "content": "The {team} restructured the contract for {role} {person}."
+    },
+    {
+      "action": "decommitted",
+      "title": "{person} decommits from {team}",
+      "content": "{person} decommitted from the {team}."
+    },
+    {
+      "action": "draft_declared",
+      "title": "{person} declares for the draft on {datelong}",
+      "content": "{person} declared for the NFL draft on {datelong}."
+    },
+    {
+      "action": "draft_selected",
+      "title": "{team} draft {person}",
+      "content": "The {team} drafted {role} {person} in the {round} round."
+    },
+    {
+      "action": "elevated",
+      "title": "{team} elevate {person}",
+      "content": "The {team} elevated {role} {person} from the practice squad."
+    },
+    {
+      "action": "fired",
+      "title": "{team} fire {person}",
+      "content": "The {team} fired head coach {person}."
+    },
+    {
+      "action": "game_loss",
+      "title": "{team} lose to {opponent}",
+      "content": "The {team} lost to the {opponent} {score} at {venue} on {datelong}."
+    },
+    {
+      "action": "game_prediction",
+      "title": "{team} favored over {opponent} on {datelong}",
+      "content": "The {team} is favored to beat the {opponent} when they meet at {venue} on {datelong}."
+    },
+    {
+      "action": "game_preview",
+      "title": "{team} will face {opponent} at {venue} on {datelong}",
+      "content": "The {team} will face the {opponent} at {venue} on {datelong}.",
+      "status": "planned"
+    },
+    {
+      "action": "game_win",
+      "title": "{team} beat {opponent}",
+      "content": "The {team} beat the {opponent} {score} at {venue} on {datelong}."
+    },
+    {
+      "action": "hired",
+      "title": "{team} hire {person}",
+      "content": "The {team} hired {person} as {role}."
+    },
+    {
+      "action": "interview",
+      "title": "{team} interview {person}",
+      "content": "The {team} interviewed {person}."
+    },
+    {
+      "action": "negotiation_list_added",
+      "title": "{team} add {person} to negotiation list",
+      "content": "The {team} added {role} {person} to the negotiation list."
+    },
+    {
+      "action": "placed_on_ir",
+      "title": "{team} place {person} on IR",
+      "content": "The {team} placed {role} {person} on injured reserve."
+    },
+    {
+      "action": "placed_on_practice_squad",
+      "title": "{team} sign {person} to practice squad",
+      "content": "The {team} signed {role} {person} to the practice squad."
+    },
+    {
+      "action": "placed_on_pup",
+      "title": "{team} place {person} on PUP",
+      "content": "The {team} placed {role} {person} on the PUP list."
+    },
+    {
+      "action": "practice_absence",
+      "title": "{team} practice report",
+      "content": "{person} missed practice."
+    },
+    {
+      "action": "practice_return",
+      "title": "{team} practice report",
+      "content": "{person} returned to practice."
+    },
+    {
+      "action": "promoted",
+      "title": "{team} promote {person}",
+      "content": "The {team} promoted {person}."
+    },
+    {
+      "action": "released",
+      "title": "{team} release {person}",
+      "content": "The {team} released {role} {person}."
+    },
+    {
+      "action": "retired",
+      "title": "{team} retirement note",
+      "content": "{person} announced retirement."
+    },
+    {
+      "action": "returned_to_practice_squad",
+      "title": "{team} return {person} to the practice squad",
+      "content": "The {team} returned {role} {person} to the practice squad."
+    },
+    {
+      "action": "rule_change",
+      "title": "League approves rule change on {datelong}",
+      "content": "League officials approved the no-huddle rule on {datelong}."
+    },
+    {
+      "action": "ruled_out",
+      "title": "{team} rule {person} out",
+      "content": "The {team} ruled {role} {person} out."
+    },
+    {
+      "action": "scholarship_offered",
+      "title": "{team} offer {person}",
+      "content": "The {team} extended a scholarship offer to {person}."
+    },
+    {
+      "action": "signed",
+      "title": "{team} sign {person}",
+      "content": "The {team} signed {role} {person} to a three-year contract."
+    },
+    {
+      "action": "suspended",
+      "title": "{team} suspend {person}",
+      "content": "The {team} suspended {role} {person} for four games."
+    },
+    {
+      "action": "suspended_list_added",
+      "title": "{team} add {person} to suspended list",
+      "content": "The {team} added {role} {person} to the suspended list."
+    },
+    {
+      "action": "team_option_exercised",
+      "title": "{team} exercise team option for {person}",
+      "content": "The {team} exercised its team option for {role} {person}."
+    },
+    {
+      "action": "traded",
+      "title": "{origin} trade {person} to {team}",
+      "content": "The {origin} traded {role} {person} to the {team}."
+    },
+    {
+      "action": "transfer_portal_entered",
+      "title": "{person} enters the portal from {team}",
+      "content": "{person} entered the transfer portal from the {team}."
+    },
+    {
+      "action": "transfer_portal_exited",
+      "title": "{person} withdraws from the portal",
+      "content": "{person} withdrew from the transfer portal to return to the {team}."
+    },
+    {
+      "action": "tryout",
+      "title": "{team} host {person}",
+      "content": "The {team} hosted {role} {person} for a tryout."
+    },
+    {
+      "action": "waived",
+      "title": "{team} waive {person}",
+      "content": "The {team} waived {role} {person}."
+    }
+  ]
+}

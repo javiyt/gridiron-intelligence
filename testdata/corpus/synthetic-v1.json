@@ -1,0 +1,3258 @@
+{
+  "version": "2",
+  "license": {
+    "policy": "synthetic",
+    "notes": "Every article in this corpus is generated from the sentence templates in internal/corpusgen/templates.json over the committed rule, team and role catalogues. No text is derived from any news source, no person named here is a real person and no venue named here is a real venue. Regenerating with the same seed and the same catalogues reproduces this document byte for byte."
+  },
+  "articles": [
+    {
+      "id": "NFL-syn-activated_from_ir-001-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-activated_from_ir-001",
+      "title": "Las Vegas Raiders activate Miltace A. Stroudmont",
+      "content": "The Las Vegas Raiders activated offensive guard Miltace A. Stroudmont from injured reserve.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-activated_from_ir-001-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-18T21:00:00Z"
+      },
+      "annotation": {
+        "family": "injury_transaction",
+        "events": [
+          {
+            "action": "activated_from_ir",
+            "person": "Miltace A. Stroudmont",
+            "team": "nfl.las_vegas_raiders",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-activated_from_ir-001-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-activated_from_ir-001",
+      "title": "Las Vegas Raiders activate Miltace A. Stroudmont",
+      "content": "The Las Vegas Raiders activated offensive guard Miltace A. Stroudmont from injured reserve. The announcement followed the midday news window.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-activated_from_ir-001-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-18T21:00:00Z"
+      },
+      "annotation": {
+        "family": "injury_transaction",
+        "events": [
+          {
+            "action": "activated_from_ir",
+            "person": "Miltace A. Stroudmont",
+            "team": "nfl.las_vegas_raiders",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-activated_from_pup-002-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-activated_from_pup-002",
+      "title": "Indianapolis Colts activate Etorie F. Nunnton from PUP",
+      "content": "The Indianapolis Colts activated inside linebacker Etorie F. Nunnton from the PUP list.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-activated_from_pup-002-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-23T10:00:00Z"
+      },
+      "annotation": {
+        "family": "injury_transaction",
+        "events": [
+          {
+            "action": "activated_from_pup",
+            "person": "Etorie F. Nunnton",
+            "team": "nfl.indianapolis_colts",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-activated_from_pup-002-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-activated_from_pup-002",
+      "title": "Indianapolis Colts activate Etorie F. Nunnton from PUP",
+      "content": "The Indianapolis Colts activated inside linebacker Etorie F. Nunnton from the PUP list. A club statement confirmed the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-activated_from_pup-002-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-23T10:00:00Z"
+      },
+      "annotation": {
+        "family": "injury_transaction",
+        "events": [
+          {
+            "action": "activated_from_pup",
+            "person": "Etorie F. Nunnton",
+            "team": "nfl.indianapolis_colts",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-award_nomination-003-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-award_nomination-003",
+      "title": "Vidence I. Glisswood nominated for MVP on March 21, 2026",
+      "content": "Vidence I. Glisswood was nominated for MVP on March 21, 2026.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-award_nomination-003-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-12T19:00:00Z"
+      },
+      "annotation": {
+        "family": "award",
+        "events": [
+          {
+            "action": "award_nomination",
+            "person": "Vidence I. Glisswood",
+            "team": "",
+            "competition": "NFL",
+            "status": "asserted",
+            "date": "2026-03-21"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-award_nomination-003-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-award_nomination-003",
+      "title": "Vidence I. Glisswood nominated for MVP on March 21, 2026; Vidence I. Glisswood wins MVP on March 21, 2026",
+      "content": "Vidence I. Glisswood was nominated for MVP on March 21, 2026. The announcement was issued after the morning session. Vidence I. Glisswood was named MVP on March 21, 2026.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-award_nomination-003-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-12T19:00:00Z"
+      },
+      "annotation": {
+        "family": "award",
+        "events": [
+          {
+            "action": "award_nomination",
+            "person": "Vidence I. Glisswood",
+            "team": "",
+            "competition": "NFL",
+            "status": "asserted",
+            "date": "2026-03-21"
+          },
+          {
+            "action": "award_won",
+            "person": "Vidence I. Glisswood",
+            "team": "",
+            "competition": "NFL",
+            "status": "asserted",
+            "date": "2026-03-21"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-award_won-004-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-award_won-004",
+      "title": "Mauie W. Mouldworth wins Heisman Trophy on April 3, 2026",
+      "content": "Mauie W. Mouldworth was named Heisman Trophy on April 3, 2026.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-award_won-004-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-07T02:00:00Z"
+      },
+      "annotation": {
+        "family": "award",
+        "events": [
+          {
+            "action": "award_won",
+            "person": "Mauie W. Mouldworth",
+            "team": "",
+            "competition": "NFL",
+            "status": "asserted",
+            "date": "2026-04-03"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-award_won-004-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-award_won-004",
+      "title": "Mauie W. Mouldworth wins Heisman Trophy on April 3, 2026",
+      "content": "Mauie W. Mouldworth was named Heisman Trophy on April 3, 2026. A club statement confirmed the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-award_won-004-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-07T02:00:00Z"
+      },
+      "annotation": {
+        "family": "award",
+        "events": [
+          {
+            "action": "award_won",
+            "person": "Mauie W. Mouldworth",
+            "team": "",
+            "competition": "NFL",
+            "status": "asserted",
+            "date": "2026-04-03"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-claimed-005-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-claimed-005",
+      "title": "Denver Broncos claim Wanorie R. Wethby",
+      "content": "The Denver Broncos claimed outside linebacker Wanorie R. Wethby off waivers.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-claimed-005-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-25T14:00:00Z"
+      },
+      "annotation": {
+        "family": "roster_transaction",
+        "events": [
+          {
+            "action": "claimed",
+            "person": "Wanorie R. Wethby",
+            "team": "nfl.denver_broncos",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-claimed-005-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-claimed-005",
+      "title": "Denver Broncos claim Wanorie R. Wethby",
+      "content": "The Denver Broncos claimed outside linebacker Wanorie R. Wethby off waivers. A club statement confirmed the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-claimed-005-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-25T14:00:00Z"
+      },
+      "annotation": {
+        "family": "roster_transaction",
+        "events": [
+          {
+            "action": "claimed",
+            "person": "Wanorie R. Wethby",
+            "team": "nfl.denver_broncos",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-contract_extension-006-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-contract_extension-006",
+      "title": "Washington Commanders extend Minnorie U. Ashbham",
+      "content": "The Washington Commanders extended free safety Minnorie U. Ashbham.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-contract_extension-006-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-01T12:00:00Z"
+      },
+      "annotation": {
+        "family": "contract",
+        "events": [
+          {
+            "action": "contract_extension",
+            "person": "Minnorie U. Ashbham",
+            "team": "nfl.washington_commanders",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-contract_extension-006-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-contract_extension-006",
+      "title": "Washington Commanders extend Minnorie U. Ashbham",
+      "content": "The Washington Commanders extended free safety Minnorie U. Ashbham. Details accompanied the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-contract_extension-006-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-01T12:00:00Z"
+      },
+      "annotation": {
+        "family": "contract",
+        "events": [
+          {
+            "action": "contract_extension",
+            "person": "Minnorie U. Ashbham",
+            "team": "nfl.washington_commanders",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-contract_restructure-007-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-contract_restructure-007",
+      "title": "San Francisco 49ers restructure contract for Yvence F. Quealby",
+      "content": "The San Francisco 49ers restructured the contract for practice squad Yvence F. Quealby.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-contract_restructure-007-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-14T12:00:00Z"
+      },
+      "annotation": {
+        "family": "contract",
+        "events": [
+          {
+            "action": "contract_restructure",
+            "person": "Yvence F. Quealby",
+            "team": "nfl.san_francisco_49ers",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-contract_restructure-007-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-contract_restructure-007",
+      "title": "San Francisco 49ers restructure contract for Yvence F. Quealby",
+      "content": "The San Francisco 49ers restructured the contract for practice squad Yvence F. Quealby. Details accompanied the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-contract_restructure-007-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-14T12:00:00Z"
+      },
+      "annotation": {
+        "family": "contract",
+        "events": [
+          {
+            "action": "contract_restructure",
+            "person": "Yvence F. Quealby",
+            "team": "nfl.san_francisco_49ers",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-draft_declared-008-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-draft_declared-008",
+      "title": "Maxice U. Alderfield declares for the draft on April 21, 2026",
+      "content": "Maxice U. Alderfield declared for the NFL draft on April 21, 2026.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-draft_declared-008-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-17T16:00:00Z"
+      },
+      "annotation": {
+        "family": "draft",
+        "events": [
+          {
+            "action": "draft_declared",
+            "person": "Maxice U. Alderfield",
+            "team": "",
+            "competition": "NFL",
+            "status": "asserted",
+            "date": "2026-04-21"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-draft_declared-008-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-draft_declared-008",
+      "title": "Maxice U. Alderfield declares for the draft on April 21, 2026",
+      "content": "Maxice U. Alderfield declared for the NFL draft on April 21, 2026. Details accompanied the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-draft_declared-008-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-17T16:00:00Z"
+      },
+      "annotation": {
+        "family": "draft",
+        "events": [
+          {
+            "action": "draft_declared",
+            "person": "Maxice U. Alderfield",
+            "team": "",
+            "competition": "NFL",
+            "status": "asserted",
+            "date": "2026-04-21"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-draft_selected-009-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-draft_selected-009",
+      "title": "San Francisco 49ers draft LaVoth Y. Wexlford",
+      "content": "The San Francisco 49ers drafted designated player LaVoth Y. Wexlford in the third round.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-draft_selected-009-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-24T08:00:00Z"
+      },
+      "annotation": {
+        "family": "draft",
+        "events": [
+          {
+            "action": "draft_selected",
+            "person": "LaVoth Y. Wexlford",
+            "team": "nfl.san_francisco_49ers",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-draft_selected-009-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-draft_selected-009",
+      "title": "San Francisco 49ers draft LaVoth Y. Wexlford",
+      "content": "The San Francisco 49ers drafted designated player LaVoth Y. Wexlford in the third round. Details accompanied the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-draft_selected-009-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-24T08:00:00Z"
+      },
+      "annotation": {
+        "family": "draft",
+        "events": [
+          {
+            "action": "draft_selected",
+            "person": "LaVoth Y. Wexlford",
+            "team": "nfl.san_francisco_49ers",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-elevated-010-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-elevated-010",
+      "title": "Arizona Cardinals elevate Yolnest Y. Deasonton",
+      "content": "The Arizona Cardinals elevated defensive coordinator Yolnest Y. Deasonton from the practice squad.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-elevated-010-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-04T21:00:00Z"
+      },
+      "annotation": {
+        "family": "roster_transaction",
+        "events": [
+          {
+            "action": "elevated",
+            "person": "Yolnest Y. Deasonton",
+            "team": "nfl.arizona_cardinals",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-elevated-010-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-elevated-010",
+      "title": "Arizona Cardinals elevate Yolnest Y. Deasonton; Arizona Cardinals claim Yolnest Y. Deasonton",
+      "content": "The Arizona Cardinals elevated defensive coordinator Yolnest Y. Deasonton from the practice squad. The announcement followed the midday news window. The Arizona Cardinals claimed defensive coordinator Yolnest Y. Deasonton off waivers.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-elevated-010-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-04T21:00:00Z"
+      },
+      "annotation": {
+        "family": "roster_transaction",
+        "events": [
+          {
+            "action": "elevated",
+            "person": "Yolnest Y. Deasonton",
+            "team": "nfl.arizona_cardinals",
+            "competition": "NFL",
+            "status": "asserted"
+          },
+          {
+            "action": "claimed",
+            "person": "Yolnest Y. Deasonton",
+            "team": "nfl.arizona_cardinals",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-fired-011-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-fired-011",
+      "title": "Indianapolis Colts fire Beaette E. Imeswood",
+      "content": "The Indianapolis Colts fired head coach Beaette E. Imeswood.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-fired-011-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-23T14:00:00Z"
+      },
+      "annotation": {
+        "family": "coaching",
+        "events": [
+          {
+            "action": "fired",
+            "person": "Beaette E. Imeswood",
+            "team": "nfl.indianapolis_colts",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-fired-011-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-fired-011",
+      "title": "Indianapolis Colts fire Beaette E. Imeswood",
+      "content": "The Indianapolis Colts fired head coach Beaette E. Imeswood. A club statement confirmed the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-fired-011-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-23T14:00:00Z"
+      },
+      "annotation": {
+        "family": "coaching",
+        "events": [
+          {
+            "action": "fired",
+            "person": "Beaette E. Imeswood",
+            "team": "nfl.indianapolis_colts",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-game_loss-012-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-game_loss-012",
+      "title": "Jacksonville Jaguars lose to Green Bay Packers",
+      "content": "The Jacksonville Jaguars lost to the Green Bay Packers 24-21 at Synthetic Venue 11 on April 2, 2026.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-game_loss-012-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-02T15:00:00Z"
+      },
+      "annotation": {
+        "family": "game",
+        "events": [
+          {
+            "action": "game_loss",
+            "person": "",
+            "team": "nfl.jacksonville_jaguars",
+            "competition": "NFL",
+            "status": "asserted",
+            "opponent": "nfl.green_bay_packers",
+            "score": "24-21",
+            "venue": "Synthetic Venue 11",
+            "date": "2026-04-02"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-game_loss-012-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-game_loss-012",
+      "title": "Jacksonville Jaguars lose to Green Bay Packers",
+      "content": "The Jacksonville Jaguars lost to the Green Bay Packers 24-21 at Synthetic Venue 11 on April 2, 2026. The announcement was issued after the morning session.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-game_loss-012-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-02T15:00:00Z"
+      },
+      "annotation": {
+        "family": "game",
+        "events": [
+          {
+            "action": "game_loss",
+            "person": "",
+            "team": "nfl.jacksonville_jaguars",
+            "competition": "NFL",
+            "status": "asserted",
+            "opponent": "nfl.green_bay_packers",
+            "score": "24-21",
+            "venue": "Synthetic Venue 11",
+            "date": "2026-04-02"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-game_prediction-013-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-game_prediction-013",
+      "title": "Tampa Bay Buccaneers favored over Tennessee Titans on February 2, 2026",
+      "content": "The Tampa Bay Buccaneers is favored to beat the Tennessee Titans when they meet at Synthetic Venue 04 on February 2, 2026.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-game_prediction-013-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-02T10:00:00Z"
+      },
+      "annotation": {
+        "family": "game",
+        "events": [
+          {
+            "action": "game_prediction",
+            "person": "",
+            "team": "nfl.tampa_bay_buccaneers",
+            "competition": "NFL",
+            "status": "asserted",
+            "opponent": "nfl.tennessee_titans",
+            "venue": "Synthetic Venue 04",
+            "date": "2026-02-02"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-game_prediction-013-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-game_prediction-013",
+      "title": "Tampa Bay Buccaneers favored over Tennessee Titans on February 2, 2026",
+      "content": "The Tampa Bay Buccaneers is favored to beat the Tennessee Titans when they meet at Synthetic Venue 04 on February 2, 2026. A club statement confirmed the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-game_prediction-013-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-02T10:00:00Z"
+      },
+      "annotation": {
+        "family": "game",
+        "events": [
+          {
+            "action": "game_prediction",
+            "person": "",
+            "team": "nfl.tampa_bay_buccaneers",
+            "competition": "NFL",
+            "status": "asserted",
+            "opponent": "nfl.tennessee_titans",
+            "venue": "Synthetic Venue 04",
+            "date": "2026-02-02"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-game_preview-014-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-game_preview-014",
+      "title": "Denver Broncos will face Baltimore Ravens at Synthetic Venue 08 on April 3, 2026",
+      "content": "The Denver Broncos will face the Baltimore Ravens at Synthetic Venue 08 on April 3, 2026.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-game_preview-014-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-18T02:00:00Z"
+      },
+      "annotation": {
+        "family": "game",
+        "events": [
+          {
+            "action": "game_preview",
+            "person": "",
+            "team": "nfl.denver_broncos",
+            "competition": "NFL",
+            "status": "planned",
+            "opponent": "nfl.baltimore_ravens",
+            "venue": "Synthetic Venue 08",
+            "date": "2026-04-03"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-game_preview-014-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-game_preview-014",
+      "title": "Denver Broncos will face Baltimore Ravens at Synthetic Venue 08 on April 3, 2026",
+      "content": "The Denver Broncos will face the Baltimore Ravens at Synthetic Venue 08 on April 3, 2026. A club statement confirmed the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-game_preview-014-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-18T02:00:00Z"
+      },
+      "annotation": {
+        "family": "game",
+        "events": [
+          {
+            "action": "game_preview",
+            "person": "",
+            "team": "nfl.denver_broncos",
+            "competition": "NFL",
+            "status": "planned",
+            "opponent": "nfl.baltimore_ravens",
+            "venue": "Synthetic Venue 08",
+            "date": "2026-04-03"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-game_win-015-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-game_win-015",
+      "title": "Tennessee Titans beat San Francisco 49ers",
+      "content": "The Tennessee Titans beat the San Francisco 49ers 17-14 at Synthetic Venue 07 on March 25, 2026.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-game_win-015-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-18T03:00:00Z"
+      },
+      "annotation": {
+        "family": "game",
+        "events": [
+          {
+            "action": "game_win",
+            "person": "",
+            "team": "nfl.tennessee_titans",
+            "competition": "NFL",
+            "status": "asserted",
+            "opponent": "nfl.san_francisco_49ers",
+            "score": "17-14",
+            "venue": "Synthetic Venue 07",
+            "date": "2026-03-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-game_win-015-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-game_win-015",
+      "title": "Tennessee Titans beat San Francisco 49ers",
+      "content": "The Tennessee Titans beat the San Francisco 49ers 17-14 at Synthetic Venue 07 on March 25, 2026. The announcement was issued after the morning session.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-game_win-015-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-18T03:00:00Z"
+      },
+      "annotation": {
+        "family": "game",
+        "events": [
+          {
+            "action": "game_win",
+            "person": "",
+            "team": "nfl.tennessee_titans",
+            "competition": "NFL",
+            "status": "asserted",
+            "opponent": "nfl.san_francisco_49ers",
+            "score": "17-14",
+            "venue": "Synthetic Venue 07",
+            "date": "2026-03-25"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-hired-016-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-hired-016",
+      "title": "Minnesota Vikings hire Violnest N. Dunkwood",
+      "content": "The Minnesota Vikings hired Violnest N. Dunkwood as strong safety.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-hired-016-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-16T17:00:00Z"
+      },
+      "annotation": {
+        "family": "coaching",
+        "events": [
+          {
+            "action": "hired",
+            "person": "Violnest N. Dunkwood",
+            "team": "nfl.minnesota_vikings",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-hired-016-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-hired-016",
+      "title": "Minnesota Vikings hire Violnest N. Dunkwood",
+      "content": "The Minnesota Vikings hired Violnest N. Dunkwood as strong safety. The announcement followed the midday news window.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-hired-016-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-16T17:00:00Z"
+      },
+      "annotation": {
+        "family": "coaching",
+        "events": [
+          {
+            "action": "hired",
+            "person": "Violnest N. Dunkwood",
+            "team": "nfl.minnesota_vikings",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-interview-017-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-interview-017",
+      "title": "Los Angeles Rams interview Sudette G. Grimshfield",
+      "content": "The Los Angeles Rams interviewed Sudette G. Grimshfield.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-interview-017-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-21T07:00:00Z"
+      },
+      "annotation": {
+        "family": "coaching",
+        "events": [
+          {
+            "action": "interview",
+            "person": "Sudette G. Grimshfield",
+            "team": "nfl.los_angeles_rams",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-interview-017-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-interview-017",
+      "title": "Los Angeles Rams interview Sudette G. Grimshfield; Los Angeles Rams fire Sudette G. Grimshfield",
+      "content": "The Los Angeles Rams interviewed Sudette G. Grimshfield. The announcement was issued after the morning session. The Los Angeles Rams fired head coach Sudette G. Grimshfield.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-interview-017-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-21T07:00:00Z"
+      },
+      "annotation": {
+        "family": "coaching",
+        "events": [
+          {
+            "action": "interview",
+            "person": "Sudette G. Grimshfield",
+            "team": "nfl.los_angeles_rams",
+            "competition": "NFL",
+            "status": "asserted"
+          },
+          {
+            "action": "fired",
+            "person": "Sudette G. Grimshfield",
+            "team": "nfl.los_angeles_rams",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-placed_on_ir-018-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-placed_on_ir-018",
+      "title": "Kansas City Chiefs place Homerie F. Mowbrland on IR",
+      "content": "The Kansas City Chiefs placed defensive coordinator Homerie F. Mowbrland on injured reserve.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-placed_on_ir-018-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-08T08:00:00Z"
+      },
+      "annotation": {
+        "family": "injury_transaction",
+        "events": [
+          {
+            "action": "placed_on_ir",
+            "person": "Homerie F. Mowbrland",
+            "team": "nfl.kansas_city_chiefs",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-placed_on_ir-018-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-placed_on_ir-018",
+      "title": "Kansas City Chiefs place Homerie F. Mowbrland on IR",
+      "content": "The Kansas City Chiefs placed defensive coordinator Homerie F. Mowbrland on injured reserve. Details accompanied the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-placed_on_ir-018-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-08T08:00:00Z"
+      },
+      "annotation": {
+        "family": "injury_transaction",
+        "events": [
+          {
+            "action": "placed_on_ir",
+            "person": "Homerie F. Mowbrland",
+            "team": "nfl.kansas_city_chiefs",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-placed_on_practice_squad-019-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-placed_on_practice_squad-019",
+      "title": "Green Bay Packers sign Orloice J. Yeargman to practice squad",
+      "content": "The Green Bay Packers signed wide receiver Orloice J. Yeargman to the practice squad.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-placed_on_practice_squad-019-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-24T20:00:00Z"
+      },
+      "annotation": {
+        "family": "roster_transaction",
+        "events": [
+          {
+            "action": "placed_on_practice_squad",
+            "person": "Orloice J. Yeargman",
+            "team": "nfl.green_bay_packers",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-placed_on_practice_squad-019-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-placed_on_practice_squad-019",
+      "title": "Green Bay Packers sign Orloice J. Yeargman to practice squad",
+      "content": "The Green Bay Packers signed wide receiver Orloice J. Yeargman to the practice squad. Details accompanied the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-placed_on_practice_squad-019-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-24T20:00:00Z"
+      },
+      "annotation": {
+        "family": "roster_transaction",
+        "events": [
+          {
+            "action": "placed_on_practice_squad",
+            "person": "Orloice J. Yeargman",
+            "team": "nfl.green_bay_packers",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-placed_on_pup-020-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-placed_on_pup-020",
+      "title": "Los Angeles Rams place Emmorie U. Yearwmont on PUP",
+      "content": "The Los Angeles Rams placed offensive lineman Emmorie U. Yearwmont on the PUP list.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-placed_on_pup-020-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-02T03:00:00Z"
+      },
+      "annotation": {
+        "family": "injury_transaction",
+        "events": [
+          {
+            "action": "placed_on_pup",
+            "person": "Emmorie U. Yearwmont",
+            "team": "nfl.los_angeles_rams",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-placed_on_pup-020-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-placed_on_pup-020",
+      "title": "Los Angeles Rams place Emmorie U. Yearwmont on PUP",
+      "content": "The Los Angeles Rams placed offensive lineman Emmorie U. Yearwmont on the PUP list. The announcement was issued after the morning session.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-placed_on_pup-020-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-02T03:00:00Z"
+      },
+      "annotation": {
+        "family": "injury_transaction",
+        "events": [
+          {
+            "action": "placed_on_pup",
+            "person": "Emmorie U. Yearwmont",
+            "team": "nfl.los_angeles_rams",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-practice_return-021-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-practice_return-021",
+      "title": "Minnesota Vikings practice report",
+      "content": "Parnette E. Shoemridge returned to practice.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-practice_return-021-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-08T09:00:00Z"
+      },
+      "annotation": {
+        "family": "practice",
+        "events": [
+          {
+            "action": "practice_return",
+            "person": "Parnette E. Shoemridge",
+            "team": "nfl.minnesota_vikings",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-practice_return-021-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-practice_return-021",
+      "title": "Minnesota Vikings practice report",
+      "content": "Parnette E. Shoemridge returned to practice. The announcement followed the midday news window.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-practice_return-021-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-08T09:00:00Z"
+      },
+      "annotation": {
+        "family": "practice",
+        "events": [
+          {
+            "action": "practice_return",
+            "person": "Parnette E. Shoemridge",
+            "team": "nfl.minnesota_vikings",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-released-022-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-released-022",
+      "title": "Seattle Seahawks release Brogold A. Lindavford",
+      "content": "The Seattle Seahawks released offensive tackle Brogold A. Lindavford.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-released-022-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-05T13:00:00Z"
+      },
+      "annotation": {
+        "family": "roster_transaction",
+        "events": [
+          {
+            "action": "released",
+            "person": "Brogold A. Lindavford",
+            "team": "nfl.seattle_seahawks",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-released-022-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-released-022",
+      "title": "Seattle Seahawks release Brogold A. Lindavford",
+      "content": "The Seattle Seahawks released offensive tackle Brogold A. Lindavford. The announcement followed the midday news window.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-released-022-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-05T13:00:00Z"
+      },
+      "annotation": {
+        "family": "roster_transaction",
+        "events": [
+          {
+            "action": "released",
+            "person": "Brogold A. Lindavford",
+            "team": "nfl.seattle_seahawks",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-returned_to_practice_squad-023-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-returned_to_practice_squad-023",
+      "title": "Baltimore Ravens return Cletord P. Pettbury to the practice squad",
+      "content": "The Baltimore Ravens returned team president Cletord P. Pettbury to the practice squad.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-returned_to_practice_squad-023-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-06T11:00:00Z"
+      },
+      "annotation": {
+        "family": "roster_transaction",
+        "events": [
+          {
+            "action": "returned_to_practice_squad",
+            "person": "Cletord P. Pettbury",
+            "team": "nfl.baltimore_ravens",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-returned_to_practice_squad-023-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-returned_to_practice_squad-023",
+      "title": "Baltimore Ravens return Cletord P. Pettbury to the practice squad",
+      "content": "The Baltimore Ravens returned team president Cletord P. Pettbury to the practice squad. The announcement was issued after the morning session.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-returned_to_practice_squad-023-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-06T11:00:00Z"
+      },
+      "annotation": {
+        "family": "roster_transaction",
+        "events": [
+          {
+            "action": "returned_to_practice_squad",
+            "person": "Cletord P. Pettbury",
+            "team": "nfl.baltimore_ravens",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-ruled_out-024-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-ruled_out-024",
+      "title": "Tennessee Titans rule Vauace C. Macumbford out",
+      "content": "The Tennessee Titans ruled team president Vauace C. Macumbford out.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-ruled_out-024-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-09T15:00:00Z"
+      },
+      "annotation": {
+        "family": "injury",
+        "events": [
+          {
+            "action": "ruled_out",
+            "person": "Vauace C. Macumbford",
+            "team": "nfl.tennessee_titans",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-ruled_out-024-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-ruled_out-024",
+      "title": "Tennessee Titans rule Vauace C. Macumbford out",
+      "content": "The Tennessee Titans ruled team president Vauace C. Macumbford out. The announcement was issued after the morning session.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-ruled_out-024-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-09T15:00:00Z"
+      },
+      "annotation": {
+        "family": "injury",
+        "events": [
+          {
+            "action": "ruled_out",
+            "person": "Vauace C. Macumbford",
+            "team": "nfl.tennessee_titans",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-signed-025-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-signed-025",
+      "title": "Cincinnati Bengals sign Ottnest E. Dobbshire",
+      "content": "The Cincinnati Bengals signed defensive tackle Ottnest E. Dobbshire to a three-year contract.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-signed-025-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-25T19:00:00Z"
+      },
+      "annotation": {
+        "family": "roster_transaction",
+        "events": [
+          {
+            "action": "signed",
+            "person": "Ottnest E. Dobbshire",
+            "team": "nfl.cincinnati_bengals",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-signed-025-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-signed-025",
+      "title": "Cincinnati Bengals sign Ottnest E. Dobbshire",
+      "content": "The Cincinnati Bengals signed defensive tackle Ottnest E. Dobbshire to a three-year contract. The announcement was issued after the morning session.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-signed-025-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-25T19:00:00Z"
+      },
+      "annotation": {
+        "family": "roster_transaction",
+        "events": [
+          {
+            "action": "signed",
+            "person": "Ottnest E. Dobbshire",
+            "team": "nfl.cincinnati_bengals",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-traded-026-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-traded-026",
+      "title": "Las Vegas Raiders trade Lucoth W. Sargenman to Buffalo Bills",
+      "content": "The Las Vegas Raiders traded offensive tackle Lucoth W. Sargenman to the Buffalo Bills.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-traded-026-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-09T16:00:00Z"
+      },
+      "annotation": {
+        "family": "trade",
+        "events": [
+          {
+            "action": "traded",
+            "person": "Lucoth W. Sargenman",
+            "team": "nfl.buffalo_bills",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-traded-026-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-traded-026",
+      "title": "Las Vegas Raiders trade Lucoth W. Sargenman to Buffalo Bills",
+      "content": "The Las Vegas Raiders traded offensive tackle Lucoth W. Sargenman to the Buffalo Bills. Details accompanied the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-traded-026-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-09T16:00:00Z"
+      },
+      "annotation": {
+        "family": "trade",
+        "events": [
+          {
+            "action": "traded",
+            "person": "Lucoth W. Sargenman",
+            "team": "nfl.buffalo_bills",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-tryout-027-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-tryout-027",
+      "title": "Indianapolis Colts host Walloth S. Ackerby",
+      "content": "The Indianapolis Colts hosted inside linebacker Walloth S. Ackerby for a tryout.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-tryout-027-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-23T18:00:00Z"
+      },
+      "annotation": {
+        "family": "tryout",
+        "events": [
+          {
+            "action": "tryout",
+            "person": "Walloth S. Ackerby",
+            "team": "nfl.indianapolis_colts",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-tryout-027-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-tryout-027",
+      "title": "Indianapolis Colts host Walloth S. Ackerby",
+      "content": "The Indianapolis Colts hosted inside linebacker Walloth S. Ackerby for a tryout. A club statement confirmed the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-tryout-027-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-23T18:00:00Z"
+      },
+      "annotation": {
+        "family": "tryout",
+        "events": [
+          {
+            "action": "tryout",
+            "person": "Walloth S. Ackerby",
+            "team": "nfl.indianapolis_colts",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-waived-028-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-waived-028",
+      "title": "Indianapolis Colts waive Adelal P. Imesworth",
+      "content": "The Indianapolis Colts waived tight end Adelal P. Imesworth.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-waived-028-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-23T14:00:00Z"
+      },
+      "annotation": {
+        "family": "roster_transaction",
+        "events": [
+          {
+            "action": "waived",
+            "person": "Adelal P. Imesworth",
+            "team": "nfl.indianapolis_colts",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-waived-028-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-waived-028",
+      "title": "Indianapolis Colts waive Adelal P. Imesworth",
+      "content": "The Indianapolis Colts waived tight end Adelal P. Imesworth. A club statement confirmed the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-waived-028-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-23T14:00:00Z"
+      },
+      "annotation": {
+        "family": "roster_transaction",
+        "events": [
+          {
+            "action": "waived",
+            "person": "Adelal P. Imesworth",
+            "team": "nfl.indianapolis_colts",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-activated_from_ir-029-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-activated_from_ir-029",
+      "title": "Tennessee Titans activate Rosal I. Tuttlewell",
+      "content": "The Tennessee Titans activated offensive lineman Rosal I. Tuttlewell from injured reserve.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-activated_from_ir-029-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-18T11:00:00Z"
+      },
+      "annotation": {
+        "family": "injury_transaction",
+        "events": [
+          {
+            "action": "activated_from_ir",
+            "person": "Rosal I. Tuttlewell",
+            "team": "nfl.tennessee_titans",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-activated_from_ir-029-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-activated_from_ir-029",
+      "title": "Tennessee Titans activate Rosal I. Tuttlewell",
+      "content": "The Tennessee Titans activated offensive lineman Rosal I. Tuttlewell from injured reserve. The announcement was issued after the morning session.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-activated_from_ir-029-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-18T11:00:00Z"
+      },
+      "annotation": {
+        "family": "injury_transaction",
+        "events": [
+          {
+            "action": "activated_from_ir",
+            "person": "Rosal I. Tuttlewell",
+            "team": "nfl.tennessee_titans",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-activated_from_pup-030-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-activated_from_pup-030",
+      "title": "Detroit Lions activate Amoth E. Hearthton from PUP",
+      "content": "The Detroit Lions activated wide receiver Amoth E. Hearthton from the PUP list.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-activated_from_pup-030-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-09T15:00:00Z"
+      },
+      "annotation": {
+        "family": "injury_transaction",
+        "events": [
+          {
+            "action": "activated_from_pup",
+            "person": "Amoth E. Hearthton",
+            "team": "nfl.detroit_lions",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-activated_from_pup-030-b",
+      "competition": "NFL",
+      "story_id": "NFL-syn-activated_from_pup-030",
+      "title": "Detroit Lions activate Amoth E. Hearthton from PUP",
+      "content": "The Detroit Lions activated wide receiver Amoth E. Hearthton from the PUP list. The announcement was issued after the morning session.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-activated_from_pup-030-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-09T15:00:00Z"
+      },
+      "annotation": {
+        "family": "injury_transaction",
+        "events": [
+          {
+            "action": "activated_from_pup",
+            "person": "Amoth E. Hearthton",
+            "team": "nfl.detroit_lions",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NFL-syn-award_nomination-031-a",
+      "competition": "NFL",
+      "story_id": "NFL-syn-award_nomination-031",
+      "title": "Donal W. Lesterford nominated for Heisman Trophy on February 22, 2026",
+      "content": "Donal W. Lesterford was nominated for Heisman Trophy on February 22, 2026.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NFL-syn-award_nomination-031-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-19T02:00:00Z"
+      },
+      "annotation": {
+        "family": "award",
+        "events": [
+          {
+            "action": "award_nomination",
+            "person": "Donal W. Lesterford",
+            "team": "",
+            "competition": "NFL",
+            "status": "asserted",
+            "date": "2026-02-22"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-committed-001-a",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-committed-001",
+      "title": "Talold G. Krummmont commits to Army Black Knights",
+      "content": "Talold G. Krummmont committed to the Army Black Knights.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-committed-001-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-20T22:00:00Z"
+      },
+      "annotation": {
+        "family": "recruiting",
+        "events": [
+          {
+            "action": "committed",
+            "person": "Talold G. Krummmont",
+            "team": "ncaa.army_black_knights",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-committed-001-b",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-committed-001",
+      "title": "Talold G. Krummmont commits to Army Black Knights",
+      "content": "Talold G. Krummmont committed to the Army Black Knights. A club statement confirmed the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-committed-001-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-20T22:00:00Z"
+      },
+      "annotation": {
+        "family": "recruiting",
+        "events": [
+          {
+            "action": "committed",
+            "person": "Talold G. Krummmont",
+            "team": "ncaa.army_black_knights",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-decommitted-002-a",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-decommitted-002",
+      "title": "Opace R. Winshipworth decommits from Michigan State Spartans",
+      "content": "Opace R. Winshipworth decommitted from the Michigan State Spartans.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-decommitted-002-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-27T22:00:00Z"
+      },
+      "annotation": {
+        "family": "recruiting",
+        "events": [
+          {
+            "action": "decommitted",
+            "person": "Opace R. Winshipworth",
+            "team": "ncaa.michigan_state_spartans",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-decommitted-002-b",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-decommitted-002",
+      "title": "Opace R. Winshipworth decommits from Michigan State Spartans",
+      "content": "Opace R. Winshipworth decommitted from the Michigan State Spartans. A club statement confirmed the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-decommitted-002-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-27T22:00:00Z"
+      },
+      "annotation": {
+        "family": "recruiting",
+        "events": [
+          {
+            "action": "decommitted",
+            "person": "Opace R. Winshipworth",
+            "team": "ncaa.michigan_state_spartans",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-practice_absence-003-a",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-practice_absence-003",
+      "title": "Kennesaw State Owls practice report",
+      "content": "Rubence F. Quimfield missed practice.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-practice_absence-003-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-04T03:00:00Z"
+      },
+      "annotation": {
+        "family": "practice",
+        "events": [
+          {
+            "action": "practice_absence",
+            "person": "Rubence F. Quimfield",
+            "team": "ncaa.kennesaw_state_owls",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-practice_absence-003-b",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-practice_absence-003",
+      "title": "Kennesaw State Owls practice report; Kennesaw State Owls practice report",
+      "content": "Rubence F. Quimfield missed practice. The announcement was issued after the morning session. Rubence F. Quimfield returned to practice.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-practice_absence-003-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-04T03:00:00Z"
+      },
+      "annotation": {
+        "family": "practice",
+        "events": [
+          {
+            "action": "practice_absence",
+            "person": "Rubence F. Quimfield",
+            "team": "ncaa.kennesaw_state_owls",
+            "competition": "NCAA",
+            "status": "asserted"
+          },
+          {
+            "action": "practice_return",
+            "person": "Rubence F. Quimfield",
+            "team": "ncaa.kennesaw_state_owls",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-promoted-004-a",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-promoted-004",
+      "title": "SMU Mustangs promote Cecys J. Quintton",
+      "content": "The SMU Mustangs promoted Cecys J. Quintton.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-promoted-004-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-28T03:00:00Z"
+      },
+      "annotation": {
+        "family": "coaching",
+        "events": [
+          {
+            "action": "promoted",
+            "person": "Cecys J. Quintton",
+            "team": "ncaa.smu_mustangs",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-promoted-004-b",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-promoted-004",
+      "title": "SMU Mustangs promote Cecys J. Quintton",
+      "content": "The SMU Mustangs promoted Cecys J. Quintton. The announcement was issued after the morning session.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-promoted-004-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-28T03:00:00Z"
+      },
+      "annotation": {
+        "family": "coaching",
+        "events": [
+          {
+            "action": "promoted",
+            "person": "Cecys J. Quintton",
+            "team": "ncaa.smu_mustangs",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-retired-005-a",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-retired-005",
+      "title": "Towson Tigers retirement note",
+      "content": "Yolold A. Rosenbwood announced retirement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-retired-005-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-17T21:00:00Z"
+      },
+      "annotation": {
+        "family": "retirement",
+        "events": [
+          {
+            "action": "retired",
+            "person": "Yolold A. Rosenbwood",
+            "team": "ncaa.towson_tigers",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-retired-005-b",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-retired-005",
+      "title": "Towson Tigers retirement note",
+      "content": "Yolold A. Rosenbwood announced retirement. The announcement followed the midday news window.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-retired-005-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-17T21:00:00Z"
+      },
+      "annotation": {
+        "family": "retirement",
+        "events": [
+          {
+            "action": "retired",
+            "person": "Yolold A. Rosenbwood",
+            "team": "ncaa.towson_tigers",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-rule_change-006-a",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-rule_change-006",
+      "title": "League approves rule change on April 7, 2026",
+      "content": "League officials approved the no-huddle rule on April 7, 2026.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-rule_change-006-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-02T02:00:00Z"
+      },
+      "annotation": {
+        "family": "rule_change",
+        "events": [
+          {
+            "action": "rule_change",
+            "person": "",
+            "team": "",
+            "competition": "NCAA",
+            "status": "asserted",
+            "date": "2026-04-07"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-rule_change-006-b",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-rule_change-006",
+      "title": "League approves rule change on April 7, 2026",
+      "content": "League officials approved the no-huddle rule on April 7, 2026. A club statement confirmed the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-rule_change-006-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-02T02:00:00Z"
+      },
+      "annotation": {
+        "family": "rule_change",
+        "events": [
+          {
+            "action": "rule_change",
+            "person": "",
+            "team": "",
+            "competition": "NCAA",
+            "status": "asserted",
+            "date": "2026-04-07"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-scholarship_offered-007-a",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-scholarship_offered-007",
+      "title": "South Alabama Jaguars offer Verice P. Laidwood",
+      "content": "The South Alabama Jaguars extended a scholarship offer to Verice P. Laidwood.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-scholarship_offered-007-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-12T06:00:00Z"
+      },
+      "annotation": {
+        "family": "recruiting",
+        "events": [
+          {
+            "action": "scholarship_offered",
+            "person": "Verice P. Laidwood",
+            "team": "ncaa.south_alabama_jaguars",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-scholarship_offered-007-b",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-scholarship_offered-007",
+      "title": "South Alabama Jaguars offer Verice P. Laidwood",
+      "content": "The South Alabama Jaguars extended a scholarship offer to Verice P. Laidwood. A club statement confirmed the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-scholarship_offered-007-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-12T06:00:00Z"
+      },
+      "annotation": {
+        "family": "recruiting",
+        "events": [
+          {
+            "action": "scholarship_offered",
+            "person": "Verice P. Laidwood",
+            "team": "ncaa.south_alabama_jaguars",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-suspended-008-a",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-suspended-008",
+      "title": "Eastern Illinois Panthers suspend Amoth B. Ulmerton",
+      "content": "The Eastern Illinois Panthers suspended general manager Amoth B. Ulmerton for four games.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-suspended-008-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-19T14:00:00Z"
+      },
+      "annotation": {
+        "family": "discipline",
+        "events": [
+          {
+            "action": "suspended",
+            "person": "Amoth B. Ulmerton",
+            "team": "ncaa.eastern_illinois_panthers",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-suspended-008-b",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-suspended-008",
+      "title": "Eastern Illinois Panthers suspend Amoth B. Ulmerton",
+      "content": "The Eastern Illinois Panthers suspended general manager Amoth B. Ulmerton for four games. A club statement confirmed the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-suspended-008-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-19T14:00:00Z"
+      },
+      "annotation": {
+        "family": "discipline",
+        "events": [
+          {
+            "action": "suspended",
+            "person": "Amoth B. Ulmerton",
+            "team": "ncaa.eastern_illinois_panthers",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-transfer_portal_entered-009-a",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-transfer_portal_entered-009",
+      "title": "Stefys L. Brackman enters the portal from Army Black Knights",
+      "content": "Stefys L. Brackman entered the transfer portal from the Army Black Knights.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-transfer_portal_entered-009-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-20T02:00:00Z"
+      },
+      "annotation": {
+        "family": "transfer_portal",
+        "events": [
+          {
+            "action": "transfer_portal_entered",
+            "person": "Stefys L. Brackman",
+            "team": "ncaa.army_black_knights",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-transfer_portal_entered-009-b",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-transfer_portal_entered-009",
+      "title": "Stefys L. Brackman enters the portal from Army Black Knights",
+      "content": "Stefys L. Brackman entered the transfer portal from the Army Black Knights. A club statement confirmed the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-transfer_portal_entered-009-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-20T02:00:00Z"
+      },
+      "annotation": {
+        "family": "transfer_portal",
+        "events": [
+          {
+            "action": "transfer_portal_entered",
+            "person": "Stefys L. Brackman",
+            "team": "ncaa.army_black_knights",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-transfer_portal_exited-010-a",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-transfer_portal_exited-010",
+      "title": "Sangal A. Stroudwell withdraws from the portal",
+      "content": "Sangal A. Stroudwell withdrew from the transfer portal to return to the Presbyterian Blue Hose.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-transfer_portal_exited-010-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-03T12:00:00Z"
+      },
+      "annotation": {
+        "family": "transfer_portal",
+        "events": [
+          {
+            "action": "transfer_portal_exited",
+            "person": "Sangal A. Stroudwell",
+            "team": "ncaa.presbyterian_blue_hose",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-transfer_portal_exited-010-b",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-transfer_portal_exited-010",
+      "title": "Sangal A. Stroudwell withdraws from the portal; Sangal A. Stroudwell enters the portal from Presbyterian Blue Hose",
+      "content": "Sangal A. Stroudwell withdrew from the transfer portal to return to the Presbyterian Blue Hose. Details accompanied the announcement. Sangal A. Stroudwell entered the transfer portal from the Presbyterian Blue Hose.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-transfer_portal_exited-010-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-03T12:00:00Z"
+      },
+      "annotation": {
+        "family": "transfer_portal",
+        "events": [
+          {
+            "action": "transfer_portal_exited",
+            "person": "Sangal A. Stroudwell",
+            "team": "ncaa.presbyterian_blue_hose",
+            "competition": "NCAA",
+            "status": "asserted"
+          },
+          {
+            "action": "transfer_portal_entered",
+            "person": "Sangal A. Stroudwell",
+            "team": "ncaa.presbyterian_blue_hose",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-activated_from_ir-011-a",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-activated_from_ir-011",
+      "title": "The Citadel Bulldogs activate Koltys T. Winshipwood",
+      "content": "The The Citadel Bulldogs activated general manager Koltys T. Winshipwood from injured reserve.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-activated_from_ir-011-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-26T19:00:00Z"
+      },
+      "annotation": {
+        "family": "injury_transaction",
+        "events": [
+          {
+            "action": "activated_from_ir",
+            "person": "Koltys T. Winshipwood",
+            "team": "ncaa.the_citadel_bulldogs",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-activated_from_ir-011-b",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-activated_from_ir-011",
+      "title": "The Citadel Bulldogs activate Koltys T. Winshipwood",
+      "content": "The The Citadel Bulldogs activated general manager Koltys T. Winshipwood from injured reserve. The announcement was issued after the morning session.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-activated_from_ir-011-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-26T19:00:00Z"
+      },
+      "annotation": {
+        "family": "injury_transaction",
+        "events": [
+          {
+            "action": "activated_from_ir",
+            "person": "Koltys T. Winshipwood",
+            "team": "ncaa.the_citadel_bulldogs",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-award_nomination-012-a",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-award_nomination-012",
+      "title": "Chaunace G. Deasonfield nominated for Offensive Player of the Year on April 5, 2026",
+      "content": "Chaunace G. Deasonfield was nominated for Offensive Player of the Year on April 5, 2026.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-award_nomination-012-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-20T12:00:00Z"
+      },
+      "annotation": {
+        "family": "award",
+        "events": [
+          {
+            "action": "award_nomination",
+            "person": "Chaunace G. Deasonfield",
+            "team": "",
+            "competition": "NCAA",
+            "status": "asserted",
+            "date": "2026-04-05"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-award_nomination-012-b",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-award_nomination-012",
+      "title": "Chaunace G. Deasonfield nominated for Offensive Player of the Year on April 5, 2026",
+      "content": "Chaunace G. Deasonfield was nominated for Offensive Player of the Year on April 5, 2026. Details accompanied the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-award_nomination-012-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-20T12:00:00Z"
+      },
+      "annotation": {
+        "family": "award",
+        "events": [
+          {
+            "action": "award_nomination",
+            "person": "Chaunace G. Deasonfield",
+            "team": "",
+            "competition": "NCAA",
+            "status": "asserted",
+            "date": "2026-04-05"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-award_won-013-a",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-award_won-013",
+      "title": "Payord W. Pyleland wins Coach of the Year on February 19, 2026",
+      "content": "Payord W. Pyleland was named Coach of the Year on February 19, 2026.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-award_won-013-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-23T09:00:00Z"
+      },
+      "annotation": {
+        "family": "award",
+        "events": [
+          {
+            "action": "award_won",
+            "person": "Payord W. Pyleland",
+            "team": "",
+            "competition": "NCAA",
+            "status": "asserted",
+            "date": "2026-02-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-award_won-013-b",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-award_won-013",
+      "title": "Payord W. Pyleland wins Coach of the Year on February 19, 2026",
+      "content": "Payord W. Pyleland was named Coach of the Year on February 19, 2026. The announcement followed the midday news window.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-award_won-013-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-23T09:00:00Z"
+      },
+      "annotation": {
+        "family": "award",
+        "events": [
+          {
+            "action": "award_won",
+            "person": "Payord W. Pyleland",
+            "team": "",
+            "competition": "NCAA",
+            "status": "asserted",
+            "date": "2026-02-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "NCAA-syn-claimed-014-a",
+      "competition": "NCAA",
+      "story_id": "NCAA-syn-claimed-014",
+      "title": "South Florida Bulls claim Marjoth O. Sanderlham",
+      "content": "The South Florida Bulls claimed edge rusher Marjoth O. Sanderlham off waivers.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://NCAA-syn-claimed-014-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-04T11:00:00Z"
+      },
+      "annotation": {
+        "family": "roster_transaction",
+        "events": [
+          {
+            "action": "claimed",
+            "person": "Marjoth O. Sanderlham",
+            "team": "ncaa.south_florida_bulls",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CFL-syn-negotiation_list_added-001-a",
+      "competition": "CFL",
+      "story_id": "CFL-syn-negotiation_list_added-001",
+      "title": "Calgary Stampeders add Ramace O. Izatland to negotiation list",
+      "content": "The Calgary Stampeders added outside linebacker Ramace O. Izatland to the negotiation list.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://CFL-syn-negotiation_list_added-001-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-06T07:00:00Z"
+      },
+      "annotation": {
+        "family": "league_transaction",
+        "events": [
+          {
+            "action": "negotiation_list_added",
+            "person": "Ramace O. Izatland",
+            "team": "cfl.calgary_stampeders",
+            "competition": "CFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CFL-syn-negotiation_list_added-001-b",
+      "competition": "CFL",
+      "story_id": "CFL-syn-negotiation_list_added-001",
+      "title": "Calgary Stampeders add Ramace O. Izatland to negotiation list",
+      "content": "The Calgary Stampeders added outside linebacker Ramace O. Izatland to the negotiation list. The announcement was issued after the morning session.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://CFL-syn-negotiation_list_added-001-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-06T07:00:00Z"
+      },
+      "annotation": {
+        "family": "league_transaction",
+        "events": [
+          {
+            "action": "negotiation_list_added",
+            "person": "Ramace O. Izatland",
+            "team": "cfl.calgary_stampeders",
+            "competition": "CFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CFL-syn-suspended_list_added-002-a",
+      "competition": "CFL",
+      "story_id": "CFL-syn-suspended_list_added-002",
+      "title": "Montreal Alouettes add Eliord J. Mowbrman to suspended list",
+      "content": "The Montreal Alouettes added offensive guard Eliord J. Mowbrman to the suspended list.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://CFL-syn-suspended_list_added-002-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-11T22:00:00Z"
+      },
+      "annotation": {
+        "family": "league_transaction",
+        "events": [
+          {
+            "action": "suspended_list_added",
+            "person": "Eliord J. Mowbrman",
+            "team": "cfl.montreal_alouettes",
+            "competition": "CFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CFL-syn-suspended_list_added-002-b",
+      "competition": "CFL",
+      "story_id": "CFL-syn-suspended_list_added-002",
+      "title": "Montreal Alouettes add Eliord J. Mowbrman to suspended list",
+      "content": "The Montreal Alouettes added offensive guard Eliord J. Mowbrman to the suspended list. A club statement confirmed the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://CFL-syn-suspended_list_added-002-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-11T22:00:00Z"
+      },
+      "annotation": {
+        "family": "league_transaction",
+        "events": [
+          {
+            "action": "suspended_list_added",
+            "person": "Eliord J. Mowbrman",
+            "team": "cfl.montreal_alouettes",
+            "competition": "CFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UFL-syn-team_option_exercised-001-a",
+      "competition": "UFL",
+      "story_id": "UFL-syn-team_option_exercised-001",
+      "title": "DC Defenders exercise team option for Makord B. Alderton",
+      "content": "The DC Defenders exercised its team option for outside linebacker Makord B. Alderton.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://UFL-syn-team_option_exercised-001-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-05T04:00:00Z"
+      },
+      "annotation": {
+        "family": "contract",
+        "events": [
+          {
+            "action": "team_option_exercised",
+            "person": "Makord B. Alderton",
+            "team": "ufl.dc_defenders",
+            "competition": "UFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UFL-syn-team_option_exercised-001-b",
+      "competition": "UFL",
+      "story_id": "UFL-syn-team_option_exercised-001",
+      "title": "DC Defenders exercise team option for Makord B. Alderton",
+      "content": "The DC Defenders exercised its team option for outside linebacker Makord B. Alderton. Details accompanied the announcement.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://UFL-syn-team_option_exercised-001-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-05T04:00:00Z"
+      },
+      "annotation": {
+        "family": "contract",
+        "events": [
+          {
+            "action": "team_option_exercised",
+            "person": "Makord B. Alderton",
+            "team": "ufl.dc_defenders",
+            "competition": "UFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UFL-syn-activated_from_ir-002-a",
+      "competition": "UFL",
+      "story_id": "UFL-syn-activated_from_ir-002",
+      "title": "Birmingham Stallions activate Orloal I. Battershire",
+      "content": "The Birmingham Stallions activated offensive lineman Orloal I. Battershire from injured reserve.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://UFL-syn-activated_from_ir-002-a.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-06T05:00:00Z"
+      },
+      "annotation": {
+        "family": "injury_transaction",
+        "events": [
+          {
+            "action": "activated_from_ir",
+            "person": "Orloal I. Battershire",
+            "team": "ufl.birmingham_stallions",
+            "competition": "UFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "UFL-syn-activated_from_ir-002-b",
+      "competition": "UFL",
+      "story_id": "UFL-syn-activated_from_ir-002",
+      "title": "Birmingham Stallions activate Orloal I. Battershire",
+      "content": "The Birmingham Stallions activated offensive lineman Orloal I. Battershire from injured reserve. The announcement followed the midday news window.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://UFL-syn-activated_from_ir-002-b.example.invalid/article",
+        "license": "synthetic",
+        "reconstructed": true,
+        "published_at": "2026-09-06T05:00:00Z"
+      },
+      "annotation": {
+        "family": "injury_transaction",
+        "events": [
+          {
+            "action": "activated_from_ir",
+            "person": "Orloal I. Battershire",
+            "team": "ufl.birmingham_stallions",
+            "competition": "UFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "a": "NFL-syn-activated_from_ir-001-a",
+      "b": "NFL-syn-activated_from_ir-001-b",
+      "label": "positive",
+      "story_id": "NFL-syn-activated_from_ir-001",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-activated_from_pup-002-a",
+      "b": "NFL-syn-activated_from_pup-002-b",
+      "label": "positive",
+      "story_id": "NFL-syn-activated_from_pup-002",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-award_nomination-003-a",
+      "b": "NFL-syn-award_nomination-003-b",
+      "label": "partial",
+      "story_id": "NFL-syn-award_nomination-003",
+      "note": "The report article states the fact plus a companion event; the bulletin covers a subset."
+    },
+    {
+      "a": "NFL-syn-award_won-004-a",
+      "b": "NFL-syn-award_won-004-b",
+      "label": "positive",
+      "story_id": "NFL-syn-award_won-004",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-claimed-005-a",
+      "b": "NFL-syn-claimed-005-b",
+      "label": "positive",
+      "story_id": "NFL-syn-claimed-005",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-contract_extension-006-a",
+      "b": "NFL-syn-contract_extension-006-b",
+      "label": "positive",
+      "story_id": "NFL-syn-contract_extension-006",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-contract_restructure-007-a",
+      "b": "NFL-syn-contract_restructure-007-b",
+      "label": "positive",
+      "story_id": "NFL-syn-contract_restructure-007",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-draft_declared-008-a",
+      "b": "NFL-syn-draft_declared-008-b",
+      "label": "positive",
+      "story_id": "NFL-syn-draft_declared-008",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-draft_selected-009-a",
+      "b": "NFL-syn-draft_selected-009-b",
+      "label": "positive",
+      "story_id": "NFL-syn-draft_selected-009",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-elevated-010-a",
+      "b": "NFL-syn-elevated-010-b",
+      "label": "partial",
+      "story_id": "NFL-syn-elevated-010",
+      "note": "The report article states the fact plus a companion event; the bulletin covers a subset."
+    },
+    {
+      "a": "NFL-syn-fired-011-a",
+      "b": "NFL-syn-fired-011-b",
+      "label": "positive",
+      "story_id": "NFL-syn-fired-011",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-game_loss-012-a",
+      "b": "NFL-syn-game_loss-012-b",
+      "label": "positive",
+      "story_id": "NFL-syn-game_loss-012",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-game_prediction-013-a",
+      "b": "NFL-syn-game_prediction-013-b",
+      "label": "positive",
+      "story_id": "NFL-syn-game_prediction-013",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-game_preview-014-a",
+      "b": "NFL-syn-game_preview-014-b",
+      "label": "positive",
+      "story_id": "NFL-syn-game_preview-014",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-game_win-015-a",
+      "b": "NFL-syn-game_win-015-b",
+      "label": "positive",
+      "story_id": "NFL-syn-game_win-015",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-hired-016-a",
+      "b": "NFL-syn-hired-016-b",
+      "label": "positive",
+      "story_id": "NFL-syn-hired-016",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-interview-017-a",
+      "b": "NFL-syn-interview-017-b",
+      "label": "partial",
+      "story_id": "NFL-syn-interview-017",
+      "note": "The report article states the fact plus a companion event; the bulletin covers a subset."
+    },
+    {
+      "a": "NFL-syn-placed_on_ir-018-a",
+      "b": "NFL-syn-placed_on_ir-018-b",
+      "label": "positive",
+      "story_id": "NFL-syn-placed_on_ir-018",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-placed_on_practice_squad-019-a",
+      "b": "NFL-syn-placed_on_practice_squad-019-b",
+      "label": "positive",
+      "story_id": "NFL-syn-placed_on_practice_squad-019",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-placed_on_pup-020-a",
+      "b": "NFL-syn-placed_on_pup-020-b",
+      "label": "positive",
+      "story_id": "NFL-syn-placed_on_pup-020",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-practice_return-021-a",
+      "b": "NFL-syn-practice_return-021-b",
+      "label": "positive",
+      "story_id": "NFL-syn-practice_return-021",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-released-022-a",
+      "b": "NFL-syn-released-022-b",
+      "label": "positive",
+      "story_id": "NFL-syn-released-022",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-returned_to_practice_squad-023-a",
+      "b": "NFL-syn-returned_to_practice_squad-023-b",
+      "label": "positive",
+      "story_id": "NFL-syn-returned_to_practice_squad-023",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-ruled_out-024-a",
+      "b": "NFL-syn-ruled_out-024-b",
+      "label": "positive",
+      "story_id": "NFL-syn-ruled_out-024",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-signed-025-a",
+      "b": "NFL-syn-signed-025-b",
+      "label": "positive",
+      "story_id": "NFL-syn-signed-025",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-traded-026-a",
+      "b": "NFL-syn-traded-026-b",
+      "label": "positive",
+      "story_id": "NFL-syn-traded-026",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-tryout-027-a",
+      "b": "NFL-syn-tryout-027-b",
+      "label": "positive",
+      "story_id": "NFL-syn-tryout-027",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-waived-028-a",
+      "b": "NFL-syn-waived-028-b",
+      "label": "positive",
+      "story_id": "NFL-syn-waived-028",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-activated_from_ir-029-a",
+      "b": "NFL-syn-activated_from_ir-029-b",
+      "label": "positive",
+      "story_id": "NFL-syn-activated_from_ir-029",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-activated_from_pup-030-a",
+      "b": "NFL-syn-activated_from_pup-030-b",
+      "label": "positive",
+      "story_id": "NFL-syn-activated_from_pup-030",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NCAA-syn-committed-001-a",
+      "b": "NCAA-syn-committed-001-b",
+      "label": "positive",
+      "story_id": "NCAA-syn-committed-001",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NCAA-syn-decommitted-002-a",
+      "b": "NCAA-syn-decommitted-002-b",
+      "label": "positive",
+      "story_id": "NCAA-syn-decommitted-002",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NCAA-syn-practice_absence-003-a",
+      "b": "NCAA-syn-practice_absence-003-b",
+      "label": "partial",
+      "story_id": "NCAA-syn-practice_absence-003",
+      "note": "The report article states the fact plus a companion event; the bulletin covers a subset."
+    },
+    {
+      "a": "NCAA-syn-promoted-004-a",
+      "b": "NCAA-syn-promoted-004-b",
+      "label": "positive",
+      "story_id": "NCAA-syn-promoted-004",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NCAA-syn-retired-005-a",
+      "b": "NCAA-syn-retired-005-b",
+      "label": "positive",
+      "story_id": "NCAA-syn-retired-005",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NCAA-syn-rule_change-006-a",
+      "b": "NCAA-syn-rule_change-006-b",
+      "label": "positive",
+      "story_id": "NCAA-syn-rule_change-006",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NCAA-syn-scholarship_offered-007-a",
+      "b": "NCAA-syn-scholarship_offered-007-b",
+      "label": "positive",
+      "story_id": "NCAA-syn-scholarship_offered-007",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NCAA-syn-suspended-008-a",
+      "b": "NCAA-syn-suspended-008-b",
+      "label": "positive",
+      "story_id": "NCAA-syn-suspended-008",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NCAA-syn-transfer_portal_entered-009-a",
+      "b": "NCAA-syn-transfer_portal_entered-009-b",
+      "label": "positive",
+      "story_id": "NCAA-syn-transfer_portal_entered-009",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NCAA-syn-transfer_portal_exited-010-a",
+      "b": "NCAA-syn-transfer_portal_exited-010-b",
+      "label": "partial",
+      "story_id": "NCAA-syn-transfer_portal_exited-010",
+      "note": "The report article states the fact plus a companion event; the bulletin covers a subset."
+    },
+    {
+      "a": "NCAA-syn-activated_from_ir-011-a",
+      "b": "NCAA-syn-activated_from_ir-011-b",
+      "label": "positive",
+      "story_id": "NCAA-syn-activated_from_ir-011",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NCAA-syn-award_nomination-012-a",
+      "b": "NCAA-syn-award_nomination-012-b",
+      "label": "positive",
+      "story_id": "NCAA-syn-award_nomination-012",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NCAA-syn-award_won-013-a",
+      "b": "NCAA-syn-award_won-013-b",
+      "label": "positive",
+      "story_id": "NCAA-syn-award_won-013",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "CFL-syn-negotiation_list_added-001-a",
+      "b": "CFL-syn-negotiation_list_added-001-b",
+      "label": "positive",
+      "story_id": "CFL-syn-negotiation_list_added-001",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "CFL-syn-suspended_list_added-002-a",
+      "b": "CFL-syn-suspended_list_added-002-b",
+      "label": "positive",
+      "story_id": "CFL-syn-suspended_list_added-002",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "UFL-syn-team_option_exercised-001-a",
+      "b": "UFL-syn-team_option_exercised-001-b",
+      "label": "positive",
+      "story_id": "UFL-syn-team_option_exercised-001",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "UFL-syn-activated_from_ir-002-a",
+      "b": "UFL-syn-activated_from_ir-002-b",
+      "label": "positive",
+      "story_id": "UFL-syn-activated_from_ir-002",
+      "note": "Both articles state the same single fact."
+    },
+    {
+      "a": "NFL-syn-activated_from_ir-001-a",
+      "b": "NFL-syn-activated_from_pup-002-a",
+      "label": "negative",
+      "story_id": "NFL-syn-activated_from_ir-001",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-activated_from_pup-002-a",
+      "b": "NFL-syn-award_nomination-003-a",
+      "label": "negative",
+      "story_id": "NFL-syn-activated_from_pup-002",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-award_nomination-003-a",
+      "b": "NFL-syn-award_won-004-a",
+      "label": "negative",
+      "story_id": "NFL-syn-award_nomination-003",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-award_won-004-a",
+      "b": "NFL-syn-claimed-005-a",
+      "label": "negative",
+      "story_id": "NFL-syn-award_won-004",
+      "hard_negative": true,
+      "note": "Same person or club, different fact: a lookalike the matcher must not merge."
+    },
+    {
+      "a": "NFL-syn-claimed-005-a",
+      "b": "NFL-syn-contract_extension-006-a",
+      "label": "negative",
+      "story_id": "NFL-syn-claimed-005",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-contract_extension-006-a",
+      "b": "NFL-syn-contract_restructure-007-a",
+      "label": "negative",
+      "story_id": "NFL-syn-contract_extension-006",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-contract_restructure-007-a",
+      "b": "NFL-syn-draft_declared-008-a",
+      "label": "negative",
+      "story_id": "NFL-syn-contract_restructure-007",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-draft_declared-008-a",
+      "b": "NFL-syn-draft_selected-009-a",
+      "label": "negative",
+      "story_id": "NFL-syn-draft_declared-008",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-draft_selected-009-a",
+      "b": "NFL-syn-elevated-010-a",
+      "label": "negative",
+      "story_id": "NFL-syn-draft_selected-009",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-elevated-010-a",
+      "b": "NFL-syn-fired-011-a",
+      "label": "negative",
+      "story_id": "NFL-syn-elevated-010",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-fired-011-a",
+      "b": "NFL-syn-game_loss-012-a",
+      "label": "negative",
+      "story_id": "NFL-syn-fired-011",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-game_loss-012-a",
+      "b": "NFL-syn-game_prediction-013-a",
+      "label": "negative",
+      "story_id": "NFL-syn-game_loss-012",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-game_prediction-013-a",
+      "b": "NFL-syn-game_preview-014-a",
+      "label": "negative",
+      "story_id": "NFL-syn-game_prediction-013",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-game_preview-014-a",
+      "b": "NFL-syn-game_win-015-a",
+      "label": "negative",
+      "story_id": "NFL-syn-game_preview-014",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-game_win-015-a",
+      "b": "NFL-syn-hired-016-a",
+      "label": "negative",
+      "story_id": "NFL-syn-game_win-015",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-hired-016-a",
+      "b": "NFL-syn-interview-017-a",
+      "label": "negative",
+      "story_id": "NFL-syn-hired-016",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-interview-017-a",
+      "b": "NFL-syn-placed_on_ir-018-a",
+      "label": "negative",
+      "story_id": "NFL-syn-interview-017",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-placed_on_ir-018-a",
+      "b": "NFL-syn-placed_on_practice_squad-019-a",
+      "label": "negative",
+      "story_id": "NFL-syn-placed_on_ir-018",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-placed_on_practice_squad-019-a",
+      "b": "NFL-syn-placed_on_pup-020-a",
+      "label": "negative",
+      "story_id": "NFL-syn-placed_on_practice_squad-019",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-placed_on_pup-020-a",
+      "b": "NFL-syn-practice_return-021-a",
+      "label": "negative",
+      "story_id": "NFL-syn-placed_on_pup-020",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-practice_return-021-a",
+      "b": "NFL-syn-released-022-a",
+      "label": "negative",
+      "story_id": "NFL-syn-practice_return-021",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-released-022-a",
+      "b": "NFL-syn-returned_to_practice_squad-023-a",
+      "label": "negative",
+      "story_id": "NFL-syn-released-022",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-returned_to_practice_squad-023-a",
+      "b": "NFL-syn-ruled_out-024-a",
+      "label": "negative",
+      "story_id": "NFL-syn-returned_to_practice_squad-023",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-ruled_out-024-a",
+      "b": "NFL-syn-signed-025-a",
+      "label": "negative",
+      "story_id": "NFL-syn-ruled_out-024",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-signed-025-a",
+      "b": "NFL-syn-traded-026-a",
+      "label": "negative",
+      "story_id": "NFL-syn-signed-025",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-traded-026-a",
+      "b": "NFL-syn-tryout-027-a",
+      "label": "negative",
+      "story_id": "NFL-syn-traded-026",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-tryout-027-a",
+      "b": "NFL-syn-waived-028-a",
+      "label": "negative",
+      "story_id": "NFL-syn-tryout-027",
+      "hard_negative": true,
+      "note": "Same person or club, different fact: a lookalike the matcher must not merge."
+    },
+    {
+      "a": "NFL-syn-waived-028-a",
+      "b": "NFL-syn-activated_from_ir-029-a",
+      "label": "negative",
+      "story_id": "NFL-syn-waived-028",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-activated_from_ir-029-a",
+      "b": "NFL-syn-activated_from_pup-030-a",
+      "label": "negative",
+      "story_id": "NFL-syn-activated_from_ir-029",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-activated_from_pup-030-a",
+      "b": "NFL-syn-award_nomination-031-a",
+      "label": "negative",
+      "story_id": "NFL-syn-activated_from_pup-030",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NFL-syn-award_nomination-031-a",
+      "b": "NFL-syn-activated_from_ir-001-a",
+      "label": "negative",
+      "story_id": "NFL-syn-award_nomination-031",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NCAA-syn-committed-001-a",
+      "b": "NCAA-syn-decommitted-002-a",
+      "label": "negative",
+      "story_id": "NCAA-syn-committed-001",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NCAA-syn-decommitted-002-a",
+      "b": "NCAA-syn-practice_absence-003-a",
+      "label": "negative",
+      "story_id": "NCAA-syn-decommitted-002",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NCAA-syn-practice_absence-003-a",
+      "b": "NCAA-syn-promoted-004-a",
+      "label": "negative",
+      "story_id": "NCAA-syn-practice_absence-003",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NCAA-syn-promoted-004-a",
+      "b": "NCAA-syn-retired-005-a",
+      "label": "negative",
+      "story_id": "NCAA-syn-promoted-004",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NCAA-syn-retired-005-a",
+      "b": "NCAA-syn-rule_change-006-a",
+      "label": "negative",
+      "story_id": "NCAA-syn-retired-005",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NCAA-syn-rule_change-006-a",
+      "b": "NCAA-syn-scholarship_offered-007-a",
+      "label": "negative",
+      "story_id": "NCAA-syn-rule_change-006",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NCAA-syn-scholarship_offered-007-a",
+      "b": "NCAA-syn-suspended-008-a",
+      "label": "negative",
+      "story_id": "NCAA-syn-scholarship_offered-007",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NCAA-syn-suspended-008-a",
+      "b": "NCAA-syn-transfer_portal_entered-009-a",
+      "label": "negative",
+      "story_id": "NCAA-syn-suspended-008",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NCAA-syn-transfer_portal_entered-009-a",
+      "b": "NCAA-syn-transfer_portal_exited-010-a",
+      "label": "negative",
+      "story_id": "NCAA-syn-transfer_portal_entered-009",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NCAA-syn-transfer_portal_exited-010-a",
+      "b": "NCAA-syn-activated_from_ir-011-a",
+      "label": "negative",
+      "story_id": "NCAA-syn-transfer_portal_exited-010",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NCAA-syn-activated_from_ir-011-a",
+      "b": "NCAA-syn-award_nomination-012-a",
+      "label": "negative",
+      "story_id": "NCAA-syn-activated_from_ir-011",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NCAA-syn-award_nomination-012-a",
+      "b": "NCAA-syn-award_won-013-a",
+      "label": "negative",
+      "story_id": "NCAA-syn-award_nomination-012",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NCAA-syn-award_won-013-a",
+      "b": "NCAA-syn-claimed-014-a",
+      "label": "negative",
+      "story_id": "NCAA-syn-award_won-013",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "NCAA-syn-claimed-014-a",
+      "b": "NCAA-syn-committed-001-a",
+      "label": "negative",
+      "story_id": "NCAA-syn-claimed-014",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "CFL-syn-negotiation_list_added-001-a",
+      "b": "CFL-syn-suspended_list_added-002-a",
+      "label": "negative",
+      "story_id": "CFL-syn-negotiation_list_added-001",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "CFL-syn-suspended_list_added-002-a",
+      "b": "CFL-syn-negotiation_list_added-001-a",
+      "label": "negative",
+      "story_id": "CFL-syn-suspended_list_added-002",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "UFL-syn-team_option_exercised-001-a",
+      "b": "UFL-syn-activated_from_ir-002-a",
+      "label": "negative",
+      "story_id": "UFL-syn-team_option_exercised-001",
+      "note": "Different stories in the same league."
+    },
+    {
+      "a": "UFL-syn-activated_from_ir-002-a",
+      "b": "UFL-syn-team_option_exercised-001-a",
+      "label": "negative",
+      "story_id": "UFL-syn-activated_from_ir-002",
+      "note": "Different stories in the same league."
+    }
+  ]
+}

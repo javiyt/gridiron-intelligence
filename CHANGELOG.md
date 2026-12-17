@@ -139,6 +139,63 @@ policy live in [RELEASE.md](RELEASE.md).
     the committed corpus gained its first `team_pair` event: an NFL result with
     opponent, score, venue and date.
 
+- **A deterministic synthetic corpus generator** (ticket #98).
+  `internal/corpusgen` and `cmd/gencorpus` build an evaluation corpus from the
+  committed rule catalogue, the embedded template set and a seed — and nothing
+  else. The committed `testdata/corpus/synthetic-v1.json` holds **96 articles,
+  101 labelled events and 49 stories covering all 41 catalogue rules in all 17
+  families**, across NFL (61), NCAA (27), CFL (4) and UFL (4). Every league
+  lands exactly on its target and every rule clears its minimum, where the two
+  hand-written corpora covered 6 rules each.
+  - **Deterministic by construction.** Every slot is drawn from
+    `FNV-1a(seed ‖ article id ‖ slot name)`, never a counter and never
+    `math/rand`, which the runtime core does not use. Two runs are
+    byte-identical, asserted by test. The article id carries no seed
+    (`nfl-syn-signed-025-a` names a slot), so a re-seeded corpus stays
+    comparable article-for-article.
+  - **No I/O in the generator.** Templates are `//go:embed`-ed and the
+    catalogue and coverage profile arrive as arguments, so the package is testable
+    with zero filesystem access and CI needs no network. `internal/corpusgen`
+    mirrors `internal/evalcorpus` here rather than inventing a second rule.
+  - **`-check` compares rendered bytes.** `cmd/gencorpus -check <path>`
+    regenerates in memory and fails when the committed file differs, reporting
+    `not what the generator produces`. The seed is a constant in the CLI rather
+    than a flag, so there is no way to verify a corpus against a seed nobody
+    recorded. CI runs it next to `gencatalog -check`.
+  - **`templates.json` is source, not data.** The template set is checked for
+    exact equality against the catalogue, so a rule added without a template
+    fails the build instead of silently going uncovered, and editing a template
+    changes the corpus and trips `-check`.
+  - **The rule deal is greedy over eligibility, not round-robin.** The catalogue
+    restricts 10 of the 41 rules to a single competition; round-robin handed the
+    thin leagues the alphabetically first rules and never reached the restricted
+    ones. Each rule now takes a slot in whichever eligible league has the most
+    room left, and leftover budget is filled per league from its own eligible
+    rules.
+  - **The label follows the template, not the rule.** A template that never puts
+    a club in the prose labels no club, and one that states no person labels no
+    person. Fourteen events were relabelled this way once the generator was read
+    back through the extractor: the engine was right not to make them.
+  - **Measured** with `gireval -split all`: extraction **P=1.000 R=1.000
+    F1=1.000** on exact and partial matching, pairwise **P=1.000 R=0.976** and
+    cluster **P=1.000 R=0.872**, with **zero false merges**. Six grouping pairs
+    are still missed and `testdata/corpus/SYNTHETIC.md` accounts for each: five
+    are `partial` stories, which a co-membership clusterer keeps apart by
+    definition, and one is a `planned` fixture the matcher refuses to pair.
+  - **A strict test holds the corpus to its labels.**
+    `TestT98CommittedCorpusExtractsEveryLabelledField` requires every field the
+    annotation states — action, person, team, opponent, competition, status and
+    date — to come back identical, and fails when the extractor asserts anything
+    the article does not say. A second test runs the same check over a corpus
+    generated in-process, so a drift in the templates cannot hide behind the
+    committed file. Both were proved by mutation.
+  - **The generator places events in January–April.** May is excluded on
+    purpose: the extractor matches the month name as the modal verb *may*, so a
+    May-dated article is graded `planned` however it is written (issue #109).
+    The corpus will not encode a known defect as ground truth; the month list is
+    a named variable beside the issue, so widening it once the fix lands is one
+    edit and a regeneration.
+
 ### Changed
 
 - **Two tests that pinned figures another ticket legitimately changes were

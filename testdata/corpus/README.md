@@ -11,6 +11,9 @@ it at runtime.
   provenance, ground-truth event annotations and labeled story pairs.
 - `scaled-v1.json` — the first scaled regression batch, rewritten from the
   news store. See [`SCALED.md`](SCALED.md).
+- `synthetic-v1.json` — the generated corpus covering all 41 catalogue rules
+  in all 17 families. See [`SYNTHETIC.md`](SYNTHETIC.md) and
+  `internal/corpusgen`.
 - `coverage.json` — the coverage profile a scaled corpus must match, with the
   reason for every number. See [`COVERAGE.md`](COVERAGE.md) and
   `internal/scaledcoverage`.
@@ -212,7 +215,16 @@ Two further limits come from the store, not from this corpus (#94):
 A high score on this corpus is therefore a statement about matching and
 grouping over short fixture text. It is not evidence about extraction from
 full reports. #97 widened the schema so the *shape* of the missing coverage
-can be labelled; filling it in is #98 and #100.
+can be labelled; #98 filled the *taxonomy* gap by generating
+`synthetic-v1.json`, which carries an event for every one of the 41 rules in
+all 17 families. The report-shape gap is still open: no corpus here contains
+a full report, because the store has no article bodies.
+
+| corpus | articles | events | families | rules covered |
+| ------ | -------- | ------ | -------- | ------------- |
+| `corpus.json` | 18 | 21 | 5 | 6 of 41 |
+| `scaled-v1.json` | 16 | 14 | 6 | 6 of 41 |
+| `synthetic-v1.json` | 96 | 101 | 17 | **41 of 41** |
 
 All four leagues, all three pair labels and both partial-coverage shapes
 (multi-event IR story, two-hire story) are represented; `Corpus.Report`
