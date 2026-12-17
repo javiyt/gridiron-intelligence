@@ -1,0 +1,539 @@
+{
+  "version": "1",
+  "license": {
+    "policy": "reconstructed-fixtures",
+    "notes": "Text is model-rewritten from facts observed in a news-store snapshot; no stored sentence is reproduced. Team names are kept because the library resolves article text against the committed catalogue and an invented team would resolve to nothing. Person names are replaced by deterministic pseudonyms derived from the seed; the mapping is not stored."
+  },
+  "articles": [
+    {
+      "id": "ar-a754cf73937ef841",
+      "competition": "CFL",
+      "story_id": "st-1ea0b9d8d4a05be4",
+      "title": "Argonauts keep Canadian linebacker Caryette L. Dobbton",
+      "content": "Toronto has agreed to a contract extension with Canadian linebacker Caryette L. Dobbton. The defender appeared in 17 regular-season games this year, finishing with two defensive tackles and fifteen on special teams. He was born in Rwanda, grew up mostly in Quebec, and was originally selected in the fourth round.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ar-a754cf73937ef841",
+        "license": "model-rewritten-facts",
+        "reconstructed": true,
+        "published_at": "2026-10-06T22:00:00Z"
+      },
+      "annotation": {
+        "family": "transaction",
+        "events": [
+          {
+            "action": "contract_extension",
+            "person": "Caryette L. Dobbton",
+            "team": "cfl.toronto_argonauts",
+            "competition": "CFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-5625ca3737a6e97d",
+      "competition": "CFL",
+      "story_id": "st-1ea0b9d8d4a05be4",
+      "title": "Toronto extends linebacker Caryette L. Dobbton",
+      "content": "The Argonauts have kept Canadian linebacker Caryette L. Dobbton, who played 17 regular-season games this season and recorded two defensive tackles and fifteen special-teams stops. He is originally from Rwanda and was raised largely in Quebec.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ar-5625ca3737a6e97d",
+        "license": "model-rewritten-facts",
+        "reconstructed": true,
+        "published_at": "2026-10-06T22:00:00Z"
+      },
+      "annotation": {
+        "family": "transaction",
+        "events": [
+          {
+            "action": "contract_extension",
+            "person": "Caryette L. Dobbton",
+            "team": "cfl.toronto_argonauts",
+            "competition": "CFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-eb1e8c6e2b431cc5",
+      "competition": "CFL",
+      "story_id": "st-1ea0b9d8d4a05be4",
+      "title": "Argonauts extend Caryette L. Dobbton",
+      "content": "Toronto has agreed to keep Canadian linebacker Caryette L. Dobbton beyond this season.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ar-eb1e8c6e2b431cc5",
+        "license": "model-rewritten-facts",
+        "reconstructed": true,
+        "published_at": "2026-10-06T22:00:00Z"
+      },
+      "annotation": {
+        "family": "transaction",
+        "events": [
+          {
+            "action": "contract_extension",
+            "person": "Caryette L. Dobbton",
+            "team": "cfl.toronto_argonauts",
+            "competition": "CFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-e421275b49b673f8",
+      "competition": "CFL",
+      "story_id": "st-13a1da7cbb547a78",
+      "title": "Lions sign a pair of American receivers",
+      "content": "B.C. have added receivers Steface F. Crumpby and Tieice F. Foggham. The elder of the two was a sixth-round pick in the 2018 NFL Draft and lost his entire rookie season to injury before returning the year after; he has since appeared in 13 regular-season games.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ar-e421275b49b673f8",
+        "license": "model-rewritten-facts",
+        "reconstructed": true,
+        "published_at": "2027-07-08T05:00:00Z"
+      },
+      "annotation": {
+        "family": "transaction",
+        "events": [
+          {
+            "action": "signed",
+            "person": "Steface F. Crumpby",
+            "team": "cfl.bc_lions",
+            "competition": "CFL",
+            "status": "asserted"
+          },
+          {
+            "action": "signed",
+            "person": "Tieice F. Foggham",
+            "team": "cfl.bc_lions",
+            "competition": "CFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-a964dd59f388acff",
+      "competition": "CFL",
+      "story_id": "st-407fe6bcfe99c2b3",
+      "title": "Roughriders add versatile offensive lineman",
+      "content": "Saskatchewan has signed American offensive lineman Eldoace M. Tuttlewell. The blocker finished his college career at Arizona in 2025, starting every one of the 13 games he played at centre. A Honolulu native, he transferred to the mainland after four seasons at Hawaii.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ar-a964dd59f388acff",
+        "license": "model-rewritten-facts",
+        "reconstructed": true,
+        "published_at": "2027-02-01T21:00:00Z"
+      },
+      "annotation": {
+        "family": "transaction",
+        "events": [
+          {
+            "action": "signed",
+            "person": "Eldoace M. Tuttlewell",
+            "team": "cfl.saskatchewan_roughriders",
+            "competition": "CFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-6ad5e394fe7059d6",
+      "competition": "CFL",
+      "story_id": "st-5c5bcb0460aa4d4b",
+      "title": "Stampeders sign Memphis tackle Makold Y. Sargenland",
+      "content": "Calgary has signed American offensive lineman Makold Y. Sargenland. The tackle closed his college career at Memphis, starting at left tackle in all 25 of his appearances there. He was invited to the 2026 East-West Shrine Bowl but went undrafted.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ar-6ad5e394fe7059d6",
+        "license": "model-rewritten-facts",
+        "reconstructed": true,
+        "published_at": "2027-07-28T05:00:00Z"
+      },
+      "annotation": {
+        "family": "transaction",
+        "events": [
+          {
+            "action": "signed",
+            "person": "Makold Y. Sargenland",
+            "team": "cfl.calgary_stampeders",
+            "competition": "CFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-1f1576f0c26351b4",
+      "competition": "CFL",
+      "story_id": "st-67faaf6a4fb566cc",
+      "title": "Alouettes hire Abnoth N. Ashbwell as defensive coordinator",
+      "content": "Montreal has hired Abnoth N. Ashbwell as its defensive coordinator. He spent the previous five seasons as defensive coordinator and linebackers coach at Akron, and had earlier spent three years with Montreal, including a season in that role in 2011.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ar-1f1576f0c26351b4",
+        "license": "model-rewritten-facts",
+        "reconstructed": true,
+        "published_at": "2027-06-17T20:00:00Z"
+      },
+      "annotation": {
+        "family": "coaching",
+        "events": [
+          {
+            "action": "hired",
+            "person": "Abnoth N. Ashbwell",
+            "team": "cfl.montreal_alouettes",
+            "competition": "CFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-9cfcc0fbb84fdf37",
+      "competition": "UFL",
+      "story_id": "st-1521a0df85b2789c",
+      "title": "Kings add former NFL starter Lomaice R. Priddridge",
+      "content": "Louisville has added former NFL starting quarterback Lomaice R. Priddridge to its roster. He was a third-round pick in the 2022 NFL Draft and is a St. Xavier alumnus, returning home to join the reigning United Bowl champions.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ar-9cfcc0fbb84fdf37",
+        "license": "model-rewritten-facts",
+        "reconstructed": true,
+        "published_at": "2027-01-05T02:00:00Z"
+      },
+      "annotation": {
+        "family": "transaction",
+        "events": [
+          {
+            "action": "signed",
+            "person": "Lomaice R. Priddridge",
+            "team": "ufl.louisville_kings",
+            "competition": "UFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-441d09a778daa371",
+      "competition": "NCAA",
+      "story_id": "st-16a39fa70b1d7c08",
+      "title": "Baylor to hire Violorie K. Ashbridge as general manager",
+      "content": "Baylor head coach Vonence V. Quintridge has made his first staff addition since arriving in Waco, hiring Violorie K. Ashbridge to run football operations as general manager.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ar-441d09a778daa371",
+        "license": "model-rewritten-facts",
+        "reconstructed": true,
+        "published_at": "2027-06-23T11:00:00Z"
+      },
+      "annotation": {
+        "family": "coaching",
+        "events": [
+          {
+            "action": "hired",
+            "person": "Violorie K. Ashbridge",
+            "team": "ncaa.baylor_bears",
+            "competition": "NCAA",
+            "status": "reported"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-4303c6f7933092b4",
+      "competition": "NCAA",
+      "story_id": "st-72d78951bb1ee9bd",
+      "title": "Baylor hires Opice J. Wethridge away from Ole Miss as offensive coordinator",
+      "content": "Baylor will bring Opice J. Wethridge to Waco as its new offensive coordinator, taking him away from Ole Miss.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ar-4303c6f7933092b4",
+        "license": "model-rewritten-facts",
+        "reconstructed": true,
+        "published_at": "2027-08-25T18:00:00Z"
+      },
+      "annotation": {
+        "family": "coaching",
+        "events": [
+          {
+            "action": "hired",
+            "person": "Opice J. Wethridge",
+            "team": "ncaa.baylor_bears",
+            "competition": "NCAA",
+            "status": "reported"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-b60c18832d7853ac",
+      "competition": "NCAA",
+      "story_id": "st-8de0b8c06629321c",
+      "title": "Wake Forest to play the Rose Bowl without Makys Y. Trawton",
+      "content": "Wake Forest is heading into the College Football Playoff without head coach Makys Y. Trawton on the sideline. He accepted the Michigan position, and athletic director Alvorie S. Laidford has decided he will not lead the team for the remainder of its postseason run, according to a report by Gianorie I. Ulibelridge.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ar-b60c18832d7853ac",
+        "license": "model-rewritten-facts",
+        "reconstructed": true,
+        "published_at": "2026-11-24T05:00:00Z"
+      },
+      "annotation": {
+        "family": "coaching",
+        "events": [
+          {
+            "action": "stepped_down",
+            "person": "Makys Y. Trawton",
+            "team": "ncaa.wake_forest_demon_deacons",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-15c749e393849698",
+      "competition": "NCAA",
+      "story_id": "st-8de0b8c06629321c",
+      "title": "Wake Forest to finish postseason without its departing coach",
+      "content": "Wake Forest is heading into the College Football Playoff without head coach Makys Y. Trawton on the sideline. He accepted the Michigan position, and athletic director Alvorie S. Laidford has decided he will not lead the team for the remainder of its postseason run, according to a report by Gianorie I. Ulibelridge.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ar-15c749e393849698",
+        "license": "model-rewritten-facts",
+        "reconstructed": true,
+        "published_at": "2026-11-24T05:00:00Z"
+      },
+      "annotation": {
+        "family": "coaching",
+        "events": [
+          {
+            "action": "stepped_down",
+            "person": "Makys Y. Trawton",
+            "team": "ncaa.wake_forest_demon_deacons",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-43a5dea8a5da423e",
+      "competition": "NCAA",
+      "story_id": "st-5d216f04bda52b05",
+      "title": "Blaiette U. Rosenbwell to return to Oregon in 2027",
+      "content": "Quarterback Blaiette U. Rosenbwell announced he will come back to Oregon for the 2027 season, and expectations for the programme rose sharply among fans.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ar-43a5dea8a5da423e",
+        "license": "model-rewritten-facts",
+        "reconstructed": true,
+        "published_at": "2027-09-09T08:00:00Z"
+      },
+      "annotation": {
+        "family": "portal",
+        "events": [
+          {
+            "action": "returning",
+            "person": "Blaiette U. Rosenbwell",
+            "team": "ncaa.oregon_ducks",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-56afa9c295b39f2b",
+      "competition": "NCAA",
+      "story_id": "st-1c8d9804f0cdad53",
+      "title": "Junior college receiver Zonice T. Ulmerland commits to Southern Utah",
+      "content": "All-Conference junior college wide receiver Zonice T. Ulmerland has committed to Southern Utah following an official visit to Cedar City.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ar-56afa9c295b39f2b",
+        "license": "model-rewritten-facts",
+        "reconstructed": true,
+        "published_at": "2027-02-17T00:00:00Z"
+      },
+      "annotation": {
+        "family": "portal",
+        "events": [
+          {
+            "action": "transfer_portal_entered",
+            "person": "Zonice T. Ulmerland",
+            "team": "ncaa.southern_utah_thunderbirds",
+            "competition": "NCAA",
+            "status": "asserted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-cdc5cd44a89c6dd2",
+      "competition": "NFL",
+      "story_id": "st-e6c0ebf95cbe7445",
+      "title": "Tieence D. Thistlworth takes full part in Jets practice",
+      "content": "Wide receiver Tieence D. Thistlworth missed the Jets' final two games before their Week 13 bye and now appears to be working back toward the lineup for Week 14.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ar-cdc5cd44a89c6dd2",
+        "license": "model-rewritten-facts",
+        "reconstructed": true,
+        "published_at": "2027-02-09T23:00:00Z"
+      },
+      "annotation": {
+        "family": "injury",
+        "events": [
+          {
+            "action": "cleared_to_practice",
+            "person": "Tieence D. Thistlworth",
+            "team": "nfl.new_york_jets",
+            "competition": "NFL",
+            "status": "reported"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ar-5f43a3002644348f",
+      "competition": "NFL",
+      "story_id": "st-793dc78b4b1a7de1",
+      "title": "Vonorie P. Gathrbury tells reporters not to read into his snap share",
+      "content": "Rams defensive tackle Vonorie P. Gathrbury, back after a two-year retirement, has played 10 games this season and addressed how often he is double-teamed.",
+      "source": {
+        "kind": "reconstructed",
+        "url": "https://example.invalid/corpus/ar-5f43a3002644348f",
+        "license": "model-rewritten-facts",
+        "reconstructed": true,
+        "published_at": "2027-07-22T01:00:00Z"
+      },
+      "annotation": {
+        "family": "injury",
+        "events": [
+          {
+            "action": "returned_from_retirement",
+            "person": "Vonorie P. Gathrbury",
+            "team": "nfl.los_angeles_rams",
+            "competition": "NFL",
+            "status": "asserted"
+          }
+        ]
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "a": "ar-a754cf73937ef841",
+      "b": "ar-5625ca3737a6e97d",
+      "label": "positive",
+      "story_id": "st-1ea0b9d8d4a05be4",
+      "note": "two renderings of one story that add nothing new"
+    },
+    {
+      "a": "ar-a754cf73937ef841",
+      "b": "ar-eb1e8c6e2b431cc5",
+      "label": "partial",
+      "story_id": "st-1ea0b9d8d4a05be4",
+      "note": "headline-only rendering of the same event"
+    },
+    {
+      "a": "ar-b60c18832d7853ac",
+      "b": "ar-15c749e393849698",
+      "label": "partial",
+      "story_id": "st-8de0b8c06629321c",
+      "note": "headline-only rendering of the same event"
+    },
+    {
+      "a": "ar-a754cf73937ef841",
+      "b": "ar-e421275b49b673f8",
+      "label": "negative",
+      "story_id": "st-13a1da7cbb547a78",
+      "note": "distinct stories in the source snapshot"
+    },
+    {
+      "a": "ar-e421275b49b673f8",
+      "b": "ar-a964dd59f388acff",
+      "label": "negative",
+      "story_id": "st-407fe6bcfe99c2b3",
+      "note": "distinct stories in the source snapshot"
+    },
+    {
+      "a": "ar-a964dd59f388acff",
+      "b": "ar-6ad5e394fe7059d6",
+      "label": "negative",
+      "story_id": "st-5c5bcb0460aa4d4b",
+      "note": "distinct stories in the source snapshot"
+    },
+    {
+      "a": "ar-6ad5e394fe7059d6",
+      "b": "ar-1f1576f0c26351b4",
+      "label": "negative",
+      "story_id": "st-67faaf6a4fb566cc",
+      "note": "distinct stories in the source snapshot"
+    },
+    {
+      "a": "ar-1f1576f0c26351b4",
+      "b": "ar-9cfcc0fbb84fdf37",
+      "label": "negative",
+      "story_id": "st-1521a0df85b2789c",
+      "note": "distinct stories in the source snapshot"
+    },
+    {
+      "a": "ar-9cfcc0fbb84fdf37",
+      "b": "ar-441d09a778daa371",
+      "label": "negative",
+      "story_id": "st-16a39fa70b1d7c08",
+      "note": "distinct stories in the source snapshot"
+    },
+    {
+      "a": "ar-441d09a778daa371",
+      "b": "ar-4303c6f7933092b4",
+      "label": "negative",
+      "story_id": "st-72d78951bb1ee9bd",
+      "note": "distinct stories in the source snapshot"
+    },
+    {
+      "a": "ar-4303c6f7933092b4",
+      "b": "ar-b60c18832d7853ac",
+      "label": "negative",
+      "story_id": "st-8de0b8c06629321c",
+      "note": "distinct stories in the source snapshot"
+    },
+    {
+      "a": "ar-b60c18832d7853ac",
+      "b": "ar-43a5dea8a5da423e",
+      "label": "negative",
+      "story_id": "st-5d216f04bda52b05",
+      "note": "distinct stories in the source snapshot"
+    },
+    {
+      "a": "ar-43a5dea8a5da423e",
+      "b": "ar-56afa9c295b39f2b",
+      "label": "negative",
+      "story_id": "st-1c8d9804f0cdad53",
+      "note": "distinct stories in the source snapshot"
+    },
+    {
+      "a": "ar-56afa9c295b39f2b",
+      "b": "ar-cdc5cd44a89c6dd2",
+      "label": "negative",
+      "story_id": "st-e6c0ebf95cbe7445",
+      "note": "distinct stories in the source snapshot"
+    },
+    {
+      "a": "ar-cdc5cd44a89c6dd2",
+      "b": "ar-5f43a3002644348f",
+      "label": "negative",
+      "story_id": "st-793dc78b4b1a7de1",
+      "note": "distinct stories in the source snapshot"
+    }
+  ]
+}
