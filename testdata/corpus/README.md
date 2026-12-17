@@ -7,7 +7,7 @@ it at runtime.
 
 ## Files
 
-- `corpus.json` — the versioned corpus (schema version `1`): articles with
+- `corpus.json` — the versioned corpus (schema version `2`): articles with
   provenance, ground-truth event annotations and labeled story pairs.
 - `scaled-v1.json` — the first scaled regression batch, rewritten from the
   news store. See [`SCALED.md`](SCALED.md).
@@ -89,14 +89,21 @@ by test, not by the validator.
       "published_at": "RFC3339"
     },
     "annotation": {
-      "family": "transaction | injury | portal | coaching",
+      "family": "a rule catalogue category, e.g. roster_transaction | game",
       "events": [{
-        "action": "catalogue rule action id",
-        "person": "synthetic name",
+        "action": "catalogue rule id",
+        "person": "synthetic name (required when the rule kind is person)",
         "team": "catalogue team id",
+        "opponent": "catalogue team id (required when the rule kind is team_pair)",
+        "score": "27-10 (optional; requires date)",
+        "venue": "Arrowhead Stadium (optional)",
+        "date": "2026-09-14 (optional, YYYY-MM-DD)",
         "competition": "must equal the article competition",
         "status": "asserted"
-      }]
+      }],
+      "diagnostics": [{"code": "a code internal/diagnostics can emit", "rule": "optional", "note": "optional"}],
+      "cluster": "expected cluster id (optional)",
+      "spans": [{"field": "title | content | description", "start": 0, "end": 12}]
     }
   }],
   "pairs": [{
@@ -165,21 +172,32 @@ article: `internal/evalcorpus.SplitFor` is a pure FNV-1a modulo function
 
 ## Event-family coverage
 
-| family      | leagues represented                                  |
-| ----------- | ---------------------------------------------------- |
-| transaction | NFL (signed/waived), CFL, UFL                        |
-| injury      | NFL (multi- and single-player IR)                    |
-| portal      | NCAA (transfer portal entry)                         |
-| coaching    | NCAA (coordinator hires)                             |
+The annotation family **is** the rule catalogue category: there is no second
+list to keep in sync (#97). `internal/evalcorpus` checks every family and
+every event action against `internal/catalog/rules.json`, so a rule added to
+the catalogue without corpus coverage is visible rather than silently absent.
 
-### What this coverage cannot show (ticket #94)
+| family             | leagues represented                                  |
+| ------------------ | ---------------------------------------------------- |
+| roster_transaction | NFL (signed/waived), CFL, UFL                        |
+| injury_transaction | NFL (multi- and single-player IR)                    |
+| transfer_portal    | NCAA (transfer portal entry)                         |
+| coaching           | NCAA (coordinator hires)                             |
+| game               | NFL (result with opponent, score, venue and date)    |
 
-The corpus is 17 articles across 4 families and 20 events. The rule
+`scaled-v1.json` adds a sixth: `contract`.
+
+### What this coverage cannot show (tickets #94, #97)
+
+The corpus is 18 articles across 5 families and 21 events. The rule
 catalogue has **41 rules in 17 categories**, so the honest reading of the
-table above is that most of the rule surface is untested here — including
-the four `team_pair` rules (`game_win`, `game_loss`, `game_preview`,
-`game_prediction`), for which the corpus carries **zero** events and
-cannot express an opponent at all.
+table above is that 12 of the 17 categories carry no event here at all.
+
+Ticket #97 widened the schema so a game result can name its opponent, score,
+venue and date, and the corpus now carries **1** `team_pair` event: a
+`game_win` with opponent, score, venue and date. The other three
+`team_pair` rules (`game_loss`, `game_preview`, `game_prediction`) still
+carry **zero** events, and 11 of the 17 categories carry none at all.
 
 Two further limits come from the store, not from this corpus (#94):
 
@@ -193,8 +211,8 @@ Two further limits come from the store, not from this corpus (#94):
 
 A high score on this corpus is therefore a statement about matching and
 grouping over short fixture text. It is not evidence about extraction from
-full reports, and #97 exists to widen the schema before anyone reads it as
-more than that.
+full reports. #97 widened the schema so the *shape* of the missing coverage
+can be labelled; filling it in is #98 and #100.
 
 All four leagues, all three pair labels and both partial-coverage shapes
 (multi-event IR story, two-hire story) are represented; `Corpus.Report`

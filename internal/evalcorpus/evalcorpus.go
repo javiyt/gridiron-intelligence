@@ -17,11 +17,28 @@ import (
 	"strings"
 	"time"
 
+	"github.com/javiyt/gridiron-intelligence/internal/diagnostics"
 	"github.com/javiyt/gridiron-intelligence/internal/domain"
+	"github.com/javiyt/gridiron-intelligence/internal/rules"
 )
 
-// CorpusVersion is the schema version of the shipped corpus file.
-const CorpusVersion = "1"
+// CorpusVersion is the schema version this package writes.
+//
+// Version 2 widened the schema: events can name an opponent, score, venue and
+// date; annotations can carry expected diagnostics, an expected cluster and
+// evidence spans; and the family and action vocabularies come from the rule
+// catalogue instead of a list kept here by hand.
+//
+// Version 1 documents stay readable. Every new field is optional, so a v1
+// corpus validates as before apart from the vocabulary checks, and a consumer
+// holding an older corpus is not broken by this package. Choosing to add a
+// version and keep the old one readable rather than migrate in place is a
+// decision about a versioned document, and this repository treats its
+// versioned documents as readable forwards.
+const CorpusVersion = "2"
+
+// ReadableVersions lists the corpus schema versions this package accepts.
+var ReadableVersions = map[string]bool{"1": true, "2": true}
 
 // Labels of a story pair.
 const (
@@ -29,19 +46,6 @@ const (
 	LabelPartial  = "partial"  // one article covers a subset of the other's events
 	LabelNegative = "negative" // different underlying events
 )
-
-// Families of annotated event coverage.
-var families = map[string]bool{
-	"transaction": true,
-	"injury":      true,
-	"portal":      true,
-	"coaching":    true,
-}
-
-// IsFamily reports whether name is an annotation family the schema accepts.
-// Exported so a coverage profile can be checked against the set the schema
-// actually allows rather than a copy of it.
-func IsFamily(name string) bool { return families[name] }
 
 // Leagues the corpus must cover.
 var leagues = []domain.Competition{domain.NFL, domain.NCAA, domain.CFL, domain.UFL}
@@ -61,18 +65,57 @@ type Source struct {
 // Event is one ground-truth annotated event of an article. Team is a
 // catalogue team id (e.g. "nfl.miami_dolphins"); Competition must equal
 // the article competition (mandatory competition context, A1).
+//
+// Action names a rule id from the rule catalogue, and the article family is
+// that rule category, so the vocabulary belongs to the catalogue rather than
+// to a second list kept here. The two cannot drift because there is only one.
 type Event struct {
 	Action      string `json:"action"`
 	Person      string `json:"person"`
 	Team        string `json:"team"`
 	Competition string `json:"competition"`
 	Status      string `json:"status,omitempty"`
+	// Opponent names the other side of a team_pair event. A game result with
+	// no opponent is not a result, so the validator rejects one.
+	Opponent string `json:"opponent,omitempty"`
+	// Score, Venue and Date describe a result. A score requires a date: one
+	// cannot be placed against another game without it.
+	Score string `json:"score,omitempty"`
+	Venue string `json:"venue,omitempty"`
+	Date  string `json:"date,omitempty"`
+}
+
+// Diagnostic is an expected diagnostic. The engine emits diagnostics (#37)
+// and a wrong abstention is exactly what a regression suite should catch, so
+// the corpus can say which ones an article must produce. Code names a code
+// from internal/diagnostics; a code the engine cannot emit is a stale label.
+type Diagnostic struct {
+	Code string `json:"code"`
+	Rule string `json:"rule,omitempty"`
+	Note string `json:"note,omitempty"`
+}
+
+// Span is an expected evidence span (#24): the byte range within Field the
+// extractor must point at. It mirrors domain.Evidence without carrying a
+// rule, which the event already names.
+type Span struct {
+	Field string `json:"field"`
+	Start int    `json:"start"`
+	End   int    `json:"end"`
 }
 
 // Annotation is the ground-truth label block of one article.
 type Annotation struct {
 	Family string  `json:"family"`
 	Events []Event `json:"events"`
+	// Diagnostics are the diagnostics this article must produce.
+	Diagnostics []Diagnostic `json:"diagnostics,omitempty"`
+	// Cluster is the group this article is expected to be clustered into.
+	// Articles sharing a cluster id must be grouped together, which labels
+	// grouping without hand-written pairs. Empty means no cluster.
+	Cluster string `json:"cluster,omitempty"`
+	// Spans are the evidence spans this article must produce.
+	Spans []Span `json:"spans,omitempty"`
 }
 
 // Article is one versioned corpus entry: reconstructed or permitted
@@ -155,9 +198,10 @@ type Report struct {
 }
 
 // Counts returns the coverage report. It fails when the corpus is invalid,
-// so a report can never be produced from a broken corpus.
-func (c Corpus) Report() (Report, error) {
-	if err := Validate(c); err != nil {
+// so a report can never be produced from a broken corpus. The catalogue is
+// needed because the family and action vocabularies are the catalogue's.
+func (c Corpus) Report(cfg domain.Config) (Report, error) {
+	if err := Validate(c, cfg); err != nil {
 		return Report{}, err
 	}
 	r := Report{
@@ -209,15 +253,33 @@ func storySplitOf(c Corpus, articleID string) string {
 // listing every violation (empty when valid). Checks: schema version,
 // licensing record, unique article ids, mandatory competition context
 // (all four leagues valid and covered), non-empty text, provenance kind
-// and license per article, annotation family and event shape, pair
-// references and label semantics (positive/partial within one story,
-// negative across stories), hard-negative flagging, full label coverage
-// and non-empty splits.
-func Validate(c Corpus) error {
+// and license per article, annotation family and event shape against the
+// rule catalogue, team_pair events naming an opponent, expected diagnostics
+// and evidence spans, pair references and label semantics
+// (positive/partial within one story, negative across stories),
+// hard-negative flagging, full label coverage and non-empty splits.
+//
+// The catalogue is a parameter rather than a package-level import because
+// this package performs no I/O. Taking it as an argument is also what keeps
+// the two vocabularies from drifting: a rule added to the catalogue without
+// corpus coverage is visible here, because the family and action vocabularies
+// are the catalogue's.
+func Validate(c Corpus, cfg domain.Config) error {
 	var errs []string
 	add := func(format string, args ...any) { errs = append(errs, fmt.Sprintf(format, args...)) }
 
-	if c.Version != CorpusVersion {
+	ruleByID := map[string]domain.Rule{}
+	categories := map[string]bool{}
+	for _, r := range cfg.Rules {
+		ruleByID[r.ID] = r
+		categories[r.Category] = true
+	}
+	knownCodes := map[string]bool{}
+	for _, code := range diagnostics.Codes() {
+		knownCodes[string(code)] = true
+	}
+
+	if !ReadableVersions[c.Version] {
 		add("corpus: unsupported version %q (want %q)", c.Version, CorpusVersion)
 	}
 	if c.License.Policy == "" || c.License.Notes == "" {
@@ -265,18 +327,92 @@ func Validate(c Corpus) error {
 		if a.Source.License == "" || a.Source.URL == "" {
 			add("article %s: source url and license are required", a.ID)
 		}
-		if !families[a.Annotation.Family] {
-			add("article %s: unknown annotation family %q", a.ID, a.Annotation.Family)
+		if !categories[a.Annotation.Family] {
+			add("article %s: unknown annotation family %q; families are rule catalogue categories", a.ID, a.Annotation.Family)
 		}
 		for i, ev := range a.Annotation.Events {
-			if ev.Action == "" || ev.Person == "" {
-				add("article %s: event %d requires action and person", a.ID, i)
+			if ev.Action == "" {
+				add("article %s: event %d requires an action", a.ID, i)
 			}
 			if domain.Competition(ev.Competition) != comp {
 				add("article %s: event %d competition %q must equal article competition %q", a.ID, i, ev.Competition, a.Competition)
 			}
 			if ev.Status == "" {
 				add("article %s: event %d requires a status", a.ID, i)
+			}
+			rule, ok := ruleByID[ev.Action]
+			switch {
+			case ev.Action != "" && !ok:
+				add("article %s: event %d action %q is not a rule in the catalogue", a.ID, i, ev.Action)
+			case ok && rule.Category != a.Annotation.Family:
+				add("article %s: event %d belongs to category %q but the article family is %q", a.ID, i, rule.Category, a.Annotation.Family)
+			}
+			// What an event must name is the rule's, not a blanket requirement.
+			// A game result has no person; a signing has no opponent. Demanding
+			// both of every event would make the team_pair rules unlabelable.
+			// An empty kind means the catalogue did not declare one, which is
+			// the same default the rulebook applies -- guessing differently here
+			// would let 36 of the 41 rules escape both checks.
+			if ok {
+				kind := rule.Kind
+				if kind == "" {
+					kind = rules.DefaultKind
+				}
+				switch kind {
+				case "person":
+					if strings.TrimSpace(ev.Person) == "" {
+						add("article %s: event %d is a %s rule and must name a person", a.ID, i, rule.ID)
+					}
+				case "team_pair":
+					if strings.TrimSpace(ev.Opponent) == "" {
+						add("article %s: event %d is a %s rule and must name an opponent", a.ID, i, rule.ID)
+					}
+					if strings.TrimSpace(ev.Team) == "" {
+						add("article %s: event %d is a %s rule and must name a team", a.ID, i, rule.ID)
+					}
+				}
+			} else if ev.Person == "" {
+				// No action, so nothing in the catalogue can be consulted. Fall
+				// back to the original requirement rather than let a malformed
+				// event pass unchecked: "requires an action" has already fired.
+				add("article %s: event %d requires a person", a.ID, i)
+			}
+			if ev.Score != "" && strings.TrimSpace(ev.Date) == "" {
+				add("article %s: event %d records a score with no date", a.ID, i)
+			}
+			if ev.Date != "" {
+				if _, err := time.Parse("2006-01-02", ev.Date); err != nil {
+					add("article %s: event %d date %q is not YYYY-MM-DD", a.ID, i, ev.Date)
+				}
+			}
+		}
+		for i, d := range a.Annotation.Diagnostics {
+			if !knownCodes[d.Code] {
+				add("article %s: diagnostic %d code %q is not a code the engine can emit", a.ID, i, d.Code)
+			}
+			if d.Rule != "" {
+				if _, ok := ruleByID[d.Rule]; !ok {
+					add("article %s: diagnostic %d names rule %q, which the catalogue does not have", a.ID, i, d.Rule)
+				}
+			}
+		}
+		if a.Annotation.Cluster != "" && strings.TrimSpace(a.Annotation.Cluster) != a.Annotation.Cluster {
+			add("article %s: cluster id %q has surrounding whitespace", a.ID, a.Annotation.Cluster)
+		}
+		for i, sp := range a.Annotation.Spans {
+			switch sp.Field {
+			case "title", "content", "description":
+			default:
+				add("article %s: span %d has unknown field %q", a.ID, i, sp.Field)
+			}
+			if sp.Start < 0 || sp.End <= sp.Start {
+				add("article %s: span %d must satisfy 0 <= start < end, got %d..%d", a.ID, i, sp.Start, sp.End)
+			}
+			if sp.Field == "title" && sp.End > len(a.Title) {
+				add("article %s: span %d ends at %d, past the %d-byte title", a.ID, i, sp.End, len(a.Title))
+			}
+			if sp.Field == "content" && sp.End > len(a.Content) {
+				add("article %s: span %d ends at %d, past the %d-byte content", a.ID, i, sp.End, len(a.Content))
 			}
 		}
 	}

@@ -90,7 +90,7 @@ func TestHandComputedMetrics(t *testing.T) {
 	if cl.TP != 1 || cl.FP != 0 || cl.FN != 0 || len(cl.FalseMerges) != 0 || len(cl.Missed) != 0 {
 		t.Fatalf("cluster: %+v", cl)
 	}
-	if rep.Meta.CorpusVersion != "1" || rep.Meta.TaxonomyVersion != "test" || rep.Meta.ConfigSHA256 == "" {
+	if rep.Meta.CorpusVersion != evalcorpus.CorpusVersion || rep.Meta.TaxonomyVersion != "test" || rep.Meta.ConfigSHA256 == "" {
 		t.Fatalf("meta versions not recorded: %+v", rep.Meta)
 	}
 }

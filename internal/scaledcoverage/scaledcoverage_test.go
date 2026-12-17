@@ -156,29 +156,43 @@ func TestScaledCoverageCompetitionlessStoriesAreRecorded(t *testing.T) {
 	}
 }
 
-// TestScaledCoverageGameRulesAreBlockedNotMissing records the known gap. The
-// four team_pair rules cannot be covered until the annotation schema accepts
-// a game family, and that must read as blocked rather than overlooked.
-func TestScaledCoverageGameRulesAreBlockedNotMissing(t *testing.T) {
+// TestScaledCoverageTeamPairRulesAreTargetedNotMissing records what #97
+// changed. The four team_pair rules were blocked on the annotation schema; the
+// schema now accepts an opponent, a score, a venue and a date, so they are
+// targeted like the rest. The invariant this test protects is the one #96
+// established: a rule is either targeted with a reason or blocked with both a
+// blocker and a reason -- never silently absent.
+func TestScaledCoverageTeamPairRulesAreTargetedNotMissing(t *testing.T) {
 	p := t96Profile(t)
 	game := 0
 	for _, rt := range p.Rules {
+		if rt.BlockedBy != "" && rt.Reason == "" {
+			t.Errorf("rule %s is blocked on %s but carries no reason", rt.ID, rt.BlockedBy)
+		}
+		if rt.Status != scaledcoverage.StatusTargeted && rt.Status != scaledcoverage.StatusExcluded {
+			t.Errorf("rule %s has status %q", rt.ID, rt.Status)
+		}
 		if rt.Category != "game" {
 			continue
 		}
 		game++
-		if rt.BlockedBy == "" {
-			t.Errorf("game rule %s is not marked as blocked on the schema change", rt.ID)
-		}
 		if rt.Status != scaledcoverage.StatusTargeted {
-			t.Errorf("game rule %s should stay targeted behind the blocker, not excluded", rt.ID)
+			t.Errorf("game rule %s is no longer blocked on the schema change and must be targeted, not excluded", rt.ID)
 		}
 		if rt.Reason == "" {
 			t.Errorf("game rule %s carries no reason", rt.ID)
 		}
+		if !strings.Contains(rt.Reason, "opponent") {
+			t.Errorf("game rule %s does not record why it needs an opponent: %q", rt.ID, rt.Reason)
+		}
 	}
 	if game != 4 {
 		t.Errorf("expected the 4 team_pair rules, found %d", game)
+	}
+	for _, rt := range p.Rules {
+		if rt.Status == scaledcoverage.StatusExcluded && rt.Reason == "" {
+			t.Errorf("excluded rule %s carries no reason", rt.ID)
+		}
 	}
 }
 
@@ -292,7 +306,7 @@ func TestScaledCoverageValidateRejectsInconsistency(t *testing.T) {
 		}, "does not record the competition-less stories"},
 		{"target an unknown family", func(p *scaledcoverage.Profile) {
 			p.Families[0].Family = "not_a_family"
-		}, "not an annotation family"},
+		}, "not a rule catalogue category"},
 		{"league targets stop summing", func(p *scaledcoverage.Profile) { p.Leagues[0].Target += 5 }, "sum to"},
 		{"shares stop summing to one", func(p *scaledcoverage.Profile) { p.Leagues[0].Share += 0.2 }, "sum to"},
 		{"wrong version", func(p *scaledcoverage.Profile) { p.Version = "0" }, "profile version"},

@@ -462,7 +462,7 @@ func evaluateCommand(ctx context.Context, args []string, stdout io.Writer) error
 	if err := json.Unmarshal(cb, &corpus); err != nil {
 		return fail(exitCorpus, "corpus: %v", err)
 	}
-	if err := evalcorpus.Validate(corpus); err != nil {
+	if err := evalcorpus.Validate(corpus, cfg); err != nil {
 		return fail(exitCorpus, "corpus: %v", err)
 	}
 	res, err := pipeline.Run(pipeline.Options{Corpus: corpus, Config: cfg, Split: split, Ctx: ctx})

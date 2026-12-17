@@ -60,7 +60,7 @@ func main() {
 	// Validate before writing. Build returns a draft; a corpus that does not
 	// satisfy the library's own contract is worse than no corpus, because it
 	// looks finished.
-	if err := evalcorpus.Validate(c); err != nil {
+	if err := evalcorpus.Validate(c, cfg); err != nil {
 		exit("validate", err)
 	}
 	outBytes, err := json.MarshalIndent(c, "", "  ")
@@ -71,7 +71,7 @@ func main() {
 		exit("write", err)
 	}
 
-	report, err := c.Report()
+	report, err := c.Report(cfg)
 	if err != nil {
 		exit("report", err)
 	}

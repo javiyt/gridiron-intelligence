@@ -52,8 +52,10 @@ report shapes**. So:
   targeted rule needs at least 2 labelled examples because a rule with one
   example cannot distinguish a working extractor from a lucky one.
 - Family targets are split in proportion to the number of catalogue rules
-  each family carries (transaction 16, injury 8, portal 5, coaching 5), not to
-  any store frequency, because there is no store frequency for a shape.
+  each family carries, not to any store frequency, because there is no store
+  frequency for a shape. #97 moved the vocabulary from a hand-kept four-family
+  list to the catalogue's own categories, so there are now 17 of them and the
+  split is computed over all 17 rather than over four.
 
 Claiming these numbers were derived from the store would be a lie, and the
 profile says which is which on every entry.
@@ -64,7 +66,6 @@ profile says which is which on every entry.
 | --- | --- | --- |
 | Stories with no competition | 8,605 | The library requires competition context on every article. These are the largest single group in the store and cannot become corpus articles as they stand. **This is a finding about the store, not a gap in the profile.** |
 | People | 0 | The store holds no person labels, so person ground truth cannot come from it. |
-| Families outside the four the schema accepts | — | `award`, `game` and `rule_change` rules cannot be labelled until the annotation schema is extended. |
 | Cross-story clustering labels | — | The store records one article per story and never links two, so no two store stories can be shown to be the same event. |
 | A rule for voluntary resignation | — | No coaching rule expresses a coach stepping down of his own accord. |
 | A rule for return from retirement | — | No category carries it; portal rules describe a different event. |
@@ -75,25 +76,28 @@ they could never score. Two of the four were remapped to truthful catalogue
 rules (`practice_return`, `transfer_portal_exited`); the other two are the
 catalogue gaps recorded above.
 
+A sixth exclusion, "families outside the four the schema accepts", was
+removed by #97 rather than by a rewrite: the schema now accepts a `game`
+family, an expected diagnostic, a cluster and evidence spans, so `award`,
+`game` and `rule_change` rules can be labelled.
+
 ## The four team_pair rules
 
 `game_win`, `game_loss`, `game_preview` and `game_prediction` are the four
 rules that need a fixture naming an opponent, a score, a venue and a date.
-They are **targeted but blocked**, marked `blocked_by: "#97"`, because the
-evaluation schema accepts only four annotation families and none of them is
-`game`.
+**#97 unblocked them.** The annotation schema gained `opponent`, `score`,
+`venue` and `date`, and `corpus.json` now carries one `game_win` with all
+four. All four rules are targeted, none is blocked.
 
-They are deliberately not marked excluded. Blocked means the work is defined
-and waiting on the schema; excluded would mean the rule was never going to be
-covered. The two read differently in a report, and only one of them is a
-problem.
+The distinction #96 established still holds and is still tested: a rule is
+either targeted with a reason or blocked with both a blocker and a reason,
+never silently absent.
 
 ## Every rule is accounted for
 
 All **41** catalogue rules appear in the profile exactly once: 41 targeted at
-a minimum of 2, of which **7 are blocked** on the schema change (`award_nomination`,
-`award_won`, `rule_change` and the four game rules). None is unmentioned, and
-a test fails if the catalogue and the profile drift apart in either direction.
+a minimum of 2, of which **0 are blocked**. None is unmentioned, and a test
+fails if the catalogue and the profile drift apart in either direction.
 
 ## Current gap
 
@@ -101,9 +105,12 @@ Measured against the committed corpora:
 
 | Corpus | Articles | Rules unmet | Blocked | Unknown actions |
 | --- | --- | --- | --- | --- |
-| `corpus.json` | 17 / 96 | 30 | 7 | 0 |
-| `scaled-v1.json` | 16 / 96 | 31 | 7 | 2 |
+| `corpus.json` | 18 / 96 | 37 | 0 | 0 |
+| `scaled-v1.json` | 16 / 96 | 38 | 0 | 0 |
 
+The unmet count rose from 30 to 37 because seven rules moved out of `blocked`
+and into `unmet`: a blocked rule was waiting on defined work, an unmet rule is
+simply not covered yet. That is a more honest picture, not a worse corpus.
 The gap is expected. This ticket defines the target and makes it measurable;
 filling it is the generator (#98) and the corpus build (#100). What matters
 here is that the number is now a measurement rather than an opinion, and that

@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/javiyt/gridiron-intelligence/schemas/v2/corpus.schema.json",
+  "title": "Evaluation corpus document (schemas v2)",
+  "description": "testdata/corpus/corpus.json and testdata/corpus/scaled-v1.json: the labeled evaluation corpus (ticket #31, widened by ticket #97). version is the corpus schema version and must be a version internal/evalcorpus can read. The family and action vocabularies are NOT enumerated here: they are internal/catalog/rules.json, and internal/evalcorpus.Validate(c, cfg) checks every annotation against that catalogue so the two cannot drift. What an event must name follows the rule kind of the catalogue, not this schema: a person rule needs a person, a team_pair rule needs a team and an opponent. The Go validator mirroring this schema is internal/evalcorpus.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "license", "articles", "pairs"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "enum": ["1", "2"],
+      "description": "Corpus schema version. 1 stays readable: every v2 field is optional."
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy", "notes"],
+      "properties": {
+        "policy": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string", "minLength": 1 }
+      }
+    },
+    "articles": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/article" }
+    },
+    "pairs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/pair" }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "url", "license", "reconstructed", "published_at"],
+      "properties": {
+        "kind": { "enum": ["reconstructed", "permitted_snippet", "link_only"] },
+        "url": { "type": "string", "minLength": 1 },
+        "license": { "type": "string", "minLength": 1 },
+        "reconstructed": { "type": "boolean" },
+        "published_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Must not be the zero time."
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "team", "competition", "status"],
+      "properties": {
+        "action": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$",
+          "description": "A rule id from internal/catalog/rules.json."
+        },
+        "person": {
+          "type": "string",
+          "description": "Required when the rule kind is person; a game result has none."
+        },
+        "team": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A catalogue team id, e.g. nfl.miami_dolphins. Required when the rule kind is team_pair."
+        },
+        "opponent": {
+          "type": "string",
+          "description": "A catalogue team id. Required when the rule kind is team_pair: a game result with no opponent is not a result."
+        },
+        "score": {
+          "type": "string",
+          "description": "Result score. Requires date: a score cannot be placed against another game without one."
+        },
+        "venue": { "type": "string" },
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Event date, YYYY-MM-DD."
+        },
+        "competition": { "enum": ["NFL", "CFL", "UFL", "NCAA"] },
+        "status": {
+          "enum": ["asserted", "planned", "rumored", "negated", "denied", "canceled", "corrected"]
+        }
+      }
+    },
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$",
+          "description": "A code internal/diagnostics can emit. A code the engine cannot emit is a stale label, and Validate rejects it."
+        },
+        "rule": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field", "start", "end"],
+      "properties": {
+        "field": { "enum": ["title", "content", "description"] },
+        "start": { "type": "integer", "minimum": 0 },
+        "end": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "End-exclusive byte offset; must be greater than start and within the field."
+        }
+      }
+    },
+    "annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "events"],
+      "properties": {
+        "family": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$",
+          "description": "A rule catalogue category. It is not enumerated here because the catalogue owns the vocabulary."
+        },
+        "events": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/event" }
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/diagnostic" },
+          "description": "Diagnostics this article must produce (ticket #37)."
+        },
+        "cluster": {
+          "type": "string",
+          "description": "Expected cluster id. Articles sharing one must be grouped together; empty means no cluster."
+        },
+        "spans": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/span" },
+          "description": "Evidence spans this article must produce (ticket #24)."
+        }
+      }
+    },
+    "article": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "competition", "story_id", "title", "content", "source", "annotation"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "competition": { "enum": ["NFL", "CFL", "UFL", "NCAA"] },
+        "story_id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "content": { "type": "string", "minLength": 1 },
+        "source": { "$ref": "#/$defs/source" },
+        "annotation": { "$ref": "#/$defs/annotation" }
+      }
+    },
+    "pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["a", "b", "label", "story_id"],
+      "properties": {
+        "a": { "type": "string", "minLength": 1 },
+        "b": { "type": "string", "minLength": 1 },
+        "label": { "enum": ["positive", "partial", "negative"] },
+        "story_id": { "type": "string", "minLength": 1 },
+        "hard_negative": { "type": "boolean" },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

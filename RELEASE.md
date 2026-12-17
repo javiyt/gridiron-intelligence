@@ -129,7 +129,7 @@ same commit twice produces the same digests.
     "config_version": "1",
     "taxonomy_version": "1.6.0",
     "fingerprint_version": "1",
-    "corpus_version": "1",
+    "corpus_version": "2",
     "catalogue_schema_version": "v1"
   },
   "artifacts": [

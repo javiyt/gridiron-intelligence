@@ -106,17 +106,44 @@ Run it with:
 go run ./cmd/gireval -corpus testdata/corpus/scaled-v1.json -split all
 ```
 
-The library scores **P=0.571 R=0.235 F1=0.333** on extraction over this
+The library scores **P=0.571 R=0.286 F1=0.381** on extraction over this
 batch. Two findings came out of the first run, and both are the kind a
 hand-written corpus would never have produced:
 
-1. **The action vocabulary is narrow.** `contract_extension`, `stepped_down`,
-   `returning`, `returned_from_retirement` and `cleared_to_practice` are all
-   scored as misses. The store describes real transactions the extractor's
-   vocabulary does not cover, so most annotated events fall through.
+1. **The action vocabulary is narrow.** `contract_extension` and
+   `practice_return` are scored as misses outright, and `signed` is matched
+   against a different person than the one labelled. The store describes real
+   transactions the extractor's vocabulary does not cover, so most annotated
+   events fall through.
 2. **A nationality is read as a person.** The phrase "American offensive
    lineman" yields a false positive with `person="American"`. The extractor
    treats a demonstrative adjective as a name.
 
 Neither is fixed by this ticket. They are recorded because a corpus that
 finds real defects is worth more than one that scores well.
+
+## Schema v2 (#97)
+
+Three articles in this batch describe shapes the catalogue has **no rule**
+for: a coach stepping down of his own accord and a player returning from
+retirement. Labelling them with the nearest rule would have been a lie, so
+they are abstention cases — `events: []` plus a diagnostic saying the article
+has no structured event:
+
+```json
+"annotation": {
+  "family": "coaching",
+  "events": [],
+  "diagnostics": ["no_structured_event"]
+}
+```
+
+This is the honest way to carry a story the extractor cannot represent: the
+text stays in the corpus, the label does not pretend to a rule that does not
+exist, and the abstention is itself measurable once the engine grows the
+diagnostic.
+
+The corpus moved to schema **v2** in #97. Families are now rule catalogue
+categories rather than a four-item list kept by hand, which is why
+`contract`, `practice` and `transfer_portal` appear here alongside
+`roster_transaction`, `coaching` and `injury_transaction`.

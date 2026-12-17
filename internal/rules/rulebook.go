@@ -25,6 +25,15 @@ type CompiledRule struct {
 	HasTeam []bool
 }
 
+// DefaultKind is the rule kind assumed when a catalogue rule declares none.
+//
+// Only 5 of the 41 rules carry an explicit kind in rules.json; the other 36
+// are person rules and say so by omission. The default lives here rather than
+// being re-derived by each consumer, because a consumer that guesses "" means
+// something else would demand a person of a game result or an opponent of a
+// signing.
+const DefaultKind = "person"
+
 // Rulebook is the compiled, immutable form of a configuration: the rule
 // set plus the normalized alias→team and id→team indexes. Construct it with
 // NewBook after ValidateConfig has passed.
@@ -125,7 +134,7 @@ func NewBook(c domain.Config) (*Rulebook, error) {
 	for i := range c.Rules {
 		r := c.Rules[i]
 		if r.Kind == "" {
-			r.Kind = "person"
+			r.Kind = DefaultKind
 		}
 		cr := CompiledRule{Rule: r}
 		for j, p := range r.Patterns {

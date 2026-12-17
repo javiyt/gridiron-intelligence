@@ -456,7 +456,7 @@ func TestScaledBuildProducesAValidCorpus(t *testing.T) {
 			t.Errorf("label %q is not represented", l)
 		}
 	}
-	if err := evalcorpus.Validate(c); err != nil {
+	if err := evalcorpus.Validate(c, cfg); err != nil {
 		t.Fatalf("the built corpus must satisfy evalcorpus.Validate: %v", err)
 	}
 	// And the pseudonymised text must survive the validator, which is the
@@ -521,6 +521,10 @@ func TestScaledSplitsSurviveASeedChange(t *testing.T) {
 // from is not: a real name or a store row id in the file would be a leak that
 // no other test would notice.
 func TestScaledCommittedCorpusIsLeakFree(t *testing.T) {
+	cfg, err := catalog.DefaultConfig()
+	if err != nil {
+		t.Fatalf("catalogue: %v", err)
+	}
 	path := filepath.Join("..", "..", "testdata", "corpus", "scaled-v1.json")
 	b, err := os.ReadFile(path)
 	if err != nil {
@@ -533,7 +537,7 @@ func TestScaledCommittedCorpusIsLeakFree(t *testing.T) {
 	if len(c.Articles) == 0 {
 		t.Fatal("the committed corpus is empty")
 	}
-	if err := evalcorpus.Validate(c); err != nil {
+	if err := evalcorpus.Validate(c, cfg); err != nil {
 		t.Fatalf("the committed corpus must satisfy evalcorpus.Validate: %v", err)
 	}
 

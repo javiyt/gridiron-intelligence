@@ -17,6 +17,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javiyt/gridiron-intelligence/internal/catalog"
 	"github.com/javiyt/gridiron-intelligence/internal/evalcorpus"
 )
 
@@ -44,7 +45,11 @@ func t94Corpus(t *testing.T) evalcorpus.Corpus {
 	if err := json.Unmarshal([]byte(b), &c); err != nil {
 		t.Fatalf("decoding corpus: %v", err)
 	}
-	if err := evalcorpus.Validate(c); err != nil {
+	cat, err := catalog.DefaultConfig()
+	if err != nil {
+		t.Fatalf("catalogue: %v", err)
+	}
+	if err := evalcorpus.Validate(c, cat); err != nil {
 		t.Fatalf("validating corpus: %v", err)
 	}
 	return c
@@ -266,7 +271,12 @@ func TestT94ProvenanceDecisionIsEnforcedByTheCorpus(t *testing.T) {
 // TestT94CorpusLimitsAreStatedHonestly checks the limits #94 recorded against
 // the catalogue and corpus they describe. The whole value of writing the
 // limits down is that they are true; a document claiming a coverage gap that
-// has since closed would push #97 to redo work.
+// has since closed would push later tickets to redo work.
+//
+// The figures are read out of the README rather than pinned here: #94 pinned
+// them, and #97 changed the corpus underneath those numbers, so a test that
+// hard-codes them only ever reports that the document moved. What has to hold
+// is that the document agrees with the corpus.
 func TestT94CorpusLimitsAreStatedHonestly(t *testing.T) {
 	cfg := DefaultConfig()
 	categories := map[string]bool{}
@@ -297,11 +307,14 @@ func TestT94CorpusLimitsAreStatedHonestly(t *testing.T) {
 	if n := len(c.Articles); !strings.Contains(readme, strconv.Itoa(n)+" articles") {
 		t.Errorf("corpus README does not state the real article count (%d)", n)
 	}
-	if len(families) != 4 {
-		t.Errorf("corpus covers %d families (%v); #94 and the README describe 4", len(families), families)
+	if n := len(families); !strings.Contains(readme, strconv.Itoa(n)+" families") {
+		t.Errorf("corpus README does not state the real family count (%d: %v)", n, families)
 	}
-	if events != 20 {
-		t.Errorf("corpus has %d events; the #94 limit write-up describes 20", events)
+	if n := events; !strings.Contains(readme, strconv.Itoa(n)+" events") {
+		t.Errorf("corpus README does not state the real event count (%d)", n)
+	}
+	if n := len(categories) - len(families); !strings.Contains(readme, strconv.Itoa(n)+" of the "+strconv.Itoa(len(categories))+" categories") {
+		t.Errorf("corpus README does not state how many categories carry no event (%d of %d)", n, len(categories))
 	}
 	// The claimed gap: the rule catalogue is far wider than the corpus, and
 	// the team_pair rules have no coverage at all. The README states exact
@@ -322,7 +335,29 @@ func TestT94CorpusLimitsAreStatedHonestly(t *testing.T) {
 	if gameRules == 0 {
 		t.Fatal("no team_pair rules in the catalogue; the #94 limit write-up is describing rules that do not exist")
 	}
-	if gameEvents != 0 {
-		t.Errorf("corpus now carries %d game events, so the recorded gap is closed; update the #94 limit write-up and #97 scope", gameEvents)
+	// #97 opened the team_pair rules: the schema can name an opponent and the
+	// corpus carries a result. What it must not do is claim the gap is closed
+	// when three of the four rules still have no event.
+	if !strings.Contains(readme, strconv.Itoa(gameEvents)+"** `team_pair` event") {
+		t.Errorf("corpus README does not state the real team_pair event count (%d)", gameEvents)
 	}
+	if missing := gameRules - countDistinctGameRules(c); missing > 0 {
+		if !strings.Contains(readme, "**zero** events") {
+			t.Errorf("%d team_pair rules still carry no event but the README no longer says so", missing)
+		}
+	}
+}
+
+// countDistinctGameRules counts the team_pair rules the corpus labels at
+// least once.
+func countDistinctGameRules(c evalcorpus.Corpus) int {
+	seen := map[string]bool{}
+	for _, a := range c.Articles {
+		for _, ev := range a.Annotation.Events {
+			if strings.HasPrefix(ev.Action, "game_") {
+				seen[ev.Action] = true
+			}
+		}
+	}
+	return len(seen)
 }

@@ -22,6 +22,36 @@ import (
 // t40BaselinePath is the committed evaluation report.
 const t40BaselinePath = "../../testdata/eval/baseline.json"
 
+// t40CorpusPath is the corpus the baseline was measured over.
+const t40CorpusPath = "../../testdata/corpus/corpus.json"
+
+// t40AnnotatedEvents counts the ground-truth events of the committed corpus.
+func t40AnnotatedEvents(t *testing.T) int {
+	t.Helper()
+	b, err := os.ReadFile(t40CorpusPath) // #nosec G304 -- test fixture path inside the repository
+	if err != nil {
+		t.Fatalf("read corpus: %v", err)
+	}
+	var c struct {
+		Articles []struct {
+			Annotation struct {
+				Events []json.RawMessage `json:"events"`
+			} `json:"annotation"`
+		} `json:"articles"`
+	}
+	if err := json.Unmarshal(b, &c); err != nil {
+		t.Fatalf("decode corpus: %v", err)
+	}
+	n := 0
+	for _, a := range c.Articles {
+		n += len(a.Annotation.Events)
+	}
+	if n == 0 {
+		t.Fatal("the committed corpus labels no events")
+	}
+	return n
+}
+
 // t40Metrics builds one confusion block with the ratios derived the way the
 // evaluation package derives them, so the fixture looks like a real report:
 // a ratio is undefined when its denominator is zero, never zero itself.
@@ -147,9 +177,14 @@ func TestT40CommittedBaselineIsTheDocumentedEvidence(t *testing.T) {
 		t.Errorf("config_sha256 = %q, want a 64-character digest", report.Meta.ConfigSHA256)
 	}
 
-	// The extraction counts the documentation quotes.
-	if got := report.Extraction.Overall.Exact.TP; got != 20 {
-		t.Errorf("extraction exact tp = %d, want 20", got)
+	// The extraction counts the annotated events of the committed corpus: with
+	// no false positives and no misses, every labelled event is extracted
+	// exactly once. Derived from the corpus rather than pinned here, because a
+	// pinned count only ever reports that the corpus grew (#97 added a game
+	// result and this test would have said nothing useful).
+	wantTP := t40AnnotatedEvents(t)
+	if got := report.Extraction.Overall.Exact.TP; got != wantTP {
+		t.Errorf("extraction exact tp = %d, want %d annotated events", got, wantTP)
 	}
 	if got := report.Extraction.Overall.Exact.FP + report.Extraction.Overall.Exact.FN; got != 0 {
 		t.Errorf("extraction exact has %d errors, want none", got)
