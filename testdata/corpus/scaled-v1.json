@@ -9,8 +9,8 @@
       "id": "ar-a754cf73937ef841",
       "competition": "CFL",
       "story_id": "st-1ea0b9d8d4a05be4",
-      "title": "Argonauts keep Canadian linebacker Caryette L. Dobbton",
-      "content": "Toronto has agreed to a contract extension with Canadian linebacker Caryette L. Dobbton. The defender appeared in 17 regular-season games this year, finishing with two defensive tackles and fifteen on special teams. He was born in Rwanda, grew up mostly in Quebec, and was originally selected in the fourth round.",
+      "title": "Argonauts keep Canadian linebacker Xanette L. Dobbton",
+      "content": "Toronto has agreed to a contract extension with Canadian linebacker Xanette L. Dobbton. The defender appeared in 17 regular-season games this year, finishing with two defensive tackles and fifteen on special teams. He was born in Rwanda, grew up mostly in Quebec, and was originally selected in the fourth round.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ar-a754cf73937ef841",
@@ -23,7 +23,7 @@
         "events": [
           {
             "action": "contract_extension",
-            "person": "Caryette L. Dobbton",
+            "person": "Xanette L. Dobbton",
             "team": "cfl.toronto_argonauts",
             "competition": "CFL",
             "status": "asserted"
@@ -35,8 +35,8 @@
       "id": "ar-5625ca3737a6e97d",
       "competition": "CFL",
       "story_id": "st-1ea0b9d8d4a05be4",
-      "title": "Toronto extends linebacker Caryette L. Dobbton",
-      "content": "The Argonauts have kept Canadian linebacker Caryette L. Dobbton, who played 17 regular-season games this season and recorded two defensive tackles and fifteen special-teams stops. He is originally from Rwanda and was raised largely in Quebec.",
+      "title": "Toronto extends linebacker Xanette L. Dobbton",
+      "content": "The Argonauts have kept Canadian linebacker Xanette L. Dobbton, who played 17 regular-season games this season and recorded two defensive tackles and fifteen special-teams stops. He is originally from Rwanda and was raised largely in Quebec.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ar-5625ca3737a6e97d",
@@ -49,7 +49,7 @@
         "events": [
           {
             "action": "contract_extension",
-            "person": "Caryette L. Dobbton",
+            "person": "Xanette L. Dobbton",
             "team": "cfl.toronto_argonauts",
             "competition": "CFL",
             "status": "asserted"
@@ -61,8 +61,8 @@
       "id": "ar-eb1e8c6e2b431cc5",
       "competition": "CFL",
       "story_id": "st-1ea0b9d8d4a05be4",
-      "title": "Argonauts extend Caryette L. Dobbton",
-      "content": "Toronto has agreed to keep Canadian linebacker Caryette L. Dobbton beyond this season.",
+      "title": "Argonauts extend Xanette L. Dobbton",
+      "content": "Toronto has agreed to keep Canadian linebacker Xanette L. Dobbton beyond this season.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ar-eb1e8c6e2b431cc5",
@@ -75,7 +75,7 @@
         "events": [
           {
             "action": "contract_extension",
-            "person": "Caryette L. Dobbton",
+            "person": "Xanette L. Dobbton",
             "team": "cfl.toronto_argonauts",
             "competition": "CFL",
             "status": "asserted"
@@ -88,7 +88,7 @@
       "competition": "CFL",
       "story_id": "st-13a1da7cbb547a78",
       "title": "Lions sign a pair of American receivers",
-      "content": "B.C. have added receivers Steface F. Crumpby and Tieice F. Foggham. The elder of the two was a sixth-round pick in the 2018 NFL Draft and lost his entire rookie season to injury before returning the year after; he has since appeared in 13 regular-season games.",
+      "content": "B.C. have added receivers Kannace F. Crumpby and Tieice F. Foggham. The elder of the two was a sixth-round pick in the 2018 NFL Draft and lost his entire rookie season to injury before returning the year after; he has since appeared in 13 regular-season games.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ar-e421275b49b673f8",
@@ -101,7 +101,7 @@
         "events": [
           {
             "action": "signed",
-            "person": "Steface F. Crumpby",
+            "person": "Kannace F. Crumpby",
             "team": "cfl.bc_lions",
             "competition": "CFL",
             "status": "asserted"
@@ -121,7 +121,7 @@
       "competition": "CFL",
       "story_id": "st-407fe6bcfe99c2b3",
       "title": "Roughriders add versatile offensive lineman",
-      "content": "Saskatchewan has signed American offensive lineman Eldoace M. Tuttlewell. The blocker finished his college career at Arizona in 2025, starting every one of the 13 games he played at centre. A Honolulu native, he transferred to the mainland after four seasons at Hawaii.",
+      "content": "Saskatchewan has signed American offensive lineman Zolace M. Kindigwell. The blocker finished his college career at Arizona in 2025, starting every one of the 13 games he played at centre. A Honolulu native, he transferred to the mainland after four seasons at Hawaii.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ar-a964dd59f388acff",
@@ -134,7 +134,7 @@
         "events": [
           {
             "action": "signed",
-            "person": "Eldoace M. Tuttlewell",
+            "person": "Zolace M. Kindigwell",
             "team": "cfl.saskatchewan_roughriders",
             "competition": "CFL",
             "status": "asserted"
@@ -146,8 +146,8 @@
       "id": "ar-6ad5e394fe7059d6",
       "competition": "CFL",
       "story_id": "st-5c5bcb0460aa4d4b",
-      "title": "Stampeders sign Memphis tackle Makold Y. Sargenland",
-      "content": "Calgary has signed American offensive lineman Makold Y. Sargenland. The tackle closed his college career at Memphis, starting at left tackle in all 25 of his appearances there. He was invited to the 2026 East-West Shrine Bowl but went undrafted.",
+      "title": "Stampeders sign Memphis tackle Marjys Y. Jarnagland",
+      "content": "Calgary has signed American offensive lineman Marjys Y. Jarnagland. The tackle closed his college career at Memphis, starting at left tackle in all 25 of his appearances there. He was invited to the 2026 East-West Shrine Bowl but went undrafted.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ar-6ad5e394fe7059d6",
@@ -160,7 +160,7 @@
         "events": [
           {
             "action": "signed",
-            "person": "Makold Y. Sargenland",
+            "person": "Marjys Y. Jarnagland",
             "team": "cfl.calgary_stampeders",
             "competition": "CFL",
             "status": "asserted"
@@ -172,8 +172,8 @@
       "id": "ar-1f1576f0c26351b4",
       "competition": "CFL",
       "story_id": "st-67faaf6a4fb566cc",
-      "title": "Alouettes hire Abnoth N. Ashbwell as defensive coordinator",
-      "content": "Montreal has hired Abnoth N. Ashbwell as its defensive coordinator. He spent the previous five seasons as defensive coordinator and linebackers coach at Akron, and had earlier spent three years with Montreal, including a season in that role in 2011.",
+      "title": "Alouettes hire Sheroth N. Ashbwell as defensive coordinator",
+      "content": "Montreal has hired Sheroth N. Ashbwell as its defensive coordinator. He spent the previous five seasons as defensive coordinator and linebackers coach at Akron, and had earlier spent three years with Montreal, including a season in that role in 2011.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ar-1f1576f0c26351b4",
@@ -186,7 +186,7 @@
         "events": [
           {
             "action": "hired",
-            "person": "Abnoth N. Ashbwell",
+            "person": "Sheroth N. Ashbwell",
             "team": "cfl.montreal_alouettes",
             "competition": "CFL",
             "status": "asserted"
@@ -198,8 +198,8 @@
       "id": "ar-9cfcc0fbb84fdf37",
       "competition": "UFL",
       "story_id": "st-1521a0df85b2789c",
-      "title": "Kings add former NFL starter Lomaice R. Priddridge",
-      "content": "Louisville has added former NFL starting quarterback Lomaice R. Priddridge to its roster. He was a third-round pick in the 2022 NFL Draft and is a St. Xavier alumnus, returning home to join the reigning United Bowl champions.",
+      "title": "Kings add former NFL starter Eliice R. Hearthridge",
+      "content": "Louisville has added former NFL starting quarterback Eliice R. Hearthridge to its roster. He was a third-round pick in the 2022 NFL Draft and is a St. Xavier alumnus, returning home to join the reigning United Bowl champions.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ar-9cfcc0fbb84fdf37",
@@ -212,7 +212,7 @@
         "events": [
           {
             "action": "signed",
-            "person": "Lomaice R. Priddridge",
+            "person": "Eliice R. Hearthridge",
             "team": "ufl.louisville_kings",
             "competition": "UFL",
             "status": "asserted"
@@ -224,8 +224,8 @@
       "id": "ar-441d09a778daa371",
       "competition": "NCAA",
       "story_id": "st-16a39fa70b1d7c08",
-      "title": "Baylor to hire Violorie K. Ashbridge as general manager",
-      "content": "Baylor head coach Vonence V. Quintridge has made his first staff addition since arriving in Waco, hiring Violorie K. Ashbridge to run football operations as general manager.",
+      "title": "Baylor to hire Violorie K. Rethridge as general manager",
+      "content": "Baylor head coach Makence V. Pettmont has made his first staff addition since arriving in Waco, hiring Violorie K. Rethridge to run football operations as general manager.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ar-441d09a778daa371",
@@ -238,7 +238,7 @@
         "events": [
           {
             "action": "hired",
-            "person": "Violorie K. Ashbridge",
+            "person": "Violorie K. Rethridge",
             "team": "ncaa.baylor_bears",
             "competition": "NCAA",
             "status": "reported"
@@ -250,8 +250,8 @@
       "id": "ar-4303c6f7933092b4",
       "competition": "NCAA",
       "story_id": "st-72d78951bb1ee9bd",
-      "title": "Baylor hires Opice J. Wethridge away from Ole Miss as offensive coordinator",
-      "content": "Baylor will bring Opice J. Wethridge to Waco as its new offensive coordinator, taking him away from Ole Miss.",
+      "title": "Baylor hires Callice J. Ockermridge away from Ole Miss as offensive coordinator",
+      "content": "Baylor will bring Callice J. Ockermridge to Waco as its new offensive coordinator, taking him away from Ole Miss.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ar-4303c6f7933092b4",
@@ -264,7 +264,7 @@
         "events": [
           {
             "action": "hired",
-            "person": "Opice J. Wethridge",
+            "person": "Callice J. Ockermridge",
             "team": "ncaa.baylor_bears",
             "competition": "NCAA",
             "status": "reported"
@@ -276,8 +276,8 @@
       "id": "ar-b60c18832d7853ac",
       "competition": "NCAA",
       "story_id": "st-8de0b8c06629321c",
-      "title": "Wake Forest to play the Rose Bowl without Makys Y. Trawton",
-      "content": "Wake Forest is heading into the College Football Playoff without head coach Makys Y. Trawton on the sideline. He accepted the Michigan position, and athletic director Alvorie S. Laidford has decided he will not lead the team for the remainder of its postseason run, according to a report by Gianorie I. Ulibelridge.",
+      "title": "Wake Forest to play the Rose Bowl without Marjence Y. Trawton",
+      "content": "Wake Forest is heading into the College Football Playoff without head coach Marjence Y. Trawton on the sideline. He accepted the Michigan position, and athletic director Eldoorie S. Dunkford has decided he will not lead the team for the remainder of its postseason run, according to a report by Gianorie I. Ulibelridge.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ar-b60c18832d7853ac",
@@ -290,7 +290,7 @@
         "events": [
           {
             "action": "stepped_down",
-            "person": "Makys Y. Trawton",
+            "person": "Marjence Y. Trawton",
             "team": "ncaa.wake_forest_demon_deacons",
             "competition": "NCAA",
             "status": "asserted"
@@ -303,7 +303,7 @@
       "competition": "NCAA",
       "story_id": "st-8de0b8c06629321c",
       "title": "Wake Forest to finish postseason without its departing coach",
-      "content": "Wake Forest is heading into the College Football Playoff without head coach Makys Y. Trawton on the sideline. He accepted the Michigan position, and athletic director Alvorie S. Laidford has decided he will not lead the team for the remainder of its postseason run, according to a report by Gianorie I. Ulibelridge.",
+      "content": "Wake Forest is heading into the College Football Playoff without head coach Marjence Y. Trawton on the sideline. He accepted the Michigan position, and athletic director Eldoorie S. Dunkford has decided he will not lead the team for the remainder of its postseason run, according to a report by Gianorie I. Ulibelridge.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ar-15c749e393849698",
@@ -316,7 +316,7 @@
         "events": [
           {
             "action": "stepped_down",
-            "person": "Makys Y. Trawton",
+            "person": "Marjence Y. Trawton",
             "team": "ncaa.wake_forest_demon_deacons",
             "competition": "NCAA",
             "status": "asserted"
@@ -328,8 +328,8 @@
       "id": "ar-43a5dea8a5da423e",
       "competition": "NCAA",
       "story_id": "st-5d216f04bda52b05",
-      "title": "Blaiette U. Rosenbwell to return to Oregon in 2027",
-      "content": "Quarterback Blaiette U. Rosenbwell announced he will come back to Oregon for the 2027 season, and expectations for the programme rose sharply among fans.",
+      "title": "Chaunette U. Rosenbwell to return to Oregon in 2027",
+      "content": "Quarterback Chaunette U. Rosenbwell announced he will come back to Oregon for the 2027 season, and expectations for the programme rose sharply among fans.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ar-43a5dea8a5da423e",
@@ -341,8 +341,8 @@
         "family": "portal",
         "events": [
           {
-            "action": "returning",
-            "person": "Blaiette U. Rosenbwell",
+            "action": "transfer_portal_exited",
+            "person": "Chaunette U. Rosenbwell",
             "team": "ncaa.oregon_ducks",
             "competition": "NCAA",
             "status": "asserted"
@@ -354,8 +354,8 @@
       "id": "ar-56afa9c295b39f2b",
       "competition": "NCAA",
       "story_id": "st-1c8d9804f0cdad53",
-      "title": "Junior college receiver Zonice T. Ulmerland commits to Southern Utah",
-      "content": "All-Conference junior college wide receiver Zonice T. Ulmerland has committed to Southern Utah following an official visit to Cedar City.",
+      "title": "Junior college receiver Sudice T. Ulmerland commits to Southern Utah",
+      "content": "All-Conference junior college wide receiver Sudice T. Ulmerland has committed to Southern Utah following an official visit to Cedar City.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ar-56afa9c295b39f2b",
@@ -368,7 +368,7 @@
         "events": [
           {
             "action": "transfer_portal_entered",
-            "person": "Zonice T. Ulmerland",
+            "person": "Sudice T. Ulmerland",
             "team": "ncaa.southern_utah_thunderbirds",
             "competition": "NCAA",
             "status": "asserted"
@@ -393,7 +393,7 @@
         "family": "injury",
         "events": [
           {
-            "action": "cleared_to_practice",
+            "action": "practice_return",
             "person": "Tieence D. Thistlworth",
             "team": "nfl.new_york_jets",
             "competition": "NFL",
@@ -406,8 +406,8 @@
       "id": "ar-5f43a3002644348f",
       "competition": "NFL",
       "story_id": "st-793dc78b4b1a7de1",
-      "title": "Vonorie P. Gathrbury tells reporters not to read into his snap share",
-      "content": "Rams defensive tackle Vonorie P. Gathrbury, back after a two-year retirement, has played 10 games this season and addressed how often he is double-teamed.",
+      "title": "Makorie P. Yeastbury tells reporters not to read into his snap share",
+      "content": "Rams defensive tackle Makorie P. Yeastbury, back after a two-year retirement, has played 10 games this season and addressed how often he is double-teamed.",
       "source": {
         "kind": "reconstructed",
         "url": "https://example.invalid/corpus/ar-5f43a3002644348f",
@@ -420,7 +420,7 @@
         "events": [
           {
             "action": "returned_from_retirement",
-            "person": "Vonorie P. Gathrbury",
+            "person": "Makorie P. Yeastbury",
             "team": "nfl.los_angeles_rams",
             "competition": "NFL",
             "status": "asserted"
@@ -430,6 +430,13 @@
     }
   ],
   "pairs": [
+    {
+      "a": "ar-b60c18832d7853ac",
+      "b": "ar-15c749e393849698",
+      "label": "partial",
+      "story_id": "st-8de0b8c06629321c",
+      "note": "headline-only rendering of the same event"
+    },
     {
       "a": "ar-a754cf73937ef841",
       "b": "ar-5625ca3737a6e97d",
@@ -442,13 +449,6 @@
       "b": "ar-eb1e8c6e2b431cc5",
       "label": "partial",
       "story_id": "st-1ea0b9d8d4a05be4",
-      "note": "headline-only rendering of the same event"
-    },
-    {
-      "a": "ar-b60c18832d7853ac",
-      "b": "ar-15c749e393849698",
-      "label": "partial",
-      "story_id": "st-8de0b8c06629321c",
       "note": "headline-only rendering of the same event"
     },
     {
