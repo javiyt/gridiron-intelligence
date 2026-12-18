@@ -22,6 +22,38 @@ policy live in [RELEASE.md](RELEASE.md).
 
 ### Added
 
+- **Pinned train/dev/test splits and cluster labels for the synthetic corpus**
+  (ticket #100). `synthetic-v1.json` is now 97 articles in 56 stories across
+  three disjoint splits — train 32 stories, dev 12, test 12 — and every article
+  carries `annotation.cluster`, set to its story id.
+  - **The splits are pinned, not conventional.** `evalcorpus.SplitFor` is a pure
+    function of the story id, so no hand edit can move an article from one split
+    to another, and `TestT100SplitsAreDisjoint` fails if a story appears in two.
+  - **The deal stratifies by league.** A hash does not know about competitions:
+    hashing 56 story ids left dev with no NCAA story and test with no UFL story,
+    and a test split blind to a competition cannot report on it, which is what
+    #103 does with it. `corpusgen.stratify` now names each story to land in the
+    split its league's rotation calls for, searching numeric suffixes until the
+    hash agrees. The rotation opens train, test, dev, so a thin league takes the
+    coverage it can: UFL's four articles are two stories and cover train and
+    test, and that exception is asserted rather than assumed.
+  - **The corpus meets the coverage profile on all three axes.** Every league,
+    every family and all 41 rules clear their targets; the nine family
+    shortfalls #98 recorded are closed. It is one article longer than the
+    profile's stated 96 because the two CFL-only rules are the whole of the
+    `league_transaction` family, whose target is five — arithmetic the catalogue
+    forces, recorded in `SYNTHETIC.md` rather than rounded away.
+  - **Cluster labels cover the three shapes a matcher must get right.** 34
+    positive pairs are the duplicates, the report-against-bulletin pairs are the
+    near-duplicates, and `corpusgen.lookalikes` forces a same-club,
+    different-person, different-fact pair into **every league** — five hard
+    negatives where #98 had two, both accidental. The substitution happens
+    before any article is rendered and before any label is built, so the text
+    and the ground truth still agree.
+  - **Regeneration is still the check.** `cmd/gencorpus -check` and
+    `TestT100RegenerationIsByteIdentical` hold the committed file to the
+    catalogues, templates and profile it claims to describe.
+
 - **De-identification audit for the published corpora** (ticket #99).
   `internal/reidentify` audits a corpus for re-identification risk and performs
   no I/O: the corpus arrives as a value, the catalogue as an argument. It does
@@ -182,11 +214,11 @@ policy live in [RELEASE.md](RELEASE.md).
 - **A deterministic synthetic corpus generator** (ticket #98).
   `internal/corpusgen` and `cmd/gencorpus` build an evaluation corpus from the
   committed rule catalogue, the embedded template set and a seed — and nothing
-  else. The committed `testdata/corpus/synthetic-v1.json` holds **96 articles,
-  101 labelled events and 49 stories covering all 41 catalogue rules in all 17
-  families**, across NFL (61), NCAA (27), CFL (4) and UFL (4). Every league
-  lands exactly on its target and every rule clears its minimum, where the two
-  hand-written corpora covered 6 rules each.
+  else. The committed `testdata/corpus/synthetic-v1.json` holds **97 articles,
+  104 labelled events and 56 stories covering all 41 catalogue rules in all 17
+  families**, across NFL (61), NCAA (27), CFL (5) and UFL (4). Every league,
+  every family and every rule clears its target, where the two hand-written
+  corpora covered 6 rules each.
   - **Deterministic by construction.** Every slot is drawn from
     `FNV-1a(seed ‖ article id ‖ slot name)`, never a counter and never
     `math/rand`, which the runtime core does not use. Two runs are
@@ -206,12 +238,16 @@ policy live in [RELEASE.md](RELEASE.md).
     exact equality against the catalogue, so a rule added without a template
     fails the build instead of silently going uncovered, and editing a template
     changes the corpus and trips `-check`.
-  - **The rule deal is greedy over eligibility, not round-robin.** The catalogue
-    restricts 10 of the 41 rules to a single competition; round-robin handed the
-    thin leagues the alphabetically first rules and never reached the restricted
-    ones. Each rule now takes a slot in whichever eligible league has the most
-    room left, and leftover budget is filled per league from its own eligible
-    rules.
+  - **The rule deal is exact arithmetic over the profile, not a greedy fill.**
+    The catalogue restricts 10 of the 41 rules to a single competition; a greedy
+    fill handed the thin leagues the alphabetically first rules and never
+    reached the restricted ones. The deal now breaks each rule into whole
+    two-article stories plus a bulletin-only story when its minimum is odd,
+    places confined rules in the one league the catalogue allows, and deals the
+    remainder to the league with the most room left. `verifyPlan` fails the
+    build if a rule, a family or a league comes in under, so a catalogue edit
+    that makes the minimums unsatisfiable is a failure rather than a smaller
+    corpus.
   - **The label follows the template, not the rule.** A template that never puts
     a club in the prose labels no club, and one that states no person labels no
     person. Fourteen events were relabelled this way once the generator was read

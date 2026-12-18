@@ -12,8 +12,8 @@ it at runtime.
 - `scaled-v1.json` — the first scaled regression batch, rewritten from the
   news store. See [`SCALED.md`](SCALED.md).
 - `synthetic-v1.json` — the generated corpus covering all 41 catalogue rules
-  in all 17 families. See [`SYNTHETIC.md`](SYNTHETIC.md) and
-  `internal/corpusgen`.
+  in all 17 families, with pinned train/dev/test splits and cluster labels.
+  See [`SYNTHETIC.md`](SYNTHETIC.md) and `internal/corpusgen`.
 - `coverage.json` — the coverage profile a scaled corpus must match, with the
   reason for every number. See [`COVERAGE.md`](COVERAGE.md) and
   `internal/scaledcoverage`.
@@ -228,7 +228,7 @@ a full report, because the store has no article bodies.
 | ------ | -------- | ------ | -------- | ------------- |
 | `corpus.json` | 18 | 21 | 5 | 6 of 41 |
 | `scaled-v1.json` | 16 | 14 | 6 | 6 of 41 |
-| `synthetic-v1.json` | 96 | 101 | 17 | **41 of 41** |
+| `synthetic-v1.json` | 97 | 104 | 17 | **41 of 41** |
 
 All four leagues, all three pair labels and both partial-coverage shapes
 (multi-event IR story, two-hire story) are represented; `Corpus.Report`
