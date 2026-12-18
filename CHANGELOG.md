@@ -22,6 +22,29 @@ policy live in [RELEASE.md](RELEASE.md).
 
 ### Added
 
+- **Corpus regression gate in CI, offline and within a measured budget**
+  (ticket #102). A dedicated `Corpus` CI job runs `cmd/corpusgate` over every
+  gated split of `synthetic-v1.json` and `scaled-v1.json` with `GOPROXY=off`
+  and compares the confusion counts of every scored axis — overall, by
+  competition and by rule family — against the committed baselines
+  `testdata/eval/synthetic-v1.baseline.json` and
+  `testdata/eval/scaled-v1.baseline.json`.
+  - **A regression fails on the axis, not on a red job.** The gate compares
+    integer counts (`internal/corpusgate`), so it is deterministic across
+    runs and machines, and every violation names the split, the section and
+    the family or competition in the axis key (for example
+    `extraction.by_family.roster_transaction.exact`). Any axis that moved —
+    regression or improvement alike — fails until the baseline is
+    re-recorded with `-update` in the same pull request, making the baseline
+    diff the reviewed record of the change.
+  - **The cost is measured, not discovered.** Per-split wall-clock and peak
+    memory are recorded in `testdata/corpus/README.md` (~22s + ~7s total,
+    ~165 MiB peak on the reference machine) and printed by the job on every
+    run. The gate lives in its own job so it does not hide behind the
+    coverage gate; the fuzz and smoke jobs are untouched.
+  - **The pinning test is in the suite.** `corpusgate102_test.go` re-runs
+    the gate over both corpora inside `go test ./...` (~29s added to the root
+    package), so a stale baseline fails locally with the CI message.
 - **Corpus metrics reported through gireval and release thresholds set for the
   new axes** (ticket #101). The evaluation report gained two sections —
   `diagnostics` and `spans` — each scored overall, by league and by rule
