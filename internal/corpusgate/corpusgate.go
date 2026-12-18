@@ -268,5 +268,7 @@ func SaveBaseline(path string, b Baseline) error {
 		return err
 	}
 	data = append(data, '\n')
-	return os.WriteFile(path, data, 0o644)
+	// 0600: baseline documents are tooling output, not public data; the
+	// committed form is what matters (canonical bytes, pinned by test).
+	return os.WriteFile(path, data, 0o600)
 }
