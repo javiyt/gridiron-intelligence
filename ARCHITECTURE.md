@@ -520,7 +520,7 @@ None of the five is a defect and none changes the contract. They are the shape o
 the friction a second consumer meets, recorded so the next one meets it
 deliberately rather than accidentally.
 
-### B16. Datasets the repository builds itself (`internal/corpusgen`, `internal/scaledcorpus`, `internal/scaledcoverage`, tickets #94–#100)
+### B16. Datasets the repository builds itself (`internal/corpusgen`, `internal/scaledcorpus`, `internal/scaledcoverage`, `internal/reidentify`, tickets #94–#100)
 
 Evaluation quality is only as honest as the dataset it is measured on, and a
 dataset assembled by hand drifts: it covers the shapes its author thought of,
@@ -598,11 +598,62 @@ Contract rules:
   metric counts by construction from what the library could still improve.
   `testdata/corpus/SYNTHETIC.md` does this for the synthetic corpus.
 
+### B17. De-identification of the published corpora (`internal/reidentify`, ticket #99)
+
+A corpus that describes people makes a claim about them, and a public
+repository has to be able to check that claim rather than repeat it.
+
+The check is **not** a list of real players and coaches. A blacklist rejects
+the names on it and is silent about the rest of the language — a corpus naming
+forty thousand real players passes a list of forty — and the library already
+holds a standing rule against carrying a people catalogue. `internal/reidentify`
+takes the **complement** instead: a proper noun is accounted for if it is a club
+from `internal/catalog`, a role, a name the committed pseudonym pools can
+compose, or a word in a 120-entry list a person has read. Anything else is
+flagged. That rejects every name the substitution could *not* have written,
+which is the property a blacklist cannot offer, and `TestT99VocabularyStaysSmall`
+caps the list so it cannot grow into the catalogue it replaced.
+
+Contract rules:
+
+- **A pseudonym is matched as a whole.** `Quarterback Chaunette U. Rosenbwell`
+  is one capitalised run and only its last three words are the name; a camelCase
+  given name (`LaVoth`) is one word. Without both rules the audit flags every
+  name that follows a position word, and an audit that cries wolf is turned off.
+- **A capital that only capitalises an ordinary word is not a name.** `The` at
+  the head of a sentence is written `the` elsewhere in the same article; a name
+  is not. This is what keeps the word list a list of names rather than of
+  English.
+- **Origin detail is a separate finding from the name.** A pseudonymised player
+  attached to a real club with a real birthplace can still be found, and no
+  rename fixes it. `biographical_detail` is therefore its own code rather than
+  another word on a list, and it is the finding the closed vocabulary cannot
+  settle.
+- **A reserved domain is the only permitted URL.** `source.url` must sit under
+  a domain RFC 6761 reserves, and no URL, host, bare domain or address may
+  appear in the text.
+- **The audit record is enforced, not published.** `DEIDENTIFIED.json` holds
+  what each corpus produced; `cmd/deidaudit -check` requires the audit to
+  reproduce it, comparing findings **and** counts, so trading one finding for
+  another is drift and a finding that disappears must retire its record.
+  `TestT99EveryCommittedCorpusIsAudited` fails on a committed corpus nobody
+  has audited.
+- **A recorded finding names the ticket that clears it.** Three findings stand
+  in `scaled-v1.json` because that corpus cannot be regenerated inside this
+  repository: its inputs are a store snapshot and a set of rewrites that #94
+  decided not to commit, and hand-editing two sentences would leave a corpus
+  that no longer matches its generator. The record says so and points at #100.
+
+The audit performs no I/O: the corpus arrives as a value and the catalogue as
+an argument, the same rule B16 applies to every dataset package. Nothing in
+`internal/reidentify` is imported by the runtime path (N1, N2).
+
 What these packages do **not** do is feed the core. Nothing under
-`internal/corpusgen`, `internal/scaledcorpus` or `internal/scaledcoverage` is
-imported by the runtime path, no consumer vocabulary appears in it, and no
-corpus is read at runtime (N1, N2). They exist to measure the library and to
-make the measurement reproducible by anyone who clones the repository.
+`internal/corpusgen`, `internal/scaledcorpus`, `internal/scaledcoverage` or
+`internal/reidentify` is imported by the runtime path, no consumer vocabulary
+appears in it, and no corpus is read at runtime (N1, N2). They exist to measure
+the library and to make the measurement reproducible by anyone who clones the
+repository.
 
 ## Explicit non-goals (out of scope for the core library)
 
@@ -641,6 +692,7 @@ gridiron-intelligence/
     scaledcorpus/            scaled-corpus assembly from a store snapshot and caller rewrites; no I/O (B16, ticket #95)
     scaledcoverage/          coverage profile: article/league/family/rule targets, measured against a corpus (B16, ticket #96)
     corpusgen/               deterministic synthetic corpus generator: embedded templates over the catalogue, no I/O (B16, ticket #98)
+    reidentify/              re-identification audit of a corpus against a closed vocabulary, no I/O (B17, ticket #99)
     eval/                    offline quality metrics: extraction/pairwise/cluster P-R-F1, false merges, missed matches (B10)
     calibrate/               conservative configuration sweeps on the dev split (B10, ticket #33)
     engine/                  application service: owns rulebook + config, delegates pipeline steps
@@ -654,6 +706,7 @@ gridiron-intelligence/
   cmd/gireval/               offline evaluation CLI: metrics + baseline report over the labeled corpus (B10, B11)
   cmd/genscaled/             maintainer tool: assemble the scaled corpus from a snapshot and rewrites (B16, ticket #95)
   cmd/gencorpus/             maintainer tool: regenerate the synthetic corpus, or -check it matches (B16, ticket #98)
+  cmd/deidaudit/             maintainer tool: audit a corpus, or -check it against the recorded findings (B17, ticket #99)
   testdata/                  fixtures + provenance (see testdata/PROVENANCE.md)
   testdata/corpus/           labeled multi-competition evaluation corpus (NFL/NCAA/CFL/UFL) + annotation guidelines
   testdata/eval/             pinned reproducible baseline evaluation report (B10)

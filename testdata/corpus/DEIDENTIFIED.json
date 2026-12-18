@@ -1,0 +1,46 @@
+{
+  "version": "1",
+  "corpora": [
+    {
+      "path": "testdata/corpus/corpus.json",
+      "audit": "1",
+      "articles": 18,
+      "persons": 7,
+      "findings": null,
+      "note": "Generated or hand-written inside this repository; the audit expects zero findings."
+    },
+    {
+      "path": "testdata/corpus/synthetic-v1.json",
+      "audit": "1",
+      "articles": 96,
+      "persons": 44,
+      "findings": null,
+      "note": "Generated or hand-written inside this repository; the audit expects zero findings."
+    },
+    {
+      "path": "testdata/corpus/scaled-v1.json",
+      "audit": "1",
+      "articles": 16,
+      "persons": 12,
+      "findings": [
+        {
+          "code": "biographical_detail",
+          "article": "ar-5625ca3737a6e97d",
+          "detail": "origin detail attached to a named person: \"originally from Rwanda\""
+        },
+        {
+          "code": "biographical_detail",
+          "article": "ar-a754cf73937ef841",
+          "detail": "origin detail attached to a named person: \"born in Rwanda\""
+        },
+        {
+          "code": "name_not_synthetic",
+          "article": "ar-e421275b49b673f8",
+          "detail": "\"B\" is not a club, a role, an award, a pseudonym or a listed word"
+        }
+      ],
+      "note": "Rebuilt from the news store by internal/scaledcorpus. Its inputs are not committed, so the findings below cannot be cleared by regenerating inside this repository; #100 rebuilds the corpus with its inputs recorded.",
+      "cleared_by": "recorded; see testdata/corpus/DEIDENTIFICATION.md and #100"
+    }
+  ]
+}

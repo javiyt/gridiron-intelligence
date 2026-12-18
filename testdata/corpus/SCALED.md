@@ -53,6 +53,33 @@ That is also the reason a de-identification step alone is not enough here:
 names, teams, cities and dates together still identify a story. Only the
 persons are removed.
 
+### What the audit found in this corpus
+
+`internal/reidentify` (ticket #99) audits this file and **records three
+findings** rather than passing it:
+
+| Article | Code | Finding |
+| --- | --- | --- |
+| `ar-a754cf73937ef841` | `biographical_detail` | `born in Rwanda` |
+| `ar-5625ca3737a6e97d` | `biographical_detail` | `originally from Rwanda` |
+| `ar-e421275b49b673f8` | `name_not_synthetic` | `B` (from `B.C.`, an unexplained token in reconstructed text) |
+
+The two origin findings are not about the names — those people are
+pseudonymised. They are about a pseudonymised player attached to a real club
+with a real birthplace and a real hometown, which is the combination that
+survives a rename. [`DEIDENTIFICATION.md`](DEIDENTIFICATION.md) explains why
+that is a separate check from the vocabulary and why it cannot be settled by
+adding a word to a list.
+
+They are recorded, not fixed, because **this corpus cannot be regenerated
+inside the repository**: its inputs are a store snapshot and a set of rewrites
+that #94 decided not to commit, and hand-editing two sentences would leave a
+file that no longer matches its generator. `cleared_by` on the record names
+**#100**, which rebuilds the scaled corpus with its inputs recorded.
+
+`go run ./cmd/deidaudit -corpus testdata/corpus/scaled-v1.json` reproduces the
+three; `cmd/deidaudit -check` holds the record in CI.
+
 ### Why the pseudonyms are deterministic
 
 `Pseudonym.For` is a pure function of a seed and a normalised name, so the

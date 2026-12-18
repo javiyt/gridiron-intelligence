@@ -89,6 +89,18 @@ jobs:
       - name: Synthetic corpus regeneration (byte-identical)
         run: go run ./cmd/gencorpus -check testdata/corpus/synthetic-v1.json
 
+      # De-identification of the published corpora (ticket #99). The corpora
+      # describe people, so "we removed the names" is a claim rather than a
+      # property; this checks it against the committed record instead. It reads
+      # only files inside the repository: the catalogue, the pseudonym pools and
+      # the vocabulary are all embedded, so there is no network here either.
+      #
+      # It compares findings and counts, so a corpus that trades one finding
+      # for another fails, and a recorded finding that disappears has to retire
+      # its record.
+      - name: De-identification audit (recorded findings)
+        run: go run ./cmd/deidaudit -check testdata/corpus/DEIDENTIFIED.json
+
   lint:
     name: Lint (golangci-lint v2.15.0)
     runs-on: ubuntu-latest
