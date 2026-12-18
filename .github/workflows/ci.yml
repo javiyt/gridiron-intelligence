@@ -101,6 +101,50 @@ jobs:
       - name: De-identification audit (recorded findings)
         run: go run ./cmd/deidaudit -check testdata/corpus/DEIDENTIFIED.json
 
+  corpus:
+    name: Corpus (regression gate, offline)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      # Offline invariant (ticket #102): the gate is a pure computation over
+      # the committed corpora and catalogues. GOPROXY=off turns a stray
+      # module import into a build failure instead of a network fetch, the
+      # same invariant the consumer tests assert.
+      GOPROXY: "off"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      # Corpus regression gate (ticket #102): the pipeline runs over every
+      # gated split of each committed corpus and every scored axis — overall,
+      # by competition and by rule family — is compared against the committed
+      # baseline. ANY axis that moved fails the check with the family or the
+      # competition named in the axis key, so a regression is triaged from the
+      # log alone. The baseline only moves through an explicit -update in the
+      # pull request that changed the library.
+      #
+      # Measured budget (reference machine, darwin/arm64, 2026-12-18, before
+      # any corpus-driven tuning):
+      #   synthetic-v1.json  train 7.5s  dev 7.5s  test 7.5s  (~22s total)
+      #   scaled-v1.json     train 2.3s  dev 2.3s  test 2.3s  (~7s total)
+      #   peak RSS ~165 MiB including the Go toolchain; the corpus is small
+      #   enough that memory never matters at this scale.
+      # The job is kept out of Quality so a corpus regression is visible on
+      # its own and does not hide behind the coverage gate; fuzz and smoke
+      # jobs are untouched — they answer a different question.
+      - name: Scaled corpus regression (synthetic-v1, pinned splits)
+        run: go run ./cmd/corpusgate -corpus testdata/corpus/synthetic-v1.json -baseline testdata/eval/synthetic-v1.baseline.json
+
+      - name: Scaled corpus regression (scaled-v1, reconstructed batch)
+        run: go run ./cmd/corpusgate -corpus testdata/corpus/scaled-v1.json -baseline testdata/eval/scaled-v1.baseline.json
+
   lint:
     name: Lint (golangci-lint v2.15.0)
     runs-on: ubuntu-latest
