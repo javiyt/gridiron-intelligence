@@ -72,14 +72,23 @@ func t40Metrics(tp, fp, fn int) eval.Metrics {
 	return m
 }
 
-// t40Report builds a report from the counts a test cares about.
+// t40Families is the rule-family axis the gate pins: every family must be
+// extracted exactly, so a synthetic report carries a breakdown for each.
+var t40Families = []string{"coaching", "game", "injury_transaction", "roster_transaction", "transfer_portal"}
+
+// t40Report builds a report from the counts a test cares about. The per-family
+// extraction breakdown mirrors the overall block, and the diagnostics and
+// evidence-span sections are perfect, so a report only fails on the axis its
+// counts break.
 func t40Report(exactTP, exactFP, exactFN int, pairTP, pairFP, pairFN, pairTN int, clTP, clFP, clFN int) eval.Report {
+	section := eval.SectionMetrics{
+		Exact:   t40Metrics(exactTP, exactFP, exactFN),
+		Partial: t40Metrics(exactTP, exactFP, exactFN),
+	}
 	return eval.Report{
 		Extraction: eval.ExtractionReport{
-			Overall: eval.SectionMetrics{
-				Exact:   t40Metrics(exactTP, exactFP, exactFN),
-				Partial: t40Metrics(exactTP, exactFP, exactFN),
-			},
+			Overall:  section,
+			ByFamily: t40FamilyBreakdown(section),
 		},
 		Pairwise: eval.PairwiseReport{
 			Overall: eval.PairSection{PairCounts: eval.PairCounts{
@@ -90,6 +99,34 @@ func t40Report(exactTP, exactFP, exactFN int, pairTP, pairFP, pairFN, pairTN int
 		Cluster: eval.ClusterReport{
 			Overall: eval.ClusterSection{Metrics: t40Metrics(clTP, clFP, clFN)},
 		},
+		Diagnostics: eval.DiagnosticsReport{Overall: t40Metrics(exactTP, exactFP, exactFN)},
+		Spans:       eval.SpanReport{Overall: t40Metrics(exactTP, exactFP, exactFN)},
+	}
+}
+
+// t40FamilyBreakdown mirrors one extraction section onto every gated family.
+func t40FamilyBreakdown(section eval.SectionMetrics) map[string]eval.SectionMetrics {
+	out := map[string]eval.SectionMetrics{}
+	for _, f := range t40Families {
+		out[f] = section
+	}
+	return out
+}
+
+// t40ZeroReport builds a fully structured report whose every ratio is undefined
+// (zero denominators), including the family breakdown and the diagnostics and
+// span sections. It is the report an empty corpus would produce, and every
+// threshold must read it as not measured.
+func t40ZeroReport() eval.Report {
+	return eval.Report{
+		Extraction: eval.ExtractionReport{
+			Overall:  eval.SectionMetrics{Exact: t40Metrics(0, 0, 0), Partial: t40Metrics(0, 0, 0)},
+			ByFamily: t40FamilyBreakdown(eval.SectionMetrics{Exact: t40Metrics(0, 0, 0), Partial: t40Metrics(0, 0, 0)}),
+		},
+		Pairwise:    eval.PairwiseReport{Overall: eval.PairSection{PairCounts: eval.PairCounts{Metrics: t40Metrics(0, 0, 0)}}},
+		Cluster:     eval.ClusterReport{Overall: eval.ClusterSection{Metrics: t40Metrics(0, 0, 0)}},
+		Diagnostics: eval.DiagnosticsReport{Overall: t40Metrics(0, 0, 0)},
+		Spans:       eval.SpanReport{Overall: t40Metrics(0, 0, 0)},
 	}
 }
 
@@ -123,8 +160,8 @@ func TestT40GatePassesOnTheCommittedBaseline(t *testing.T) {
 // a deliberate edit here rather than a quiet adjustment.
 func TestT40GateThresholdsAreMeasured(t *testing.T) {
 	thresholds := release.DefaultThresholds()
-	if len(thresholds) != 8 {
-		t.Fatalf("the gate holds %d thresholds, want 8", len(thresholds))
+	if len(thresholds) != 17 {
+		t.Fatalf("the gate holds %d thresholds, want 17", len(thresholds))
 	}
 
 	seen := map[string]bool{}
@@ -227,6 +264,7 @@ func t40ReportSplit(exTP, exFP, exFN, paTP, paFP, paFN int, pairTP, pairFP, pair
 				Exact:   t40Metrics(exTP, exFP, exFN),
 				Partial: t40Metrics(paTP, paFP, paFN),
 			},
+			ByFamily: t40FamilyBreakdown(eval.SectionMetrics{Exact: t40Metrics(exTP, exFP, exFN), Partial: t40Metrics(paTP, paFP, paFN)}),
 		},
 		Pairwise: eval.PairwiseReport{
 			Overall: eval.PairSection{PairCounts: eval.PairCounts{
@@ -237,6 +275,8 @@ func t40ReportSplit(exTP, exFP, exFN, paTP, paFP, paFN int, pairTP, pairFP, pair
 		Cluster: eval.ClusterReport{
 			Overall: eval.ClusterSection{Metrics: t40Metrics(clTP, clFP, clFN)},
 		},
+		Diagnostics: eval.DiagnosticsReport{Overall: t40Metrics(exTP, exFP, exFN)},
+		Spans:       eval.SpanReport{Overall: t40Metrics(exTP, exFP, exFN)},
 	}
 }
 
@@ -325,7 +365,7 @@ func TestT40GateRejectsShortfalls(t *testing.T) {
 // ratio means the denominator was zero, and treating it as a pass would let an
 // empty report satisfy the gate.
 func TestT40GateRejectsAnUnmeasuredMetric(t *testing.T) {
-	empty := eval.Report{} // every ratio is undefined
+	empty := t40ZeroReport() // every ratio is undefined
 	result, err := release.Evaluate(empty, release.DefaultThresholds())
 	if err != nil {
 		t.Fatalf("evaluating an empty report: %v", err)
@@ -408,9 +448,11 @@ func TestT40GateRejectsAnUnknownMetric(t *testing.T) {
 	for _, metric := range []string{
 		"nonsense",
 		"extraction",
-		"extraction.by_league.NFL.precision",
-		"extraction.overall.nonsense",
-		"pairwise.by_family.x.recall",
+		"extraction.by_league.NFL.precision", // missing the strictness block
+		"extraction.overall.nonsense",        // unknown ratio
+		"extraction.overall.exact.nonsense",  // unknown ratio in a scoped path
+		"pairwise.by_nonsense.x.recall",      // unknown scope
+		"diagnostics.by_family.recall",       // scoped but names no family
 		"cluster.overall.tn",
 		"extraction.overall.exact.tn",
 	} {

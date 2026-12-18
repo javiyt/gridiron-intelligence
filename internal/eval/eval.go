@@ -26,13 +26,30 @@
 //     not gold same; FN = gold same and not predicted same; TN otherwise.
 //     An all-negative set therefore has undefined recall and F1 (no gold
 //     positives) but a defined precision.
-//   - Cluster: co-membership over article pairs. TP = same gold story and
-//     same predicted cluster; FP (false merge) = different gold stories in
-//     one cluster; FN (missed match) = one gold story split across
+//   - Cluster: co-membership over article pairs. The ground-truth group is
+//     the annotation's expected cluster (#97), falling back to the underlying
+//     story when a label is absent, so grouping can be scored from explicit
+//     cluster labels and not only from hand-written pairs. TP = same gold
+//     group and same predicted cluster; FP (false merge) = different gold
+//     groups in one cluster; FN (missed match) = one gold group split across
 //     clusters. Precision/recall/F1 follow the same zero-denominator rule.
+//   - Diagnostics: the diagnostics the engine emitted against the diagnostics
+//     the corpus labels as expected (#97, #37). A diagnostic is scored by its
+//     code: per article, gold and emitted codes are paired one-to-one, an
+//     unmatched emitted code is a false positive (a diagnostic that should not
+//     have fired) and an unmatched expected code a false negative (a wrong
+//     abstention the regression suite exists to catch).
+//   - Spans: the evidence spans the engine emitted against the spans the
+//     corpus labels as expected (#97, #24). A span is the (field, start, end)
+//     byte range; per article the ranges are paired one-to-one, unmatched
+//     emitted spans are false positives and unmatched expected spans false
+//     negatives.
 //   - Aggregates: micro pools TP/FP/FN across groups; macro averages the
 //     per-group F1 over groups with a defined F1. Breakdowns are by league
-//     and by annotation family.
+//     (which is the article's competition: the domain carries one competition
+//     enum and the library never infers a finer level) and by annotation
+//     family, so a regression in one league or family is reported on its own
+//     axis rather than averaged away by strength elsewhere.
 package eval
 
 import (
@@ -41,7 +58,9 @@ import (
 	"encoding/json"
 	"fmt"
 	"sort"
+	"strings"
 
+	"github.com/javiyt/gridiron-intelligence/internal/diagnostics"
 	"github.com/javiyt/gridiron-intelligence/internal/domain"
 	"github.com/javiyt/gridiron-intelligence/internal/evalcorpus"
 	"github.com/javiyt/gridiron-intelligence/internal/matching"
@@ -288,12 +307,32 @@ type ClusterReport struct {
 	ByFamily map[string]ClusterSection `json:"by_family"`
 }
 
+// DiagnosticsReport is the diagnostic quality section: the precision/recall
+// of the diagnostics the engine emitted against the diagnostics the corpus
+// labels as expected (#97), overall and broken down by league and family.
+type DiagnosticsReport struct {
+	Overall  Metrics            `json:"overall"`
+	ByLeague map[string]Metrics `json:"by_league"`
+	ByFamily map[string]Metrics `json:"by_family"`
+}
+
+// SpanReport is the evidence-span quality section: the precision/recall of
+// the evidence spans the engine emitted against the spans the corpus labels
+// as expected (#97), overall and broken down by league and family.
+type SpanReport struct {
+	Overall  Metrics            `json:"overall"`
+	ByLeague map[string]Metrics `json:"by_league"`
+	ByFamily map[string]Metrics `json:"by_family"`
+}
+
 // Report is the full machine-readable evaluation report.
 type Report struct {
-	Meta       Meta             `json:"meta"`
-	Extraction ExtractionReport `json:"extraction"`
-	Pairwise   PairwiseReport   `json:"pairwise"`
-	Cluster    ClusterReport    `json:"cluster"`
+	Meta        Meta              `json:"meta"`
+	Extraction  ExtractionReport  `json:"extraction"`
+	Pairwise    PairwiseReport    `json:"pairwise"`
+	Cluster     ClusterReport     `json:"cluster"`
+	Diagnostics DiagnosticsReport `json:"diagnostics"`
+	Spans       SpanReport        `json:"spans"`
 }
 
 // Input carries the pipeline outputs the caller measured. Extracted maps
@@ -301,13 +340,18 @@ type Report struct {
 // (sorted article ids joined with "\x00") to the Match decision; Clusters
 // maps article id to its cluster id ("" or absent means unclustered).
 type Input struct {
-	Corpus     evalcorpus.Corpus
-	Config     domain.Config
-	Extracted  map[string][]domain.Event
-	Decisions  map[string]domain.Decision
-	Clusters   map[string]string
-	Split      string
-	TaxVersion string
+	Corpus    evalcorpus.Corpus
+	Config    domain.Config
+	Extracted map[string][]domain.Event
+	Decisions map[string]domain.Decision
+	Clusters  map[string]string
+	// Diagnostics holds the diagnostics the engine emitted per article id
+	// (#97, #37). Evidence spans are read from Extracted, whose events carry
+	// their Evidence; diagnostics live on the extraction features and are
+	// supplied here so the metric layer stays free of engine calls.
+	Diagnostics map[string][]diagnostics.Diagnostic
+	Split       string
+	TaxVersion  string
 }
 
 // PairKey returns the normalized decision-map key of an article pair.
@@ -479,7 +523,78 @@ func Evaluate(in Input) Report {
 	for _, k := range sortedKeys2(byFamily) {
 		rep.Cluster.ByFamily[k] = clusterSection(in, familyArts[k])
 	}
+
+	// Diagnostics and evidence spans: per-article multiset match of the
+	// labels the corpus expects against what the engine emitted, binned by
+	// league and family so a regression in one axis is not averaged away.
+	var diagOverall, spanOverall scopeKey
+	diagLeague := map[string]*scopeKey{}
+	diagFamily := map[string]*scopeKey{}
+	spanLeague := map[string]*scopeKey{}
+	spanFamily := map[string]*scopeKey{}
+	for _, a := range arts {
+		var goldCodes, predCodes []string
+		for _, d := range a.Annotation.Diagnostics {
+			goldCodes = append(goldCodes, string(d.Code))
+		}
+		for _, d := range in.Diagnostics[a.ID] {
+			predCodes = append(predCodes, string(d.Code))
+		}
+		dtp, dfp, dfn := matchMultiset(goldCodes, predCodes)
+		diagOverall.add(dtp, dfp, dfn)
+		addScoped(diagLeague, a.Competition, dtp, dfp, dfn)
+		addScoped(diagFamily, a.Annotation.Family, dtp, dfp, dfn)
+
+		var goldSpans, predSpans []string
+		for _, sp := range a.Annotation.Spans {
+			goldSpans = append(goldSpans, spanKey(sp.Field, sp.Start, sp.End))
+		}
+		for _, ev := range in.Extracted[a.ID] {
+			for _, e := range ev.Evidence {
+				predSpans = append(predSpans, spanKey(e.Field, e.Start, e.End))
+			}
+		}
+		sptp, spfp, spfn := matchMultiset(goldSpans, predSpans)
+		spanOverall.add(sptp, spfp, spfn)
+		addScoped(spanLeague, a.Competition, sptp, spfp, spfn)
+		addScoped(spanFamily, a.Annotation.Family, sptp, spfp, spfn)
+	}
+	rep.Diagnostics = DiagnosticsReport{
+		Overall:  newMetrics(diagOverall[0], diagOverall[1], diagOverall[2]),
+		ByLeague: metricsByScope(diagLeague),
+		ByFamily: metricsByScope(diagFamily),
+	}
+	rep.Spans = SpanReport{
+		Overall:  newMetrics(spanOverall[0], spanOverall[1], spanOverall[2]),
+		ByLeague: metricsByScope(spanLeague),
+		ByFamily: metricsByScope(spanFamily),
+	}
 	return rep
+}
+
+// spanKey reduces an evidence span to a comparable string. The corpus Span
+// and the engine's Evidence both name a field and a byte range; the rule and
+// text are not compared because the corpus span carries no rule.
+func spanKey(field string, start, end int) string {
+	return fmt.Sprintf("%s:%d:%d", field, start, end)
+}
+
+func addScoped(m map[string]*scopeKey, key string, tp, fp, fn int) {
+	s, ok := m[key]
+	if !ok {
+		s = &scopeKey{}
+		m[key] = s
+	}
+	s.add(tp, fp, fn)
+}
+
+func metricsByScope(m map[string]*scopeKey) map[string]Metrics {
+	out := map[string]Metrics{}
+	for _, k := range mapKeys(m) {
+		s := m[k]
+		out[k] = newMetrics(s[0], s[1], s[2])
+	}
+	return out
 }
 
 // scope accumulates one pairwise confusion block.
@@ -499,7 +614,9 @@ func tally(s *scope, goldSame, predSame bool) {
 }
 
 // clusterSection computes co-membership metrics over all pairs of the
-// given article subset.
+// given article subset. The ground-truth group is the annotation's expected
+// cluster (#97) when it is set, otherwise the underlying story id: explicit
+// cluster labels group articles without hand-written pairs.
 func clusterSection(in Input, arts []evalcorpus.Article) ClusterSection {
 	cluster := func(id string) string { return in.Clusters[id] }
 	var tp, fp, fn, tn int
@@ -507,10 +624,11 @@ func clusterSection(in Input, arts []evalcorpus.Article) ClusterSection {
 	for i := 0; i < len(arts); i++ {
 		for j := i + 1; j < len(arts); j++ {
 			a, b := arts[i], arts[j]
-			sameGold := a.StoryID == b.StoryID && a.StoryID != ""
+			ga, gb := clusterLabel(a), clusterLabel(b)
+			sameGold := ga != "" && ga == gb
 			ca, cb := cluster(a.ID), cluster(b.ID)
 			sameCluster := ca != "" && ca == cb
-			ref := PairRef{A: a.ID, B: b.ID, StoryA: a.StoryID, StoryB: b.StoryID}
+			ref := PairRef{A: a.ID, B: b.ID, StoryA: ga, StoryB: gb}
 			switch {
 			case sameGold && sameCluster:
 				tp++
@@ -527,6 +645,47 @@ func clusterSection(in Input, arts []evalcorpus.Article) ClusterSection {
 	}
 	return ClusterSection{Metrics: newMetrics(tp, fp, fn), FalseMerges: merges, Missed: missed}
 }
+
+// clusterLabel is the ground-truth co-membership group of an article: the
+// expected cluster (#97) when the annotation names one, otherwise the
+// underlying story id. Articles share a group exactly when their labels are
+// equal and non-empty.
+func clusterLabel(a evalcorpus.Article) string {
+	if strings.TrimSpace(a.Annotation.Cluster) != "" {
+		return a.Annotation.Cluster
+	}
+	return a.StoryID
+}
+
+// matchMultiset pairs gold and pred keys one-to-one (greedy in order,
+// deterministic) and returns the matched (TP), unmatched-pred (FP) and
+// unmatched-gold (FN) counts. Keys are compared by equality; a diagnostic
+// code and an evidence span are both reduced to a comparable string before
+// being passed here.
+func matchMultiset(gold, pred []string) (tp, fp, fn int) {
+	used := make([]bool, len(pred))
+	for _, g := range gold {
+		for j, p := range pred {
+			if !used[j] && g == p {
+				used[j] = true
+				tp++
+				break
+			}
+		}
+	}
+	for j, p := range pred {
+		if !used[j] {
+			_ = p
+			fp++
+		}
+	}
+	return tp, fp, len(gold) - tp
+}
+
+// scopeKey is the per-league/per-family accumulator for a confusion block.
+type scopeKey [3]int
+
+func (s *scopeKey) add(tp, fp, fn int) { s[0] += tp; s[1] += fp; s[2] += fn }
 
 func sortedKeys(m map[string]*scope) []string {
 	out := make([]string, 0, len(m))
@@ -590,6 +749,22 @@ func (r Report) Summary() string {
 	}
 	for _, m := range r.Cluster.Overall.Missed {
 		out += fmt.Sprintf("    missed:      %s (%s) + %s (%s)\n", m.A, m.StoryA, m.B, m.StoryB)
+	}
+	out += "Diagnostics expected vs emitted (by code)\n"
+	out += line("overall", r.Diagnostics.Overall)
+	for _, k := range mapKeys(r.Diagnostics.ByLeague) {
+		out += line("league "+k, r.Diagnostics.ByLeague[k])
+	}
+	for _, k := range mapKeys(r.Diagnostics.ByFamily) {
+		out += line("family "+k, r.Diagnostics.ByFamily[k])
+	}
+	out += "Evidence spans expected vs emitted (field:start:end)\n"
+	out += line("overall", r.Spans.Overall)
+	for _, k := range mapKeys(r.Spans.ByLeague) {
+		out += line("league "+k, r.Spans.ByLeague[k])
+	}
+	for _, k := range mapKeys(r.Spans.ByFamily) {
+		out += line("family "+k, r.Spans.ByFamily[k])
 	}
 	return out
 }

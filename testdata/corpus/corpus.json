@@ -23,7 +23,10 @@
         "events": [
           {"action": "placed_on_ir", "person": "Rheice S. Crumpham", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"},
           {"action": "placed_on_ir", "person": "Cecoth G. Ulibelridge", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
-        ]
+        ],
+        "cluster": "nfl-ir-dolphins",
+        "diagnostics": [{"code": "missing_event_date"}],
+        "spans": [{"field": "content", "start": 4, "end": 110}, {"field": "content", "start": 4, "end": 110}]
       }
     },
     {
@@ -44,7 +47,10 @@
         "events": [
           {"action": "placed_on_ir", "person": "Rheice S. Crumpham", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"},
           {"action": "placed_on_ir", "person": "Cecoth G. Ulibelridge", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
-        ]
+        ],
+        "cluster": "nfl-ir-dolphins",
+        "diagnostics": [{"code": "missing_event_date"}],
+        "spans": [{"field": "content", "start": 4, "end": 110}, {"field": "content", "start": 4, "end": 110}]
       }
     },
     {
@@ -64,7 +70,10 @@
         "family": "injury_transaction",
         "events": [
           {"action": "placed_on_ir", "person": "Cecoth G. Ulibelridge", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
-        ]
+        ],
+        "cluster": "nfl-ir-dolphins",
+        "diagnostics": [{"code": "missing_event_date"}],
+        "spans": [{"field": "content", "start": 4, "end": 73}]
       }
     },
     {
@@ -84,7 +93,10 @@
         "family": "roster_transaction",
         "events": [
           {"action": "signed", "person": "Rheice S. Crumpham", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
-        ]
+        ],
+        "cluster": "nfl-sign-dolphins-washington",
+        "diagnostics": [{"code": "missing_event_date"}, {"code": "missing_event_date"}],
+        "spans": [{"field": "title", "start": 0, "end": 32}, {"field": "content", "start": 4, "end": 44}]
       }
     },
     {
@@ -104,7 +116,10 @@
         "family": "roster_transaction",
         "events": [
           {"action": "signed", "person": "Rheice S. Crumpham", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
-        ]
+        ],
+        "cluster": "nfl-sign-dolphins-washington",
+        "diagnostics": [{"code": "missing_event_date"}],
+        "spans": [{"field": "content", "start": 4, "end": 44}]
       }
     },
     {
@@ -124,7 +139,10 @@
         "family": "roster_transaction",
         "events": [
           {"action": "waived", "person": "Rheice S. Crumpham", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
-        ]
+        ],
+        "cluster": "nfl-waive-washington",
+        "diagnostics": [{"code": "missing_event_date"}, {"code": "missing_event_date"}],
+        "spans": [{"field": "title", "start": 0, "end": 33}, {"field": "content", "start": 4, "end": 44}]
       }
     },
     {
@@ -144,7 +162,10 @@
         "family": "roster_transaction",
         "events": [
           {"action": "signed", "person": "Minnys M. Cinnmont", "team": "nfl.miami_dolphins", "competition": "NFL", "status": "asserted"}
-        ]
+        ],
+        "cluster": "nfl-sign-jones",
+        "diagnostics": [{"code": "missing_event_date"}, {"code": "missing_event_date"}],
+        "spans": [{"field": "title", "start": 0, "end": 32}, {"field": "content", "start": 4, "end": 44}]
       }
     },
     {
@@ -164,7 +185,10 @@
         "family": "game",
         "events": [
           {"action": "game_win", "team": "nfl.kansas_city_chiefs", "opponent": "nfl.las_vegas_raiders", "score": "27-10", "venue": "Harbor Field", "date": "2026-09-14", "competition": "NFL", "status": "asserted"}
-        ]
+        ],
+        "cluster": "nfl-game-chiefs-raiders",
+        "diagnostics": [{"code": "missing_event_date"}],
+        "spans": [{"field": "content", "start": 4, "end": 49}]
       }
     },
     {
@@ -184,7 +208,10 @@
         "family": "transfer_portal",
         "events": [
           {"action": "transfer_portal_entered", "person": "Talord G. Gathrham", "team": "ncaa.michigan_wolverines", "competition": "NCAA", "status": "asserted"}
-        ]
+        ],
+        "cluster": "ncaa-portal-smith",
+        "diagnostics": [{"code": "missing_event_date"}],
+        "spans": [{"field": "content", "start": 0, "end": 67}]
       }
     },
     {
@@ -204,7 +231,10 @@
         "family": "transfer_portal",
         "events": [
           {"action": "transfer_portal_entered", "person": "Talord G. Gathrham", "team": "ncaa.michigan_wolverines", "competition": "NCAA", "status": "asserted"}
-        ]
+        ],
+        "cluster": "ncaa-portal-smith",
+        "diagnostics": [{"code": "missing_event_date"}],
+        "spans": [{"field": "content", "start": 0, "end": 67}]
       }
     },
     {
@@ -224,7 +254,10 @@
         "family": "transfer_portal",
         "events": [
           {"action": "transfer_portal_entered", "person": "Minnys M. Cinnmont", "team": "ncaa.ohio_state_buckeyes", "competition": "NCAA", "status": "asserted"}
-        ]
+        ],
+        "cluster": "ncaa-portal-jones",
+        "diagnostics": [{"code": "missing_event_date"}],
+        "spans": [{"field": "content", "start": 0, "end": 69}]
       }
     },
     {
@@ -244,7 +277,10 @@
         "family": "coaching",
         "events": [
           {"action": "hired", "person": "Caryord G. Eshelmwood", "team": "ncaa.oregon_ducks", "competition": "NCAA", "status": "asserted"}
-        ]
+        ],
+        "cluster": "ncaa-hire-oregon",
+        "diagnostics": [{"code": "missing_event_date"}, {"code": "missing_event_date"}],
+        "spans": [{"field": "title", "start": 0, "end": 39}, {"field": "content", "start": 4, "end": 44}]
       }
     },
     {
@@ -265,7 +301,10 @@
         "events": [
           {"action": "hired", "person": "Caryord G. Eshelmwood", "team": "ncaa.oregon_ducks", "competition": "NCAA", "status": "asserted"},
           {"action": "hired", "person": "Vauence I. Bickelwood", "team": "ncaa.oregon_ducks", "competition": "NCAA", "status": "asserted"}
-        ]
+        ],
+        "cluster": "ncaa-hire-oregon",
+        "diagnostics": [{"code": "missing_event_date"}],
+        "spans": [{"field": "content", "start": 4, "end": 44}, {"field": "content", "start": 4, "end": 44}]
       }
     },
     {
@@ -285,7 +324,10 @@
         "family": "roster_transaction",
         "events": [
           {"action": "signed", "person": "Ramys Y. Gathrshire", "team": "cfl.bc_lions", "competition": "CFL", "status": "asserted"}
-        ]
+        ],
+        "cluster": "cfl-lions-sign-boyd",
+        "diagnostics": [{"code": "missing_event_date"}, {"code": "missing_event_date"}],
+        "spans": [{"field": "title", "start": 0, "end": 33}, {"field": "content", "start": 4, "end": 39}]
       }
     },
     {
@@ -305,7 +347,10 @@
         "family": "roster_transaction",
         "events": [
           {"action": "signed", "person": "Ramys Y. Gathrshire", "team": "cfl.bc_lions", "competition": "CFL", "status": "asserted"}
-        ]
+        ],
+        "cluster": "cfl-lions-sign-boyd",
+        "diagnostics": [{"code": "missing_event_date"}],
+        "spans": [{"field": "content", "start": 4, "end": 39}]
       }
     },
     {
@@ -325,7 +370,10 @@
         "family": "roster_transaction",
         "events": [
           {"action": "signed", "person": "Ramys Y. Gathrshire", "team": "nfl.detroit_lions", "competition": "NFL", "status": "asserted"}
-        ]
+        ],
+        "cluster": "nfl-lions-sign-boyd",
+        "diagnostics": [{"code": "missing_event_date"}, {"code": "missing_event_date"}],
+        "spans": [{"field": "title", "start": 0, "end": 38}, {"field": "content", "start": 4, "end": 44}]
       }
     },
     {
@@ -345,7 +393,10 @@
         "family": "roster_transaction",
         "events": [
           {"action": "signed", "person": "Ramys Y. Gathrshire", "team": "ufl.dc_defenders", "competition": "UFL", "status": "asserted"}
-        ]
+        ],
+        "cluster": "ufl-defenders-sign-boyd",
+        "diagnostics": [{"code": "missing_event_date"}, {"code": "missing_event_date"}],
+        "spans": [{"field": "title", "start": 0, "end": 37}, {"field": "content", "start": 4, "end": 43}]
       }
     },
     {
@@ -365,7 +416,10 @@
         "family": "roster_transaction",
         "events": [
           {"action": "signed", "person": "Ramys Y. Gathrshire", "team": "ufl.dc_defenders", "competition": "UFL", "status": "asserted"}
-        ]
+        ],
+        "cluster": "ufl-defenders-sign-boyd",
+        "diagnostics": [{"code": "missing_event_date"}],
+        "spans": [{"field": "content", "start": 4, "end": 43}]
       }
     }
   ],

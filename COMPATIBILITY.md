@@ -261,7 +261,7 @@ A tag is a promise, so the evaluation thresholds are checked before a release.
 thresholds in `internal/release/gate.go`:
 
 ```
-gate         1 (8 thresholds)
+gate         2 (17 thresholds)
 result       PASS: every threshold is met by the committed report
 ```
 

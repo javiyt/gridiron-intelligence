@@ -36,7 +36,7 @@ import (
 
 // GateVersion names the threshold table. It moves when a threshold changes, so
 // a release records which gate it was judged against.
-const GateVersion = "1"
+const GateVersion = "2"
 
 // BaselineName is the committed evaluation report the gate reads.
 const BaselineName = "testdata/eval/baseline.json"
@@ -65,6 +65,24 @@ type Thresholds []Threshold
 // three known missed matches (see CALIBRATION.md); publishing a 1.0 recall gate
 // would be a claim the evidence does not support, and lowering the measured
 // number to fit a rounder gate would be worse.
+// DefaultThresholds returns the evaluation gate. Every value here is
+// measured, not aspirational, and each is justified by the committed
+// report rather than chosen to fit a rounder number.
+//
+// The extraction and pairwise gates are set at 1.0 because the committed
+// corpus is scored exactly: every gold event is extracted and every positive
+// pair is decided same-story with no false merges. The clustering gate is
+// deliberately lower, at 0.6 recall, because the committed corpus has three
+// known missed matches (see CALIBRATION.md); a 1.0 recall gate would be a
+// claim the evidence does not support.
+//
+// The diagnostics and evidence-span gates (#97, #101) are set at 1.0 because
+// the corpus labels exactly the diagnostics and spans the engine produces on
+// the committed articles: a wrong abstention or a span pointing off the label
+// is a regression, and the corpus is built to catch one. The extraction
+// per-family gates pin each rule family's exact recall at 1.0 so a regression
+// in a single family fails the gate on that family's axis rather than being
+// averaged away by strength elsewhere (ticket #101).
 func DefaultThresholds() Thresholds {
 	return Thresholds{
 		// Extraction: the pipeline must find every annotated event, exactly.
@@ -72,6 +90,15 @@ func DefaultThresholds() Thresholds {
 		{Metric: "extraction.overall.exact.recall", Minimum: 1.0, Reason: "no annotated event may be missed"},
 		{Metric: "extraction.overall.partial.precision", Minimum: 1.0, Reason: "partial matching must not invent events"},
 		{Metric: "extraction.overall.partial.recall", Minimum: 1.0, Reason: "no annotated event may be missed under partial matching"},
+
+		// Extraction by family: each rule family is gated on its own axis so a
+		// regression in one family cannot be averaged away (ticket #101). Every
+		// family in the committed corpus extracts its annotated events exactly.
+		{Metric: "extraction.by_family.coaching.exact.recall", Minimum: 1.0, Reason: "no coaching event may be missed; a family regression must fail on its own axis"},
+		{Metric: "extraction.by_family.game.exact.recall", Minimum: 1.0, Reason: "no game-result event may be missed; a family regression must fail on its own axis"},
+		{Metric: "extraction.by_family.injury_transaction.exact.recall", Minimum: 1.0, Reason: "no injury/transaction event may be missed; a family regression must fail on its own axis"},
+		{Metric: "extraction.by_family.roster_transaction.exact.recall", Minimum: 1.0, Reason: "no roster-transaction event may be missed; a family regression must fail on its own axis"},
+		{Metric: "extraction.by_family.transfer_portal.exact.recall", Minimum: 1.0, Reason: "no transfer-portal event may be missed; a family regression must fail on its own axis"},
 
 		// Pairwise: same-story decisions must be right in both directions.
 		{Metric: "pairwise.overall.precision", Minimum: 1.0, Reason: "no pair may be called same-story without a gold match"},
@@ -81,6 +108,17 @@ func DefaultThresholds() Thresholds {
 		// missed matches in the committed corpus.
 		{Metric: "cluster.overall.precision", Minimum: 1.0, Reason: "no cluster may merge two gold-distinct stories"},
 		{Metric: "cluster.overall.recall", Minimum: 0.6, Reason: "three missed matches are documented in CALIBRATION.md"},
+
+		// Diagnostics (#97, #37): the corpus labels the diagnostics each article
+		// must produce; a wrong abstention is the regression the suite exists to
+		// catch, so both directions are pinned at the measured 1.0.
+		{Metric: "diagnostics.overall.precision", Minimum: 1.0, Reason: "the engine must not emit a diagnostic the corpus did not expect"},
+		{Metric: "diagnostics.overall.recall", Minimum: 1.0, Reason: "every expected diagnostic must be emitted; a wrong abstention fails the gate"},
+
+		// Evidence spans (#97, #24): the corpus labels the byte span each event
+		// must point at; a span off the label is a regression, pinned at 1.0.
+		{Metric: "spans.overall.precision", Minimum: 1.0, Reason: "the engine must not point an event at a span the corpus did not label"},
+		{Metric: "spans.overall.recall", Minimum: 1.0, Reason: "every expected evidence span must be produced"},
 	}
 }
 
@@ -161,57 +199,161 @@ func Evaluate(report eval.Report, thresholds Thresholds) (GateResult, error) {
 	return result, nil
 }
 
-// lookupMetric reads one metric out of a report. The metric path is fixed and
-// enumerated rather than reflected, so a typo is an error instead of a silent
-// zero that would either pass or fail for the wrong reason.
+// lookupMetric reads one metric out of a report. The metric path is parsed
+// rather than reflected, so a typo is an error instead of a silent zero that
+// would either pass or fail for the wrong reason.
 //
-// Two shapes exist. Pairwise and clustering metrics are
-// "<section>.<scope>.<ratio>". Extraction metrics carry the matching strictness
-// as well: "<section>.<scope>.<exact|partial>.<ratio>".
+// The grammar is:
+//
+//	<section>.<scope>[.<key>][.<strictness>].<ratio>
+//
+// where <scope> is "overall", "by_league" or "by_family"; <key> names the
+// league or family and is present only for a scoped metric; <strictness> is
+// "exact" or "partial" and is present only for extraction; and <ratio> is
+// "precision", "recall" or "f1". Gating a scoped metric is what stops a
+// regression in one league or family from being averaged away by strength
+// elsewhere (ticket #101).
 func lookupMetric(r eval.Report, metric string) (float64, bool, error) {
 	parts := strings.Split(metric, ".")
-	if len(parts) < 3 || len(parts) > 4 {
+	if len(parts) < 3 {
 		return 0, false, fmt.Errorf("release: metric %q is not a metric path", metric)
 	}
-	section, scope := parts[0], parts[1]
-	if scope != "overall" {
-		return 0, false, fmt.Errorf("release: metric %q gates only the overall scope", metric)
+	section := parts[0]
+	mid := parts[1 : len(parts)-1]
+	ratio := parts[len(parts)-1]
+
+	var scope, key, strictness string
+	switch len(mid) {
+	case 1: // <section>.<scope>.<ratio>
+		scope = mid[0]
+	case 2: // <section>.<scope>.<strictness>.<ratio>
+		scope, strictness = mid[0], mid[1]
+	case 3: // <section>.<scope>.<key>.<strictness>.<ratio>
+		scope, key, strictness = mid[0], mid[1], mid[2]
+	default:
+		return 0, false, fmt.Errorf("release: metric %q is not a metric path", metric)
+	}
+	switch scope {
+	case "overall", "by_league", "by_family":
+	default:
+		return 0, false, fmt.Errorf("release: metric %q has unknown scope %q", metric, scope)
+	}
+	if scope == "overall" && key != "" {
+		return 0, false, fmt.Errorf("release: metric %q is scoped to overall and names no key", metric)
+	}
+	if scope != "overall" && key == "" {
+		return 0, false, fmt.Errorf("release: metric %q is scoped but names no league or family", metric)
 	}
 
-	switch section {
-	case "extraction":
-		if len(parts) != 4 {
-			return 0, false, fmt.Errorf("release: metric %q must name the exact or partial block", metric)
-		}
-		block, err := extractionBlock(r, parts[2])
-		if err != nil {
-			return 0, false, err
-		}
-		return ratioOfRational(block, parts[3])
-	case "pairwise":
-		if len(parts) != 3 {
-			return 0, false, fmt.Errorf("release: metric %q takes no matching strictness", metric)
-		}
-		return ratioOfRational(r.Pairwise.Overall.Metrics, parts[2])
-	case "cluster":
-		if len(parts) != 3 {
-			return 0, false, fmt.Errorf("release: metric %q takes no matching strictness", metric)
-		}
-		return ratioOfRational(r.Cluster.Overall.Metrics, parts[2])
-	default:
-		return 0, false, fmt.Errorf("release: metric %q names the unknown section %q", metric, section)
+	block, err := blockOf(r, section, scope, key, strictness)
+	if err != nil {
+		return 0, false, err
 	}
+	return ratioOfRational(block, ratio)
 }
 
-// extractionBlock picks the exact or partial confusion block.
-func extractionBlock(r eval.Report, strictness string) (eval.Metrics, error) {
-	switch strictness {
-	case "exact":
-		return r.Extraction.Overall.Exact, nil
-	case "partial":
-		return r.Extraction.Overall.Partial, nil
+// blockOf picks the confusion block one metric reads. A well-formed path whose
+// scoped key the report does not carry resolves to a zero block (nil ratios),
+// which ratioOfRational reports as not measured rather than as an error: a
+// threshold on an axis the report lacks is unmeasured, and an unmeasured metric
+// fails the gate. A malformed path — an unknown section, a bad strictness — is
+// an error, so a typo is never a silent zero.
+func blockOf(r eval.Report, section, scope, key, strictness string) (eval.Metrics, error) {
+	switch section {
+	case "extraction":
+		if strictness != "exact" && strictness != "partial" {
+			return eval.Metrics{}, fmt.Errorf("release: extraction metric names the unknown block %q", strictness)
+		}
+		if scope == "overall" {
+			if strictness == "exact" {
+				return r.Extraction.Overall.Exact, nil
+			}
+			return r.Extraction.Overall.Partial, nil
+		}
+		var m map[string]eval.SectionMetrics
+		if scope == "by_league" {
+			m = r.Extraction.ByLeague
+		} else {
+			m = r.Extraction.ByFamily
+		}
+		sec, ok := m[key]
+		if !ok {
+			return eval.Metrics{}, nil
+		}
+		if strictness == "exact" {
+			return sec.Exact, nil
+		}
+		return sec.Partial, nil
+	case "pairwise":
+		if strictness != "" {
+			return eval.Metrics{}, fmt.Errorf("release: pairwise metric takes no matching strictness")
+		}
+		if scope == "overall" {
+			return r.Pairwise.Overall.Metrics, nil
+		}
+		var m map[string]eval.PairSection
+		if scope == "by_league" {
+			m = r.Pairwise.ByLeague
+		} else {
+			m = r.Pairwise.ByFamily
+		}
+		if s, ok := m[key]; ok {
+			return s.Metrics, nil
+		}
+		return eval.Metrics{}, nil
+	case "cluster":
+		if strictness != "" {
+			return eval.Metrics{}, fmt.Errorf("release: cluster metric takes no matching strictness")
+		}
+		if scope == "overall" {
+			return r.Cluster.Overall.Metrics, nil
+		}
+		var m map[string]eval.ClusterSection
+		if scope == "by_league" {
+			m = r.Cluster.ByLeague
+		} else {
+			m = r.Cluster.ByFamily
+		}
+		if s, ok := m[key]; ok {
+			return s.Metrics, nil
+		}
+		return eval.Metrics{}, nil
+	case "diagnostics":
+		if strictness != "" {
+			return eval.Metrics{}, fmt.Errorf("release: diagnostics metric takes no matching strictness")
+		}
+		if scope == "overall" {
+			return r.Diagnostics.Overall, nil
+		}
+		var m map[string]eval.Metrics
+		if scope == "by_league" {
+			m = r.Diagnostics.ByLeague
+		} else {
+			m = r.Diagnostics.ByFamily
+		}
+		if mm, ok := m[key]; ok {
+			return mm, nil
+		}
+		return eval.Metrics{}, nil
+	case "spans":
+		if strictness != "" {
+			return eval.Metrics{}, fmt.Errorf("release: spans metric takes no matching strictness")
+		}
+		if scope == "overall" {
+			return r.Spans.Overall, nil
+		}
+		var m map[string]eval.Metrics
+		if scope == "by_league" {
+			m = r.Spans.ByLeague
+		} else {
+			m = r.Spans.ByFamily
+		}
+		if mm, ok := m[key]; ok {
+			return mm, nil
+		}
+		return eval.Metrics{}, nil
 	default:
-		return eval.Metrics{}, fmt.Errorf("release: extraction metric names the unknown block %q", strictness)
+		return eval.Metrics{}, fmt.Errorf("release: metric names the unknown section %q", section)
 	}
 }
 

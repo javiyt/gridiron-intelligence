@@ -263,7 +263,7 @@ reviewer reads.
 
 ```console
 $ girelease gate
-gate         1 (8 thresholds)
+gate         2 (17 thresholds)
 result       PASS: every threshold is met by the committed report
 ```
 
@@ -273,19 +273,33 @@ result       PASS: every threshold is met by the committed report
 | `extraction.overall.exact.recall` | 1.000 | no annotated event may be missed |
 | `extraction.overall.partial.precision` | 1.000 | partial matching must not invent events |
 | `extraction.overall.partial.recall` | 1.000 | no annotated event may be missed under partial matching |
+| `extraction.by_family.<family>.exact.recall` | 1.000 | every rule family must extract exactly; one broken family is not averaged away by strength elsewhere (coaching, game, injury_transaction, roster_transaction, transfer_portal) |
 | `pairwise.overall.precision` | 1.000 | no pair may be called same-story without a gold match |
 | `pairwise.overall.recall` | 1.000 | every gold same-story pair must be decided |
 | `cluster.overall.precision` | 1.000 | no cluster may merge two gold-distinct stories |
 | `cluster.overall.recall` | 0.600 | three missed matches are documented in CALIBRATION.md |
+| `diagnostics.overall.precision` | 1.000 | the engine must not emit a diagnostic the corpus did not expect |
+| `diagnostics.overall.recall` | 1.000 | every expected diagnostic must be emitted; a wrong abstention fails the gate |
+| `spans.overall.precision` | 1.000 | the engine must not point an event at a span the corpus did not label |
+| `spans.overall.recall` | 1.000 | every expected evidence span must be produced |
+
+The metric path is `<section>.<scope>[.<key>][.<exact|partial>].<ratio>`, where
+`<scope>` is `overall`, `by_league` or `by_family`. Gating a scoped metric is
+what stops a regression in one league or rule family from being averaged away by
+strength elsewhere (ticket #101); the gate is proven to fail on a single-family
+regression by a negative test, `TestT101OneFamilyRegressionFailsTheGate`.
 
 The measured evidence, from `testdata/eval/baseline.json`:
 
 | Section | TP | FP | FN | Precision | Recall | F1 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Extraction, exact | 20 | 0 | 0 | 1.000 | 1.000 | 1.000 |
-| Extraction, partial | 20 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| Extraction, exact | 21 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| Extraction, partial | 21 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| Extraction, exact by family | 3 / 1 / 5 / 9 / 3 | 0 | 0 | 1.000 | 1.000 | 1.000 |
 | Pairwise | 5 (+8 TN) | 0 | 0 | 1.000 | 1.000 | 1.000 |
 | Clustering | 5 | 0 | 3 | 1.000 | 0.625 | 0.769 |
+| Diagnostics | 25 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| Evidence spans | 28 | 0 | 0 | 1.000 | 1.000 | 1.000 |
 
 The clustering recall floor is the only threshold below 1.0, and it is below
 1.0 because the committed corpus has three known missed matches. Publishing a

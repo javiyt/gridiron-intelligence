@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
+	"github.com/javiyt/gridiron-intelligence/internal/diagnostics"
 	"github.com/javiyt/gridiron-intelligence/internal/domain"
 	"github.com/javiyt/gridiron-intelligence/internal/evalcorpus"
 )
@@ -280,5 +281,88 @@ func TestReportReproducibility(t *testing.T) {
 	s := rep.Summary()
 	if len(s) == 0 {
 		t.Fatal("empty summary")
+	}
+}
+
+// TestDiagnosticsAndSpansScoring pins the new axes with a hand-checkable
+// fixture: a family expects two diagnostics and one evidence span; the engine
+// emits one of the two diagnostics and the span. Diagnostics score one true
+// positive and one miss; the span scores one true positive. The per-family
+// breakdown must carry the same counts, so a regression in one family is not
+// averaged away.
+func TestDiagnosticsAndSpansScoring(t *testing.T) {
+	c := evalcorpus.Corpus{
+		Version: evalcorpus.CorpusVersion,
+		License: evalcorpus.Policy{Policy: "reconstructed-fixtures", Notes: "synthetic"},
+		Articles: []evalcorpus.Article{
+			{ID: "a1", Competition: "NFL", StoryID: "s1",
+				Annotation: evalcorpus.Annotation{Family: "transaction",
+					Diagnostics: []evalcorpus.Diagnostic{{Code: "missing_event_date"}, {Code: "no_structured_event"}},
+					Spans:       []evalcorpus.Span{{Field: "content", Start: 0, End: 3}},
+				}},
+		},
+	}
+	in := Input{
+		Corpus: c,
+		Extracted: map[string][]domain.Event{
+			"a1": {ev("signed", "John Smith", "nfl.miami_dolphins")},
+		},
+		Diagnostics: map[string][]diagnostics.Diagnostic{
+			"a1": {{Code: diagnostics.CodeMissingEventDate}},
+		},
+		Decisions: map[string]domain.Decision{},
+		Clusters:  map[string]string{},
+		Split:     "all",
+	}
+	// The event carries no evidence span of its own; add one on content:0:3.
+	in.Extracted["a1"][0].Evidence = []domain.Evidence{{Field: "content", Start: 0, End: 3}}
+
+	rep := Evaluate(in)
+
+	if got := rep.Diagnostics.Overall; got.TP != 1 || got.FP != 0 || got.FN != 1 {
+		t.Errorf("diagnostics overall = %+v, want tp=1 fp=0 fn=1", got)
+	}
+	fam, ok := rep.Diagnostics.ByFamily["transaction"]
+	if !ok {
+		t.Fatal("diagnostics report no transaction family")
+	}
+	if fam.TP != 1 || fam.FP != 0 || fam.FN != 1 {
+		t.Errorf("diagnostics transaction = %+v, want tp=1 fp=0 fn=1", fam)
+	}
+	if got := rep.Spans.Overall; got.TP != 1 || got.FP != 0 || got.FN != 0 {
+		t.Errorf("spans overall = %+v, want tp=1 fp=0 fn=0", got)
+	}
+	league, ok := rep.Spans.ByLeague["NFL"]
+	if !ok {
+		t.Fatal("spans report no NFL league")
+	}
+	if league.TP != 1 {
+		t.Errorf("spans NFL = %+v, want tp=1", league)
+	}
+}
+
+// TestDiagnosticsExtraAndMissing pins that an unexpected diagnostic is a false
+// positive and an unemitted one is a false negative, scored separately.
+func TestDiagnosticsExtraAndMissing(t *testing.T) {
+	c := evalcorpus.Corpus{
+		Version: evalcorpus.CorpusVersion,
+		License: evalcorpus.Policy{Policy: "reconstructed-fixtures", Notes: "synthetic"},
+		Articles: []evalcorpus.Article{
+			{ID: "a1", Competition: "NFL", StoryID: "s1",
+				Annotation: evalcorpus.Annotation{Family: "transaction",
+					Diagnostics: []evalcorpus.Diagnostic{{Code: "no_structured_event"}}}},
+		},
+	}
+	in := Input{
+		Corpus:      c,
+		Extracted:   map[string][]domain.Event{},
+		Diagnostics: map[string][]diagnostics.Diagnostic{"a1": {{Code: diagnostics.CodeAmbiguousTeamAlias}}},
+		Decisions:   map[string]domain.Decision{},
+		Clusters:    map[string]string{},
+		Split:       "all",
+	}
+	rep := Evaluate(in)
+	if got := rep.Diagnostics.Overall; got.TP != 0 || got.FP != 1 || got.FN != 1 {
+		t.Errorf("diagnostics overall = %+v, want tp=0 fp=1 fn=1", got)
 	}
 }

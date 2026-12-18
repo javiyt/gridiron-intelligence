@@ -22,6 +22,27 @@ policy live in [RELEASE.md](RELEASE.md).
 
 ### Added
 
+- **Corpus metrics reported through gireval and release thresholds set for the
+  new axes** (ticket #101). The evaluation report gained two sections —
+  `diagnostics` and `spans` — each scored overall, by league and by rule
+  family, over the #97 labels, and the release gate now pins the per-family
+  extraction axis and the diagnostics and evidence-span axes.
+  - **A regression in one rule family fails the gate.** The gate reads a scoped
+    metric path `<section>.<scope>[.<key>][.<block>].<ratio>`, so a threshold on
+    `extraction.by_family.<family>.exact.recall` catches a family regression the
+    overall average would hide. `TestT101OneFamilyRegressionFailsTheGate` drops
+    one family's extracted events over the real pipeline and asserts the gate
+    fails on that family's threshold — a negative test, not an inspection.
+  - **The gate grew from 8 to 17 thresholds** (gate version 1 → 2): five
+    per-family extraction recall floors plus `diagnostics.overall` and
+    `spans.overall` precision and recall. A well-formed path whose scoped key the
+    report lacks reads as *not measured* and fails the gate; a malformed path is
+    an error, so a typo is never a silent zero.
+  - **`testdata/eval/baseline.json` was regenerated.** The diff is purely
+    additive — the two new sections (`diagnostics` 25/0/0, `spans` 28/0/0) —
+    with every existing metric unchanged (extraction exact stays 21/0/0). Each
+    threshold is justified by the measured baseline in CALIBRATION.md and
+    RELEASE.md.
 - **Pinned train/dev/test splits and cluster labels for the synthetic corpus**
   (ticket #100). `synthetic-v1.json` is now 97 articles in 56 stories across
   three disjoint splits — train 32 stories, dev 12, test 12 — and every article
