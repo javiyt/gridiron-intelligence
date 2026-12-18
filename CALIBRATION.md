@@ -11,8 +11,10 @@ go run ./cmd/gireval -corpus testdata/corpus/corpus.json -split test  # held-out
 ```
 
 The sweep and metrics live in `internal/calibrate` and `internal/eval`
-(ARCHITECTURE.md B10). There are **no release thresholds**: calibration
-selects configuration only; thresholds are a separate, future decision.
+(ARCHITECTURE.md B10). Calibration selects configuration only. The **release
+thresholds** are a separate decision, recorded in `internal/release/gate.go` and
+justified by the measured baseline in §2; the gates are checked offline by
+`girelease gate` (RELEASE.md).
 
 ## 1. Error analysis method
 
@@ -36,12 +38,20 @@ onto pipeline stages:
 
 All-splits baseline (`testdata/eval/baseline.json`):
 
-- Extraction (exact): **20/20 TP, 0 FP, 0 FN** — P/R/F1 = 1.000.
+- Extraction (exact): **21/21 TP, 0 FP, 0 FN** — P/R/F1 = 1.000.
+- Extraction by rule family (exact recall): every family — coaching (3), game
+  (1), injury_transaction (5), roster_transaction (9), transfer_portal (3) —
+  is **1.000**, so a regression in one family is not averaged away (ticket
+  #101).
 - Pairwise same-story: 5 TP, 0 FP, 0 FN — P/R/F1 = 1.000 (partial pairs
   are never counted as same-story).
 - Cluster co-membership: P = 1.000, R = 0.625 — **3 missed matches**, all
   from partial-coverage stories that the conservative complete-link
   grouping deliberately keeps split (B6). Zero false merges.
+- Diagnostics (#97): **25 TP, 0 FP, 0 FN** — P/R/F1 = 1.000. Every diagnostic
+  the corpus expects is emitted and none the corpus did not expect is.
+- Evidence spans (#24): **28 TP, 0 FP, 0 FN** — P/R/F1 = 1.000. Every labelled
+  evidence span is produced and none invented.
 
 The zero enumerated extraction errors reflect the corpus being
 reconstructed *around* the pipeline's known behavior; §3 records the

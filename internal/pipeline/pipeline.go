@@ -20,6 +20,7 @@ import (
 	"fmt"
 
 	"github.com/javiyt/gridiron-intelligence/internal/calibrate"
+	"github.com/javiyt/gridiron-intelligence/internal/diagnostics"
 	"github.com/javiyt/gridiron-intelligence/internal/domain"
 	"github.com/javiyt/gridiron-intelligence/internal/engine"
 	"github.com/javiyt/gridiron-intelligence/internal/eval"
@@ -96,16 +97,18 @@ func Run(opts Options) (Result, error) {
 		ordered = append(ordered, f)
 	}
 	in := eval.Input{
-		Corpus:     opts.Corpus,
-		Config:     opts.Config,
-		Extracted:  map[string][]domain.Event{},
-		Decisions:  map[string]domain.Decision{},
-		Clusters:   map[string]string{},
-		Split:      split,
-		TaxVersion: taxonomy.Version,
+		Corpus:      opts.Corpus,
+		Config:      opts.Config,
+		Extracted:   map[string][]domain.Event{},
+		Decisions:   map[string]domain.Decision{},
+		Clusters:    map[string]string{},
+		Diagnostics: map[string][]diagnostics.Diagnostic{},
+		Split:       split,
+		TaxVersion:  taxonomy.Version,
 	}
 	for _, a := range opts.Corpus.Articles {
 		in.Extracted[a.ID] = feats[a.ID].Events
+		in.Diagnostics[a.ID] = feats[a.ID].Diagnostics
 	}
 	for _, p := range opts.Corpus.Pairs {
 		m := e.Match(feats[p.A], feats[p.B])

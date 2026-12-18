@@ -10,6 +10,7 @@ import (
 	"os"
 	"testing"
 
+	"github.com/javiyt/gridiron-intelligence/internal/diagnostics"
 	"github.com/javiyt/gridiron-intelligence/internal/eval"
 	"github.com/javiyt/gridiron-intelligence/internal/evalcorpus"
 	"github.com/javiyt/gridiron-intelligence/internal/taxonomy"
@@ -19,16 +20,18 @@ func t32Input(t *testing.T, split string) eval.Input {
 	t.Helper()
 	c, feats := t31Setup(t)
 	in := eval.Input{
-		Corpus:     c,
-		Config:     DefaultConfig(),
-		Extracted:  map[string][]Event{},
-		Decisions:  map[string]Decision{},
-		Clusters:   map[string]string{},
-		Split:      split,
-		TaxVersion: taxonomy.Version,
+		Corpus:      c,
+		Config:      DefaultConfig(),
+		Extracted:   map[string][]Event{},
+		Decisions:   map[string]Decision{},
+		Clusters:    map[string]string{},
+		Diagnostics: map[string][]diagnostics.Diagnostic{},
+		Split:       split,
+		TaxVersion:  taxonomy.Version,
 	}
 	for _, a := range c.Articles {
 		in.Extracted[a.ID] = feats[a.ID].Events
+		in.Diagnostics[a.ID] = feats[a.ID].Diagnostics
 	}
 	for _, p := range c.Pairs {
 		m := t31Eng.Match(feats[p.A], feats[p.B])
