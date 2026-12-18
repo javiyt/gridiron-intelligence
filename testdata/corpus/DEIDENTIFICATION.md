@@ -122,7 +122,7 @@ drift, and a finding that disappears is asked to retire its record.
 | Corpus | Articles | Persons | Findings |
 | --- | --- | --- | --- |
 | `corpus.json` | 18 | 7 | 0 |
-| `synthetic-v1.json` | 96 | 44 | 0 |
+| `synthetic-v1.json` | 97 | 50 | 0 |
 | `scaled-v1.json` | 16 | 12 | **3, recorded** |
 
 Every `.json` under `testdata/corpus` except the record itself and
@@ -167,9 +167,12 @@ store to a public repository is exactly what #94 decided against. Editing two
 sentences by hand would leave a corpus that no longer matches its generator,
 which is a worse artifact than a corpus with a recorded finding.
 
-`cleared_by` on each recorded entry names the ticket that removes it: **#100**,
-which rebuilds the scaled corpus with its inputs recorded. Until then the
-record is the truth about that corpus, and CI holds it there.
+`cleared_by` on each recorded entry names the ticket that removes it. **#100**
+did not remove them: it delivers the scaled corpus through the generator
+(`synthetic-v1.json`), which has no such finding because the generator never
+sees the store. Clearing these three needs a store-side rebuild whose inputs
+are not committed, so the record stays as the truth about that corpus and CI
+holds it there.
 
 ## Scope
 
@@ -195,8 +198,10 @@ stronger would create the very artifact the de-identification exists to remove.
 
 Two things would narrow the gap, and neither is in this ticket:
 
-- **#100** rebuilds `scaled-v1.json` from committed inputs, which clears the
-  three recorded findings by construction.
+- A store-side rebuild of `scaled-v1.json` from committed inputs, which would
+  clear the three recorded findings by construction. **#100** built the scaled
+  corpus through the generator instead, so this remains open and remains a
+  store task rather than a repository one.
 - A store-side rule that refuses to carry origin detail into a rewritten
   article. That belongs with the builder, not with the audit: the audit can
   only report what a corpus says.

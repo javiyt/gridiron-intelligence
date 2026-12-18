@@ -74,8 +74,15 @@ adding a word to a list.
 They are recorded, not fixed, because **this corpus cannot be regenerated
 inside the repository**: its inputs are a store snapshot and a set of rewrites
 that #94 decided not to commit, and hand-editing two sentences would leave a
-file that no longer matches its generator. `cleared_by` on the record names
-**#100**, which rebuilds the scaled corpus with its inputs recorded.
+file that no longer matches its generator.
+
+**#100 does not clear these.** It delivers the scaled corpus through the
+*generator* — `synthetic-v1.json`, 97 articles over the same coverage profile,
+which carries no such finding because the generator never sees the store and
+draws every name from the committed pseudonym pools. `scaled-v1.json` is a
+different artifact with different inputs, and clearing its three findings needs
+a store-side rebuild that cannot happen inside this repository. The record
+stays as the truth about that corpus.
 
 `go run ./cmd/deidaudit -corpus testdata/corpus/scaled-v1.json` reproduces the
 three; `cmd/deidaudit -check` holds the record in CI.

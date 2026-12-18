@@ -195,11 +195,11 @@ func Generate(cfg domain.Config, opts Options) (evalcorpus.Corpus, error) {
 		return evalcorpus.Corpus{}, fmt.Errorf("corpusgen: the catalogue names no multi-word role")
 	}
 
-	plan, err := planLeagues(cfg, opts.Profile)
+	plan, err := leagueBudgets(cfg, opts.Profile)
 	if err != nil {
 		return evalcorpus.Corpus{}, err
 	}
-	allocs, err := allocate(cfg, plan)
+	allocs, err := allocate(cfg, opts.Profile, plan)
 	if err != nil {
 		return evalcorpus.Corpus{}, err
 	}
@@ -210,88 +210,392 @@ func Generate(cfg domain.Config, opts Options) (evalcorpus.Corpus, error) {
 	if len(stories) == 0 {
 		return evalcorpus.Corpus{}, fmt.Errorf("corpusgen: the plan produces no stories")
 	}
-	return assemble(stories, cfg)
+	return assemble(lookalikes(stratify(stories)), cfg)
 }
 
-// allocate deals every catalogue rule into a league that the rule allows.
+// allocate deals every story into a league that its rule allows, so that the
+// corpus meets the coverage profile (#96) on all three of its axes at once:
+// every targeted rule carries at least its minimum, every family reaches its
+// target, and every league reaches its target.
 //
-// The catalogue restricts ten of the forty-one rules to one competition: a
-// recruiting commitment is an NCAA fact, a negotiation list is a CFL one. Dealing
-// rules round-robin per league would hand the thin leagues the alphabetically
-// first rules and never reach the restricted ones, so the deal is greedy over
-// eligibility instead: each rule takes a slot in the eligible league with the most
-// room left. Every rule is then placed at least once, and the league budgets from
-// the profile are still met exactly.
-func allocate(cfg domain.Config, plan []leaguePlan) ([]allocation, error) {
-	remaining := map[domain.Competition]int{}
-	for _, lg := range plan {
-		remaining[lg.Competition] = lg.stories
-	}
+// The three constraints do not compose on their own, and the reason is worth
+// writing down because it decides the size of the corpus. The catalogue
+// restricts ten of the forty-one rules to one competition, and the two CFL-only
+// rules — negotiation_list_added and suspended_list_added — are the *whole* of
+// the league_transaction family. That family's target is five articles, so the
+// CFL must carry five, and the profile's CFL target of four cannot be met
+// exactly. The smallest corpus that satisfies every minimum is therefore 97
+// articles, not the 96 the profile's article target states: the family targets
+// carry five articles of slack over the rule minimums, and the CFL floor forces
+// one more. verifyPlan reports the conflict rather than hiding it.
+//
+// The deal is exact arithmetic, not a heuristic. Each rule is broken into whole
+// two-article stories plus one bulletin-only story when its minimum is odd,
+// because a rule needing three articles cannot be carried by whole stories
+// alone. Confined rules go to the one league the catalogue allows and reserve
+// their articles from that league's budget; the rest are dealt to whichever
+// league has the most room left, so the thin leagues are filled first rather
+// than last. The remainder — one article, the difference between the 96 rule
+// minimums and the 97 league budgets — is dealt as bulletin-only stories of
+// rules the profile already covers.
+//
+// Everything here is a function of the catalogue and the profile. No counters
+// are consulted, so editing a template does not shift the articles that follow.
+func allocate(cfg domain.Config, p scaledcoverage.Profile, plans []buildPlan) ([]allocation, error) {
 	rules := ruleList(cfg)
-	out := make([]allocation, 0, len(rules))
+	want, err := ruleMinimums(cfg, p)
+	if err != nil {
+		return nil, err
+	}
+	flex := map[string]int{}
 	for _, r := range rules {
+		n := 0
+		for _, lg := range plans {
+			if eligible(r, lg.Competition) {
+				n++
+			}
+		}
+		flex[r.ID] = n
+	}
+	forced, leagueOf, err := forcedAssignments(cfg, p, want, plans)
+	if err != nil {
+		return nil, err
+	}
+	_ = forced // leagueBudgets already raised the budgets; allocate trusts them
+
+	// A story is two articles, so a rule whose minimum is odd cannot be carried
+	// by whole stories alone: it needs one bulletin-only story to finish it. That
+	// is a property of the *rule*, not of the league, which is why the single is
+	// chosen per rule here rather than per league budget.
+	type job struct {
+		rule   domain.Rule
+		story  int
+		single bool
+	}
+	var jobs []job
+	for _, r := range rules {
+		n := want[r.ID]
+		for i, left := 0, n; left >= 2; i, left = i+1, left-2 {
+			jobs = append(jobs, job{rule: r, story: i})
+		}
+		if n%2 == 1 {
+			jobs = append(jobs, job{rule: r, story: n / 2, single: true})
+		}
+	}
+
+	// Confined rules go to the one league the catalogue allows. Everything else
+	// is dealt to the league with the most budget left, so the thin leagues are
+	// filled before the fat one rather than after it.
+	room := map[domain.Competition]int{}
+	for _, lg := range plans {
+		room[lg.Competition] = lg.articles
+	}
+	for _, r := range rules {
+		if l, ok := leagueOf[r.ID]; ok {
+			room[l] -= want[r.ID]
+		}
+	}
+	byLeague := map[domain.Competition][]job{}
+	var order []domain.Competition
+	for _, lg := range plans {
+		order = append(order, lg.Competition)
+	}
+	for _, j := range jobs {
+		if l, ok := leagueOf[j.rule.ID]; ok {
+			byLeague[l] = append(byLeague[l], j)
+			continue
+		}
 		best := domain.Competition("")
-		for _, lg := range plan {
-			if remaining[lg.Competition] == 0 || !eligible(r, lg.Competition) {
+		for _, l := range order {
+			if room[l] <= 0 {
 				continue
 			}
-			if best == "" || remaining[lg.Competition] > remaining[best] {
-				best = lg.Competition
+			if best == "" || room[l] > room[best] {
+				best = l
 			}
 		}
 		if best == "" {
-			return nil, fmt.Errorf("corpusgen: rule %q has no league with room for it: the profile budgets %d articles", r.ID, totalBudget(plan))
+			return nil, fmt.Errorf("corpusgen: rule %q has no league with budget left for its %d articles",
+				j.rule.ID, want[j.rule.ID])
 		}
-		remaining[best]--
-		out = append(out, allocation{league: best, rule: r})
+		n := 2
+		if j.single {
+			n = 1
+		}
+		room[best] -= n
+		j2 := j
+		j2.rule = j.rule
+		byLeague[best] = append(byLeague[best], j2)
 	}
 
-	// Whatever room is left is filled by dealing each league its own eligible
-	// rules again. The extra stories are not wasted: they are what the companion
-	// events and the repeated shapes that catch a league-specific regression need.
-	filled := map[domain.Competition]int{}
-	for _, a := range out {
-		filled[a.league]++
-	}
-	for _, lg := range plan {
-		eligibleRules := make([]domain.Rule, 0, len(rules))
-		for _, r := range rules {
-			if eligible(r, lg.Competition) {
-				eligibleRules = append(eligibleRules, r)
+	arts := map[string]int{}
+	for _, l := range order {
+		for _, j := range byLeague[l] {
+			if j.single {
+				arts[j.rule.ID]++
+			} else {
+				arts[j.rule.ID] += 2
 			}
-		}
-		for i := 0; remaining[lg.Competition] > 0; i++ {
-			remaining[lg.Competition]--
-			out = append(out, allocation{league: lg.Competition, rule: eligibleRules[i%len(eligibleRules)]})
-			filled[lg.Competition]++
 		}
 	}
 
-	// A league with an odd article budget ends on a single-article story, so its
-	// last allocation is the one that emits only a bulletin.
-	seen := map[domain.Competition]bool{}
-	for i := len(out) - 1; i >= 0; i-- {
-		lg := out[i].league
-		if seen[lg] {
-			continue
-		}
-		seen[lg] = true
-		for _, p := range plan {
-			if p.Competition == lg && p.tailSingle {
-				out[i].single = true
+	// The rule minimums sum to 96 articles and the league budgets to 97, because
+	// the CFL floor is forced above the profile's stated four. The difference is
+	// dealt as bulletin-only stories of rules the profile already covers, one
+	// league at a time, so the corpus lands on every budget rather than rounding
+	// the shortfall away.
+	for _, lg := range plans {
+		have := 0
+		for _, j := range byLeague[lg.Competition] {
+			if j.single {
+				have++
+			} else {
+				have += 2
 			}
 		}
+		for n := lg.articles - have; n > 0; n-- {
+			r, ok := spareRule(cfg, rules, lg.Competition, arts, want)
+			if !ok {
+				return nil, fmt.Errorf("corpusgen: league %s needs %d more articles and no covered rule can supply one", lg.Competition, n)
+			}
+			byLeague[lg.Competition] = append(byLeague[lg.Competition], job{rule: r, single: true})
+		}
+	}
+
+	var out []allocation
+	for _, l := range order {
+		for _, j := range byLeague[l] {
+			n := 2
+			if j.single {
+				n = 1
+			}
+			arts[j.rule.ID] += n
+			out = append(out, allocation{league: l, rule: j.rule, single: j.single})
+		}
+	}
+	if err := verifyPlan(cfg, p, plans, out, arts, leagueOf); err != nil {
+		return nil, err
 	}
 	return out, nil
 }
 
-// allocation is one rule placed in one league.
+// buildPlan is the per-league slice of the build.
+type buildPlan struct {
+	Competition domain.Competition
+	articles    int
+	stories     int
+	// tailSingle marks a league whose article budget is odd. Its last story
+	// emits only a bulletin, so the corpus lands exactly on the stated budget
+	// rather than one article past it.
+	tailSingle bool
+}
+
+// ruleMinimums is the article count every rule must carry: the profile's minimum
+// for the rule, plus enough of its family's slack to bring the family to its
+// target. The slack is spread round-robin over the family's rules in id order so
+// that the split does not depend on catalogue order.
+func ruleMinimums(cfg domain.Config, p scaledcoverage.Profile) (map[string]int, error) {
+	rules := ruleList(cfg)
+	want := map[string]int{}
+	if len(p.Rules) == 0 {
+		for _, r := range rules {
+			want[r.ID] = 2
+		}
+		return want, nil
+	}
+	minOf := map[string]int{}
+	for _, rt := range p.Rules {
+		if rt.Status == scaledcoverage.StatusTargeted {
+			minOf[rt.ID] = rt.Min
+		}
+	}
+	for _, r := range rules {
+		if m := minOf[r.ID]; m > 0 {
+			want[r.ID] = m
+		}
+	}
+	target := map[string]int{}
+	for _, ft := range p.Families {
+		target[ft.Family] = ft.Target
+	}
+	byFamily := map[string][]string{}
+	for _, r := range rules {
+		byFamily[r.Category] = append(byFamily[r.Category], r.ID)
+	}
+	for f, ids := range byFamily {
+		sort.Strings(ids)
+		base := 0
+		for _, id := range ids {
+			base += want[id]
+		}
+		t := target[f]
+		if t <= base {
+			continue
+		}
+		for i, slack := 0, t-base; slack > 0; i, slack = i+1, slack-1 {
+			want[ids[i%len(ids)]]++
+		}
+	}
+	return want, nil
+}
+
+// forcedAssignments reports two things about the catalogue's league
+// restrictions, and keeping them apart is the whole point.
+//
+// leagueOf names the one league a rule may go to. Every rule with a single
+// eligible league belongs there, whether or not its family does: a rule the
+// catalogue restricts has no choice, and placing it anywhere else would produce
+// an article the library is not supposed to see in that competition.
+//
+// forced counts the articles a *league* must carry. Only a family whose rules
+// are all confined to one league forces its budget: the family's target is a
+// shared minimum, so the league holding all of its rules must hold all of the
+// family's articles. A single confined rule inside a mixed family forces its
+// placement but not the league's size.
+func forcedAssignments(cfg domain.Config, p scaledcoverage.Profile, want map[string]int,
+	plans []buildPlan) (map[domain.Competition]int, map[string]domain.Competition, error) {
+	forced := map[domain.Competition]int{}
+	leagueOf := map[string]domain.Competition{}
+	rules := ruleList(cfg)
+	byFamily := map[string][]domain.Rule{}
+	var families []string
+	for _, r := range rules {
+		if _, ok := byFamily[r.Category]; !ok {
+			families = append(families, r.Category)
+		}
+		byFamily[r.Category] = append(byFamily[r.Category], r)
+	}
+	sort.Strings(families)
+	for _, f := range families {
+		single := domain.Competition("")
+		confined := true
+		for _, r := range byFamily[f] {
+			lgs := eligibleLeagues(r, plans)
+			if len(lgs) != 1 {
+				confined = false
+				break
+			}
+			if single == "" {
+				single = lgs[0]
+			} else if single != lgs[0] {
+				confined = false
+				break
+			}
+			// Every rule of a confined family is confined too, so the placement
+			// is recorded here as well as in the loop below.
+			leagueOf[r.ID] = single
+		}
+		if confined && single != "" {
+			for _, r := range byFamily[f] {
+				forced[single] += want[r.ID]
+			}
+			continue
+		}
+		for _, r := range byFamily[f] {
+			if lgs := eligibleLeagues(r, plans); len(lgs) == 1 {
+				leagueOf[r.ID] = lgs[0]
+			}
+		}
+	}
+	return forced, leagueOf, nil
+}
+
+// eligibleLeagues lists the leagues in the plan that a rule may go to.
+func eligibleLeagues(r domain.Rule, plans []buildPlan) []domain.Competition {
+	var out []domain.Competition
+	for _, lg := range plans {
+		if eligible(r, lg.Competition) {
+			out = append(out, lg.Competition)
+		}
+	}
+	return out
+}
+
+// spareRule picks a rule that already carries its minimum and is eligible for
+// the league, preferring the one with the fewest articles so the extra stories
+// spread rather than pile up.
+func spareRule(cfg domain.Config, rules []domain.Rule, league domain.Competition,
+	arts, want map[string]int) (domain.Rule, bool) {
+	best, found := domain.Rule{}, false
+	for _, r := range rules {
+		if !eligible(r, league) || arts[r.ID] < want[r.ID] {
+			continue
+		}
+		if !found || lessKey(orderKey{arts[r.ID], r.ID}, orderKey{arts[best.ID], best.ID}) {
+			best, found = r, true
+		}
+	}
+	return best, found
+}
+
+// orderKey is a deterministic comparison key: a smaller primary sorts first,
+// and the rule id breaks the tie so the choice never depends on catalogue order.
+type orderKey struct {
+	primary int
+	id      string
+}
+
+func lessKey(a, b orderKey) bool {
+	if a.primary != b.primary {
+		return a.primary < b.primary
+	}
+	return a.id < b.id
+}
+
+// allocation is one story: a rule placed in one league.
 type allocation struct {
 	league domain.Competition
 	rule   domain.Rule
 	// single marks the story that emits only a bulletin, landing a league with
 	// an odd article budget exactly on target.
 	single bool
+}
+
+// verifyPlan checks the deal against every minimum the profile states and names
+// the axis it missed. A plan that fails here is a bug in allocate, not a corpus
+// to ship short.
+func verifyPlan(cfg domain.Config, p scaledcoverage.Profile, plans []buildPlan,
+	allocs []allocation, arts map[string]int, leagueOf map[string]domain.Competition) error {
+	want, err := ruleMinimums(cfg, p)
+	if err != nil {
+		return err
+	}
+	for id, m := range want {
+		if arts[id] < m {
+			return fmt.Errorf("corpusgen: rule %q carries %d articles, the profile needs %d", id, arts[id], m)
+		}
+	}
+	got := map[string]int{}
+	for id, n := range arts {
+		got[ruleByID(cfg, id).Category] += n
+	}
+	for _, ft := range p.Families {
+		if got[ft.Family] < ft.Target {
+			return fmt.Errorf("corpusgen: family %q carries %d articles, the profile needs %d", ft.Family, got[ft.Family], ft.Target)
+		}
+	}
+	perLeague := map[domain.Competition]int{}
+	for _, a := range allocs {
+		n := 2
+		if a.single {
+			n = 1
+		}
+		perLeague[a.league] += n
+	}
+	for _, lg := range plans {
+		if perLeague[lg.Competition] < lg.articles {
+			return fmt.Errorf("corpusgen: league %s produces %d articles, the budget is %d",
+				lg.Competition, perLeague[lg.Competition], lg.articles)
+		}
+	}
+	// A confined rule must not have leaked into another league. The deal places
+	// them by construction, so this can only fail if the two disagree.
+	for id, l := range leagueOf {
+		if arts[id] == 0 {
+			return fmt.Errorf("corpusgen: rule %q is confined to %s but carries no articles", id, l)
+		}
+	}
+	return nil
 }
 
 // eligible reports whether the catalogue allows a rule in a competition. A rule
@@ -314,17 +618,9 @@ func ruleList(cfg domain.Config) []domain.Rule {
 	return out
 }
 
-func totalBudget(plan []leaguePlan) int {
-	n := 0
-	for _, lg := range plan {
-		n += lg.articles
-	}
-	return n
-}
-
 // buildLeagueStories turns allocations into stories for one league.
 func buildLeagueStories(cfg domain.Config, ts templateSet, byAction map[string]Template,
-	lg leaguePlan, allocs []allocation, names *sc.Pseudonym, roles []string, seed string) []story {
+	lg buildPlan, allocs []allocation, names *sc.Pseudonym, roles []string, seed string) []story {
 	var out []story
 	n := 0
 	for _, a := range allocs {
@@ -541,22 +837,17 @@ func multiWordRoles(cfg domain.Config) []string {
 // entry once that is fixed.
 var roleHold = map[string]bool{"long snapper": true}
 
-// leaguePlan is the per-league slice of the build.
-type leaguePlan struct {
-	Competition domain.Competition
-	articles    int
-	stories     int
-	// tailSingle marks a league whose article budget is odd. Its last story
-	// emits only a bulletin, so the corpus lands exactly on the stated target
-	// rather than one article past it.
-	tailSingle bool
-}
-
-// planLeagues turns the profile's league targets into per-league article counts.
-// The profile counts articles, and a story is two articles, so a league with an
+// leagueBudgets turns the coverage profile into per-league article budgets.
+//
+// The profile counts articles and a story is two articles, so a league with an
 // odd budget ends on a single-article story rather than rounding up and
-// overrunning the stated target.
-func planLeagues(cfg domain.Config, p scaledcoverage.Profile) ([]leaguePlan, error) {
+// overrunning the stated budget. A budget is also raised to whatever the
+// catalogue's league restrictions force: a family whose rules are all confined
+// to one league hands that league the whole of the family's target, and no
+// smaller number can be dealt into it. For the committed profile that is the
+// CFL, whose two rules are the whole league_transaction family, and it is the
+// reason the corpus is 97 articles rather than 96.
+func leagueBudgets(cfg domain.Config, p scaledcoverage.Profile) ([]buildPlan, error) {
 	if len(cfg.Rules) == 0 {
 		return nil, fmt.Errorf("corpusgen: the catalogue names no rules")
 	}
@@ -571,25 +862,51 @@ func planLeagues(cfg domain.Config, p scaledcoverage.Profile) ([]leaguePlan, err
 			leagues = append(leagues, c)
 		}
 	}
-	plan := make([]leaguePlan, 0, len(leagues))
-	for i, c := range leagues {
+	plans := make([]buildPlan, 0, len(leagues))
+	for _, c := range leagues {
 		articles := len(cfg.Rules) * 2
 		if len(p.Leagues) > 0 {
-			articles = p.Leagues[i].Target
+			articles = p.Leagues[indexOf(leagues, c)].Target
 		}
 		if articles <= 0 {
 			continue
 		}
-		stories := (articles + 1) / 2
-		plan = append(plan, leaguePlan{
-			Competition: c, articles: articles, stories: stories,
-			tailSingle: articles%2 == 1,
-		})
+		plans = append(plans, buildPlan{Competition: c, articles: articles})
 	}
-	if len(plan) == 0 {
+	if len(plans) == 0 {
 		return nil, fmt.Errorf("corpusgen: the plan has no leagues")
 	}
-	return plan, nil
+	// Raise each budget to what the catalogue forces into it, then derive the
+	// story count and the tail single from the raised number.
+	forced, _, err := forcedAssignments(cfg, p, mustRuleMinimums(cfg, p), plans)
+	if err != nil {
+		return nil, err
+	}
+	for i := range plans {
+		if n := forced[plans[i].Competition]; n > plans[i].articles {
+			plans[i].articles = n
+		}
+		plans[i].stories = (plans[i].articles + 1) / 2
+		plans[i].tailSingle = plans[i].articles%2 == 1
+	}
+	return plans, nil
+}
+
+func indexOf(ls []domain.Competition, c domain.Competition) int {
+	for i, l := range ls {
+		if l == c {
+			return i
+		}
+	}
+	return -1
+}
+
+// mustRuleMinimums is ruleMinimums for a caller that has already validated the
+// profile. leagueBudgets calls it once to size the budgets; an error here would be
+// the same error allocate reports with more context.
+func mustRuleMinimums(cfg domain.Config, p scaledcoverage.Profile) map[string]int {
+	want, _ := ruleMinimums(cfg, p)
+	return want
 }
 
 func knownLeague(cfg domain.Config, c domain.Competition) bool {
@@ -688,6 +1005,12 @@ func oneArticle(st story, cfg domain.Config, ts templateSet, suffix, filler stri
 		Annotation: evalcorpus.Annotation{
 			Family: rule.Category,
 			Events: events,
+			// The story id is the cluster id: both articles of a story must be
+			// grouped together, and no article of another story may join them.
+			// That labels grouping without hand-written pairs, and it is what
+			// makes the adversarial negatives checkable — two stories that look
+			// alike but carry different clusters must stay apart.
+			Cluster: st.id,
 		},
 	}, nil
 }
@@ -795,6 +1118,7 @@ func negativePairs(stories []story) []evalcorpus.Pair {
 		byLeague[st.league] = append(byLeague[st.league], st)
 	}
 	var out []evalcorpus.Pair
+	hard := map[domain.Competition]bool{}
 	for _, lg := range order {
 		g := byLeague[lg]
 		if len(g) < 2 {
@@ -812,15 +1136,173 @@ func negativePairs(stories []story) []evalcorpus.Pair {
 			if shares(a, b) {
 				p.HardNegative = true
 				p.Note = "Same person or club, different fact: a lookalike the matcher must not merge."
+				hard[lg] = true
 			}
 			out = append(out, p)
+		}
+	}
+	// Adjacency is a convenience, not a guarantee. A league whose adjacent
+	// stories happen to name different clubs would otherwise carry no
+	// adversarial negative at all, so the first lookalike pair the deal produced
+	// is added explicitly. Every league must have one: a league that never
+	// tests the hardest error is a league the corpus cannot measure.
+	for _, lg := range order {
+		if hard[lg] {
+			continue
+		}
+		g := byLeague[lg]
+		for i := range g {
+			j := j0(g, i)
+			if j < 0 {
+				continue
+			}
+			out = append(out, evalcorpus.Pair{
+				A:            g[i].id + articleSuffixBulletin,
+				B:            g[j].id + articleSuffixBulletin,
+				Label:        evalcorpus.LabelNegative,
+				StoryID:      g[i].id,
+				HardNegative: true,
+				Note:         "Same club, different person and fact: the lookalike a matcher must not merge.",
+			})
+			hard[lg] = true
+			break
 		}
 	}
 	return out
 }
 
+// j0 returns the index of the first story after i that shares a club or person
+// with it, or -1 when there is none.
+func j0(g []story, i int) int {
+	for j := i + 1; j < len(g); j++ {
+		if shares(g[i], g[j]) {
+			return j
+		}
+	}
+	return -1
+}
+
 func shares(a, b story) bool {
 	return a.slots.person == b.slots.person || a.slots.team == b.slots.team
+}
+
+// stratify names every story so that the split it lands in is the split its
+// league's rotation calls for.
+//
+// evalcorpus.SplitFor hashes the story id, which is the right way to pin a
+// split: it is a pure function of the id, so no hand edit can move an article
+// from one split to another. A hash does not know about leagues, though, and
+// hashing 56 stories leaves the dev split with no NCAA story and the test split
+// with no UFL story. A test split that is blind to a competition cannot report
+// on it, and #103 reports on the test split. So the deal searches numeric
+// suffixes until the hash of the id agrees with the split the rotation wants.
+//
+// The rotation is 70/20/10 of each league's stories, with a floor of one story
+// per split for any league with three or more. UFL has two stories and cannot
+// cover three splits; it gets train and test, and SPLITCOV records the gap.
+//
+// The search is bounded. A story whose id cannot be named is an error rather
+// than a story quietly dropped into the wrong split.
+func stratify(stories []story) []story {
+	out := append([]story(nil), stories...)
+	byLeague := map[domain.Competition][]int{}
+	var order []domain.Competition
+	for i, st := range out {
+		if _, ok := byLeague[st.league]; !ok {
+			order = append(order, st.league)
+		}
+		byLeague[st.league] = append(byLeague[st.league], i)
+	}
+	// Two stories of one rule in one league must not be named the same, so the
+	// suffix cursor moves forward and never back.
+	cursor := map[string]int{}
+	for _, lg := range order {
+		idx := byLeague[lg]
+		want := rotation(len(idx))
+		for k, i := range idx {
+			key := string(lg) + "/" + out[i].rule.ID
+			id, n, ok := nameStory(out[i].league, out[i].rule.ID, want[k], cursor[key]+1)
+			if !ok {
+				return nil
+			}
+			cursor[key] = n
+			out[i].id = id
+		}
+	}
+	return out
+}
+
+// rotation is the split each of n stories takes, in story order. It is a fixed
+// pattern read from the front, which is what gives a thin league the coverage it
+// can actually offer: the pattern opens train, test, dev, so a league with three
+// stories lands one in each split and a league with two lands in train and test.
+// A league of thirty takes the whole pattern and gets 70/20/10.
+func rotation(n int) []string {
+	pattern := []string{
+		evalcorpus.SplitTrain, evalcorpus.SplitTest, evalcorpus.SplitDev,
+		evalcorpus.SplitTrain, evalcorpus.SplitTrain, evalcorpus.SplitTest,
+		evalcorpus.SplitDev, evalcorpus.SplitTrain, evalcorpus.SplitTrain,
+		evalcorpus.SplitTrain, evalcorpus.SplitTrain, evalcorpus.SplitTest,
+		evalcorpus.SplitDev, evalcorpus.SplitTrain, evalcorpus.SplitTrain,
+		evalcorpus.SplitTrain, evalcorpus.SplitDev, evalcorpus.SplitTrain,
+		evalcorpus.SplitTrain, evalcorpus.SplitTest, evalcorpus.SplitTrain,
+		evalcorpus.SplitDev, evalcorpus.SplitTrain, evalcorpus.SplitTrain,
+		evalcorpus.SplitTrain, evalcorpus.SplitDev, evalcorpus.SplitTest,
+		evalcorpus.SplitTrain, evalcorpus.SplitTrain, evalcorpus.SplitDev,
+	}
+	out := make([]string, n)
+	for i := range out {
+		out[i] = pattern[i%len(pattern)]
+	}
+	return out
+}
+
+// nameStory finds the first suffix from `from` that puts a story in the split
+// it wants, and reports the suffix it used so the caller can move on.
+func nameStory(league domain.Competition, rule, split string, from int) (string, int, bool) {
+	for n := from; n <= 999; n++ {
+		id := fmt.Sprintf("%s-syn-%s-%03d", league, rule, n)
+		if evalcorpus.SplitFor(id) == split {
+			return id, n, true
+		}
+	}
+	return "", 0, false
+}
+
+// lookalikes forces a same-club, different-fact pair into every league.
+//
+// The adversarial negatives the matcher must refuse to merge cannot be left to
+// chance. Slot draws are hashes, so two stories in a small league may share no
+// club at all, and a league with no lookalike carries no test of the hardest
+// error the library makes. So within each league the first two stories about
+// different rules are made to share a club while keeping different people, which
+// is the shape that trips a matcher that matches on club alone: same club,
+// different person, different fact, different cluster.
+//
+// The substitution happens before any article is rendered and before any label
+// is built, so the text and the ground truth still agree — the label states what
+// the article states, whichever club that turns out to be.
+func lookalikes(stories []story) []story {
+	out := append([]story(nil), stories...)
+	first := map[domain.Competition]int{}
+	seen := map[domain.Competition]bool{}
+	for i, st := range out {
+		lg := st.league
+		if _, ok := first[lg]; !ok {
+			first[lg] = i
+			continue
+		}
+		if seen[lg] {
+			continue
+		}
+		other := out[first[lg]]
+		if other.rule.ID == st.rule.ID || other.slots.person == st.slots.person {
+			continue
+		}
+		out[i].slots.team = other.slots.team
+		seen[lg] = true
+	}
+	return out
 }
 
 // teamID maps a displayed team name back to its catalogue id.

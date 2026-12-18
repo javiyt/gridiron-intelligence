@@ -597,6 +597,30 @@ Contract rules:
   1.000, the document says which pairs are missed and why, separating what the
   metric counts by construction from what the library could still improve.
   `testdata/corpus/SYNTHETIC.md` does this for the synthetic corpus.
+- **The deal meets the profile by arithmetic, not by aspiration** (#100). Every
+  rule is broken into whole two-article stories plus a bulletin-only story when
+  its minimum is odd, because a rule needing three articles cannot be carried by
+  whole stories alone; rules confined to one competition go there and reserve
+  their articles from that league's budget; the remainder goes to the league
+  with the most room left. `corpusgen.verifyPlan` fails the build if a rule, a
+  family or a league comes in under, so a catalogue edit that makes the stated
+  minimums unsatisfiable is a build failure rather than a quietly smaller
+  corpus. The corpus is one article longer than the profile's stated target
+  because the catalogue forces it, and the reason is written down beside the
+  number rather than rounded away.
+- **Splits are pinned by the story id and stratified by league** (#100).
+  `evalcorpus.SplitFor` is a pure function of the story id, so no hand edit can
+  move an article between splits. A hash knows nothing about competitions, so
+  `corpusgen.stratify` names each story to land in the split its league's
+  rotation calls for, searching numeric suffixes until the hash agrees. A test
+  split blind to a competition cannot report on it, and that is the whole point
+  of holding one back. Where a league is too thin to cover every split the
+  exception is asserted in a test, not left to the reader.
+- **Adversarial negatives are constructed, not waited for** (#100). A matcher's
+  hardest error is same-club/different-fact, and leaving it to chance means a
+  small league may carry no test of it at all. `corpusgen.lookalikes` forces
+  one such pair into every league **before** any article is rendered and any
+  label is built, so the text and the ground truth still agree.
 
 ### B17. De-identification of the published corpora (`internal/reidentify`, ticket #99)
 

@@ -1,8 +1,9 @@
-# The synthetic corpus (ticket #98)
+# The synthetic corpus (tickets #98 and #100)
 
-`synthetic-v1.json` is a **generated** regression corpus: 96 articles, 101
-labelled events, 49 stories, covering **all 41 rules in all 17 families** of
-the rule catalogue, across all four leagues.
+`synthetic-v1.json` is a **generated** regression corpus: 97 articles, 104
+labelled events, 56 stories, 99 labelled pairs, covering **all 41 rules in all
+17 families** of the rule catalogue, across all four leagues, and split into
+**train, dev and test**.
 
 It exists because the hand-written corpora could not. `corpus.json` is 18
 articles in 5 families and `scaled-v1.json` is 16; the catalogue has 41 rules
@@ -98,29 +99,102 @@ does not make, and the status field exists precisely so a template can say so.
 
 | | `corpus.json` | `scaled-v1.json` | `synthetic-v1.json` |
 | --- | --- | --- | --- |
-| Articles | 18 / 96 | 16 / 96 | **96 / 96** |
+| Articles | 18 / 96 | 16 / 96 | **97 / 96** |
 | League targets missed | 4 | 3 | **0** |
+| Family targets missed | 9 | 8 | **0** |
 | Rules below minimum | 37 | 38 | **0** |
 | Unknown actions | 0 | 0 | **0** |
 
-Every league lands exactly on target and every one of the 41 rules clears its
-minimum of 2.
+Every league, every family and every one of the 41 rules clears its target.
+`TestT100CorpusMeetsEveryProfileMinimum` holds that in the test suite and names
+the axis it missed rather than reporting one number.
 
-Nine families are **1 or 2 articles short** (roster_transaction by 2, eight
-others by 1), for a total shortfall of 10 of 96. This is not a bug in the
-allocator; it is two proportional views of the same 96 articles that cannot
-both be satisfied. `coverage.json` splits the 96 articles proportionally by
-*family* and also proportionally by *league* — the family targets sum to
-exactly 96 — but the league split is pushed off proportional by the CFL and
-UFL floors (#96) and by the 10 rules the catalogue restricts to one
-competition. The generator places rules to hit the **league** budgets exactly
-and to give every rule its minimum, because a league with no articles and a
-rule with no coverage are both absolute gaps, whereas a family one article
-light is a mix that is slightly off.
+### Why 97 and not the 96 the profile states
 
-Closing it means making the allocator family-aware, which belongs with #100
-where the corpus grows and gains splits. Recording it here rather than hiding
-it behind a rounded percentage is the point of the shortfall number.
+The profile's `article_target` is 96 and the corpus is one article longer. That
+is arithmetic the catalogue forces, not slack in the generator, and it is worth
+writing down because it is the kind of number that looks like a bug.
+
+The catalogue restricts ten of the 41 rules to a single competition, and the
+two CFL-only rules — `negotiation_list_added` and `suspended_list_added` — are
+the **whole** of the `league_transaction` family. That family's target is five
+articles, so the CFL must carry five, and the profile's CFL target of four
+cannot be met exactly: a family target is a shared minimum, and the league
+holding all of its rules holds all of its articles.
+
+The family targets carry five articles of slack over the rule minimums (96
+against 82 at the floors), and the CFL floor forces one more, so the smallest
+corpus that satisfies every stated minimum is **97**. The deal reports the
+conflict instead of hiding it: `corpusgen.verifyPlan` fails the build if a rule,
+a family or a league comes in under, so a future catalogue edit that makes the
+minimums unsatisfiable is a build failure rather than a quietly smaller corpus.
+
+### How the deal works
+
+Each rule is broken into whole two-article stories plus one bulletin-only story
+when its minimum is odd, because a rule needing three articles cannot be carried
+by whole stories alone. Rules confined to one league go there and reserve their
+articles from that league's budget; the rest are dealt to whichever league has
+the most room left, so the thin leagues are filled first rather than last. The
+one-article remainder between the 96 minimums and the 97 budgets is dealt as
+bulletin-only stories of rules the profile already covers.
+
+The deal is exact arithmetic over the catalogue and the profile. It consults no
+counters, so editing a template does not shift the articles that follow.
+
+## The splits
+
+`evalcorpus.SplitFor` maps a story id to a split by FNV-1a modulo 10: buckets
+0–6 are **train**, 7–8 **dev**, 9 **test**. The mapping is a pure function of
+the story id, so no hand edit can move an article from one split to another —
+that is what makes the splits *pinned* rather than conventional.
+
+A hash does not know about leagues, though. Hashing 56 story ids left the dev
+split with no NCAA story and the test split with no UFL story, and a test split
+blind to a competition cannot report on it — which is exactly what #103 does
+with the test split. So the generator **names each story to land in the split
+its league's rotation calls for**, searching numeric suffixes until the hash
+agrees (`corpusgen.stratify`). The rotation is a fixed pattern read from the
+front, which is what gives a thin league the coverage it can offer: it opens
+train, test, dev, so a league with three stories lands one in each split.
+
+| split | stories | articles | NFL | NCAA | CFL | UFL |
+| --- | --- | --- | --- | --- | --- | --- |
+| train | 32 | 56 | 35 | 17 | 2 | 2 |
+| dev | 12 | 22 | 15 | 5 | 2 | — |
+| test | 12 | 19 | 11 | 5 | 1 | 2 |
+
+**UFL is the one gap and it is arithmetic, not oversight.** Four articles is
+two stories, and two stories cannot cover three splits; the rotation gives it
+train and test. `TestT100EveryLeagueIsRepresentedInEveryUsableSplit` asserts
+this exactly, including the exception, so a change to the rotation has to
+revisit the record rather than silently widen it.
+
+`TestT100SplitsAreDisjoint` fails if any story appears in two splits, and
+`TestT100EverySplitIsUsable` fails if a split drops below 10% of the stories,
+which is the point at which reporting on it stops meaning anything.
+
+## The cluster labels
+
+Every article carries `annotation.cluster`, set to its story id. That labels
+grouping without hand-written pairs: articles sharing a cluster must be grouped
+together, and no article of another story may join them. It also makes the
+adversarial negatives checkable, because two stories that look alike but carry
+different clusters must stay apart.
+
+The three shapes a matcher has to get right are all present:
+
+- **duplicates** — the bulletin and the report of one story, 34 positive pairs;
+- **near-duplicates** — the same story in two voices, the report adding a
+  second event the bulletin does not state;
+- **adversarial negatives** — `corpusgen.lookalikes` forces a same-club,
+  different-person, different-fact pair into **every league**, which is the
+  shape that trips a matcher that matches on club alone. Five hard negatives
+  are labelled.
+
+The substitution happens before any article is rendered and before any label is
+built, so the text and the ground truth still agree: the label states what the
+article states, whichever club that turns out to be.
 
 ## What it measures today
 
@@ -130,10 +204,10 @@ it behind a rounded percentage is the point of the shortfall number.
 | --- | --- | --- | --- |
 | extraction, exact | 1.000 | 1.000 | 1.000 |
 | extraction, partial | 1.000 | 1.000 | 1.000 |
-| pairwise same-story | 1.000 | 0.976 | 0.988 |
-| cluster co-membership | 1.000 | 0.872 | 0.932 |
+| pairwise same-story | 1.000 | 0.971 | 0.985 |
+| cluster co-membership | 1.000 | 0.805 | 0.892 |
 
-Extraction is exact on all 101 labelled events with nothing spurious emitted.
+Extraction is exact on all 104 labelled events with nothing spurious emitted.
 That is the point of the corpus: **any change that makes the engine miss,
 mislabel or invent an event on any of the 41 rules shows up immediately.**
 `TestT98CommittedCorpusExtractsEveryLabelledField` holds the same property in
@@ -184,13 +258,15 @@ it once the fix lands is one edit and a regeneration.
 - **Nothing about people.** The store has no person labels (#94), so every
   name here is drawn from the synthetic pseudonym pool. The corpus cannot tell
   you whether the extractor finds real people in real text.
-- **Nothing about ambiguity.** One fact per article, by construction. Hard
-  negatives exist (2 of them, both sharing a person or a club across two
-  bulletins in the same league) but the corpus is deliberately unambiguous
-  everywhere else, so it cannot measure confusion.
+- **Nothing about ambiguity.** One fact per article, by construction. Five hard
+  negatives exist, one per league, each a same-club/different-person lookalike
+  across two bulletins, but the corpus is deliberately unambiguous everywhere
+  else, so it cannot measure confusion.
+- **Nothing from the dev split's UFL.** Two UFL stories cannot cover three
+  splits. See the splits table above.
 
 It is a **coverage and regression** instrument, not a difficulty benchmark.
-#100 turns it into train/dev/test splits, #101 turns the numbers above into
-thresholds, and #103 fine-tunes against it — at which point the two ceilings
-above should be read first, because five of the six grouping misses are a
-property of the cluster metric rather than anything the library can improve.
+#101 turns the numbers above into thresholds and #103 fine-tunes against the
+splits — at which point the two ceilings above should be read first, because
+eight of the nine grouping misses are a property of the cluster metric rather
+than anything the library can improve.

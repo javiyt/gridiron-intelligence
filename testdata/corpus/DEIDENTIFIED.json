@@ -12,8 +12,8 @@
     {
       "path": "testdata/corpus/synthetic-v1.json",
       "audit": "1",
-      "articles": 96,
-      "persons": 44,
+      "articles": 97,
+      "persons": 50,
       "findings": null,
       "note": "Generated or hand-written inside this repository; the audit expects zero findings."
     },
