@@ -814,28 +814,20 @@ func longDate(iso string) string {
 // one-letter prefix ("C", "DB") reads as the initial of a name and swallows it.
 // A multi-word role is unambiguous in prose.
 //
-// Roles held out by roleHold are left out as well.
+// Ticket #108 held "long snapper" out of this pool while the extractor's
+// attribution check matched "per" inside the role and dropped the person that
+// followed it. The check now requires a word boundary, the role extracts like
+// any other, and the hold is gone with it.
 func multiWordRoles(cfg domain.Config) []string {
 	var out []string
 	for _, r := range cfg.Roles {
-		if len(strings.Fields(r)) > 1 && !roleHold[strings.ToLower(r)] {
+		if len(strings.Fields(r)) > 1 {
 			out = append(out, r)
 		}
 	}
 	sort.Strings(out)
 	return out
 }
-
-// roleHold lists catalogue roles the generator must not draw, because the
-// extractor currently drops the person that follows them.
-//
-// "long snapper" ends in "per", and the attribution check applied to the text
-// before a person span is anchored only at its end, so "long snapper " matches
-// it and the person is read as a quoted source. The article states the fact and
-// extracts nothing, which would put a generator defect into the corpus as a
-// library miss. Held out until the check requires a word boundary; remove the
-// entry once that is fixed.
-var roleHold = map[string]bool{"long snapper": true}
 
 // leagueBudgets turns the coverage profile into per-league article budgets.
 //

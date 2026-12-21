@@ -123,6 +123,22 @@ policy live in [RELEASE.md](RELEASE.md).
 
 ### Changed
 
+- **`attributionRE` requires a word boundary before the marker** (ticket
+  #108). The regex that classifies a person span as an attributed source was
+  anchored only at its end, so it matched the literal `per` **inside** the
+  catalogue role `long snapper`: "activated long snapper Rosal I. Tuttlewell"
+  read the player as a quoted source, dropped him from `people()` and emitted
+  `missing_person` instead of an event. The marker now needs `\b`, so only a
+  real attribution (`per X`, `via X`, `according to X`) still excludes the
+  span, and `TestT108RealAttributionStillExcludes` pins that.
+  - **The generator hold is gone with it.** `internal/corpusgen` held `long
+    snapper` out of its role pool while the defect existed ("remove the entry
+    once that is fixed"); the hold is removed and `synthetic-v1.json` is
+    regenerated with the same seed. Draws are keyed by (seed, story id, slot),
+    so every article id, story and split is unchanged — 97 articles, 104
+    events, 56 stories — and only role wording shifts. The corpusgate check
+    passes with zero violations: no committed axis moved.
+
 - **The library was fine-tuned against the scaled corpus** (ticket #103).
   Every extraction miss the first-batch triage enumerated is now fixed, and
   the scaled batch scores **P=R=F1=1.000** on extraction (exact and partial,

@@ -51,8 +51,11 @@ var (
 	// Mention-role markers (ticket #16): a person span is an attributed
 	// source, a quoted speaker or a byline author when one of these static
 	// patterns sits directly against the span in its clause.
-	bylineRE          = regexp.MustCompile(`(?i)^\s*(?:[-•]\s*)?by\s*$`)
-	attributionRE     = regexp.MustCompile(`(?i)(?:,?\s*)?(?:according to|per|via)\s*$`)
+	bylineRE = regexp.MustCompile(`(?i)^\s*(?:[-•]\s*)?by\s*$`)
+	// attributionRE requires a word boundary before the marker (ticket
+	// #108): without \b it matched "per" inside "long snapper", dropping
+	// the person after the role as an attributed source.
+	attributionRE     = regexp.MustCompile(`(?i)(?:,?\s*)?\b(?:according to|per|via)\s*$`)
 	journalistTitleRE = regexp.MustCompile(`(?i)\b(?:reporter|journalist|columnist|correspondent)\s*$`)
 	speechTailRE      = regexp.MustCompile(`(?i)^\s*(?:said|says|stated|noted|told|added|claimed|explained|emphasized)\b`)
 	reportTailRE      = regexp.MustCompile(`(?i)^\s*(?:reports?|reportedly)\b`)
