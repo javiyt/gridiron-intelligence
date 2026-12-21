@@ -1,0 +1,1600 @@
+{
+  "version": "1",
+  "corpus": "synthetic-v1.json",
+  "taxonomy_version": "1.6.0",
+  "config_sha256": "12ccfc32f560d685f1db1bc8f3d74f730281e0306ff0a428a42b509756a69244",
+  "splits": {
+    "dev": {
+      "cluster.by_family.award": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.coaching": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.draft": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.game": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.injury_transaction": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "cluster.by_family.league_transaction": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "cluster.by_family.practice": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.recruiting": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "cluster.by_family.roster_transaction": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.rule_change": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.transfer_portal": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_league.CFL": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "cluster.by_league.NCAA": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1
+      },
+      "cluster.by_league.NFL": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 1
+      },
+      "cluster.overall": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 3
+      },
+      "diagnostics.by_family.award": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "diagnostics.by_family.coaching": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "diagnostics.by_family.draft": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "diagnostics.by_family.game": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "diagnostics.by_family.injury_transaction": {
+        "tp": 0,
+        "fp": 5,
+        "fn": 0
+      },
+      "diagnostics.by_family.league_transaction": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "diagnostics.by_family.practice": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "diagnostics.by_family.recruiting": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 0
+      },
+      "diagnostics.by_family.roster_transaction": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 0
+      },
+      "diagnostics.by_family.rule_change": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "diagnostics.by_family.transfer_portal": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "diagnostics.by_league.CFL": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "diagnostics.by_league.NCAA": {
+        "tp": 0,
+        "fp": 11,
+        "fn": 0
+      },
+      "diagnostics.by_league.NFL": {
+        "tp": 0,
+        "fp": 13,
+        "fn": 0
+      },
+      "diagnostics.overall": {
+        "tp": 0,
+        "fp": 28,
+        "fn": 0
+      },
+      "extraction.by_family.award.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.award.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.coaching.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.coaching.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.draft.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.draft.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.game.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.game.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.injury_transaction.exact": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.injury_transaction.partial": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.league_transaction.exact": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.league_transaction.partial": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.practice.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.practice.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.recruiting.exact": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.recruiting.partial": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.roster_transaction.exact": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.roster_transaction.partial": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.rule_change.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.rule_change.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.transfer_portal.exact": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.transfer_portal.partial": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.CFL.exact": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.CFL.partial": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.NCAA.exact": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.NCAA.partial": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.NFL.exact": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.NFL.partial": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.overall.exact": {
+        "tp": 25,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.overall.partial": {
+        "tp": 25,
+        "fp": 0,
+        "fn": 0
+      },
+      "pairwise.by_family.award": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2
+      },
+      "pairwise.by_family.coaching": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2
+      },
+      "pairwise.by_family.contract": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "pairwise.by_family.draft": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "pairwise.by_family.game": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2
+      },
+      "pairwise.by_family.injury_transaction": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5
+      },
+      "pairwise.by_family.league_transaction": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3
+      },
+      "pairwise.by_family.practice": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2
+      },
+      "pairwise.by_family.recruiting": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4
+      },
+      "pairwise.by_family.retirement": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "pairwise.by_family.roster_transaction": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3
+      },
+      "pairwise.by_family.rule_change": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "pairwise.by_family.transfer_portal": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2
+      },
+      "pairwise.by_league.CFL": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3
+      },
+      "pairwise.by_league.NCAA": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 8
+      },
+      "pairwise.by_league.NFL": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 18
+      },
+      "pairwise.overall": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "tn": 29
+      },
+      "spans.by_family.award": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "spans.by_family.coaching": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "spans.by_family.draft": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "spans.by_family.game": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "spans.by_family.injury_transaction": {
+        "tp": 0,
+        "fp": 5,
+        "fn": 0
+      },
+      "spans.by_family.league_transaction": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "spans.by_family.practice": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "spans.by_family.recruiting": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 0
+      },
+      "spans.by_family.roster_transaction": {
+        "tp": 0,
+        "fp": 7,
+        "fn": 0
+      },
+      "spans.by_family.rule_change": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "spans.by_family.transfer_portal": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "spans.by_league.CFL": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "spans.by_league.NCAA": {
+        "tp": 0,
+        "fp": 11,
+        "fn": 0
+      },
+      "spans.by_league.NFL": {
+        "tp": 0,
+        "fp": 24,
+        "fn": 0
+      },
+      "spans.overall": {
+        "tp": 0,
+        "fp": 39,
+        "fn": 0
+      }
+    },
+    "test": {
+      "cluster.by_family.award": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.contract": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.game": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.injury_transaction": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.league_transaction": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.practice": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.recruiting": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.retirement": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.roster_transaction": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.transfer_portal": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_league.CFL": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_league.NCAA": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_league.NFL": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_league.UFL": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.overall": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0
+      },
+      "diagnostics.by_family.award": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "diagnostics.by_family.contract": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "diagnostics.by_family.game": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "diagnostics.by_family.injury_transaction": {
+        "tp": 0,
+        "fp": 5,
+        "fn": 0
+      },
+      "diagnostics.by_family.league_transaction": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "diagnostics.by_family.practice": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "diagnostics.by_family.recruiting": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "diagnostics.by_family.retirement": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "diagnostics.by_family.roster_transaction": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "diagnostics.by_family.transfer_portal": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "diagnostics.by_league.CFL": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "diagnostics.by_league.NCAA": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 0
+      },
+      "diagnostics.by_league.NFL": {
+        "tp": 0,
+        "fp": 13,
+        "fn": 0
+      },
+      "diagnostics.by_league.UFL": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "diagnostics.overall": {
+        "tp": 0,
+        "fp": 25,
+        "fn": 0
+      },
+      "extraction.by_family.award.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.award.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.contract.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.contract.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.game.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.game.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.injury_transaction.exact": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.injury_transaction.partial": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.league_transaction.exact": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.league_transaction.partial": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.practice.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.practice.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.recruiting.exact": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.recruiting.partial": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.retirement.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.retirement.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.roster_transaction.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.roster_transaction.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.transfer_portal.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.transfer_portal.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.CFL.exact": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.CFL.partial": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.NCAA.exact": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.NCAA.partial": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.NFL.exact": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.NFL.partial": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.UFL.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.UFL.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.overall.exact": {
+        "tp": 19,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.overall.partial": {
+        "tp": 19,
+        "fp": 0,
+        "fn": 0
+      },
+      "pairwise.by_family.award": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3
+      },
+      "pairwise.by_family.coaching": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3
+      },
+      "pairwise.by_family.contract": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3
+      },
+      "pairwise.by_family.discipline": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "pairwise.by_family.game": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "pairwise.by_family.injury_transaction": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3
+      },
+      "pairwise.by_family.league_transaction": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2
+      },
+      "pairwise.by_family.practice": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2
+      },
+      "pairwise.by_family.recruiting": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2
+      },
+      "pairwise.by_family.retirement": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "pairwise.by_family.roster_transaction": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "pairwise.by_family.trade": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "pairwise.by_family.transfer_portal": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "pairwise.by_league.CFL": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2
+      },
+      "pairwise.by_league.NCAA": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 6
+      },
+      "pairwise.by_league.NFL": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 14
+      },
+      "pairwise.by_league.UFL": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2
+      },
+      "pairwise.overall": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "tn": 24
+      },
+      "spans.by_family.award": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "spans.by_family.contract": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "spans.by_family.game": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "spans.by_family.injury_transaction": {
+        "tp": 0,
+        "fp": 5,
+        "fn": 0
+      },
+      "spans.by_family.league_transaction": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "spans.by_family.practice": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "spans.by_family.recruiting": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "spans.by_family.retirement": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "spans.by_family.roster_transaction": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "spans.by_family.transfer_portal": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "spans.by_league.CFL": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "spans.by_league.NCAA": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 0
+      },
+      "spans.by_league.NFL": {
+        "tp": 0,
+        "fp": 17,
+        "fn": 0
+      },
+      "spans.by_league.UFL": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "spans.overall": {
+        "tp": 0,
+        "fp": 29,
+        "fn": 0
+      }
+    },
+    "train": {
+      "cluster.by_family.award": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.coaching": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1
+      },
+      "cluster.by_family.contract": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1
+      },
+      "cluster.by_family.discipline": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.draft": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.game": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2
+      },
+      "cluster.by_family.injury": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.injury_transaction": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.league_transaction": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.practice": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.recruiting": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1
+      },
+      "cluster.by_family.roster_transaction": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.trade": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.transfer_portal": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_family.tryout": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_league.CFL": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.by_league.NCAA": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 1
+      },
+      "cluster.by_league.NFL": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 4
+      },
+      "cluster.by_league.UFL": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "cluster.overall": {
+        "tp": 19,
+        "fp": 0,
+        "fn": 5
+      },
+      "diagnostics.by_family.award": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "diagnostics.by_family.coaching": {
+        "tp": 0,
+        "fp": 18,
+        "fn": 0
+      },
+      "diagnostics.by_family.contract": {
+        "tp": 0,
+        "fp": 10,
+        "fn": 0
+      },
+      "diagnostics.by_family.discipline": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 0
+      },
+      "diagnostics.by_family.draft": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "diagnostics.by_family.game": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "diagnostics.by_family.injury": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "diagnostics.by_family.injury_transaction": {
+        "tp": 0,
+        "fp": 8,
+        "fn": 0
+      },
+      "diagnostics.by_family.league_transaction": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "diagnostics.by_family.practice": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "diagnostics.by_family.recruiting": {
+        "tp": 0,
+        "fp": 8,
+        "fn": 0
+      },
+      "diagnostics.by_family.roster_transaction": {
+        "tp": 0,
+        "fp": 30,
+        "fn": 0
+      },
+      "diagnostics.by_family.trade": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "diagnostics.by_family.transfer_portal": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "diagnostics.by_family.tryout": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "diagnostics.by_league.CFL": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "diagnostics.by_league.NCAA": {
+        "tp": 0,
+        "fp": 37,
+        "fn": 0
+      },
+      "diagnostics.by_league.NFL": {
+        "tp": 0,
+        "fp": 64,
+        "fn": 0
+      },
+      "diagnostics.by_league.UFL": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "diagnostics.overall": {
+        "tp": 0,
+        "fp": 107,
+        "fn": 0
+      },
+      "extraction.by_family.award.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.award.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.coaching.exact": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.coaching.partial": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.contract.exact": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.contract.partial": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.discipline.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.discipline.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.draft.exact": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.draft.partial": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.game.exact": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.game.partial": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.injury.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.injury.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.injury_transaction.exact": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.injury_transaction.partial": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.league_transaction.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.league_transaction.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.practice.exact": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.practice.partial": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.recruiting.exact": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.recruiting.partial": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.roster_transaction.exact": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.roster_transaction.partial": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.trade.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.trade.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.transfer_portal.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.transfer_portal.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.tryout.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_family.tryout.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.CFL.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.CFL.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.NCAA.exact": {
+        "tp": 18,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.NCAA.partial": {
+        "tp": 18,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.NFL.exact": {
+        "tp": 38,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.NFL.partial": {
+        "tp": 38,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.UFL.exact": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.by_league.UFL.partial": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.overall.exact": {
+        "tp": 60,
+        "fp": 0,
+        "fn": 0
+      },
+      "extraction.overall.partial": {
+        "tp": 60,
+        "fp": 0,
+        "fn": 0
+      },
+      "pairwise.by_family.award": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3
+      },
+      "pairwise.by_family.coaching": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5
+      },
+      "pairwise.by_family.contract": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4
+      },
+      "pairwise.by_family.discipline": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "pairwise.by_family.draft": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3
+      },
+      "pairwise.by_family.game": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 6
+      },
+      "pairwise.by_family.injury": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "pairwise.by_family.injury_transaction": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 6
+      },
+      "pairwise.by_family.league_transaction": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2
+      },
+      "pairwise.by_family.practice": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2
+      },
+      "pairwise.by_family.recruiting": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5
+      },
+      "pairwise.by_family.roster_transaction": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 10
+      },
+      "pairwise.by_family.rule_change": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "pairwise.by_family.trade": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "pairwise.by_family.transfer_portal": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2
+      },
+      "pairwise.by_family.tryout": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "pairwise.by_league.CFL": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2
+      },
+      "pairwise.by_league.NCAA": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "tn": 14
+      },
+      "pairwise.by_league.NFL": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 1,
+        "tn": 35
+      },
+      "pairwise.by_league.UFL": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2
+      },
+      "pairwise.overall": {
+        "tp": 19,
+        "fp": 0,
+        "fn": 1,
+        "tn": 53
+      },
+      "spans.by_family.award": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "spans.by_family.coaching": {
+        "tp": 0,
+        "fp": 16,
+        "fn": 0
+      },
+      "spans.by_family.contract": {
+        "tp": 0,
+        "fp": 10,
+        "fn": 0
+      },
+      "spans.by_family.discipline": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "spans.by_family.draft": {
+        "tp": 0,
+        "fp": 5,
+        "fn": 0
+      },
+      "spans.by_family.game": {
+        "tp": 0,
+        "fp": 8,
+        "fn": 0
+      },
+      "spans.by_family.injury": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "spans.by_family.injury_transaction": {
+        "tp": 0,
+        "fp": 8,
+        "fn": 0
+      },
+      "spans.by_family.league_transaction": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "spans.by_family.practice": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "spans.by_family.recruiting": {
+        "tp": 0,
+        "fp": 8,
+        "fn": 0
+      },
+      "spans.by_family.roster_transaction": {
+        "tp": 0,
+        "fp": 26,
+        "fn": 0
+      },
+      "spans.by_family.trade": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "spans.by_family.transfer_portal": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "spans.by_family.tryout": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "spans.by_league.CFL": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0
+      },
+      "spans.by_league.NCAA": {
+        "tp": 0,
+        "fp": 31,
+        "fn": 0
+      },
+      "spans.by_league.NFL": {
+        "tp": 0,
+        "fp": 71,
+        "fn": 0
+      },
+      "spans.by_league.UFL": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      },
+      "spans.overall": {
+        "tp": 0,
+        "fp": 108,
+        "fn": 0
+      }
+    }
+  }
+}

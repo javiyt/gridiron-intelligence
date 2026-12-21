@@ -14,6 +14,11 @@ it at runtime.
 - `synthetic-v1.json` — the generated corpus covering all 41 catalogue rules
   in all 17 families, with pinned train/dev/test splits and cluster labels.
   See [`SYNTHETIC.md`](SYNTHETIC.md) and `internal/corpusgen`.
+  Their committed regression-gate baselines — the confusion counts of every
+  scored axis, per split — live in `../eval/` (they are metric documents, not
+  corpora): `../eval/synthetic-v1.baseline.json` and
+  `../eval/scaled-v1.baseline.json`. See the corpus regression gate section
+  below and [`internal/corpusgate`](../../internal/corpusgate).
 - `coverage.json` — the coverage profile a scaled corpus must match, with the
   reason for every number. See [`COVERAGE.md`](COVERAGE.md) and
   `internal/scaledcoverage`.
@@ -257,3 +262,48 @@ for `-split all`; a test regenerates it on every run, so any corpus or
 pipeline change that alters the metrics fails CI until the baseline is
 regenerated deliberately. No release thresholds are set yet: thresholds
 are only introduced once this recorded baseline has been reviewed.
+
+## Corpus regression gate (ticket #102)
+
+CI runs the pipeline over both scaled corpora, split by split, offline, and
+compares every scored axis — overall, by competition and by rule family —
+against the committed baselines `synthetic-v1.baseline.json` and
+`scaled-v1.baseline.json`:
+
+```
+go run ./cmd/corpusgate -corpus testdata/corpus/synthetic-v1.json \
+  -baseline testdata/eval/synthetic-v1.baseline.json
+go run ./cmd/corpusgate -corpus testdata/corpus/scaled-v1.json \
+  -baseline testdata/eval/scaled-v1.baseline.json
+```
+
+The gate compares **confusion counts, not ratios**: any axis that moved —
+regression or improvement alike — fails the check with the family or the
+competition named in the axis key (for example
+`extraction.by_family.roster_transaction.exact`), so a regression is triaged
+from the CI log alone. The baseline is re-recorded with `-update` only in the
+pull request that changed the library, which makes the baseline diff the
+reviewed record of what the change did to every axis. This is the instrument
+#103 tunes against: it tunes on train and dev and reports on test, and the
+gate keeps every axis it did not intend to move from moving.
+
+The run is deterministic — counts are integers and the gate never reads the
+clock — and offline: CI executes it with `GOPROXY=off`, the same invariant
+the consumer tests assert.
+
+### Measured budget (before any corpus-driven tuning)
+
+Recorded 2026-12-18 on the reference machine (darwin/arm64), reproduced by
+the commands above; CI prints the same per-split wall-clock on every run:
+
+| Corpus | train | dev | test | Total | Peak RSS |
+| --- | --- | --- | --- | --- | --- |
+| `synthetic-v1.json` (97 articles) | 7.5s | 7.5s | 7.5s | ~22s | ~165 MiB |
+| `scaled-v1.json` (16 articles) | 2.3s | 2.3s | 2.3s | ~7s | ~152 MiB |
+
+Peak RSS includes the Go toolchain; the corpora are small enough that memory
+never matters at this scale. The dedicated `Corpus` CI job keeps the gate out
+of the Quality job, so a corpus regression is visible on its own and does not
+hide behind the coverage gate. The pinning test
+(`corpusgate102_test.go`) re-runs the gate over both corpora inside
+`go test ./...`, adding ~29s to the root package suite.
