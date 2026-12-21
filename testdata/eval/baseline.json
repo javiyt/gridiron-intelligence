@@ -2,8 +2,8 @@
   "meta": {
     "corpus_version": "2",
     "fingerprint_version": "1",
-    "taxonomy_version": "1.6.0",
-    "config_sha256": "12ccfc32f560d685f1db1bc8f3d74f730281e0306ff0a428a42b509756a69244",
+    "taxonomy_version": "1.7.0",
+    "config_sha256": "1f841085124f36251d400f57d888515e04031f994cd01e8cd61516c265d6f9bf",
     "split": "all"
   },
   "extraction": {
