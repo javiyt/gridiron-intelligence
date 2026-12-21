@@ -46,8 +46,18 @@ var (
 	// from rumor detection (ticket #22) — a conditional is a plan, and a
 	// clause with both attribution ("reportedly may") and conditionality is
 	// rumored because the attribution marker outranks it.
-	planRE    = regexp.MustCompile(`(?i)\b(will|plans? to|expected to|set to|intends? to|may|might|could|hopes? to|aims? to)\b`)
-	historyRE = regexp.MustCompile(`(?i)\b(last (?:year|season|week)|previously|years? ago|in (?:19|20)\d{2})\b`)
+	//
+	// planMonthRE removes the month-name readings of "may" before planRE
+	// grades the clause (ticket #109): "may" followed by a day or year number
+	// ("May 5", "May 5, 2026", "May 2026") or preceded by a date preposition
+	// ("in May", "on May") is a date, not a modal verb, and a past result
+	// dated in May must grade asserted, never planned. RE2 has no lookahead,
+	// so the month readings are stripped before the grade instead of being
+	// excluded inside the pattern; the modal readings ("may sign", "might
+	// waive", "could be traded") survive the strip untouched.
+	planRE      = regexp.MustCompile(`(?i)\b(will|plans? to|expected to|set to|intends? to|may|might|could|hopes? to|aims? to)\b`)
+	planMonthRE = regexp.MustCompile(`(?i)\bmay\b[ \t]+\d{1,4}|\b(?:in|on|at|by|since|until|till|during|through|after|before)[ \t]+may\b`)
+	historyRE   = regexp.MustCompile(`(?i)\b(last (?:year|season|week)|previously|years? ago|in (?:19|20)\d{2})\b`)
 	// Mention-role markers (ticket #16): a person span is an attributed
 	// source, a quoted speaker or a byline author when one of these static
 	// patterns sits directly against the span in its clause.
@@ -510,7 +520,7 @@ func statusOf(s string) domain.Status {
 	if rumorRE.MatchString(s) {
 		return domain.Rumored
 	}
-	if planRE.MatchString(s) {
+	if planRE.MatchString(planMonthRE.ReplaceAllString(s, " ")) {
 		return domain.Planned
 	}
 	return domain.Asserted
