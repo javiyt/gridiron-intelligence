@@ -10,7 +10,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-activated_from_ir-001",
       "title": "Las Vegas Raiders activate Miltace A. Stroudmont",
-      "content": "The Las Vegas Raiders activated offensive guard Miltace A. Stroudmont from injured reserve.",
+      "content": "The Las Vegas Raiders activated team president Miltace A. Stroudmont from injured reserve.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-activated_from_ir-001-a.example.invalid/article",
@@ -37,7 +37,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-activated_from_ir-001",
       "title": "Las Vegas Raiders activate Miltace A. Stroudmont",
-      "content": "The Las Vegas Raiders activated offensive guard Miltace A. Stroudmont from injured reserve. The announcement followed the midday news window.",
+      "content": "The Las Vegas Raiders activated team president Miltace A. Stroudmont from injured reserve. The announcement followed the midday news window.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-activated_from_ir-001-b.example.invalid/article",
@@ -64,7 +64,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-activated_from_ir-009",
       "title": "San Francisco 49ers activate Brogette A. Imesbury",
-      "content": "The San Francisco 49ers activated strong safety Brogette A. Imesbury from injured reserve.",
+      "content": "The San Francisco 49ers activated defensive end Brogette A. Imesbury from injured reserve.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-activated_from_ir-009-a.example.invalid/article",
@@ -91,7 +91,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-activated_from_pup-002",
       "title": "Las Vegas Raiders activate Emmys R. Aldershire from PUP",
-      "content": "The Las Vegas Raiders activated defensive end Emmys R. Aldershire from the PUP list.",
+      "content": "The Las Vegas Raiders activated practice squad Emmys R. Aldershire from the PUP list.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-activated_from_pup-002-a.example.invalid/article",
@@ -118,7 +118,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-activated_from_pup-002",
       "title": "Las Vegas Raiders activate Emmys R. Aldershire from PUP; Las Vegas Raiders activate Emmys R. Aldershire",
-      "content": "The Las Vegas Raiders activated defensive end Emmys R. Aldershire from the PUP list. A club statement confirmed the announcement. The Las Vegas Raiders activated defensive end Emmys R. Aldershire from injured reserve.",
+      "content": "The Las Vegas Raiders activated practice squad Emmys R. Aldershire from the PUP list. A club statement confirmed the announcement. The Las Vegas Raiders activated practice squad Emmys R. Aldershire from injured reserve.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-activated_from_pup-002-b.example.invalid/article",
@@ -152,7 +152,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-activated_from_pup-004",
       "title": "Green Bay Packers activate Ottice I. Whitby from PUP",
-      "content": "The Green Bay Packers activated defensive lineman Ottice I. Whitby from the PUP list.",
+      "content": "The Green Bay Packers activated defensive end Ottice I. Whitby from the PUP list.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-activated_from_pup-004-a.example.invalid/article",
@@ -319,7 +319,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-claimed-001",
       "title": "Houston Texans claim Parnord C. Fennman",
-      "content": "The Houston Texans claimed strong safety Parnord C. Fennman off waivers.",
+      "content": "The Houston Texans claimed defensive coordinator Parnord C. Fennman off waivers.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-claimed-001-a.example.invalid/article",
@@ -346,7 +346,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-claimed-001",
       "title": "Houston Texans claim Parnord C. Fennman",
-      "content": "The Houston Texans claimed strong safety Parnord C. Fennman off waivers. A club statement confirmed the announcement.",
+      "content": "The Houston Texans claimed defensive coordinator Parnord C. Fennman off waivers. A club statement confirmed the announcement.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-claimed-001-b.example.invalid/article",
@@ -373,7 +373,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-claimed-002",
       "title": "Indianapolis Colts claim Halence G. Fennby",
-      "content": "The Indianapolis Colts claimed defensive tackle Halence G. Fennby off waivers.",
+      "content": "The Indianapolis Colts claimed offensive coordinator Halence G. Fennby off waivers.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-claimed-002-a.example.invalid/article",
@@ -400,7 +400,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-contract_extension-001",
       "title": "Baltimore Ravens extend Eldoord G. Bjornworth",
-      "content": "The Baltimore Ravens extended outside linebacker Eldoord G. Bjornworth.",
+      "content": "The Baltimore Ravens extended offensive tackle Eldoord G. Bjornworth.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-contract_extension-001-a.example.invalid/article",
@@ -427,7 +427,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-contract_extension-001",
       "title": "Baltimore Ravens extend Eldoord G. Bjornworth; Baltimore Ravens restructure contract for Eldoord G. Bjornworth",
-      "content": "The Baltimore Ravens extended outside linebacker Eldoord G. Bjornworth. The announcement followed the midday news window. The Baltimore Ravens restructured the contract for outside linebacker Eldoord G. Bjornworth.",
+      "content": "The Baltimore Ravens extended offensive tackle Eldoord G. Bjornworth. The announcement followed the midday news window. The Baltimore Ravens restructured the contract for offensive tackle Eldoord G. Bjornworth.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-contract_extension-001-b.example.invalid/article",
@@ -461,7 +461,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-contract_extension-002",
       "title": "Miami Dolphins extend Isaoth B. Batterwood",
-      "content": "The Miami Dolphins extended wide receiver Isaoth B. Batterwood.",
+      "content": "The Miami Dolphins extended defensive end Isaoth B. Batterwood.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-contract_extension-002-a.example.invalid/article",
@@ -488,7 +488,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-contract_restructure-006",
       "title": "Atlanta Falcons restructure contract for Clifold R. Glissridge",
-      "content": "The Atlanta Falcons restructured the contract for offensive lineman Clifold R. Glissridge.",
+      "content": "The Atlanta Falcons restructured the contract for defensive back Clifold R. Glissridge.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-contract_restructure-006-a.example.invalid/article",
@@ -515,7 +515,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-contract_restructure-006",
       "title": "Atlanta Falcons restructure contract for Clifold R. Glissridge",
-      "content": "The Atlanta Falcons restructured the contract for offensive lineman Clifold R. Glissridge. The announcement was issued after the morning session.",
+      "content": "The Atlanta Falcons restructured the contract for defensive back Clifold R. Glissridge. The announcement was issued after the morning session.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-contract_restructure-006-b.example.invalid/article",
@@ -626,7 +626,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-draft_selected-001",
       "title": "Minnesota Vikings draft Flossorie F. Rosenbland",
-      "content": "The Minnesota Vikings drafted defensive lineman Flossorie F. Rosenbland in the first round.",
+      "content": "The Minnesota Vikings drafted practice squad Flossorie F. Rosenbland in the first round.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-draft_selected-001-a.example.invalid/article",
@@ -653,7 +653,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-draft_selected-001",
       "title": "Minnesota Vikings draft Flossorie F. Rosenbland",
-      "content": "The Minnesota Vikings drafted defensive lineman Flossorie F. Rosenbland in the first round. Details accompanied the announcement.",
+      "content": "The Minnesota Vikings drafted practice squad Flossorie F. Rosenbland in the first round. Details accompanied the announcement.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-draft_selected-001-b.example.invalid/article",
@@ -680,7 +680,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-elevated-001",
       "title": "Cincinnati Bengals elevate Tieord S. Pfauland",
-      "content": "The Cincinnati Bengals elevated head coach Tieord S. Pfauland from the practice squad.",
+      "content": "The Cincinnati Bengals elevated special teams coordinator Tieord S. Pfauland from the practice squad.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-elevated-001-a.example.invalid/article",
@@ -707,7 +707,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-elevated-001",
       "title": "Cincinnati Bengals elevate Tieord S. Pfauland",
-      "content": "The Cincinnati Bengals elevated head coach Tieord S. Pfauland from the practice squad. The announcement was issued after the morning session.",
+      "content": "The Cincinnati Bengals elevated special teams coordinator Tieord S. Pfauland from the practice squad. The announcement was issued after the morning session.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-elevated-001-b.example.invalid/article",
@@ -1128,7 +1128,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-hired-001",
       "title": "Los Angeles Rams hire Wenette E. Thistlland",
-      "content": "The Los Angeles Rams hired Wenette E. Thistlland as edge rusher.",
+      "content": "The Los Angeles Rams hired Wenette E. Thistlland as wide receiver.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-hired-001-a.example.invalid/article",
@@ -1155,7 +1155,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-hired-001",
       "title": "Los Angeles Rams hire Wenette E. Thistlland",
-      "content": "The Los Angeles Rams hired Wenette E. Thistlland as edge rusher. The announcement followed the midday news window.",
+      "content": "The Los Angeles Rams hired Wenette E. Thistlland as wide receiver. The announcement followed the midday news window.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-hired-001-b.example.invalid/article",
@@ -1236,7 +1236,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-placed_on_ir-004",
       "title": "Tampa Bay Buccaneers place Sudice I. Nodineman on IR",
-      "content": "The Tampa Bay Buccaneers placed head coach Sudice I. Nodineman on injured reserve.",
+      "content": "The Tampa Bay Buccaneers placed offensive coordinator Sudice I. Nodineman on injured reserve.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-placed_on_ir-004-a.example.invalid/article",
@@ -1263,7 +1263,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-placed_on_ir-004",
       "title": "Tampa Bay Buccaneers place Sudice I. Nodineman on IR",
-      "content": "The Tampa Bay Buccaneers placed head coach Sudice I. Nodineman on injured reserve. The announcement followed the midday news window.",
+      "content": "The Tampa Bay Buccaneers placed offensive coordinator Sudice I. Nodineman on injured reserve. The announcement followed the midday news window.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-placed_on_ir-004-b.example.invalid/article",
@@ -1290,7 +1290,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-placed_on_practice_squad-002",
       "title": "New York Giants sign Imoord D. Pettwell to practice squad",
-      "content": "The New York Giants signed running back Imoord D. Pettwell to the practice squad.",
+      "content": "The New York Giants signed tight end Imoord D. Pettwell to the practice squad.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-placed_on_practice_squad-002-a.example.invalid/article",
@@ -1317,7 +1317,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-placed_on_pup-001",
       "title": "San Francisco 49ers place Brogoth F. Quealland on PUP",
-      "content": "The San Francisco 49ers placed running back Brogoth F. Quealland on the PUP list.",
+      "content": "The San Francisco 49ers placed defensive end Brogoth F. Quealland on the PUP list.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-placed_on_pup-001-a.example.invalid/article",
@@ -1344,7 +1344,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-placed_on_pup-001",
       "title": "San Francisco 49ers place Brogoth F. Quealland on PUP",
-      "content": "The San Francisco 49ers placed running back Brogoth F. Quealland on the PUP list. A club statement confirmed the announcement.",
+      "content": "The San Francisco 49ers placed defensive end Brogoth F. Quealland on the PUP list. A club statement confirmed the announcement.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-placed_on_pup-001-b.example.invalid/article",
@@ -1596,7 +1596,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-signed-001",
       "title": "Las Vegas Raiders sign Violoth S. Izatbury",
-      "content": "The Las Vegas Raiders signed defensive back Violoth S. Izatbury to a three-year contract.",
+      "content": "The Las Vegas Raiders signed offensive guard Violoth S. Izatbury to a three-year contract.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-signed-001-a.example.invalid/article",
@@ -1623,7 +1623,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-signed-001",
       "title": "Las Vegas Raiders sign Violoth S. Izatbury",
-      "content": "The Las Vegas Raiders signed defensive back Violoth S. Izatbury to a three-year contract. The announcement followed the midday news window.",
+      "content": "The Las Vegas Raiders signed offensive guard Violoth S. Izatbury to a three-year contract. The announcement followed the midday news window.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-signed-001-b.example.invalid/article",
@@ -1650,7 +1650,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-traded-001",
       "title": "Arizona Cardinals trade Izette G. Glissby to Miami Dolphins",
-      "content": "The Arizona Cardinals traded inside linebacker Izette G. Glissby to the Miami Dolphins.",
+      "content": "The Arizona Cardinals traded defensive end Izette G. Glissby to the Miami Dolphins.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-traded-001-a.example.invalid/article",
@@ -1677,7 +1677,7 @@
       "competition": "NFL",
       "story_id": "NFL-syn-traded-001",
       "title": "Arizona Cardinals trade Izette G. Glissby to Miami Dolphins",
-      "content": "The Arizona Cardinals traded inside linebacker Izette G. Glissby to the Miami Dolphins. The announcement was issued after the morning session.",
+      "content": "The Arizona Cardinals traded defensive end Izette G. Glissby to the Miami Dolphins. The announcement was issued after the morning session.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NFL-syn-traded-001-b.example.invalid/article",
@@ -1874,7 +1874,7 @@
       "competition": "NCAA",
       "story_id": "NCAA-syn-placed_on_practice_squad-002",
       "title": "Vanderbilt Commodores sign Talys B. Fossetford to practice squad",
-      "content": "The Vanderbilt Commodores signed offensive guard Talys B. Fossetford to the practice squad.",
+      "content": "The Vanderbilt Commodores signed free safety Talys B. Fossetford to the practice squad.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NCAA-syn-placed_on_practice_squad-002-a.example.invalid/article",
@@ -1901,7 +1901,7 @@
       "competition": "NCAA",
       "story_id": "NCAA-syn-placed_on_practice_squad-002",
       "title": "Vanderbilt Commodores sign Talys B. Fossetford to practice squad",
-      "content": "The Vanderbilt Commodores signed offensive guard Talys B. Fossetford to the practice squad. The announcement followed the midday news window.",
+      "content": "The Vanderbilt Commodores signed free safety Talys B. Fossetford to the practice squad. The announcement followed the midday news window.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NCAA-syn-placed_on_practice_squad-002-b.example.invalid/article",
@@ -2009,7 +2009,7 @@
       "competition": "NCAA",
       "story_id": "NCAA-syn-released-004",
       "title": "Utah State Aggies release Vidorie K. Ackerland",
-      "content": "The Utah State Aggies released special teams coordinator Vidorie K. Ackerland.",
+      "content": "The Utah State Aggies released designated player Vidorie K. Ackerland.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NCAA-syn-released-004-a.example.invalid/article",
@@ -2036,7 +2036,7 @@
       "competition": "NCAA",
       "story_id": "NCAA-syn-released-004",
       "title": "Utah State Aggies release Vidorie K. Ackerland",
-      "content": "The Utah State Aggies released special teams coordinator Vidorie K. Ackerland. Details accompanied the announcement.",
+      "content": "The Utah State Aggies released designated player Vidorie K. Ackerland. Details accompanied the announcement.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NCAA-syn-released-004-b.example.invalid/article",
@@ -2063,7 +2063,7 @@
       "competition": "NCAA",
       "story_id": "NCAA-syn-returned_to_practice_squad-001",
       "title": "Alabama State Hornets return Ulricace T. Nodinemont to the practice squad",
-      "content": "The Alabama State Hornets returned tight end Ulricace T. Nodinemont to the practice squad.",
+      "content": "The Alabama State Hornets returned offensive guard Ulricace T. Nodinemont to the practice squad.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NCAA-syn-returned_to_practice_squad-001-a.example.invalid/article",
@@ -2090,7 +2090,7 @@
       "competition": "NCAA",
       "story_id": "NCAA-syn-returned_to_practice_squad-001",
       "title": "Alabama State Hornets return Ulricace T. Nodinemont to the practice squad",
-      "content": "The Alabama State Hornets returned tight end Ulricace T. Nodinemont to the practice squad. A club statement confirmed the announcement.",
+      "content": "The Alabama State Hornets returned offensive guard Ulricace T. Nodinemont to the practice squad. A club statement confirmed the announcement.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NCAA-syn-returned_to_practice_squad-001-b.example.invalid/article",
@@ -2117,7 +2117,7 @@
       "competition": "NCAA",
       "story_id": "NCAA-syn-ruled_out-001",
       "title": "Bethune-Cookman Wildcats rule Caryys E. Quimford out",
-      "content": "The Bethune-Cookman Wildcats ruled wide receiver Caryys E. Quimford out.",
+      "content": "The Bethune-Cookman Wildcats ruled defensive coordinator Caryys E. Quimford out.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NCAA-syn-ruled_out-001-a.example.invalid/article",
@@ -2144,7 +2144,7 @@
       "competition": "NCAA",
       "story_id": "NCAA-syn-ruled_out-001",
       "title": "Bethune-Cookman Wildcats rule Caryys E. Quimford out",
-      "content": "The Bethune-Cookman Wildcats ruled wide receiver Caryys E. Quimford out. The announcement followed the midday news window.",
+      "content": "The Bethune-Cookman Wildcats ruled defensive coordinator Caryys E. Quimford out. The announcement followed the midday news window.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NCAA-syn-ruled_out-001-b.example.invalid/article",
@@ -2421,7 +2421,7 @@
       "competition": "NCAA",
       "story_id": "NCAA-syn-tryout-001",
       "title": "USC Trojans host Ulyace T. Winshipworth",
-      "content": "The USC Trojans hosted inside linebacker Ulyace T. Winshipworth for a tryout.",
+      "content": "The USC Trojans hosted defensive tackle Ulyace T. Winshipworth for a tryout.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NCAA-syn-tryout-001-a.example.invalid/article",
@@ -2448,7 +2448,7 @@
       "competition": "NCAA",
       "story_id": "NCAA-syn-tryout-001",
       "title": "USC Trojans host Ulyace T. Winshipworth",
-      "content": "The USC Trojans hosted inside linebacker Ulyace T. Winshipworth for a tryout. The announcement was issued after the morning session.",
+      "content": "The USC Trojans hosted defensive tackle Ulyace T. Winshipworth for a tryout. The announcement was issued after the morning session.",
       "source": {
         "kind": "reconstructed",
         "url": "https://NCAA-syn-tryout-001-b.example.invalid/article",
@@ -2475,7 +2475,7 @@
       "competition": "CFL",
       "story_id": "CFL-syn-negotiation_list_added-004",
       "title": "Calgary Stampeders add Ramace O. Izatland to negotiation list",
-      "content": "The Calgary Stampeders added outside linebacker Ramace O. Izatland to the negotiation list.",
+      "content": "The Calgary Stampeders added offensive tackle Ramace O. Izatland to the negotiation list.",
       "source": {
         "kind": "reconstructed",
         "url": "https://CFL-syn-negotiation_list_added-004-a.example.invalid/article",
@@ -2502,7 +2502,7 @@
       "competition": "CFL",
       "story_id": "CFL-syn-negotiation_list_added-004",
       "title": "Calgary Stampeders add Ramace O. Izatland to negotiation list",
-      "content": "The Calgary Stampeders added outside linebacker Ramace O. Izatland to the negotiation list. Details accompanied the announcement.",
+      "content": "The Calgary Stampeders added offensive tackle Ramace O. Izatland to the negotiation list. Details accompanied the announcement.",
       "source": {
         "kind": "reconstructed",
         "url": "https://CFL-syn-negotiation_list_added-004-b.example.invalid/article",
@@ -2529,7 +2529,7 @@
       "competition": "CFL",
       "story_id": "CFL-syn-negotiation_list_added-014",
       "title": "Montreal Alouettes add Zonord L. Fenman to negotiation list",
-      "content": "The Montreal Alouettes added offensive guard Zonord L. Fenman to the negotiation list.",
+      "content": "The Montreal Alouettes added general manager Zonord L. Fenman to the negotiation list.",
       "source": {
         "kind": "reconstructed",
         "url": "https://CFL-syn-negotiation_list_added-014-a.example.invalid/article",
@@ -2556,7 +2556,7 @@
       "competition": "CFL",
       "story_id": "CFL-syn-suspended_list_added-001",
       "title": "Calgary Stampeders add Xzavace R. Lesterland to suspended list",
-      "content": "The Calgary Stampeders added inside linebacker Xzavace R. Lesterland to the suspended list.",
+      "content": "The Calgary Stampeders added head coach Xzavace R. Lesterland to the suspended list.",
       "source": {
         "kind": "reconstructed",
         "url": "https://CFL-syn-suspended_list_added-001-a.example.invalid/article",
@@ -2583,7 +2583,7 @@
       "competition": "CFL",
       "story_id": "CFL-syn-suspended_list_added-001",
       "title": "Calgary Stampeders add Xzavace R. Lesterland to suspended list; Calgary Stampeders add Xzavace R. Lesterland to negotiation list",
-      "content": "The Calgary Stampeders added inside linebacker Xzavace R. Lesterland to the suspended list. The announcement was issued after the morning session. The Calgary Stampeders added inside linebacker Xzavace R. Lesterland to the negotiation list.",
+      "content": "The Calgary Stampeders added head coach Xzavace R. Lesterland to the suspended list. The announcement was issued after the morning session. The Calgary Stampeders added head coach Xzavace R. Lesterland to the negotiation list.",
       "source": {
         "kind": "reconstructed",
         "url": "https://CFL-syn-suspended_list_added-001-b.example.invalid/article",
@@ -2617,7 +2617,7 @@
       "competition": "UFL",
       "story_id": "UFL-syn-team_option_exercised-002",
       "title": "DC Defenders exercise team option for Makord B. Alderton",
-      "content": "The DC Defenders exercised its team option for outside linebacker Makord B. Alderton.",
+      "content": "The DC Defenders exercised its team option for running back Makord B. Alderton.",
       "source": {
         "kind": "reconstructed",
         "url": "https://UFL-syn-team_option_exercised-002-a.example.invalid/article",
@@ -2644,7 +2644,7 @@
       "competition": "UFL",
       "story_id": "UFL-syn-team_option_exercised-002",
       "title": "DC Defenders exercise team option for Makord B. Alderton",
-      "content": "The DC Defenders exercised its team option for outside linebacker Makord B. Alderton. The announcement followed the midday news window.",
+      "content": "The DC Defenders exercised its team option for running back Makord B. Alderton. The announcement followed the midday news window.",
       "source": {
         "kind": "reconstructed",
         "url": "https://UFL-syn-team_option_exercised-002-b.example.invalid/article",
@@ -2671,7 +2671,7 @@
       "competition": "UFL",
       "story_id": "UFL-syn-waived-006",
       "title": "DC Defenders waive Clifys L. Giddenwood",
-      "content": "The DC Defenders waived offensive coordinator Clifys L. Giddenwood.",
+      "content": "The DC Defenders waived defensive coordinator Clifys L. Giddenwood.",
       "source": {
         "kind": "reconstructed",
         "url": "https://UFL-syn-waived-006-a.example.invalid/article",
@@ -2698,7 +2698,7 @@
       "competition": "UFL",
       "story_id": "UFL-syn-waived-006",
       "title": "DC Defenders waive Clifys L. Giddenwood",
-      "content": "The DC Defenders waived offensive coordinator Clifys L. Giddenwood. The announcement followed the midday news window.",
+      "content": "The DC Defenders waived defensive coordinator Clifys L. Giddenwood. The announcement followed the midday news window.",
       "source": {
         "kind": "reconstructed",
         "url": "https://UFL-syn-waived-006-b.example.invalid/article",
