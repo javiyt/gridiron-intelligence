@@ -439,9 +439,10 @@ func TestT39ReleaseWorkflowReRunsTheRequiredChecks(t *testing.T) {
 		t.Error("the gate job does not lint")
 	}
 	// The race ceiling must match ci.yml, or the release gate is stricter than
-	// the check it claims to re-run.
-	if !strings.Contains(script, "-timeout 30m") {
-		t.Error("the gate job does not use the 30m race ceiling ci.yml uses")
+	// the check it claims to re-run (ticket #36 set 30m, ticket #103 lifted it
+	// to 45m in both workflows).
+	if !strings.Contains(script, "-timeout 45m") {
+		t.Error("the gate job does not use the 45m race ceiling ci.yml uses")
 	}
 }
 
