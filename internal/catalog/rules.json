@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "rules": [
     {
       "id": "activated_from_ir",
@@ -66,7 +66,8 @@
         "{{team}}\\s+(?i:extends?|extended|renews?|renewed)\\s+{{person}}",
         "{{person}}\\s+(?i:(?:has been |was |is |were )?(?:extended|renewed))\\s+(?i:by)\\s+(?i:(?:the )?){{team}}",
         "{{person}}\\s+(?i:(?:signs?|signed|agrees? to terms))\\s+(?i:(?:[a-z0-9-]+[ \\t]+){0,3}(?:contract[ \\t]+)?extension)\\s+(?i:with)\\s+(?i:(?:the )?){{team}}",
-        "{{team}}\\s+(?i:signs?|signed)\\s+{{person}}\\s+(?i:to)\\s+(?i:(?:[a-z0-9-]+[ \\t]+){0,3}(?:contract[ \\t]+)?extension)"
+        "{{team}}\\s+(?i:signs?|signed)\\s+{{person}}\\s+(?i:to)\\s+(?i:(?:[a-z0-9-]+[ \\t]+){0,3}(?:contract[ \\t]+)?extension)",
+        "{{team}}\\s+(?i:(?:(?:has|have|had)[ \\t]+)?(?:agrees?|agreed)[ \\t]+to[ \\t]+(?:(?i:a|an|the)[ \\t]+)?)((?i:[a-z0-9-]+[ \\t]+){0,3}(?:contract[ \\t]+)?extension)[ \\t]+with[ \\t]+(?:{{descriptor}}[ \\t]+)?{{person}}"
       ]
     },
     {
@@ -172,7 +173,8 @@
       "category": "coaching",
       "patterns": [
         "{{team}}\\s+(?i:hires?|hired|will hire|may hire|names?|named)\\s+{{person}}",
-        "{{person}}\\s+(?i:(?:was |is )?hired by)\\s+{{team}}"
+        "{{person}}\\s+(?i:(?:was |is )?hired by)\\s+{{team}}",
+        "(?i:hiring)\\s+(?:{{descriptor}}[ \\t]+)?{{person}}"
       ],
       "cross_league": true
     },
@@ -241,7 +243,8 @@
       "category": "practice",
       "patterns": [
         "{{person}}\\s+(?i:returns?|returned)\\s+(?i:to practice)",
-        "{{person}}\\s+(?i:is|was|will|may|might|could|is expected to|is set to)\\s+(?i:return)\\s+(?i:to practice)"
+        "{{person}}\\s+(?i:is|was|will|may|might|could|is expected to|is set to)\\s+(?i:return)\\s+(?i:to practice)",
+        "{{person}}\\s+(?i:takes?|took)\\s+(?i:full part in|full participant in)\\s+(?:(?i:(?:(?:the|his|her|their)[ \\t]+)?){{team}}[ \\t]+)?practice"
       ]
     },
     {
@@ -315,11 +318,13 @@
       "id": "signed",
       "category": "roster_transaction",
       "patterns": [
-        "{{team}}\\s+(?i:signs?|signed|has signed|will sign|plans? to sign|may sign|could sign|did not sign|is expected to sign|is reportedly signing)\\s+{{person}}",
+        "{{team}}\\s+(?i:signs?|signed|has signed|will sign|plans? to sign|may sign|could sign|did not sign|is expected to sign|is reportedly signing)\\s+(?:{{descriptor}}[ \\t]+)?{{person}}",
+        "{{team}}\\s+(?i:adds?|added)\\s+(?:{{descriptor}}[ \\t]+)?{{person}}",
         "{{person}}\\s+(?i:signs?|signed|has signed|will sign|may sign|agrees? to terms)\\s+(?i:with)\\s+{{team}}",
         "^(?i:(?:[-•]\\s*)?(?:signs?|signed))\\s+{{person}}",
         "{{person}}\\s+(?i:(?:was |is |were )?signed)\\s+(?i:by)\\s+(?i:(?:the )?){{team}}",
-        "(?i:signs?|signed)\\s+{{person}}",
+        "(?i:signs?|signed)\\s+(?:{{descriptor}}[ \\t]+)?{{person}}",
+        "(?i:adds?|added)\\s+(?:{{descriptor}}[ \\t]+)?{{person}}",
         "{{team}}\\s+(?i:cancels?|canceled|cancelled|canceling|cancelling)\\s+(?i:(?:the|its)\\s+)?signing\\s+(?i:of\\s+)?{{person}}",
         "(?i:confirms?|confirmed)\\s+(?i:(?:the|its)\\s+)?signing\\s+(?i:of\\s+)?{{person}}"
       ],
@@ -375,7 +380,8 @@
       ],
       "patterns": [
         "{{person}}\\s+(?i:enters?|entered|will enter|plans? to enter|has entered)\\s+(?i:the transfer portal)",
-        "{{team}}\\s+{{person}}\\s+(?i:enters?|entered|will enter|plans? to enter|has entered)\\s+(?i:the transfer portal)"
+        "{{team}}\\s+{{person}}\\s+(?i:enters?|entered|will enter|plans? to enter|has entered)\\s+(?i:the transfer portal)",
+        "{{team}}\\s+(?i:adds?|added)\\s+(?:{{descriptor}}[ \\t]+)?{{person}}\\s+(?i:through|via|in)\\s+(?i:(?:(?:the )?)?(?:(?:transfer )?portal))"
       ]
     },
     {
@@ -386,7 +392,8 @@
       ],
       "patterns": [
         "{{person}}\\s+(?i:withdraw[s]?|withdrew|will withdraw|plans? to withdraw)\\s+(?i:from|out of)\\s+(?i:(?:the )?(?:transfer )?portal)",
-        "{{team}}\\s+{{person}}\\s+(?i:withdraw[s]?|withdrew|will withdraw|plans? to withdraw)\\s+(?i:from|out of)\\s+(?i:(?:the )?(?:transfer )?portal)"
+        "{{team}}\\s+{{person}}\\s+(?i:withdraw[s]?|withdrew|will withdraw|plans? to withdraw)\\s+(?i:from|out of)\\s+(?i:(?:the )?(?:transfer )?portal)",
+        "{{person}}[^.;]{0,40}(?i:will come back|comes back|came back|is coming back|will return|has returned)\\s+(?i:to)\\s+{{team}}"
       ]
     },
     {

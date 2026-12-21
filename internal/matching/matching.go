@@ -68,7 +68,13 @@ func conflicts(cfg domain.Config, a, b domain.Event) []string {
 		}
 	}
 	add(!a.Primary || !b.Primary, "not_primary")
-	add(a.Status != domain.Asserted || b.Status != domain.Asserted, "status")
+	// Asymmetric confirmation only (ticket #103): the conflict is one side
+	// asserting the event while the other grades it differently (rumored,
+	// planned, denied, ...) — that is the #26 "different statuses" conflict
+	// (asserted vs rumored). Two events that grade the event the same way
+	// agree rather than conflict: two reports that both plan the same upcoming
+	// signing or preview are the same story, so symmetry is not a conflict.
+	add(a.Status != b.Status && (a.Status == domain.Asserted || b.Status == domain.Asserted), "status")
 	add(a.Action != b.Action, "action")
 	add(a.Competition != b.Competition, "competition")
 	add(a.ArticleCompetition != b.ArticleCompetition && (!a.CrossLeague || !b.CrossLeague), "article_competition")

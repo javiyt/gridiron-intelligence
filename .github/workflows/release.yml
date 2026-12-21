@@ -80,8 +80,9 @@ jobs:
 
       - name: Race tests (all packages)
         # Same ceiling as the CI quality job: the ticket regression suites
-        # legitimately exceed Go's default race budget.
-        run: go test -race -timeout 30m ./...
+        # legitimately exceed Go's default race budget (ticket #103 lifted
+        # the root package ~10%, hence 30m -> 45m).
+        run: go test -race -timeout 45m ./...
 
       - name: Coverage gate (internal core >= 85% statements)
         run: |

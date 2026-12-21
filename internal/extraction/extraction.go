@@ -155,6 +155,15 @@ var specificOverGeneric = map[string][]string{
 	// byproduct is dropped so the action yields one atomic event
 	// (ticket #19).
 	"contract_extension": {"signed"},
+	// "added X to the suspended/negotiation list" (ticket #103): the plain
+	// signed byproduct of the same "added" wording is dropped so the atomic
+	// discipline/list action is the only event.
+	"suspended_list_added":   {"signed"},
+	"negotiation_list_added": {"signed"},
+	// "Michigan added safety X through the transfer portal" (ticket #103):
+	// the portal acquisition is the atomic action; the plain signed
+	// byproduct of the same "added" wording is dropped.
+	"transfer_portal_entered": {"signed"},
 }
 
 // segment is one coordinated clause fragment: the trimmed text plus its
@@ -395,6 +404,10 @@ var nonNameWords = map[string]bool{
 	"addition": true, "acquisition": true, "candidate": true, "target": true, "factor": true,
 	"second": true, "third": true, "fourth": true, "fifth": true,
 	"per": true, "via": true,
+	// League acronyms are never a person: "Kings add former NFL starter
+	// X" must not yield a one-word "NFL" capture through the shortRef
+	// alternative (ticket #103).
+	"nfl": true, "ncaa": true, "cfl": true, "ufl": true, "xfl": true,
 }
 
 // journalistTitles are title-case lead-in words identifying the speaker or

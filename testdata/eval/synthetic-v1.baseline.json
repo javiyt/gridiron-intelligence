@@ -1,8 +1,8 @@
 {
   "version": "1",
   "corpus": "synthetic-v1.json",
-  "taxonomy_version": "1.6.0",
-  "config_sha256": "12ccfc32f560d685f1db1bc8f3d74f730281e0306ff0a428a42b509756a69244",
+  "taxonomy_version": "1.7.0",
+  "config_sha256": "1f841085124f36251d400f57d888515e04031f994cd01e8cd61516c265d6f9bf",
   "splits": {
     "dev": {
       "cluster.by_family.award": {
@@ -107,7 +107,7 @@
       },
       "diagnostics.by_family.league_transaction": {
         "tp": 0,
-        "fp": 4,
+        "fp": 8,
         "fn": 0
       },
       "diagnostics.by_family.practice": {
@@ -137,7 +137,7 @@
       },
       "diagnostics.by_league.CFL": {
         "tp": 0,
-        "fp": 4,
+        "fp": 8,
         "fn": 0
       },
       "diagnostics.by_league.NCAA": {
@@ -152,7 +152,7 @@
       },
       "diagnostics.overall": {
         "tp": 0,
-        "fp": 28,
+        "fp": 32,
         "fn": 0
       },
       "extraction.by_family.award.exact": {
@@ -581,7 +581,7 @@
       },
       "diagnostics.by_family.league_transaction": {
         "tp": 0,
-        "fp": 2,
+        "fp": 4,
         "fn": 0
       },
       "diagnostics.by_family.practice": {
@@ -611,7 +611,7 @@
       },
       "diagnostics.by_league.CFL": {
         "tp": 0,
-        "fp": 2,
+        "fp": 4,
         "fn": 0
       },
       "diagnostics.by_league.NCAA": {
@@ -631,7 +631,7 @@
       },
       "diagnostics.overall": {
         "tp": 0,
-        "fp": 25,
+        "fp": 27,
         "fn": 0
       },
       "extraction.by_family.award.exact": {
@@ -995,9 +995,9 @@
         "fn": 0
       },
       "cluster.by_family.game": {
-        "tp": 0,
+        "tp": 1,
         "fp": 0,
-        "fn": 2
+        "fn": 1
       },
       "cluster.by_family.injury": {
         "tp": 1,
@@ -1055,9 +1055,9 @@
         "fn": 1
       },
       "cluster.by_league.NFL": {
-        "tp": 10,
+        "tp": 11,
         "fp": 0,
-        "fn": 4
+        "fn": 3
       },
       "cluster.by_league.UFL": {
         "tp": 1,
@@ -1065,9 +1065,9 @@
         "fn": 0
       },
       "cluster.overall": {
-        "tp": 19,
+        "tp": 20,
         "fp": 0,
-        "fn": 5
+        "fn": 4
       },
       "diagnostics.by_family.award": {
         "tp": 0,
@@ -1111,7 +1111,7 @@
       },
       "diagnostics.by_family.league_transaction": {
         "tp": 0,
-        "fp": 4,
+        "fp": 8,
         "fn": 0
       },
       "diagnostics.by_family.practice": {
@@ -1146,7 +1146,7 @@
       },
       "diagnostics.by_league.CFL": {
         "tp": 0,
-        "fp": 4,
+        "fp": 8,
         "fn": 0
       },
       "diagnostics.by_league.NCAA": {
@@ -1166,7 +1166,7 @@
       },
       "diagnostics.overall": {
         "tp": 0,
-        "fp": 107,
+        "fp": 111,
         "fn": 0
       },
       "extraction.by_family.award.exact": {
@@ -1400,9 +1400,9 @@
         "tn": 3
       },
       "pairwise.by_family.game": {
-        "tp": 0,
+        "tp": 1,
         "fp": 0,
-        "fn": 1,
+        "fn": 0,
         "tn": 6
       },
       "pairwise.by_family.injury": {
@@ -1478,9 +1478,9 @@
         "tn": 14
       },
       "pairwise.by_league.NFL": {
-        "tp": 10,
+        "tp": 11,
         "fp": 0,
-        "fn": 1,
+        "fn": 0,
         "tn": 35
       },
       "pairwise.by_league.UFL": {
@@ -1490,9 +1490,9 @@
         "tn": 2
       },
       "pairwise.overall": {
-        "tp": 19,
+        "tp": 20,
         "fp": 0,
-        "fn": 1,
+        "fn": 0,
         "tn": 53
       },
       "spans.by_family.award": {

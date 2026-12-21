@@ -267,7 +267,11 @@ func TestT42StructuredOutputIsPinned(t *testing.T) {
 		{"pne-2", "NFL", 1, "placed_on_ir", "nfl.miami_dolphins", "Malik Washington", "2026-12-02"},
 		{"pne-4", "NFL", 1, "placed_on_ir", "nfl.miami_dolphins", "Malik Washington", ""},
 		{"pne-1", "NFL", 1, "placed_on_ir", "nfl.miami_dolphins", "Malik Washington", "2026-12-02"},
-		{"pne-3", "NCAA", 0, "", "", "", ""},
+		// "Michigan adds safety Jordan Ellsworth in the transfer portal" is a
+		// portal acquisition, not a signing (ticket #103): the added-via-portal
+		// wording yields transfer_portal_entered and the plain signed byproduct
+		// is suppressed.
+		{"pne-3", "NCAA", 1, "transfer_portal_entered", "ncaa.michigan_wolverines", "Jordan Ellsworth", ""},
 	}
 	if len(got.Structured.Articles) != len(wantArticles) {
 		t.Fatalf("got %d articles, want %d", len(got.Structured.Articles), len(wantArticles))
@@ -379,8 +383,10 @@ func TestT42DiagnosticsAreStructuredAndCoded(t *testing.T) {
 	}
 
 	// The codes this fixture is guaranteed to produce, each for a reason the
-	// consumer can act on.
-	for _, want := range []string{"missing_event_date", "no_structured_event", "cluster_merged", "partial_relationship"} {
+	// consumer can act on. (no_structured_event used to be one of them: the
+	// pne-3 portal article abstained before ticket #103 taught the library the
+	// "added ... through the transfer portal" shape.)
+	for _, want := range []string{"missing_event_date", "cluster_merged", "partial_relationship"} {
 		if !containsString(d.Codes, want) {
 			t.Errorf("codes = %v, want it to include %q", d.Codes, want)
 		}

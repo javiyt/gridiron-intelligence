@@ -1,11 +1,11 @@
 {
   "version": "1",
   "corpus": "scaled-v1.json",
-  "taxonomy_version": "1.6.0",
-  "config_sha256": "12ccfc32f560d685f1db1bc8f3d74f730281e0306ff0a428a42b509756a69244",
+  "taxonomy_version": "1.7.0",
+  "config_sha256": "1f841085124f36251d400f57d888515e04031f994cd01e8cd61516c265d6f9bf",
   "splits": {
     "dev": {
-      "cluster.by_family.transfer_portal": {
+      "cluster.by_family.recruiting": {
         "tp": 0,
         "fp": 0,
         "fn": 0
@@ -20,7 +20,7 @@
         "fp": 0,
         "fn": 0
       },
-      "diagnostics.by_family.transfer_portal": {
+      "diagnostics.by_family.recruiting": {
         "tp": 0,
         "fp": 1,
         "fn": 0
@@ -35,41 +35,47 @@
         "fp": 1,
         "fn": 0
       },
-      "extraction.by_family.transfer_portal.exact": {
-        "tp": 0,
-        "fp": 1,
-        "fn": 1
+      "extraction.by_family.recruiting.exact": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
       },
-      "extraction.by_family.transfer_portal.partial": {
-        "tp": 0,
-        "fp": 1,
-        "fn": 1
+      "extraction.by_family.recruiting.partial": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
       },
       "extraction.by_league.NCAA.exact": {
-        "tp": 0,
-        "fp": 1,
-        "fn": 1
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
       },
       "extraction.by_league.NCAA.partial": {
-        "tp": 0,
-        "fp": 1,
-        "fn": 1
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
       },
       "extraction.overall.exact": {
-        "tp": 0,
-        "fp": 1,
-        "fn": 1
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
       },
       "extraction.overall.partial": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "pairwise.by_family.recruiting": {
         "tp": 0,
-        "fp": 1,
-        "fn": 1
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
       },
       "pairwise.by_family.transfer_portal": {
         "tp": 0,
         "fp": 0,
         "fn": 0,
-        "tn": 2
+        "tn": 1
       },
       "pairwise.by_league.NCAA": {
         "tp": 0,
@@ -83,7 +89,7 @@
         "fn": 0,
         "tn": 2
       },
-      "spans.by_family.transfer_portal": {
+      "spans.by_family.recruiting": {
         "tp": 0,
         "fp": 1,
         "fn": 0
@@ -201,9 +207,9 @@
         "fn": 1
       },
       "cluster.by_family.contract": {
-        "tp": 1,
+        "tp": 3,
         "fp": 0,
-        "fn": 2
+        "fn": 0
       },
       "cluster.by_family.practice": {
         "tp": 0,
@@ -221,9 +227,9 @@
         "fn": 0
       },
       "cluster.by_league.CFL": {
-        "tp": 1,
+        "tp": 3,
         "fp": 0,
-        "fn": 2
+        "fn": 0
       },
       "cluster.by_league.NCAA": {
         "tp": 0,
@@ -241,9 +247,9 @@
         "fn": 0
       },
       "cluster.overall": {
-        "tp": 1,
+        "tp": 3,
         "fp": 0,
-        "fn": 3
+        "fn": 1
       },
       "diagnostics.by_family.coaching": {
         "tp": 2,
@@ -262,7 +268,7 @@
       },
       "diagnostics.by_family.roster_transaction": {
         "tp": 0,
-        "fp": 5,
+        "fp": 6,
         "fn": 0
       },
       "diagnostics.by_family.transfer_portal": {
@@ -287,113 +293,113 @@
       },
       "diagnostics.by_league.UFL": {
         "tp": 0,
-        "fp": 1,
+        "fp": 2,
         "fn": 0
       },
       "diagnostics.overall": {
         "tp": 2,
-        "fp": 13,
+        "fp": 14,
         "fn": 0
       },
       "extraction.by_family.coaching.exact": {
-        "tp": 2,
+        "tp": 3,
         "fp": 0,
-        "fn": 1
+        "fn": 0
       },
       "extraction.by_family.coaching.partial": {
-        "tp": 2,
+        "tp": 3,
         "fp": 0,
-        "fn": 1
+        "fn": 0
       },
       "extraction.by_family.contract.exact": {
-        "tp": 2,
+        "tp": 3,
         "fp": 0,
-        "fn": 1
+        "fn": 0
       },
       "extraction.by_family.contract.partial": {
-        "tp": 2,
+        "tp": 3,
         "fp": 0,
-        "fn": 1
+        "fn": 0
       },
       "extraction.by_family.practice.exact": {
-        "tp": 0,
+        "tp": 1,
         "fp": 0,
-        "fn": 1
+        "fn": 0
       },
       "extraction.by_family.practice.partial": {
-        "tp": 0,
+        "tp": 1,
         "fp": 0,
-        "fn": 1
+        "fn": 0
       },
       "extraction.by_family.roster_transaction.exact": {
-        "tp": 0,
-        "fp": 2,
-        "fn": 5
+        "tp": 5,
+        "fp": 0,
+        "fn": 0
       },
       "extraction.by_family.roster_transaction.partial": {
-        "tp": 0,
-        "fp": 2,
-        "fn": 5
+        "tp": 5,
+        "fp": 0,
+        "fn": 0
       },
       "extraction.by_family.transfer_portal.exact": {
-        "tp": 0,
+        "tp": 1,
         "fp": 0,
-        "fn": 1
+        "fn": 0
       },
       "extraction.by_family.transfer_portal.partial": {
-        "tp": 0,
+        "tp": 1,
         "fp": 0,
-        "fn": 1
+        "fn": 0
       },
       "extraction.by_league.CFL.exact": {
-        "tp": 3,
-        "fp": 2,
-        "fn": 5
+        "tp": 8,
+        "fp": 0,
+        "fn": 0
       },
       "extraction.by_league.CFL.partial": {
-        "tp": 3,
-        "fp": 2,
-        "fn": 5
+        "tp": 8,
+        "fp": 0,
+        "fn": 0
       },
       "extraction.by_league.NCAA.exact": {
-        "tp": 1,
+        "tp": 3,
         "fp": 0,
-        "fn": 2
+        "fn": 0
       },
       "extraction.by_league.NCAA.partial": {
-        "tp": 1,
+        "tp": 3,
         "fp": 0,
-        "fn": 2
+        "fn": 0
       },
       "extraction.by_league.NFL.exact": {
-        "tp": 0,
+        "tp": 1,
         "fp": 0,
-        "fn": 1
+        "fn": 0
       },
       "extraction.by_league.NFL.partial": {
-        "tp": 0,
+        "tp": 1,
         "fp": 0,
-        "fn": 1
+        "fn": 0
       },
       "extraction.by_league.UFL.exact": {
-        "tp": 0,
+        "tp": 1,
         "fp": 0,
-        "fn": 1
+        "fn": 0
       },
       "extraction.by_league.UFL.partial": {
-        "tp": 0,
+        "tp": 1,
         "fp": 0,
-        "fn": 1
+        "fn": 0
       },
       "extraction.overall.exact": {
-        "tp": 4,
-        "fp": 2,
-        "fn": 9
+        "tp": 13,
+        "fp": 0,
+        "fn": 0
       },
       "extraction.overall.partial": {
-        "tp": 4,
-        "fp": 2,
-        "fn": 9
+        "tp": 13,
+        "fp": 0,
+        "fn": 0
       },
       "pairwise.by_family.coaching": {
         "tp": 0,
@@ -402,12 +408,18 @@
         "tn": 5
       },
       "pairwise.by_family.contract": {
-        "tp": 0,
+        "tp": 2,
         "fp": 0,
-        "fn": 1,
-        "tn": 2
+        "fn": 0,
+        "tn": 1
       },
       "pairwise.by_family.practice": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 1
+      },
+      "pairwise.by_family.recruiting": {
         "tp": 0,
         "fp": 0,
         "fn": 0,
@@ -423,13 +435,13 @@
         "tp": 0,
         "fp": 0,
         "fn": 0,
-        "tn": 2
+        "tn": 1
       },
       "pairwise.by_league.CFL": {
-        "tp": 0,
+        "tp": 2,
         "fp": 0,
-        "fn": 1,
-        "tn": 6
+        "fn": 0,
+        "tn": 5
       },
       "pairwise.by_league.NCAA": {
         "tp": 0,
@@ -450,59 +462,59 @@
         "tn": 1
       },
       "pairwise.overall": {
-        "tp": 0,
+        "tp": 2,
         "fp": 0,
-        "fn": 1,
-        "tn": 14
+        "fn": 0,
+        "tn": 13
       },
       "spans.by_family.coaching": {
         "tp": 0,
-        "fp": 2,
+        "fp": 3,
         "fn": 0
       },
       "spans.by_family.contract": {
         "tp": 0,
-        "fp": 2,
+        "fp": 3,
         "fn": 0
       },
       "spans.by_family.practice": {
         "tp": 0,
-        "fp": 0,
+        "fp": 1,
         "fn": 0
       },
       "spans.by_family.roster_transaction": {
         "tp": 0,
-        "fp": 2,
+        "fp": 6,
         "fn": 0
       },
       "spans.by_family.transfer_portal": {
         "tp": 0,
-        "fp": 0,
+        "fp": 1,
         "fn": 0
       },
       "spans.by_league.CFL": {
         "tp": 0,
-        "fp": 5,
+        "fp": 8,
         "fn": 0
       },
       "spans.by_league.NCAA": {
         "tp": 0,
-        "fp": 1,
+        "fp": 3,
         "fn": 0
       },
       "spans.by_league.NFL": {
         "tp": 0,
-        "fp": 0,
+        "fp": 1,
         "fn": 0
       },
       "spans.by_league.UFL": {
         "tp": 0,
-        "fp": 0,
+        "fp": 2,
         "fn": 0
       },
       "spans.overall": {
         "tp": 0,
-        "fp": 6,
+        "fp": 14,
         "fn": 0
       }
     }

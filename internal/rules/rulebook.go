@@ -129,6 +129,24 @@ func NewBook(c domain.Config) (*Rulebook, error) {
 	// detected; leftmost-first order keeps multi-token full names preferred.
 	shortRef := word
 	nameAlt := name + `|` + shortRef
+	// Ticket #103: descriptor tokens sit between a transaction verb and the
+	// person ("signed American offensive lineman X", "added former NFL
+	// starting quarterback Y"). The vocabulary is closed on purpose and
+	// carries no role word ("receiver", "quarterback", "wide", ...): a role
+	// chain must stay available to the person macro as its role prefix, so
+	// "signed designated player John Smith" keeps its role while
+	// "signed American offensive lineman John Smith" still skips the
+	// descriptor. A capitalized token outside the nationality/acronym lists
+	// never matches, so the run cannot consume the start of a person's name.
+	// "new" is deliberately absent: it would split the location "New Orleans"
+	// into a descriptor plus a one-word "Orleans" capture (ticket #103).
+	descriptorToken := `(?:` +
+		`(?i:former|ex|incoming|outgoing|young|veteran|starting|starter|backup|star|top|restricted|unrestricted|pending|amateur|reserve|rookie|current|future|undrafted)` +
+		`|(?i:american|canadian|mexican|cuban|import|foreign|homegrown)` +
+		`|(?i:nfl|ncaa|cfl|ufl|xfl|fbs|fcs)` +
+		`|(?i:receivers|linebackers|cornerbacks|safeties|linemen|quarterbacks)` +
+		`)`
+	descriptorRun := descriptorToken + `(?:[ \t]+` + descriptorToken + `){0,3}`
 	person := `(?:(?:` + rolePrefix + `)+)?` + `(?:` + nameAlt + `)` + `(?:[ \t]*(?:,\s*|\s+)` + roleTail + `)?`
 	list := person + `(?:\s*(?:,\s*(?:(?i:and)\s+)?|\s+(?i:and)\s+)` + person + `)*`
 	for i := range c.Rules {
@@ -142,10 +160,19 @@ func NewBook(c domain.Config) (*Rulebook, error) {
 			// Placeholders (ticket #21 adds the family identity captures):
 			// {{team}}, {{origin}}, {{opponent}}, {{person}}, {{season}},
 			// {{draft_year}}, {{draft_round}}, {{draft_pick}}, {{award}},
-			// {{sanction}}, {{rule_id}}.
+			// {{sanction}}, {{rule_id}}, {{descriptor}} (ticket #103).
 			repl := strings.NewReplacer(
 				"{{team}}", `(?P<team>`+team+`)`,
 				"{{origin}}", `(?P<origin>`+team+`)`,
+				// {{descriptor}}: a bounded run of 1-4 descriptor tokens between a
+				// transaction verb and the person it applies to ("signed American
+				// offensive lineman John Smith", "added former NFL starting
+				// quarterback Jane Doe", ticket #103). The token vocabulary is
+				// closed (descriptor adjectives, nationality/import markers, league
+				// acronyms, plural position words) and carries no role word, so a
+				// role chain stays with the person macro and a person's first name
+				// can never be consumable as a descriptor.
+				"{{descriptor}}", `(?P<descriptor>`+descriptorRun+`)`,
 				"{{opponent}}", `(?P<opponent>`+team+`)`,
 				"{{person}}", `(?P<person>`+list+`)`,
 				"{{season}}", `(?P<season>19[0-9]{2}|20[0-9]{2})`,

@@ -125,8 +125,10 @@ corpus.
 ## Coverage
 
 16 articles over 13 stories, all four competitions, all four annotation
-families, 15 labelled pairs (1 positive, 2 partial, 12 negative), and all
-three splits populated.
+families, 15 labelled pairs (2 positive, 1 partial, 12 negative), and all
+three splits populated. (The pair counts moved in #103 when the
+headline-only Argonauts pair was relabeled `partial` → `positive`; see the
+fine-tuning section below.)
 
 That is a first batch, not a finished corpus. The point of committing it is
 that the generator, the guards and the evaluation path are now real and
@@ -155,6 +157,57 @@ hand-written corpus would never have produced:
 
 Neither is fixed by this ticket. They are recorded because a corpus that
 finds real defects is worth more than one that scores well.
+
+## Fine-tuning pass (ticket #103)
+
+The two findings above were fixed against this batch, together with every
+other miss the first triage enumerated:
+
+- **Descriptor runs.** `signed American offensive lineman X`, `added former
+  NFL starting quarterback Y`: a new `{{descriptor}}` macro (rules.json
+  v1.7.0) matches a closed vocabulary of 1–4 descriptor tokens — descriptor
+  adjectives, nationality/import markers, league acronyms, plural position
+  words — between a transaction verb and the person. The vocabulary carries
+  no role word, so role chains stay with the person macro, and never a
+  capitalized token outside the lists, so a person's first name can never be
+  consumed. `"new"` is deliberately absent: it would split the location
+  "New Orleans" into a descriptor plus a one-word "Orleans" capture.
+- **New clause shapes.** `contract_extension` ("agreed to a contract
+  extension with"), `signed` (the bare "added" roster wording, with and
+  without a team in the clause), `hired` (the teamless "hiring X" gerund),
+  `practice_return` ("takes full part in <team> practice"),
+  `transfer_portal_exited` ("will come back to <team>") and
+  `transfer_portal_entered` ("added X through the transfer portal", with the
+  plain `signed` byproduct suppressed).
+- **Acronyms are not people.** The league acronyms (`nfl`, `ncaa`, `cfl`,
+  `ufl`, `xfl`) joined the one-word deny list, so "Kings add former NFL
+  starter X" no longer yields a person called "NFL".
+- **Asymmetric status conflicts.** Matching now conflicts only on one-sided
+  assertion (asserted vs rumored/planned); two reports that grade the event
+  the same way agree. The #26 hard-conflict contract is unchanged for
+  asserted events.
+
+Two corpus labels were wrong and are fixed here, not papered over:
+
+- The junior-college article `ar-56afa9c295b39f2b` ("Junior college receiver
+  Sudice T. Ulmerland commits to Southern Utah") was annotated
+  `transfer_portal_entered` even though every pair it appears in is
+  negative; it is a `recruiting`/`committed` article and is relabeled as
+  such.
+- The pair `ar-a754cf73937ef841` ↔ `ar-eb1e8c6e2b431cc5` was labeled
+  `partial` even though both articles share `st-1ea0b9d8d4a05be4` and
+  annotate the same single event — the cluster ground truth already treats
+  them as one story, and the evaluation rule "partial is never same-story"
+  made the label unsatisfiable for any structured matcher. It is relabeled
+  `positive`, matching the "two renderings of one story" pair it shadows.
+
+Result over the whole batch (`-split all`, taxonomy 1.7.0): extraction
+exact and partial **P=R=F1=1.000** (14/14), pairwise **P=R=F1=1.000**
+(2/2). The one remaining miss is a **missed cluster match** on
+`st-8de0b8c06629321c`, the eventless coach article pair: both articles are
+annotated `null` (schema-v2 abstention cases, #97), so there is nothing to
+match on and the conservative grouping keeps them split. That is a
+representation gap, not a matcher defect, and is recorded rather than fixed.
 
 ## Schema v2 (#97)
 

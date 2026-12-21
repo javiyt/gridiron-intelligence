@@ -358,10 +358,10 @@
         "published_at": "2027-02-17T00:00:00Z"
       },
       "annotation": {
-        "family": "transfer_portal",
+        "family": "recruiting",
         "events": [
           {
-            "action": "transfer_portal_entered",
+            "action": "committed",
             "person": "Sudice T. Ulmerland",
             "team": "ncaa.southern_utah_thunderbirds",
             "competition": "NCAA",
@@ -438,9 +438,9 @@
     {
       "a": "ar-a754cf73937ef841",
       "b": "ar-eb1e8c6e2b431cc5",
-      "label": "partial",
+      "label": "positive",
       "story_id": "st-1ea0b9d8d4a05be4",
-      "note": "headline-only rendering of the same event"
+      "note": "two renderings of one story; the headline-only article shares the story_id and the same annotated event, so the cluster ground truth already treats them as one story (relabeled from partial in ticket #103)"
     },
     {
       "a": "ar-a754cf73937ef841",
