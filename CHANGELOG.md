@@ -123,6 +123,20 @@ policy live in [RELEASE.md](RELEASE.md).
 
 ### Changed
 
+- **A month name is no longer a modal verb** (ticket #109). `planRE` is case
+  insensitive and `\bmay\b` matched the month **May**, so any article whose
+  text contained "May" graded `Planned` instead of `Asserted`: "The Jaguars
+  beat the Packers 24-21 on May 5, 2026" reported a completed result as a
+  future event, and the `Planned` grade blocked same-story matching against
+  the asserted rendering of the same result. `statusOf` now strips the month
+  readings of "may" — the word followed by a day or year number (`May 5`,
+  `May 5, 2026`, `May 2026`) or preceded by a date preposition (`in May`,
+  `on May`) — before grading. Go's RE2 has no lookahead, so the strip happens
+  before the grade instead of inside `planRE`; the modal readings (`may
+  sign`, `might waive`, `could waive`, `will face`) survive untouched, and a
+  clause with both (`may sign … on May 5`) still grades planned.
+  `ticket109_test.go` pins both tables and the same-story match.
+
 - **`attributionRE` requires a word boundary before the marker** (ticket
   #108). The regex that classifies a person span as an attributed source was
   anchored only at its end, so it matched the literal `per` **inside** the
