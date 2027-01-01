@@ -252,12 +252,18 @@ jobs:
     runs-on: ${{ matrix.os }}
     permissions:
       contents: read
+    # GitHub-hosted macOS arm64 runners are capacity constrained and jobs can
+    # fail with "The job was not acquired by Runner of type hosted" before any
+    # step runs. Keep the macOS leg advisory so runner exhaustion never turns
+    # CI red; its results remain visible as a warning on the job.
+    continue-on-error: ${{ matrix.advisory == true }}
     strategy:
       fail-fast: false
       matrix:
         include:
           - os: ubuntu-latest # Linux amd64
           - os: macos-latest # macOS ARM64 (Apple Silicon runner)
+            advisory: true # non-blocking: see continue-on-error above
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
